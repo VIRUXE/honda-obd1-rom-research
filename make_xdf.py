@@ -1,0 +1,543 @@
+"""A TunerPro definition (XDF) from a maps file.
+
+usage: make_xdf.py <maps.toml> <extra.toml>... <out.xdf>
+       make_xdf.py <maps.toml> <extra.toml>... --read <rom.bin>
+
+The first form writes the XDF. The second prints what the XDF's equations give for a ROM image,
+to compare with what TunerPro shows.
+
+From the maps file: tables of one-byte cells at fixed addresses, with axes stored as bytes or
+log-bytes and with the column multipliers in the row after the last, and the sum-to-zero
+checksum. A maps file that uses anything else is refused. The extra file adds what the maps files do not
+describe: more maps (in the form the maps files use), switches, single values, curves of (breakpoint,
+value) entries, small grids and blocks of bytes shown as stored. Needs Python 3.11 or later.
+"""
+import math
+import sys
+import tomllib
+import typing
+import zlib
+from xml.sax.saxutils import escape, quoteattr
+
+# How TunerPro writes the choices this script uses, read from definitions it saved.
+OUTPUT_FLOAT, OUTPUT_INTEGER, OUTPUT_STRING = 1, 2, 4
+LABELS_FROM_BIN = 1
+CHECKSUM_NEGATED_SUM = 1
+LOW_BYTE_FIRST = "0x02"
+
+# The low-cam rpm code: doubles every 64 steps from 500 rpm, linear in between.
+RPM_CODE = "500*POW(2;FLOOR(X/64))*(1+(X%64)/64)"
+# Degrees Celsius for a temperature sensor byte: the curve tuning programs for these ECUs use,
+# which is this polynomial of the byte / 100 (it fits their 256-entry list to 0.04 degree).
+TEMP_COEFFICIENTS = [2.5474417, -23.508627, 91.6174199, -200.752967, 262.461268, -229.269735, 140.961092]
+
+
+def fail(message) -> typing.NoReturn:
+    sys.exit(f"make_xdf: {message}")
+
+
+def number(value):
+    return f"{value:.10g}"
+
+
+used_ids = set()
+
+
+def unique_id(text):
+    """An id for an item: the same for the same title from run to run, and never used twice in a file."""
+    value = zlib.crc32(text.encode()) & 0x7FFF or 1
+    while value in used_ids:
+        value = value % 0x7FFF + 1
+    used_ids.add(value)
+    return f"0x{value:X}"
+
+
+def temp_equation():
+    equation = number(TEMP_COEFFICIENTS[0])
+    for c in TEMP_COEFFICIENTS[1:]:
+        equation = f"({equation})*(X/100){c:+.10g}"
+    return equation
+
+
+def temp_value(raw):
+    value = 0.0
+    for c in TEMP_COEFFICIENTS:
+        value = value * (raw / 100) + c
+    return value
+
+
+def rpm_code_value(raw):
+    return 500 * 2 ** (raw // 64) * (1 + (raw % 64) / 64)
+
+
+# What a stored value of the extra file stands for: bits, TunerPro equation, the same here, decimals.
+VALUES = {
+    "ratio64": (8, "X/64", lambda x: x / 64, 2),
+    "ratio32768": (16, "X/32768", lambda x: x / 32768, 2),
+    "ratio1024": (16, "X/1024", lambda x: x / 1024, 2),
+    "ms": (16, "X*0.0032", lambda x: x * 0.0032, 2),
+    "rpm-period": (16, "1875000/X", lambda x: 1875000 / x if x else 0, 0),
+    "degrees": (8, "X/4", lambda x: x / 4, 2),
+    "ratio128": (8, "X/128", lambda x: x / 128, 3),
+    "ratio256": (8, "X/256", lambda x: x / 256, 3),
+    "ratio16": (8, "X/16", lambda x: x / 16, 2),
+    # The throttle sample: the converter's top eight bits, 5 V full scale.
+    "tps-volts": (8, "X*5/256", lambda x: x * 5 / 256, 2),
+    # An idle valve opening word: percent of the valve command's range (3FFFh).
+    "valve": (16, "X/163.83", lambda x: x / 163.83, 1),
+    # A difference of two MAP codes.
+    "kpa-delta": (8, "X*0.36105", lambda x: x * 0.36105, 1),
+    # A step of a fuel correction word in which 8000h is 1.0, in percent.
+    "percent32768": (16, "X/327.68", lambda x: x / 327.68, 2),
+    # An ignition byte on the scale of the ignition maps.
+    "ign-map": (8, "X*0.25-6", lambda x: x * 0.25 - 6, 2),
+    "rpm-code": (8, RPM_CODE, rpm_code_value, 0),
+    "map-code": (8, "X*0.36105+11.43", lambda x: x * 0.36105 + 11.43, 0),
+    "kmh": (8, "X", lambda x: x, 0),
+    "temp": (8, temp_equation(), temp_value, 0),
+    "raw8": (8, "X", lambda x: x, 0),
+    "raw16": (16, "X", lambda x: x, 0),
+}
+# The unit shown with a value kind when the item gives none.
+UNITS = {"ms": "ms", "rpm-period": "RPM", "rpm-code": "RPM", "map-code": "kPa", "degrees": "°", "kmh": "km/h", "temp": "°C",
+         "tps-volts": "V", "valve": "%", "kpa-delta": "kPa", "percent32768": "%", "ign-map": "° BTDC"}
+# What the first byte of a curve entry stands for: unit, TunerPro equation, the same here, decimals of the label.
+BREAKPOINTS = {
+    "temp": ("°C", temp_equation(), temp_value, 0),
+    "rpm-code": ("RPM", RPM_CODE, rpm_code_value, 0),
+    "rpm-linear": ("RPM", "X*35.2126", lambda x: x * 35.2126, 0),
+    "map-code": ("kPa", "X*0.36105+11.43", lambda x: x * 0.36105 + 11.43, 0),
+    "kmh": ("km/h", "X", lambda x: x, 0),
+    # The barometric sensor's reading is on the scale of the MAP code: the value the ROM uses
+    # when it has no reading is F9h, 101.3 kPa.
+    "baro": ("kPa", "X*0.36105+11.43", lambda x: x * 0.36105 + 11.43, 0),
+    # The battery reading: 10.4 counts to a volt, from the breakpoints of the tables that use
+    # it (54h, 69h, 7Eh, 93h, A7h: 8, 10, 12, 14 and 16 V).
+    "volts": ("V", "X/10.4", lambda x: x / 10.4, 1),
+    "tps-volts": ("V", "X*5/256", lambda x: x * 5 / 256, 2),
+    "raw": ("stored", "X", lambda x: x, 0),
+}
+
+
+# The order of the categories in TunerPro's tree: what is tuned most first. A category that is
+# not listed comes after these, in the order of its first item.
+CATEGORY_ORDER = ["Fuel", "Ignition", "Limits", "VTEC", "Fuel Corrections", "Ignition Corrections", "Idle", "Closed Loop", "Outputs",
+                  "Automatic Gearbox", "Switches", "Firmware and Options", "Other Tables", "Breakpoints", "Unmapped Curves", "Unmapped Data",
+                  "Unused Bytes"]
+
+
+def stored(index):
+    """A breakpoint as the ECU reads it: a zero after the first breakpoint ends the list and counts as 256."""
+    return f"(X+256*(X==0)*({index}>0))"
+
+
+def axis_equation(axis, index, rounded):
+    """The equation for one axis, with `index` the TunerPro function that numbers its breakpoints."""
+    encoding = axis.get("encoding", "words")
+    scale, bias = axis.get("scale", 1), axis.get("bias", 0)
+    b = stored(index)
+    if encoding == "bytes":
+        equation = f"{b}*{number(scale)}"
+    elif encoding == "log-bytes":
+        # Doubles every 64 steps, linear in between.
+        equation = f"{number(scale)}*POW(2;FLOOR({b}/64))*(1+({b}%64)/64)"
+    else:
+        fail(f"axis encoding `{encoding}` is not covered")
+    if bias:
+        equation += f"+{number(bias)}"
+    return rounded_equation(equation) if rounded else equation
+
+
+def rounded_equation(equation):
+    """To the nearest whole number. Not ROUND(x;0): TunerPro 6.0 rounds that towards zero below zero (-12.6 gives -12)."""
+    return f"FLOOR({equation}+0.5)"
+
+
+def axis_value(axis, raw, i):
+    """What `axis_equation` gives, worked out here."""
+    b = 256 if raw == 0 and i > 0 else raw
+    if axis.get("encoding") == "log-bytes":
+        b = 2 ** (b // 64) * (1 + (b % 64) / 64)
+    return b * axis.get("scale", 1) + axis.get("bias", 0)
+
+
+def check(pack):
+    if pack.get("checksum", {}).get("kind", "sum8") != "sum8":
+        fail("only the sum-to-zero checksum is covered")
+    for p in pack["param"]:
+        name = p["name"]
+        if p.get("kind") != "table":
+            fail(f"{name}: only tables are covered")
+        if "symbol" in p or not isinstance(p.get("address"), int):
+            fail(f"{name}: only a table at a fixed address is covered")
+        if p.get("cell", "u8") != "u8":
+            fail(f"{name}: only one-byte cells are covered")
+        for key in ("row_axis", "col_axis"):
+            if not isinstance(p[key].get("address"), int) and "values" not in p[key]:
+                fail(f"{name}: only an axis stored at a fixed address, or one given as `values`, is covered")
+        m = p.get("multiplier")
+        if m is not None and (m.get("kind", "linear") != "linear" or "address" in m or "symbol" in m):
+            fail(f"{name}: only cell x byte multipliers in the row after the last are covered")
+
+
+def multipliers_at(p):
+    return p["address"] + p["rows"] * p["cols"]
+
+
+def math_xml(equation, indent, where="", byte_at=None):
+    """An equation of X, the stored value, and, with `byte_at`, of Y, the byte at that address."""
+    other = f'{indent}  <VAR id="Y" type="address" address="0x{byte_at:X}" sizeinbits="8" />\n' if byte_at is not None else ""
+    return f'{indent}<MATH {where}equation={quoteattr(equation)}>\n{indent}  <VAR id="X" />\n{other}{indent}</MATH>\n'
+
+
+def embedded(address, bits, stride_bits=0, counts=""):
+    """Where data is in the bin. Values wider than a byte are stored low byte first, as the processor reads them."""
+    order = f'mmedtypeflags="{LOW_BYTE_FIRST}" ' if bits > 8 else ""
+    return f'<EMBEDDEDDATA {order}mmedaddress="0x{address:X}" mmedelementsizebits="{bits}" {counts}mmedmajorstridebits="{stride_bits}" mmedminorstridebits="0" />'
+
+
+def label_axis(axis_id, axis, count):
+    """An axis of a map: labels read from the ROM, shown rounded, or the fixed `values` of an axis that is not stored."""
+    if "values" in axis:
+        return plain_axis(axis_id, count, unit=axis["label"], names=[str(v) for v in axis["values"]])
+    return embedded_axis(axis_id, axis["address"], count, 0, axis_equation(axis, "INDEX()", rounded=True), axis["label"])
+
+
+def embedded_axis(axis_id, address, count, stride_bits, equation, unit, decimals=0):
+    """Labels read from the ROM: one byte each, `stride_bits` apart (0: next to each other).
+
+    With no decimals the labels are whole numbers (the equation is expected to round); with
+    decimals they are shown to that many places.
+    """
+    counts = f'mmed{"col" if axis_id == "x" else "row"}count="{count}" '
+    return (
+        f'    <XDFAXIS id="{axis_id}" uniqueid="0x0">\n'
+        f'      {embedded(address, 8, stride_bits, counts)}\n'
+        f'      <units>{escape(unit)}</units>\n'
+        f'      <indexcount>{count}</indexcount>\n'
+        f'      <decimalpl>{decimals or 1}</decimalpl>\n'
+        f'      <outputtype>{OUTPUT_FLOAT if decimals else OUTPUT_INTEGER}</outputtype>\n'
+        f'      <embedinfo type="{LABELS_FROM_BIN}" />\n'
+        f'      <datatype>0</datatype>\n'
+        f'      <unittype>0</unittype>\n'
+        f'      <DALINK index="0" />\n'
+        + math_xml(equation, "      ")
+        + '    </XDFAXIS>\n'
+    )
+
+
+def plain_axis(axis_id, count, unit="", names=None):
+    """An axis whose labels are not in the ROM: the given names, or numbers."""
+    labels = "".join(f'      <LABEL index="{i}" value={quoteattr(names[i] if names else str(i + 1))} />\n' for i in range(count))
+    return (
+        f'    <XDFAXIS id="{axis_id}" uniqueid="0x0">\n'
+        f'      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />\n'
+        f'      <units>{escape(unit)}</units>\n'
+        f'      <indexcount>{count}</indexcount>\n'
+        f'      <outputtype>{OUTPUT_STRING}</outputtype>\n'
+        f'      <datatype>0</datatype>\n'
+        f'      <unittype>0</unittype>\n'
+        f'      <DALINK index="0" />\n'
+        + labels
+        + math_xml("X", "      ")
+        + '    </XDFAXIS>\n'
+    )
+
+
+def table(title, description, category, x_axis, y_axis, address, rows, cols, unit, decimals, low, high, equations, bits=8, stride_bits=0):
+    """`equations` is the table equation followed by (column, equation, address of the byte it calls Y)."""
+    body = math_xml(equations[0], "      ")
+    for col, equation, byte_at in equations[1:]:
+        body += math_xml(equation, "      ", f'col="{col + 1}" ', byte_at)
+    counts = f'mmedrowcount="{rows}" mmedcolcount="{cols}" '
+    return (
+        f'  <XDFTABLE uniqueid="{unique_id(title)}" flags="0x0">\n'
+        f'    <title>{escape(title)}</title>\n'
+        f'    <description>{escape(description)}</description>\n'
+        f'    <CATEGORYMEM index="0" category="{category + 1}" />\n'
+        + x_axis + y_axis +
+        f'    <XDFAXIS id="z">\n'
+        f'      {embedded(address, bits, stride_bits, counts)}\n'
+        f'      <units>{escape(unit)}</units>\n'
+        f'      <decimalpl>{decimals}</decimalpl>\n'
+        f'      <min>{low:.6f}</min>\n'
+        f'      <max>{high:.6f}</max>\n'
+        f'      <outputtype>{OUTPUT_FLOAT}</outputtype>\n'
+        + body +
+        '    </XDFAXIS>\n'
+        '  </XDFTABLE>\n'
+    )
+
+
+def scalar(title, description, category, address, bits, unit, decimals, equation):
+    return (
+        f'  <XDFCONSTANT uniqueid="{unique_id(title)}">\n'
+        f'    <title>{escape(title)}</title>\n'
+        f'    <description>{escape(description)}</description>\n'
+        f'    <CATEGORYMEM index="0" category="{category + 1}" />\n'
+        f'    {embedded(address, bits)}\n'
+        f'    <units>{escape(unit)}</units>\n'
+        f'    <decimalpl>{decimals}</decimalpl>\n'
+        f'    <outputtype>{OUTPUT_FLOAT}</outputtype>\n'
+        f'    <datatype>0</datatype>\n'
+        f'    <unittype>0</unittype>\n'
+        f'    <DALINK index="0" />\n'
+        + math_xml(equation, "    ") +
+        '  </XDFCONSTANT>\n'
+    )
+
+
+def flag(title, description, category, address):
+    """A switch: a byte that is 00 or FF, shown as a tick box."""
+    return (
+        f'  <XDFFLAG uniqueid="{unique_id(title)}">\n'
+        f'    <title>{escape(title)}</title>\n'
+        f'    <description>{escape(description)}</description>\n'
+        f'    <CATEGORYMEM index="0" category="{category + 1}" />\n'
+        f'    <EMBEDDEDDATA mmedaddress="0x{address:X}" mmedelementsizebits="8" />\n'
+        f'    <mask>0xFF</mask>\n'
+        '  </XDFFLAG>\n'
+    )
+
+
+def extras(extra):
+    """(kind, item) of the extra files in the order: switches, single values, grids, curves, blocks."""
+    for kind in ("flag", "scalar", "grid", "curve", "block"):
+        for item in extra.get(kind, []):
+            if kind not in ("flag", "block") and item["value"] not in VALUES:
+                fail(f'{item["name"]}: unknown value `{item["value"]}`')
+            if kind == "curve" and item["x"] not in BREAKPOINTS:
+                fail(f'{item["name"]}: unknown x `{item["x"]}`')
+            yield kind, item
+
+
+def span(kind, item):
+    """The bytes an item of an extra file takes: (first, one past the last)."""
+    address = item["address"]
+    if kind == "flag":
+        return address, address + 1
+    if kind == "block":
+        return address, address + item["length"]
+    size = VALUES[item["value"]][0] // 8
+    if kind == "scalar":
+        return address, address + size
+    if kind == "grid":
+        return address, address + len(item["rows"]) * len(item["cols"]) * size
+    return address, address + item["count"] * (1 + size)
+
+
+def covered(pack, extra):
+    """Every address that an item of the maps file or of the extra files shows."""
+    seen = set()
+    for p in pack["param"]:
+        seen.update(range(p["address"], multipliers_at(p) + (p["cols"] if "multiplier" in p else 0)))
+        for axis, count in ((p["col_axis"], p["cols"]), (p["row_axis"], p["rows"])):
+            if "address" in axis:
+                seen.update(range(axis["address"], axis["address"] + count))
+    for kind, item in extras(extra):
+        seen.update(range(*span(kind, item)))
+    return seen
+
+
+def with_note(description, item, notes):
+    """The description with what the emulator showed for the item, or for the table it is a part of."""
+    note = notes.get(item["address"]) or notes.get(item.get("emulator"))
+    return f"{description} In the emulator, {note[0].lower()}{note[1:]}" if note else description
+
+
+def extra_xml(kind, item, category, notes):
+    title, description, unit, address = item["name"], with_note(item.get("doc", ""), item, notes), item.get("unit", ""), item["address"]
+    if kind == "flag":
+        return flag(title, description, category, address)
+    if kind == "block":
+        # Bytes as stored, `width` to a row, each row named by the address of its first byte.
+        width = item["width"]
+        rows = item["length"] // width
+        return table(title, description, category, plain_axis("x", width), plain_axis("y", rows, names=[f"{address + r * width:04X}" for r in range(rows)]),
+                     address, rows, width, "", 0, 0, 255, ["X"])
+    bits, equation, _, decimals = VALUES[item["value"]]
+    unit = unit or UNITS.get(item["value"], "")
+    top = (1 << bits) - 1
+    if kind == "scalar":
+        return scalar(title, description, category, address, bits, unit, decimals, equation)
+    if kind == "grid":
+        rows, cols = item["rows"], item["cols"]
+        return table(title, description, category, plain_axis("x", len(cols), names=cols), plain_axis("y", len(rows), names=rows),
+                     address, len(rows), len(cols), unit, decimals, 0, top, [equation], bits)
+    # A curve: entries of one breakpoint byte followed by the value.
+    x_unit, x_equation, _, x_decimals = BREAKPOINTS[item["x"]]
+    step = 8 + bits
+    return table(title, description, category,
+                 embedded_axis("x", address, item["count"], step, x_equation if x_decimals else rounded_equation(x_equation), x_unit, x_decimals),
+                 plain_axis("y", 1, names=[unit or "Value"]),
+                 address + 1, 1, item["count"], unit, decimals, 0, top, [equation], bits, step)
+
+
+def breakpoint_tables(pack):
+    """One table per stored axis, so that the breakpoints can be changed: (title, axis, count).
+
+    An axis is titled by its label and cam; a second axis that would get the same title is
+    titled by the first map that uses it.
+    """
+    seen = {}
+    for p in pack["param"]:
+        cam = " (High Cam)" if p.get("vtec") else " (Low Cam)"
+        for key, count in (("col_axis", p["cols"]), ("row_axis", p["rows"])):
+            axis = p[key]
+            if "address" in axis:
+                seen.setdefault(axis["address"], [axis, count, set(), p["name"]])[2].add(cam)
+    titles = set()
+    for axis, count, cams, first in seen.values():
+        title = f'{axis["label"]} Breakpoints{cams.pop() if len(cams) == 1 else ""}'
+        if title in titles:
+            title = f'{first} {axis["label"]} Breakpoints'
+        titles.add(title)
+        yield title, axis, count
+
+
+def xdf(pack, extra):
+    check(pack)
+    size = pack["rom_size"]
+    notes = extra.get("emulator", {})
+    found = list(dict.fromkeys([p["category"] for p in pack["param"]] + [item["category"] for _, item in extras(extra)])) + ["Breakpoints"]
+    categories = [c for c in CATEGORY_ORDER if c in found] + [c for c in found if c not in CATEGORY_ORDER]
+    checksum = pack.get("checksum", {})
+    correction = checksum.get("location", size - 1)
+    if correction != size - 1:
+        fail("only a checksum corrected in the last byte is covered")
+
+    out = (
+        '<XDFFORMAT version="1.50">\n'
+        '  <XDFHEADER>\n'
+        '    <flags>0x1</flags>\n'
+        '    <fileversion>2</fileversion>\n'
+        f'    <deftitle>{escape(pack["name"])}</deftitle>\n'
+        f'    <description>{escape(pack.get("doc", ""))}</description>\n'
+        '    <author>honda-obd1-rom-research</author>\n'
+        '    <baseoffset>0</baseoffset>\n'
+        '    <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="1" signed="0" lsbfirst="0" float="0" />\n'
+        f'    <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x{size:X}" regionflags="0x0" name="Binary File" desc="This region describes the bin file edited by this XDF" />\n'
+        + "".join(f'    <CATEGORY index="0x{i:X}" name={quoteattr(c)} />\n' for i, c in enumerate(categories)) +
+        '  </XDFHEADER>\n'
+        f'  <XDFCHECKSUM uniqueid="{unique_id("checksum")}">\n'
+        '    <title>Whole ROM sums to zero</title>\n'
+        '    <REGION>\n'
+        '      <datastart>0x0</datastart>\n'
+        f'      <dataend>0x{correction - 1:X}</dataend>\n'
+        '      <datasizebits>0x8</datasizebits>\n'
+        '      <storesizebits>0x8</storesizebits>\n'
+        f'      <storeaddress>0x{correction:X}</storeaddress>\n'
+        f'      <calculationmethod>0x{CHECKSUM_NEGATED_SUM:X}</calculationmethod>\n'
+        '    </REGION>\n'
+        '  </XDFCHECKSUM>\n'
+    )
+
+    for p in pack["param"]:
+        rows, cols = p["rows"], p["cols"]
+        scale, bias = p.get("scale", 1), p.get("bias", 0)
+        value = f"X*{number(scale)}" + (f"{bias:+.10g}" if bias else "")
+        description = with_note(p.get("doc", ""), p, notes)
+        if "multiplier" in p:
+            at = multipliers_at(p)
+            equations = [value] + [(c, f"X*Y*{number(scale)}", at + c) for c in range(cols)]
+            description += f' Each number is the cell times the multiplier of its column, times {number(scale)}; the multipliers are in "{p["name"]} Column Multipliers".'
+            high = 255 * 255 * scale + bias
+        else:
+            equations = [value]
+            high = 255 * scale + bias
+        out += table(p["name"], description, categories.index(p["category"]),
+                     label_axis("x", p["col_axis"], cols), label_axis("y", p["row_axis"], rows),
+                     p["address"], rows, cols, p.get("unit", ""), 2, bias, high, equations)
+        if "multiplier" in p:
+            out += table(f'{p["name"]} Column Multipliers',
+                         f'One multiplier for each column of "{p["name"]}": the engine computer multiplies every cell of the column by it. Changing one changes the whole column.',
+                         categories.index(p["category"]),
+                         label_axis("x", p["col_axis"], cols), plain_axis("y", 1),
+                         multipliers_at(p), 1, cols, "", 0, 0, 255, ["X"])
+
+    for kind, item in extras(extra):
+        out += extra_xml(kind, item, categories.index(item["category"]), notes)
+
+    for title, axis, count in breakpoint_tables(pack):
+        log = axis.get("encoding") == "log-bytes"
+        description = f'The {count} steps of the {axis["label"]} axis, in rising order.'
+        if log:
+            description += " Shown as stored, 0 to 255: 0 is 500 rpm, 64 is 1000, 128 is 2000, 192 is 4000, and the steps in between are evenly spaced. The maps show the same steps in rpm."
+        out += table(title, description, len(categories) - 1,
+                     plain_axis("x", count), plain_axis("y", 1),
+                     axis["address"], 1, count, "" if log else axis["label"], 0 if log else 1, 0, 255 if log else axis_value(axis, 255, 1),
+                     ["X" if log else axis_equation(axis, "COL()", rounded=False)])
+
+    return out + '</XDFFORMAT>\n'
+
+
+def read(pack, extra, rom):
+    check(pack)
+    for p in pack["param"]:
+        rows, cols = p["rows"], p["cols"]
+        print(f'-- {p["name"]}')
+        for key, count in (("col_axis", cols), ("row_axis", rows)):
+            axis = p[key]
+            if "address" in axis:
+                print(f'   {axis["label"]}: ' + " ".join(str(math.floor(axis_value(axis, rom[axis["address"] + i], i) + 0.5)) for i in range(count)))
+        multipliers = [rom[multipliers_at(p) + c] for c in range(cols)] if "multiplier" in p else [1] * cols
+        if "multiplier" in p:
+            print("   multipliers: " + " ".join(map(str, multipliers)))
+        for r in range(rows):
+            print("   " + " ".join(f'{rom[p["address"] + r * cols + c] * multipliers[c] * p.get("scale", 1) + p.get("bias", 0):8.2f}' for c in range(cols)))
+
+    def at(address, bits):
+        return rom[address] | rom[address + 1] << 8 if bits > 8 else rom[address]
+
+    for kind, item in extras(extra):
+        address = item["address"]
+        print(f'-- {item["name"]}')
+        if kind == "flag":
+            print(f"   {'on' if rom[address] else 'off'} ({rom[address]:02X})")
+            continue
+        if kind == "block":
+            for r in range(item["length"] // item["width"]):
+                print(f'   {address + r * item["width"]:04X}: ' + " ".join(f"{b:02x}" for b in rom[address + r * item["width"]:address + (r + 1) * item["width"]]))
+            continue
+        bits, _, value, decimals = VALUES[item["value"]]
+        if kind == "scalar":
+            print(f"   {value(at(address, bits)):.{decimals}f}")
+        elif kind == "grid":
+            width = len(item["cols"])
+            for r, row in enumerate(item["rows"]):
+                print(f"   {row}: " + " ".join(f"{value(at(address + (r * width + c) * bits // 8, bits)):.{decimals}f}" for c in range(width)))
+        else:
+            unit, _, x_value, x_decimals = BREAKPOINTS[item["x"]]
+            step = 1 + bits // 8
+            print(f"   {unit}: " + " ".join(f"{math.floor(x_value(rom[address + i * step]) * 10 ** x_decimals + 0.5) / 10 ** x_decimals:.{x_decimals}f}"
+                                            for i in range(item["count"])))
+            print("   " + " ".join(f"{value(at(address + i * step + 1, bits)):.{decimals}f}" for i in range(item["count"])))
+
+
+def load(pack_path, extra_paths):
+    """The maps file, with the maps of the extra files added to it, and everything else of the extra files as one."""
+    with open(pack_path, "rb") as f:
+        pack = tomllib.load(f)
+    extra = {}
+    for path in extra_paths:
+        with open(path, "rb") as f:
+            for kind, items in tomllib.load(f).items():
+                if kind == "emulator":   # address (hex, as text) = what the emulator showed (emu_notes.py)
+                    extra.setdefault(kind, {}).update({int(address, 16): note for address, note in items.items()})
+                elif kind not in ("inputs", "shape"):  # those are for survey_tables.py
+                    extra.setdefault(kind, []).extend(items)
+    pack["param"] = pack["param"] + extra.pop("param", [])
+    return pack, extra
+
+
+if __name__ == "__main__":
+    reading = len(sys.argv) >= 5 and sys.argv[-2] == "--read"
+    if len(sys.argv) < 4:
+        sys.exit(__doc__)
+    pack, extra = load(sys.argv[1], sys.argv[2:-2] if reading else sys.argv[2:-1])
+    if reading:
+        with open(sys.argv[-1], "rb") as f:
+            read(pack, extra, f.read())
+    else:
+        with open(sys.argv[-1], "w", encoding="utf-8", newline="\r\n") as f:
+            f.write(xdf(pack, extra))

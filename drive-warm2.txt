@@ -1,0 +1,13 @@
+# The warm drive again with what it lacked: a coast down to idle speed with the throttle
+# shut (fuel cut and its return), braking, and a long steady load.
+key on;        3;    rpm=0 map=140
+cranking;      1.5;  rpm=300 map=130 starter
+after start;   5;    rpm=1000 map=45
+idle;          6;    rpm=800 map=38
+cruise;        4;    rpm=2500 map=63 tps=15 speed=60 in_gear
+coast;         12;   rpm=3000..650 map=30 tps=0 speed=60..5 in_gear
+idle brake;    4;    rpm=800 map=38 brake
+steady load;   12;   rpm=4000 map=140 tps=85 speed=120 in_gear
+full throttle; 10;   rpm=3000..8000 map=149 tps=100 speed=120 in_gear
+coast 2;       8;    rpm=5000..900 map=30 tps=0 speed=100..20 in_gear
+idle again;    5;    rpm=800 map=38

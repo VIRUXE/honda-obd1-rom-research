@@ -1,0 +1,37 @@
+6C99	Data 6C99 (49 bytes)	first read at 23B2
+6AB3	Data 6AB3 (14 bytes)	first read at 2511
+6988	Data 6988 (32 bytes)	first read at 286F
+6000	Byte 6000	first read at 2996
+6639	Data 6639 (10 bytes)	first read at 2AB1
+665E	Curve 665E by coolant temperature	first read at 2B27
+66CA	Curve 66CA by coolant temperature	first read at 2B2A
+6643	Curve 6643 by coolant temperature	first read at 2B30
+66AF	Curve 66AF by coolant temperature	first read at 2B33
+670F	Curve 670F part 1	first read at 2B51
+671D	Curve 670F part 2	first read at 2B51
+67C6	Curve 67C6 by coolant temperature	first read at 2BF3
+680E	Curve 680E by coolant temperature	first read at 2BF6
+67BA	Curve 67BA by coolant temperature	first read at 2BFE
+67FC	Curve 67FC	first read at 2C01
+67AE	Curve 67AE	first read at 2C09
+67EA	Curve 67EA	first read at 2C0C
+67DE	Curve 67DE by engine speed	first read at 2C12
+6832	Curve 6832 by engine speed	first read at 2C15
+67D2	Curve 67D2 by engine speed	first read at 2C1D
+6820	Curve 6820 by engine speed	first read at 2C20
+6844	Curve 6844 by intake air temperature	first read at 2CBD
+6853	Curve 6853 by intake air temperature	first read at 2CC3
+6862	Curve 6862 by engine speed	first read at 2CCB
+686C	Data 686C (27 bytes)	first read at 2D39
+6887	Data 6887 (20 bytes)	first read at 2D44
+68A7	Curve 68A7 by engine speed	first read at 2D81
+689B	Data 689B (6 bytes)	first read at 2D88
+68A1	Data 68A1 (6 bytes)	first read at 2D8E
+6792	Curve 6792 by coolant temperature	first read at 2DCC
+676F	Curve 676F by coolant temperature	first read at 2DDA
+677D	Curve 677D by coolant temperature	first read at 2DF0
+67A0	Curve 67A0 by coolant temperature	first read at 2E0A
+6694	Curve 6694 by coolant temperature	first read at 2E5C
+6679	Curve 6679 by coolant temperature	first read at 2E62
+68B6	Curve 68B6 by engine speed	first read at 2EA7
+68CE	Data 68CE (24 bytes)	first read at 2EAF

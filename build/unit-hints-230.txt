@@ -1,0 +1,168 @@
+== 70FA Fuel Map (Low Cam) Column Multipliers
+== 71CC Fuel Map (High Cam) Column Multipliers
+== 7244 Fuel Map (Low Cam, EGR On) Column Multipliers
+== 584D Torque Reduction Request Level Thresholds
+   10DC ADD A, #tbl_584d                         not run; RAM after: 0BF 007
+== 5B2E Tip-In Ignition Retard Hold Count by Gear
+   5ADC LCB A, tbl_5b2e[ACC]                     unclear: 0.01/rev at 2600; RAM after: 0AE
+== 5D4C Idle Feedback Small Error Limit vs Target (Below Target)
+   2F60 MOV X1, #tbl_5d4c                        unclear: 1.20/rev at 1000, 2.01/rev at 800, 1.99/rev at 800, 1.84/rev at 800, 2.00/rev at 800, 2.00/rev at 800; RAM after: 0B2 001
+== 5D68 Idle Feedback Small Error Limit vs Target (Above Target)
+   2F66 MOV X1, #tbl_5d68                        unclear: 1.20/rev at 1000, 0.01/rev at 800, 1.84/rev at 800, 2.00/rev at 800, 2.00/rev at 800; RAM after: 0B2 001
+== 5D8F Idle Feedback High Speed Error Threshold vs Idle Target
+   5D84 label_5d84: MOV X1, #tbl_5d8f            unclear: 1.20/rev at 1000, 2.01/rev at 800, 1.99/rev at 800, 1.84/rev at 800, 2.00/rev at 800, 2.00/rev at 800; RAM after: 
+== 601C Injection Timing Position by Coolant and Vacuum
+   203A label_203a: LCB A, tbl_601c[DP]          per firing (2 per revolution); RAM after: 09F 005 001 00B
+   5677 LCB A, tbl_601a                          background loop (9 ms at 800, 10 ms at 1000, 23 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 09A
+   56A2 LCB A, tbl_601b                          background loop (9 ms at 800, 10 ms at 1000, 23 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 080
+== 6022 MAP Prediction Delta Dead Band and Limit
+   0962 MOV X1, #tbl_6022                        per firing (2 per revolution); RAM after: 0B0 040
+== 608F After-Start Enrichment Decay Rates (Manual)
+   1513 MOV DP, #tbl_608f                        unclear: 1.98/rev at 1000, 1.11/rev at 800; RAM after: 026
+== 6097 After-Start Enrichment Decay Rates (Auto, Park/Neutral)
+   1519 MOV DP, #tbl_6097                        not run; RAM after: 026
+== 609F After-Start Enrichment Decay Rates (Auto, In Gear)
+   151F MOV DP, #tbl_609f                        not run; RAM after: 026 0C0 048
+== 60BC Long Term Fuel Trim Learning Rates
+   1C55 label_1c55: LC A, tbl_60bc[ACC]          background loop (96 ms at 2500, 2000 ms at 2600); RAM after: 040
+== 60D0 Closed Loop Integral Update Interval (Lean, Rich)
+   1AD2 LC A, tbl_60d0                           per firing (2 per revolution); RAM after: 
+   1B36 LC A, tbl_60d0                           per firing (2 per revolution); RAM after: 004
+== 6221 Acceleration Enrichment Decay Thresholds and Rate
+   137F MOV DP, #tbl_6221                        unclear: 0.13/rev at 2500, 0.32/rev at 2600; RAM after: 
+== 6403 Gear Detection Thresholds
+   3EC3 label_3ec3: CMPC A, tbl_6403[X1]         unclear: 6.16/rev at 1000, 8.24/rev at 800, 8.23/rev at 800, 3.07/rev at 2500, 3.24/rev at 2500, 3.22/rev at 2500, 2.91/rev at 2600, 1.93/rev at 3500, 10.47/rev at 800, 8.28/rev at 800, 8.29/rev at 800; RAM after: 001 0C3
+== 6424 Fan and Alternator Control Thresholds
+   436E MOV X1, #tbl_6424                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 003 0B4 002 0F7 001
+== 645A Lock-Up Speed, RPM and Throttle Switch Points
+   3279 MOV X1, #tbl_645a                        not run; RAM after: 0B4 001
+== 65C6 Torque Reduction Fuel Cut Cylinder Pattern
+   114D MOV DP, #tbl_65c6                        not run; RAM after: 001 005
+== 6639 Idle Control Switch Thresholds
+   2AB1 label_2ab1: MOV X1, #tbl_6639            per firing (2 per revolution); RAM after: 0C5 002 0F7
+== 6747 Idle Feedback Gains (Small RPM Error)
+   2F6E MOV DP, #tbl_6747                        per firing (2 per revolution) (seen at 800 rpm only); RAM after: 0B2 001
+== 674D Idle Feedback Gains (Large RPM Error)
+   2F5D label_2f5d: MOV DP, #tbl_674d            unclear: 1.20/rev at 1000, 2.01/rev at 800, 1.99/rev at 800, 1.84/rev at 800, 2.00/rev at 800, 2.00/rev at 800; RAM after: 0B2
+== 6753 Idle Feedback Gains (After Start, RPM Above Target)
+   2F4F MOV DP, #tbl_6753                        unclear: 0.78/rev at 1000; RAM after: 
+== 6759 Idle Feedback Gains (Vehicle Moving or RPM High)
+   2F83 label_2f83: MOV DP, #tbl_6759            per firing (2 per revolution); RAM after: 
+== 675F Idle Feedback Gains (Default)
+   2F29 MOV DP, #tbl_675f                        per firing (2 per revolution); RAM after: 040 0E9 014
+== 6765 Idle Feedback Gains (After Brake Release)
+   2F58 MOV DP, #tbl_6765                        not run; RAM after: 0B2
+== 6887 Idle Valve In-Gear Addition vs Idle Target (Automatic)
+   2D44 MOV X1, #tbl_6887                        not run; RAM after: 
+== 6968 Idle Valve Target Current vs Valve Command
+   31C2 MOV X1, #tbl_6968                        per firing (2 per revolution); RAM after: 0F0 0B9 0B4
+== 6988 Idle Valve Current Sense Scale vs PWM On-Time
+   286F MOV X1, #tbl_6988                        every 20 ms; RAM after: 0CC
+== 69A8 Shift-Up Indicator Condition Thresholds
+   45EC label_45ec: MOV X1, #tbl_69a8            background loop (10 ms at 800, 10 ms at 1000, 24 ms at 2500, 25 ms at 2600, 29 ms at 3500); RAM after: 0A6 001 002
+== 6A79 Idle Ignition Correction vs Speed Error (Below Target)
+   0BA3 MOV X1, #tbl_6a79                        background loop (38 ms at 800, 5000 ms at 1000); RAM after: 008 012 010
+== 6A89 Idle Ignition Correction vs Speed Error (Above Target)
+   0B9D MOV X1, #tbl_6a89                        per firing (2 per revolution); RAM after: 008 012
+== 6B5C Serial Link RAM Address List
+== 6C5C RAM Start-Up Values (1A9h to 1B4h)
+== 6D08 RPM Code Octave Crank Period Thresholds
+   07B5 MOV DP, #tbl_6d08                        per firing (2 per revolution); RAM after: 
+== 6D12 Injector Output Sequence Check Table
+   3AFD LC A, tbl_6d12[ACC]                      background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 0F4 00F
+== 5B81 MAP Rise Fuel Gain vs Coolant (Above 2000 rpm, Automatic)
+   5B6D MOV X1, #tbl_5b80                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 26 ms at 3500); RAM after: 002 004
+== 5B8F MAP Rise Fuel Gain vs Coolant (Above 2000 rpm)
+   5B73 MOV X1, #tbl_5b8e                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 26 ms at 3500); RAM after: 002 004
+== 61BF Barometric Fuel Correction Gain
+   3FC4 MOV X1, #tbl_61be                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 0A4
+== 61CB Barometric Fuel Correction Gain vs MAP
+   1C9B MOV X1, #tbl_61ca                        per firing (2 per revolution); RAM after: 002
+== 6258 Tip-In Fuel Decay Rate vs Coolant Temperature
+   5B7A MOV X1, #tbl_6257                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 002 004 0F2 0F9
+== 626A Tip-In Fuel Decay Rate vs Coolant Temp (Mid Band)
+   403F MOV X1, #tbl_6269                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 0B4 00F 0C0 0C1
+== 627C Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, Below 2400 rpm)
+   1352 MOV X1, #tbl_627b                        not run; RAM after: 003 08D
+== 6282 Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, Below 2400 rpm)
+== 6288 Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, From 2400 rpm)
+== 628E Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, From 2400 rpm)
+== 62A4 Fuel Resume Enrichment RPM Drop Threshold vs RPM
+   1E7C MOV X1, #tbl_62a3                        unclear: 0.01/rev at 800; RAM after: 0B0
+== 62B9 Fuel Cut Recovery Fuel Decay Step vs Coolant
+   3FBB MOV X1, #tbl_62b8                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 0A4
+== 62C8 MAP Rise Fuel Gain vs Coolant Temp
+   4021 MOV X1, #tbl_62c7                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 26 ms at 3500); RAM after: 0C1
+== 62D6 MAP Rise Fuel Gain vs Coolant Temp (Automatic)
+   401B MOV X1, #tbl_62d5                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 26 ms at 3500); RAM after: 0C1
+== 62E4 MAP Fall Fuel Gain vs Coolant Temp
+   402E MOV X1, #tbl_62e3                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 26 ms at 3500); RAM after: 0C1
+== 62F2 MAP Fall Fuel Gain vs Coolant Temp (Automatic)
+   4028 MOV X1, #tbl_62f1                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 26 ms at 3500); RAM after: 0C1
+== 640C EGR Valve Command vs RPM (Test Mode)
+   210E MOV X1, #tbl_640b                        not run; RAM after: 0FF
+== 641D EGR Map Switch-On Delay vs MAP
+   0A72 MOV X1, #tbl_641c                        not run; RAM after: 
+== 6421 EGR Map Switch-Off Delay vs MAP
+   0A79 MOV X1, #tbl_6420                        not run; RAM after: 080
+== 64EF Lock-Up Throttle Open Threshold vs Road Speed (Clear)
+   325D MOV X1, #tbl_64ee                        not run; RAM after: 0BC 0B4
+== 64F9 Lock-Up Throttle Open Threshold vs Road Speed (Set)
+   3263 MOV X1, #tbl_64f8                        not run; RAM after: 0BC 0B4
+== 65CD Cylinder Cut Recovery Fuel vs Coolant Temperature
+   4592 label_4592: MOV X1, #tbl_65cc            background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 0C1 004
+== 676C Idle Learning Vacuum Threshold Offset vs Barometer
+   308C label_308c: MOV X1, #tbl_676b            not run; RAM after: 0A8 0B8 0A6 0C1 028
+== 677E Idle Speed Drop Catch Minimum Drop Rate vs Coolant Temp
+   2DF0 MOV X1, #tbl_677d                        unclear: 0.01/rev at 800; RAM after: 0C1 0B0
+== 6793 Idle Speed Drop Catch Window vs Coolant Temperature
+   2DCC MOV X1, #tbl_6792                        per firing (2 per revolution); RAM after: 0C1
+== 67A1 Idle Speed Drop Catch Gain vs Coolant Temperature
+   2E0A label_2e0a: MOV X1, #tbl_67a0            unclear: 0.01/rev at 800; RAM after: 0C1 0B0
+== 68F9 Idle Valve After-Start Air Decay Step (Fast)
+   30D3 MOV X1, #tbl_68f8                        per firing (2 per revolution); RAM after: 0C1
+== 690B Idle Valve After-Start Air Decay Step (Slow)
+   30DF label_30df: MOV X1, #tbl_690a            per firing (2 per revolution); RAM after: 0C1 0C0
+== 69E7 Ignition Dwell vs RPM
+   0E89 MOV X1, #tbl_69e6                        per firing (2 per revolution); RAM after: 0FF
+== 6B25 Idle Valve Fault Check Upper Current vs Battery
+   3C5A MOV X1, #tbl_6b24                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 0C3 099
+== 6B2B Idle Valve Fault Check Lower Current vs Battery
+   3C64 MOV X1, #tbl_6b2a                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 099 044 0C3 0B0
+== 6000 Adjuster Input Option Bits
+   2996 label_2996: MOV er0, #tbl_6000           fixed, every 41 ms; RAM after: 000 0FF
+   4071 LCB A, tbl_6000                          background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 0F0 076 030
+   40BF LCB A, tbl_6000                          background loop (9 ms at 800, 10 ms at 1000, 23 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 
+   40D2 LCB A, tbl_6000                          background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 080
+== 6102 Unused Bytes 6102 to 6121
+== 6373 Rev Limit Resume (Low Cam) (Whole Entry)
+   3F36 MOV X1, #tbl_6373                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 014
+== 6379 Rev Limit Cut (Low Cam) (Whole Entry)
+   3F39 MOV X2, #tbl_6379                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 014 0C1 044
+== 637F Rev Limit Resume (High Cam) (Whole Entry)
+   3F3F MOV X1, #tbl_637f                        not run; RAM after: 014 0C1 044
+== 6385 Rev Limit Cut (High Cam) (Whole Entry)
+   3F42 MOV X2, #tbl_6385                        not run; RAM after: 014 0C1 044
+== 6556 Unused Bytes 6556 to 656D
+== 6A08 Ignition Dwell Battery Voltage Factor: Bytes 6A08 to 6A19
+== 6B18 Unused Bytes 6B18 to 6B1A
+== 6C68 Fault Confirmation Delay per Fault Index
+   49D3 LCB A, tbl_6c68[ACC]                     not run; RAM after: 021 09C 09F
+   49FC LCB A, tbl_6c68[ACC]                     not run; RAM after: 0EA 02C
+== 6C99 Fault Code Numbers by Fault Index
+   23B2 LCB A, tbl_6c99[ACC]                     not run; RAM after: 0EB 043 0FC 0F3
+   4A62 label_4a62: LCB A, tbl_6c99[ACC]         unclear: 0.01/rev at 1000; RAM after: 
+   4A8A LCB A, tbl_6c99[ACC]                     unclear: 0.01/rev at 1000; RAM after: 0F2
+== 6CCA Data Link Identification Bytes
+   48CD MOV X1, #tbl_6cca                        background loop (9 ms at 800, 10 ms at 1000, 22 ms at 2500, 24 ms at 2600, 27 ms at 3500); RAM after: 040 020
+== 6CCD Fault Recovery Counter Limits (Fault Bits 39-43)
+   36F0 MOV X1, #tbl_6ccd                        fixed, every 8000 ms; RAM after: 027 001 0EA
+   48D9 CMP X1, #tbl_6ccd                        background loop (3 ms at 800, 3 ms at 1000, 7 ms at 2500, 8 ms at 2600, 9 ms at 3500); RAM after: 040 020 001
+== 6CD2 Injection Done Flag Reset Mask by Crank Position
+   0507 LCB A, tbl_6cd2[X1]                      per crank tooth; RAM after: 077 011 0FC
+== 6CEA Injection Phase by Crank Position Counter
+   055E LCB A, tbl_6cea[X1]                      per crank tooth; RAM after: 
+== 6D32 Unused Bytes 6D32 to 6FF1
+== 6FF2 Unused Bytes 6FF2 to 6FFF
+== 700A RPM Breakpoints (Low Cam)
+   09DB MOV X1, #tbl_700a                        per firing (2 per revolution); RAM after: 012 0A0 0AA

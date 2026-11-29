@@ -1,0 +1,12 @@
+__pycache__/
+# TunerPro's working copies, old snapshots and backups made while editing
+build/live/
+build/emu/snap/
+build/emu/snap2/
+build/*-before*.toml
+build/*-before*.tsv
+build/emu/*/v*
+# The P28 surveys are still running; added when they finish
+build/emu/p28-*
+# Names extracted from another program's source
+build/ectune-names.tsv

@@ -1,0 +1,672 @@
+7032 Fuel Map (Low Cam)
+     warm: FUEL tip in+23% cruise lean+22% load+22% cruise rich+22% cruise+22% +7 | RAM 138(cruise lea 7>201) 3AC(idle ac 162>40) 3D4(idle ac 162>40) 100(cruise lea 14>116)
+     cold: FUEL cold idle+22% after start+21% cold cruise+21% cool idle+21% cold tip in+20% +3 | INJECTIONS cold lift off 239>265 | RAM 138(after star 79>226) 3AC(tepid idle 119>199) 3D4(tepid idle 119>199) 100(cold lift  38>11)
+     auto: FUEL stall test+23% kick down+23% cruise 100+22% pull away+22% cruise 60+22% +6 | RAM 138(kick down 35>224) 100(cruise 60 172>8) 388(stop in ge 192>44) 3AC(idle in ge 143>16) 3D4(idle in ge 143>16)
+7104 Fuel Map (High Cam)
+     warm: FUEL lift off+11% full throttle+6% | RAM 138(full throt 160>194) 3AC(full throt 95>114) 1BA(full throt 43>52) 1BC(full throt 3>12)
+     cold: -
+     auto: -
+724E Ignition Map (Low Cam)
+     warm: SPARK cruise rich+9.9deg cruise lean+9.9deg load+9.2deg cruise+9.1deg tip in+8.0deg +8 | RAM 355(after star 42>238) 359(after star 42>238) 35D(after star 42>238) 0CF(after star 42>238) 0D1(load 56>234)
+     cold: SPARK cool idle+7.3deg tepid idle+6.5deg cold tip in+5.4deg cold idle+3.1deg cold pull+1.9deg +2 | DWELL cold tip in+2% cold idle+2% after start+1% | IDLE VALVE cold lift off+4.5 | RAM 0D1(cold tip i 50>247) 357(cold tip i 50>247) 35B(cold tip i 50>247) 35F(cool idle 69>238) 355(cool idle 136>73)
+     auto: SPARK cruise 100+11.1deg cruise 60+9.7deg lift off+9.2deg kick down+8.0deg pull away+6.6deg +6 | RAM 35F(stop in ge 4>214) 355(after star 42>238) 359(after star 42>238) 35D(after star 42>238) 0CF(after star 42>238)
+7316 Ignition Map (High Cam)
+     warm: SPARK full throttle+4.5deg lift off+1.0deg | RAM 35F(full throt 141>102) 0CF(full throt 138>98) 355(full throt 137>98) 359(full throt 137>98) 35D(full throt 137>98)
+     cold: -
+     auto: -
+744C Secondary Map (Low Cam)
+     warm: FUEL full throttle+6% | RAM 146(full throt 98>137) 1B8(full throt 86>94)
+     cold: -
+     auto: FUEL kick down+14% stall test+13% idle neutral 2+1% | RAM 388(stop in ge 192>45) 389(stop in ge 125>17) 146(kick down 98>188) 3AC(kick down 28>88) 3D4(kick down 28>88)
+7514 Secondary Map (High Cam)
+     warm: FUEL lift off+14% full throttle+8% idle again+1% | RAM 3AC(full throt 95>146) 146(full throt 98>149) 3D4(full throt 87>110) 1BA(full throt 43>56) 1BC(full throt 3>14)
+     cold: -
+     auto: -
+6001 VTEC Enabled
+     warm: PIN VTEC SERIES tip in 100>0% at 2600>- low battery 100>0% at 800>- load 100>0% at 3500>- lift off 100>0% at 6000>- idle again 100>0% at 800>- +9 | FUEL lift off-2% full throttle-2% | PIN VTEC SOLENOID lift off 27>0% at 6000>- full throttle 58>0% at 4879>- | RAM 3AC(full throt 95>171) 39C(full throt 58>132) 3D4(full throt 87>123) 1DD(cruise ric 221>190) 1DC(cruise ric 197>169)
+     cold: PIN VTEC SERIES tepid idle 100>0% at 1000>- cranking 95>0% at 250>- cool idle 100>0% at 1300>- cold tip in 100>0% at 2700>- cold pull 100>0% at 2500>- +4 | RAM 2BF(cranking 20>0)
+     auto: PIN VTEC SERIES stop in gear 100>0% at 750>- stall test 100>0% at 2200>- pull away 100>0% at 1500>- lift off 100>0% at 3500>- kick down 100>0% at 3500>- +7 | RAM 2BF(cranking 20>0) 216(cranking 91>75) 116(cranking 91>75) 2EE(stall test 108>122) 284(idle neutr 56>70)
+6002 Knock Sensor Enabled
+     warm: PIN MIL tip in 0>100% at ->2600 low battery 0>100% at ->800 load 0>100% at ->3500 lift off 0>100% at ->6000 idle again 0>100% at ->800 +4 | RAM 2C1(cranking 8>244) 0EE(full throt 0>194) 232(after star 0>192) 114(cruise ric 0>128) 214(cruise ric 0>128)
+     cold: FUEL cool idle-12% cold lift off-10% cold pull-5% tepid idle-3% cold tip in+0% | PIN MIL tepid idle 0>100% at ->1000 cool idle 0>100% at ->1300 cold pull 0>38% at ->5000 cold lift off 0>100% at ->4000 | RAM 2C1(cranking 9>244) 232(after star 0>192) 146(cool idle 43>176) 114(cold lift  0>128) 214(cold lift  0>128)
+     auto: PIN MIL stop in gear 0>100% at ->750 stall test 0>100% at ->2200 lift off 0>100% at ->3500 kick down 0>100% at ->3500 idle neutral 2 0>100% at ->800 +2 | RAM 2C1(cranking 8>244) 232(idle neutr 0>192) 114(cruise 100 0>128) 214(cruise 100 0>128) 31C(cruise 100 0>128)
+6003 Oxygen Sensor Heater Enabled
+     warm: PIN O2 HEATER OFF tip in 0>100% at ->2600 low battery 0>100% at ->800 load 0>100% at ->3500 lift off 0>100% at 1902>6000 idle again 0>100% at 800>800 +9 | RAM 148(hot air 102>21) 216(cranking 83>19) 110(after star 87>23) 116(cranking 83>19) 210(after star 87>23)
+     cold: PIN O2 HEATER OFF tepid idle 0>100% at ->1000 cool idle 10>100% at 1300>1300 | RAM 216(cranking 83>19) 116(after star 83>19) 110(tepid idle 87>23) 210(tepid idle 87>23) 39F(tepid idle 69>5)
+     auto: PIN O2 HEATER OFF stop in gear 0>100% at ->750 stall test 0>100% at ->2200 pull away 0>100% at ->1500 lift off 0>100% at ->3500 kick down 0>100% at ->3500 +7 | RAM 216(cranking 91>27) 110(after star 71>7) 116(cranking 91>27) 210(after star 71>7) 39F(after star 65>1)
+6004 Barometric Sensor Enabled
+     warm: FUEL cranking+8% hot air-3% cruise lean-3% idle-3% idle again-3% +9 | IDLE VALVE idle ac-0.5 | CUT full throttle stop 7565>stop 7559 | RAM 1E4(idle ac 17>247) 3AC(cruise lea 28>251) 3D4(cruise lea 28>251) 25A(low batter 229>10)
+     cold: FUEL cranking+8% cold tip in+8% cold lift off-3% cold cruise+3% cold idle-3% +4 | IDLE VALVE cranking-2.6 after start-2.6 cold idle-2.2 cold tip in-2.1 cold cruise-2.1 +4 | RAM 272(after star 254>0) 3AC(cranking 68>212) 3D4(cranking 68>212) 1E4(tepid idle 6>112)
+     auto: FUEL cranking+8% idle neutral 2-3% idle neutral-3% cruise 60-3% stop in gear-3% +7 | IDLE VALVE lift off-0.4 | SPARK stall test+1.6deg | RAM 1E4(idle in ge 17>247) 3AC(kick down 28>210) 3D4(kick down 28>210) 25A(kick down 184>17) 146(idle neutr 20>95)
+6005 Oxygen Sensor Enabled (Option 6005)
+     warm: IDLE VALVE low battery+6.1 hot air+5.0 idle again+2.8 tip in+1.3 load+1.3 +8 | PIN O2 HEATER OFF tip in 0>100% at ->2600 low battery 0>100% at ->800 load 0>100% at ->3500 lift off 0>100% at 1902>6000 idle again 0>100% at 800>800 +9 | FUEL load-29% cruise lean-27% cruise-18% cruise rich-17% tip in-16% +5 | SPARK low battery+0.7deg hot air+0.7deg idle again+0.6deg | RAM 240(low batter 254>1) 307(tip in 248>0) 146(cruise lea 255>18) 0B2(low batter 221>28) 28E(low batter 236>48)
+     cold: FUEL cold pull-14% cold idle-13% cold cruise-13% cool idle-13% cold tip in-12% +3 | PIN O2 HEATER OFF tepid idle 0>100% at ->1000 cool idle 10>100% at 1300>1300 | RAM 146(cold tip i 184>48) 126(cold idle 1>129) 30E(tepid idle 118>0) 30F(tepid idle 113>0) 3AC(cool idle 144>31)
+     auto: IDLE VALVE idle in gear+3.8 stop in gear+3.6 kick down+2.2 cruise 100+2.0 idle neutral 2+1.9 +7 | PIN O2 HEATER OFF stop in gear 0>100% at ->750 stall test 0>100% at ->2200 pull away 0>100% at ->1500 lift off 0>100% at ->3500 kick down 0>100% at ->3500 +7 | FUEL cruise 100-28% cruise 60-27% pull away-12% stop in gear-5% idle in gear-5% +2 | SPARK stop in gear+3.5deg idle in gear+3.4deg idle neutral 2+2.2deg pull away-0.8deg | INJECTIONS lift off 38>47 | CUT lift off stop 3370 resume 911>stop 3370 resume 986 | RAM 240(idle neutr 245>1) 146(cruise 100 253>17) 35F(idle neutr 4>239) 130(stall test 35>246) 30B(cruise 60 192>0)
+6006 Injector Test Disabled
+     warm: RAM 09D(key on 0>93) 1DD(cruise 224>178) 1DC(cruise 199>158)
+     cold: RAM 09D(key on 0>86) 1DD(cold cruis 233>196) 229(cold idle 15>48) 1DC(cold cruis 207>174)
+     auto: RAM 388(stop in ge 192>52) 389(stop in ge 125>10) 09D(key on 0>88) 284(idle neutr 56>70) 0E0(idle neutr 67>56)
+6009 EGR Enabled
+     warm: RAM 384(cranking 0>255) 385(cranking 0>255) 2F5(cranking 0>147) 216(cranking 83>211) 116(cranking 83>211)
+     cold: RAM 384(cranking 0>255) 385(cranking 0>255) 2F5(cranking 0>147) 216(cranking 83>211) 116(after star 83>211)
+     auto: PIN LOCK-UP lift off 48>0% at 2820>- | RAM 384(cranking 0>255) 385(cranking 0>255) 2DA(cruise 100 0>255) 22E(kick down 253>0) 38A(stop in ge 252>0)
+600B Speed Limiter Disabled
+     warm: RAM 1DD(cruise lea 223>183) 1DC(cruise lea 199>163)
+     cold: -
+     auto: RAM 388(stop in ge 192>43) 389(stop in ge 125>19) 100(cruise 100 6>32) 284(idle neutr 56>70) 0E0(idle neutr 67>55)
+6010 VTEC Speed Check Disabled
+     warm: -
+     cold: -
+     auto: RAM 388(stop in ge 192>48) 389(stop in ge 125>14) 100(cruise 100 6>26) 0E0(idle neutr 67>55) 291(stall test 55>64)
+6011 Test Mode (Option 6011)
+     warm: -
+     cold: -
+     auto: PIN INTERLOCK stall test 99>0% at 2200>- pull away 100>0% at 1502>- lift off 100>0% at 3500>- kick down 100>0% at 3500>- key on 100>0% at 0>- +6 | IDLE VALVE stall test-2.7 stop in gear-2.7 cruise 60-2.0 cruise 100-2.0 after start-1.5 +6 | SPARK idle in gear+3.4deg idle neutral 2+1.6deg pull away-0.8deg | FUEL lift off+6% stop in gear+1% pull away+0% | CUT lift off stop 3370 resume 911>stop 3370 resume 919 | PIN LOCK-UP lift off 48>0% at 2820>- | RAM 22E(kick down 253>0) 38A(stop in ge 252>0) 35F(idle neutr 4>245) 240(idle in ge 245>7) 22C(kick down 227>0)
+637B Rev Limit Cut (Low Cam)
+     warm: RAM 180(cranking 253>60)
+     cold: INJECTIONS cold pull 899>813 | FUEL cold lift off+229% | CUT cold lift off stop 3880 resume 2519>stop 3897 resume 2519 | RAM 180(cranking 253>60)
+     auto: RAM 180(cranking 253>60) 181(cranking 0>1)
+6375 Rev Limit Resume (Low Cam)
+     warm: RAM 182(cranking 1>65)
+     cold: RAM 182(cranking 1>65)
+     auto: RAM 182(cranking 1>65)
+6387 Rev Limit Cut (High Cam)
+     warm: FUEL full throttle+0% | INJECTIONS full throttle 1504>1185 | CUT full throttle stop 7565>stop 7451 | RAM 180(full throt 253>144)
+     cold: -
+     auto: -
+6381 Rev Limit Resume (High Cam)
+     warm: IDLE VALVE lift off-0.7 | RAM 182(full throt 1>37) 296(lift off 61>32) 274(lift off 189>180) 399(lift off 176>169)
+     cold: -
+     auto: -
+6432 VTEC Switch Points
+     warm: FUEL lift off-2% full throttle-2% | CUT full throttle stop 7565>stop 7559 | PIN VTEC SOLENOID lift off 27>0% at 6000>- full throttle 58>0% at 4879>- | RAM 3AC(full throt 95>170) 39C(full throt 58>132) 3D4(full throt 87>123) 110(full throt 105>87) 210(full throt 105>87)
+     cold: RAM 128(cold pull 59>57)
+     auto: -
+61BA Individual Cylinder Fuel Trim
+     warm: FUEL load+23% tip in+23% cruise lean+22% cruise rich+22% cruise+21% +6 | CUT full throttle stop 7565>stop 7559 | RAM 1B8(load 21>59)
+     cold: FUEL tepid idle+16% | RAM 30E(tepid idle 118>115)
+     auto: FUEL cruise 100+22% pull away+22% cruise 60+22% idle in gear+19% stop in gear+19% +4 | RAM 388(stop in ge 192>44) 389(stop in ge 125>18) 0E0(idle neutr 67>56) 291(stall test 55>63) 284(stall test 96>91)
+643A VTEC Load Threshold (Copy 1)
+     warm: -
+     cold: -
+     auto: RAM 158(after star 208>255)
+6448 VTEC Load Threshold (Copy 2)
+     warm: RAM 158(after star 208>255)
+     cold: RAM 158(after star 208>255)
+     auto: -
+66E5 Idle Speed vs Coolant Temperature
+     warm: -
+     cold: INJECTIONS cold lift off 239>265 | IDLE VALVE tepid idle-6.6 cool idle-2.0 | SPARK tepid idle-1.3deg | RAM 240(tepid idle 1>228) 258(tepid idle 45>237) 0C8(tepid idle 244>77) 0B2(tepid idle 39>167) 30E(tepid idle 118>0)
+     auto: -
+66FA Idle Speed vs Coolant Temperature (After Start)
+     warm: SPARK after start+0.9deg | IDLE VALVE idle ac-1.6 after start-0.5 idle-0.4 | CUT full throttle stop 7565>stop 7576 | RAM 240(after star 250>0) 268(idle ac 48>236) 0B2(after star 182>0) 124(idle 129>0)
+     cold: IDLE VALVE cold idle-4.2 after start-2.4 | RAM 130(cold idle 225>0) 258(after star 226>26) 124(cold idle 127>0) 284(cold idle 221>132) 399(cold idle 158>96)
+     auto: SPARK after start+0.9deg | IDLE VALVE after start-0.5 | RAM 240(after star 250>0) 130(idle in ge 193>0) 0B2(after star 182>0) 124(idle in ge 132>0) 268(idle neutr 76>181)
+607A Intake Air Temperature Fuel Correction
+     warm: FUEL lift off+24% full throttle+24% load+24% tip in+23% cruise lean+22% +8 | RAM 1E4(idle ac 17>213) 146(full throt 98>251) 3AC(idle ac 162>39) 3D4(idle ac 162>39) 100(cruise lea 14>114)
+     cold: FUEL cold tip in+27% cold cruise+25% cold pull+25% cold idle+22% after start+21% +3 | INJECTIONS cold lift off 239>265 | RAM 146(cool idle 43>221) 1E4(cool idle 109>15) 3AC(tepid idle 119>200) 3D4(tepid idle 119>200) 14C(cranking 237>169)
+     auto: FUEL kick down+23% stall test+23% cruise 100+23% pull away+23% cruise 60+22% +6 | RAM 1E4(idle in ge 17>213) 100(cruise 60 172>9) 146(kick down 98>251) 3AC(idle in ge 143>15) 3D4(idle in ge 143>15)
+6034 Coolant Fuel Correction (Open Loop, Light Load)
+     warm: FUEL after start+2% | CUT full throttle stop 7565>stop 7559 | RAM 3AC(after star 192>212) 3D4(after star 192>212) 15A(cranking 65>81) 146(after star 80>68)
+     cold: FUEL cold idle+22% after start+22% cool idle+21% cold cruise+18% cold lift off+10% +2 | INJECTIONS cold lift off 239>265 | RAM 146(cool idle 43>221) 3AC(cold lift  100>39) 3D4(cool idle 144>83)
+     auto: FUEL after start+2% | RAM 388(stop in ge 192>56) 389(stop in ge 125>6) 3AC(after star 192>212) 3D4(after star 192>212) 15A(cranking 65>81)
+6042 Coolant Fuel Correction (Open Loop, High Load)
+     warm: FUEL lift off-13% full throttle-12% idle again-1% | CUT full throttle stop 7565>stop 7559 | RAM 146(full throt 98>18) 3AC(full throt 95>152) 1E4(after star 165>203) 3D4(full throt 87>113) 170(after star 97>121)
+     cold: FUEL cold tip in+11% cold cruise+5% cold pull+3% | RAM 1E4(after star 18>102) 170(after star 142>178) 15B(cranking 95>119) 1ED(cranking 10>32) 1B8(cold tip i 31>50)
+     auto: FUEL stall test-12% kick down-12% | RAM 3AC(kick down 28>232) 3D4(kick down 28>232) 146(stall test 98>18) 1E4(after star 165>203) 170(after star 97>121)
+6050 Coolant Fuel Correction (Closed Loop, Light Load)
+     warm: FUEL cruise lean+21% cruise rich+20% cruise+20% idle ac+19% idle+19% +6 | CUT full throttle stop 7565>stop 7570 | RAM 146(load 249>44) 3AC(idle ac 162>39) 3D4(idle ac 162>39) 100(cruise lea 14>108)
+     cold: FUEL tepid idle+16% | RAM 146(tepid idle 42>160) 3AC(tepid idle 119>190) 3D4(tepid idle 119>190) 15C(cranking 64>80) 153(tepid idle 65>80)
+     auto: FUEL cruise 100+22% cruise 60+22% idle in gear+19% stop in gear+19% idle neutral+19% +3 | RAM 100(cruise 60 172>8) 146(idle in ge 55>197) 3AC(idle in ge 143>15) 3D4(idle in ge 143>15) 15C(cranking 64>80)
+605E Coolant Fuel Correction (Closed Loop, High Load)
+     warm: FUEL load+19% tip in+18% cruise+1% cruise rich+1% cruise lean+1% | RAM 146(cruise lea 255>10) 3AC(load 120>86) 3D4(load 120>86)
+     cold: RAM 15D(cranking 95>119)
+     auto: FUEL pull away+11% | RAM 146(pull away 101>134) 15D(cranking 64>80) 3AC(pull away 136>125) 3D4(pull away 136>125) 0E0(idle neutr 67>56)
+606C Transient Fuel Coolant Multiplier
+     warm: FUEL tip in+1% | CUT full throttle stop 7565>stop 7570 | RAM 1E4(idle ac 17>213) 16F(cranking 64>80)
+     cold: FUEL cold tip in+8% cold cruise+5% cold pull+2% | IDLE VALVE cold lift off+4.4 | RAM 1E4(cool idle 109>26) 262(cold lift  4>67) 0C8(cold lift  213>164) 399(cold lift  130>174) 16F(cranking 151>189)
+     auto: FUEL pull away+0% stall test+0% kick down+0% | RAM 1E4(idle in ge 17>213) 388(stop in ge 192>21) 389(stop in ge 125>41) 16F(cranking 64>80) 0E0(idle neutr 67>55)
+60A7 After-Start Fuel vs Coolant Temperature
+     warm: FUEL idle+5% after start+5% idle ac+1% | RAM 1E4(idle ac 17>161) 164(after star 215>76) 14A(idle ac 0>106) 160(idle ac 0>106) 3AC(after star 192>137)
+     cold: FUEL after start+20% cold tip in+15% cold pull+14% cold cruise+14% cold idle+14% +1 | RAM 1E4(cold pull 119>18) 160(cold pull 43>125) 14A(cold pull 43>125) 146(cold idle 134>59) 3AC(cold idle 124>177)
+     auto: FUEL idle neutral+5% after start+5% idle in gear+4% pull away+2% | RAM 30B(cruise 60 192>0) 388(stop in ge 192>29) 1E4(idle in ge 17>165) 308(cruise 60 141>0) 164(after star 215>76)
+62FF Cranking Fuel vs Coolant Temperature
+     warm: FUEL cranking+22% after start+2% | RAM 138(cranking 218>27) 3AC(cranking 179>75) 3D4(cranking 179>75)
+     cold: FUEL cranking+23% after start+2% | RAM 138(cranking 57>194) 3AC(cranking 68>111) 3D4(cranking 68>111)
+     auto: FUEL cranking+22% after start+2% | RAM 138(cranking 218>27) 3AC(cranking 179>75) 3D4(cranking 179>75) 0E0(idle neutr 67>55) 291(stall test 55>64)
+6A45 Coolant Temperature Ignition Correction 3
+     warm: SPARK full throttle+0.5deg | CUT full throttle stop 7565>stop 7553
+     cold: SPARK cold tip in+4.4deg cold pull+1.6deg | RAM 0CF(cold tip i 60>22) 0D1(cold tip i 50>12) 355(cold tip i 60>22) 357(cold tip i 50>12) 359(cold tip i 60>22)
+     auto: SPARK kick down+0.5deg stall test+0.4deg | RAM 388(stop in ge 192>59) 389(stop in ge 125>3) 291(stop in ge 141>147) 108(stall test 6>1) 090(stall test 10>5)
+6A37 Coolant Temperature Ignition Correction 4
+     warm: SPARK low battery+0.5deg lift off+0.5deg idle again+0.5deg idle ac+0.5deg idle+0.5deg +5
+     cold: SPARK cool idle+3.3deg cold idle+3.1deg tepid idle+1.5deg after start+1.4deg cold lift off+1.4deg | DWELL cold idle+2% after start+1% | IDLE VALVE cold lift off+4.5 | RAM 357(tepid idle 23>243) 35B(tepid idle 23>243) 0D1(tepid idle 23>243) 262(cold lift  4>68) 0C8(cold lift  213>164)
+     auto: SPARK idle neutral 2+0.6deg stop in gear+0.5deg idle neutral+0.5deg idle in gear+0.5deg cruise 60+0.5deg +3 | RAM 35F(stop in ge 4>254) 388(stop in ge 192>48) 389(stop in ge 125>14) 0E0(idle neutr 67>51) 291(stall test 55>64)
+6A28 Coolant Temperature Ignition Correction 5
+     warm: SPARK cruise rich-0.4deg cruise lean-0.4deg cruise-0.4deg | RAM 1DD(cruise ric 221>230)
+     cold: RAM 254(cool idle 26>33)
+     auto: RAM 0E0(idle neutr 67>56) 291(stall test 55>62) 090(stall test 10>5) 255(stall test 116>112) 284(stall test 96>91)
+6A6F Intake Air Temperature Ignition Correction
+     warm: SPARK tip in-0.5deg load-0.5deg full throttle-0.4deg
+     cold: SPARK cold tip in-0.5deg
+     auto: SPARK stall test-0.5deg kick down-0.4deg | RAM 388(stop in ge 192>59) 389(stop in ge 125>3) 291(stop in ge 141>147) 108(stall test 6>1) 090(stall test 10>5)
+6122 Open Loop MAP Threshold vs RPM
+     warm: RAM 291(idle again 173>158)
+     cold: IDLE VALVE cold lift off+4.5 | RAM 262(cold lift  4>68) 0C8(cold lift  213>164) 399(cold lift  130>174) 25A(cold lift  131>157) 3CF(cold lift  137>163)
+     auto: RAM 388(stop in ge 192>50) 389(stop in ge 125>12) 128(stall test 56>32) 11E(stall test 24>16) 21E(stall test 24>16)
+6136 Open Loop MAP Threshold vs RPM (High RPM, Delayed)
+     warm: RAM 08B(full throt 76>67) 0E0(low batter 62>68)
+     cold: RAM 30E(tepid idle 118>110)
+     auto: -
+6146 Open Loop Fuel Map Coolant Multiplier
+     warm: FUEL lift off+14% full throttle+14% idle again+1% | RAM 146(full throt 98>188) 3AC(full throt 95>141) 16D(cranking 128>160) 3D4(full throt 87>104) 1BA(full throt 43>57)
+     cold: RAM 16D(cranking 128>160)
+     auto: FUEL kick down+14% stall test+13% idle neutral 2+1% | RAM 388(stop in ge 192>45) 389(stop in ge 125>17) 146(kick down 98>188) 3AC(kick down 28>88) 3D4(kick down 28>88)
+6182 Decel Lean-Out Entry RPM vs Coolant Temp
+     warm: RAM 1EB(cranking 91>114)
+     cold: FUEL cold lift off+12% | CUT cold lift off stop 3880 resume 2519>stop 3876 resume 2523 | RAM 154(cold lift  115>0) 08B(cold lift  99>33) 1EB(cranking 160>200) 146(cold lift  56>86) 100(cold lift  38>9)
+     auto: -
+6190 Decel Lean-Out Exit RPM vs Coolant Temp
+     warm: RAM 1EA(cranking 62>78)
+     cold: FUEL cold lift off+1% | CUT cold lift off stop 3880 resume 2519>stop 3880 resume 2523 | RAM 154(cold lift  115>53) 08B(cold lift  99>62) 1EA(cranking 142>178) 100(cold lift  38>9) 146(cold lift  56>81)
+     auto: -
+619E Decel Lean-Out Entry RPM vs Coolant Temp (Automatic)
+     warm: -
+     cold: -
+     auto: RAM 1EB(cranking 89>111) 388(stop in ge 192>208) 389(stop in ge 125>109) 090(stall test 10>5) 203(stall test 4>0)
+61AC Decel Lean-Out Exit RPM vs Coolant Temp (Automatic)
+     warm: -
+     cold: -
+     auto: FUEL stop in gear+1% | RAM 154(lift off 215>201) 1EA(cranking 51>64) 146(lift off 191>179) 3AC(stop in ge 148>156) 3D4(stop in ge 148>156)
+61BE Barometric Fuel Correction Gain
+     warm: FUEL full throttle+1% lift off+1% idle+1% idle again+1% after start+1% +8 | RAM 146(cruise lea 255>4) 3AC(load 120>133) 3D4(load 120>133)
+     cold: FUEL after start+1% cold idle+1% cool idle+1% cold pull+1% cold tip in+1% +1 | RAM 3AC(cold pull 107>127) 3D4(cold pull 107>127)
+     auto: FUEL kick down+1% cruise 60+1% idle in gear+1% after start+1% stall test+1% +4 | RAM 146(cruise 100 253>3) 3AC(kick down 28>45) 3D4(kick down 28>45) 0E0(idle neutr 67>57) 291(stall test 55>64)
+61CA Barometric Fuel Correction Gain vs MAP
+     warm: -
+     cold: RAM 08A(cold idle 140>130)
+     auto: RAM 146(cruise 60 252>21) 388(stop in ge 192>41) 389(stop in ge 125>21) 0E0(idle neutr 67>56) 291(stall test 55>63)
+61D6 Injector Dead Time vs Battery Voltage
+     warm: FUEL low battery+8% hot air+6% idle+6% idle again+6% idle ac+5% +9 | RAM 13C(low batter 24>94) 3AC(low batter 82>151) 3D4(low batter 82>151) 08A(low batter 23>88) 100(cruise 59>11)
+     cold: FUEL cold lift off+6% tepid idle+5% cool idle+4% cold idle+3% after start+2% +4 | RAM 3D4(cold idle 124>60) 3AC(cold idle 124>60) 13C(cranking 148>185) 08A(tepid idle 149>186) 100(cold lift  38>11)
+     auto: FUEL lift off+8% idle neutral+6% idle neutral 2+6% idle in gear+6% stop in gear+6% +7 | RAM 3D4(after star 192>123) 3AC(after star 192>123) 13C(cranking 148>185) 08A(idle in ge 150>186) 388(stop in ge 192>199)
+6257 Tip-In Fuel Decay Rate vs Coolant Temperature
+     warm: RAM 1E6(cranking 0>64) 08A(tip in 114>116)
+     cold: FUEL cold tip in-0% | RAM 1E6(tepid idle 134>167) 1DD(cold cruis 233>222) 1DC(cold cruis 207>198)
+     auto: RAM 1E6(cranking 0>64) 08A(pull away 121>122) 3AC(stall test 146>147) 3D4(stall test 146>147)
+6269 Tip-In Fuel Decay Rate vs Coolant Temp (Mid Band)
+     warm: FUEL tip in-0% | RAM 1E8(cranking 0>64)
+     cold: FUEL cold tip in-1% cold cruise-1% cold pull-0% | RAM 1E2(cold tip i 170>132) 1E8(tepid idle 134>167) 13A(cold tip i 86>67) 1DD(cold cruis 233>220) 1DC(cold cruis 207>196)
+     auto: FUEL stall test-0% | RAM 1E8(cranking 0>64) 0E0(idle neutr 67>56) 291(stall test 55>62) 255(stall test 116>111) 284(stall test 96>91)
+6297 Tip-In Fuel Multiplier vs Coolant Temperature
+     warm: RAM 175(cranking 32>40)
+     cold: RAM 175(cranking 138>172)
+     auto: RAM 175(cranking 32>40)
+62B8 Fuel Cut Recovery Fuel Decay Step vs Coolant
+     warm: RAM 1E0(cranking 125>156)
+     cold: RAM 1E0(tepid idle 125>156)
+     auto: RAM 1E0(cranking 125>156)
+62C7 MAP Rise Fuel Gain vs Coolant Temp
+     warm: RAM 173(cranking 20>25) 13E(idle again 3>4) 3AC(idle again 115>116) 3D4(idle again 115>116) 08A(idle again 136>137)
+     cold: FUEL cool idle+0% | RAM 173(cranking 118>147) 30E(tepid idle 118>112)
+     auto: -
+62D5 MAP Rise Fuel Gain vs Coolant Temp (Automatic)
+     warm: -
+     cold: -
+     auto: RAM 203(stall test 4>2) 0E0(idle neutr 67>64) 08A(stall test 116>118) 178(stop in ge 0>2) 173(cranking 8>10)
+62E3 MAP Fall Fuel Gain vs Coolant Temp
+     warm: RAM 174(cranking 8>10)
+     cold: RAM 174(cranking 96>120)
+     auto: -
+62F1 MAP Fall Fuel Gain vs Coolant Temp (Automatic)
+     warm: -
+     cold: -
+     auto: RAM 174(cranking 8>10)
+631F Decel Fuel Cut Entry RPM vs Coolant Temp
+     warm: RAM 127(idle 8>136) 17B(cranking 91>114) 1DD(cruise lea 223>232)
+     cold: FUEL cold lift off-3% | INJECTIONS cold lift off 239>622 | CUT cold lift off stop 3880 resume 2519>- | RAM 3D4(cold lift  100>174) 3AC(cold lift  100>174) 08B(cold lift  99>36)
+     auto: -
+632D Decel Fuel Cut Resume RPM vs Coolant Temp
+     warm: RAM 17A(cranking 64>80)
+     cold: FUEL cold lift off-3% | INJECTIONS cold lift off 239>520 | CUT cold lift off stop 3880 resume 2519>stop 3880 resume 3649 | RAM 3AC(cold lift  100>158) 3D4(cold lift  100>158) 08B(cold lift  99>49) 17A(cranking 144>180)
+     auto: -
+633B Decel Fuel Cut Entry RPM vs Coolant Temp (Automatic)
+     warm: -
+     cold: -
+     auto: RAM 388(stop in ge 192>48) 127(idle neutr 8>136) 389(stop in ge 125>14) 17B(cranking 91>114) 0E0(idle neutr 67>56)
+6349 Decel Fuel Cut Resume RPM vs Coolant Temp (Automatic)
+     warm: -
+     cold: -
+     auto: INJECTIONS lift off 38>58 | CUT lift off stop 3370 resume 911>stop 3370 resume 1075 | RAM 17A(cranking 63>79) 08B(lift off 187>175) 3AC(lift off 12>22) 3D4(lift off 12>22) 08A(lift off 88>92)
+6480 Lock-Up Throttle Line Margin vs Road Speed
+     warm: -
+     cold: -
+     auto: RAM 388(stop in ge 192>49) 389(stop in ge 125>13) 22E(cruise 60 12>91) 291(stop in ge 141>147) 108(stall test 6>1)
+648E Lock-Up Release Throttle vs Road Speed (D3)
+     warm: -
+     cold: -
+     auto: RAM 388(stop in ge 192>46) 389(stop in ge 125>16) 22E(key on 238>207) 284(idle neutr 56>70) 291(stop in ge 141>147)
+64A6 Lock-Up Re-Engage Throttle vs Road Speed (D3)
+     warm: -
+     cold: -
+     auto: RAM 389(stop in ge 125>142) 388(stop in ge 192>176) 22E(cruise 100 81>74) 291(stop in ge 141>147) 08A(stall test 116>122)
+64BE Lock-Up Release Throttle vs Road Speed (D4)
+     warm: -
+     cold: -
+     auto: RAM 388(stop in ge 192>46) 22E(key on 238>115) 389(stop in ge 125>16) 284(idle neutr 56>70) 291(stop in ge 141>147)
+64D6 Lock-Up Re-Engage Throttle vs Road Speed (D4)
+     warm: -
+     cold: -
+     auto: RAM 22E(cruise 100 81>52) 389(stop in ge 125>142) 388(stop in ge 192>176) 291(stop in ge 141>147) 08A(stall test 116>122)
+6502 Lock-Up Slip Control Throttle Low Limit (3rd Gear)
+     warm: -
+     cold: -
+     auto: RAM 29F(kick down 36>45)
+6510 Lock-Up Slip Control Throttle High Limit (3rd Gear)
+     warm: -
+     cold: -
+     auto: RAM 388(stop in ge 192>207) 389(stop in ge 125>110) 2A0(kick down 50>62) 090(stall test 10>6) 203(stall test 4>0)
+651E Lock-Up Slip Control Throttle Low Limit (4th Gear)
+     warm: -
+     cold: -
+     auto: RAM 2A1(kick down 35>44)
+652C Lock-Up Slip Control Throttle High Limit (4th Gear)
+     warm: -
+     cold: -
+     auto: RAM 2A2(kick down 47>59)
+6643 Idle Valve Base Opening vs Coolant Temp (Manual)
+     warm: RAM 1DD(cruise lea 223>210) 1DC(cruise lea 199>187)
+     cold: IDLE VALVE tepid idle+1.0 cold cruise+1.0 cool idle+0.9 cold tip in+0.9 cold pull+0.9 +1 | RAM 0C8(tepid idle 244>15) 28E(cool idle 195>102) 28C(cold tip i 166>78) 25A(cold tip i 164>89) 284(cold tip i 132>60)
+     auto: -
+665E Idle Valve Base Opening vs Coolant Temp (Automatic)
+     warm: -
+     cold: -
+     auto: RAM 0E0(idle neutr 67>56) 291(stall test 55>63) 284(stall test 96>89) 25A(stall test 135>141) 0E2(lift off 127>132)
+6679 Idle Valve Opening While Cranking vs Coolant (Manual)
+     warm: IDLE VALVE after start+0.6 cranking+0.5 | RAM 27A(after star 0>192) 25A(idle 144>112) 284(idle 185>162) 22A(cranking 25>7) 0C8(after star 92>108)
+     cold: IDLE VALVE cranking+3.6 after start+3.1 cold idle+1.8 | RAM 0C8(cranking 113>202) 399(after star 196>221) 25B(cranking 164>185) 3CF(cranking 162>183)
+     auto: -
+6694 Idle Valve Opening While Cranking vs Coolant (Automatic)
+     warm: -
+     cold: -
+     auto: IDLE VALVE idle neutral+1.0 after start+0.7 cranking+0.6 | RAM 388(stop in ge 192>44) 389(stop in ge 125>18) 27A(after star 0>64) 284(idle neutr 56>111) 25A(cranking 230>204)
+66AF After-Start Idle Valve Base Opening vs Coolant (Manual)
+     warm: IDLE VALVE idle ac+0.4 | RAM 284(idle 185>27) 28E(idle ac 236>91) 278(after star 0>128) 28C(after star 81>178) 0C8(idle ac 187>198)
+     cold: RAM 278(after star 0>192) 28E(cold idle 132>227) 28C(cold idle 188>105) 28D(cold idle 45>51) 279(cool idle 20>25)
+     auto: -
+66CA After-Start Idle Valve Base Opening vs Coolant (Automatic)
+     warm: -
+     cold: -
+     auto: RAM 284(idle neutr 56>215) 28C(idle neutr 176>66) 28E(after star 74>165) 0E0(idle neutr 67>56) 291(stall test 55>63)
+670F High Engine Speed Flag Clear Speed vs Coolant Temperature
+     warm: FUEL idle again-3% | IDLE VALVE idle again-0.5 | RAM 284(low batter 11>236) 25A(idle again 130>165) 222(idle again 0>32) 292(cruise lea 66>82) 0C8(idle again 118>129)
+     cold: IDLE VALVE tepid idle-0.5 cool idle-0.5 | RAM 284(cold lift  68>132) 292(cold tip i 146>182) 222(cold lift  2>34)
+     auto: IDLE VALVE stop in gear-0.6 | RAM 222(lift off 2>24) 292(pull away 66>82) 0C8(stop in ge 91>75) 25A(lift off 143>155) 284(lift off 96>86)
+671D High Engine Speed Flag Set Speed vs Coolant Temperature
+     warm: RAM 293(cruise lea 77>96)
+     cold: RAM 293(cold tip i 154>192)
+     auto: RAM 388(stop in ge 192>216) 389(stop in ge 125>101) 293(pull away 77>96) 0E0(idle neutr 67>56) 291(stall test 55>63)
+672B Off-Idle Engine Speed vs Coolant, Lower (After Start)
+     warm: RAM 292(after star 77>96)
+     cold: RAM 292(after star 146>182)
+     auto: RAM 292(after star 77>96)
+6739 Off-Idle Engine Speed vs Coolant, Upper (After Start)
+     warm: RAM 293(after star 90>112)
+     cold: RAM 293(after star 154>192)
+     auto: RAM 293(after star 90>112)
+676F Idle Speed Drop Catch Speed vs Coolant Temperature
+     warm: RAM 2E0(idle again 49>30) 260(idle again 9>0) 22B(lift off 205>198)
+     cold: RAM 2E0(cold tip i 253>0) 22B(cold tip i 202>12)
+     auto: RAM 388(stop in ge 192>54) 389(stop in ge 125>8) 2E0(stop in ge 24>4) 22B(lift off 188>170) 291(stop in ge 141>147)
+677D Idle Speed Drop Catch Minimum Drop Rate vs Coolant Temp
+     warm: -
+     cold: -
+     auto: RAM 108(stall test 6>4) 22A(stall test 18>16) 20B(stop in ge 6>5) 0E2(idle neutr 128>127) 25A(idle neutr 132>134)
+6792 Idle Speed Drop Catch Window vs Coolant Temperature
+     warm: RAM 294(after star 240>255) 2E0(after star 239>254)
+     cold: RAM 294(tepid idle 241>255)
+     auto: RAM 388(stop in ge 192>53) 389(stop in ge 125>9) 2E0(kick down 238>253) 294(after star 240>255) 0E0(idle neutr 67>56)
+67A0 Idle Speed Drop Catch Gain vs Coolant Temperature
+     warm: RAM 260(idle again 9>19) 0C8(idle again 118>125) 25A(idle again 130>135)
+     cold: RAM 30E(tepid idle 118>107)
+     auto: IDLE VALVE idle neutral 2+2.1 | RAM 0C8(idle neutr 84>129) 399(idle neutr 64>93) 25B(idle neutr 109>121) 3CF(idle neutr 109>121) 0CD(idle neutr 117>128)
+67AE Alternator Load Speed Factor (ELD, Idle Target Low)
+     warm: IDLE VALVE low battery+0.8 hot air+0.6 idle again+0.5 | RAM 268(low batter 236>80) 28C(low batter 236>80) 28E(low batter 236>80) 25A(low batter 229>91) 284(low batter 11>109)
+     cold: -
+     auto: IDLE VALVE stall test+0.7 cruise 60+0.6 cruise 100+0.6 stop in gear+0.5 pull away+0.5 +2 | RAM 268(stop in ge 138>48) 28C(stop in ge 138>48) 28E(stop in ge 138>48) 284(stall test 96>155) 25A(kick down 184>146)
+67C6 Alternator Load Speed Factor (ELD, Idle Target High)
+     warm: IDLE VALVE tip in+0.7 load+0.7 idle+0.7 cruise rich+0.7 cruise lean+0.7 +3 | RAM 268(idle ac 48>220) 284(idle ac 60>230) 28C(idle ac 92>8) 28E(idle ac 236>152) 25A(load 104>132)
+     cold: IDLE VALVE after start+1.4 cold lift off+0.9 cold idle+0.9 cold cruise+0.9 tepid idle+0.9 +3 | RAM 0C8(tepid idle 244>12) 268(cool idle 189>88) 28E(cool idle 195>95) 28C(cool idle 113>199) 284(cold idle 221>249)
+     auto: IDLE VALVE idle neutral+0.7 idle in gear+0.5 after start+0.5 | RAM 284(idle neutr 56>230) 268(idle neutr 76>183) 28E(after star 74>176) 291(idle in ge 74>150) 28C(idle neutr 176>124)
+67EA Idle Valve Alternator Load Addition (ELD, Target Low)
+     warm: IDLE VALVE low battery+0.4 idle again+0.4 | RAM 284(low batter 11>167) 268(low batter 236>167) 28C(low batter 236>167) 28E(low batter 236>167) 25A(full throt 186>128)
+     cold: -
+     auto: IDLE VALVE stop in gear+0.4 kick down+0.4 idle neutral 2+0.4 | RAM 25A(kick down 184>82) 268(stop in ge 138>65) 28C(stop in ge 138>65) 28E(stop in ge 138>65) 284(stall test 96>147)
+680E Idle Valve Alternator Load Addition (ELD, Target High)
+     warm: RAM 268(idle ac 48>188) 28C(idle ac 92>232) 284(idle ac 60>199) 28E(idle ac 236>120)
+     cold: IDLE VALVE after start+0.8 cold idle+0.6 cold cruise+0.6 cold tip in+0.5 cold pull+0.5 +1 | RAM 268(cold idle 6>200) 28E(cool idle 195>89) 0C8(tepid idle 244>144) 28C(cool idle 113>198) 284(cold pull 120>58)
+     auto: IDLE VALVE idle neutral+0.4 | RAM 268(idle neutr 76>175) 291(idle in ge 74>172) 28E(idle neutr 138>49) 28C(idle neutr 176>100) 284(after star 134>111)
+6853 Idle Valve A/C Addition vs Intake Air Temp (Manual)
+     warm: IDLE VALVE idle ac+0.6 | RAM 0C8(idle ac 187>202) 25A(idle ac 129>118) 1DD(cruise lea 223>212) 266(idle ac 131>142)
+     cold: -
+     auto: -
+6862 Idle Valve A/C Addition Speed Factor
+     warm: IDLE VALVE idle ac+0.6 | RAM 0C8(idle ac 187>202) 25A(idle ac 129>118) 1DD(cruise lea 223>212) 266(idle ac 131>142)
+     cold: -
+     auto: -
+68B6 Idle Valve Opening on Deceleration vs Speed (High Cam)
+     warm: RAM 25F(lift off 44>49) 275(lift off 40>44)
+     cold: -
+     auto: -
+68E6 Idle Valve After-Start Air vs Coolant Temperature
+     warm: IDLE VALVE idle+0.6 cruise rich+0.5 cruise lean+0.5 cruise+0.5 after start+0.5 | CUT full throttle stop 7565>stop 7553 | RAM 27C(tip in 0>112) 280(tip in 0>112) 25A(cranking 36>77) 22A(cranking 25>7)
+     cold: IDLE VALVE cranking+1.9 after start+1.7 cold idle+1.1 cold cruise+0.9 | RAM 0C8(cold cruis 233>114) 27C(cranking 155>72) 280(cranking 155>72) 25A(cranking 68>149) 399(after star 196>212)
+     auto: IDLE VALVE idle neutral+0.5 idle in gear+0.5 cruise 60+0.5 | RAM 25A(cranking 230>24) 388(stop in ge 192>44) 389(stop in ge 125>18) 280(idle in ge 140>74) 27C(cranking 0>61)
+690A Idle Valve After-Start Air Decay Step (Slow)
+     warm: IDLE VALVE idle ac-1.0 cruise-1.0 idle-0.9 cruise lean-0.4 | RAM 27C(cruise 140>0) 280(cruise lea 128>0) 0C8(cruise 70>45)
+     cold: IDLE VALVE cold lift off+4.5 cold idle-1.2 after start-0.5 | RAM 0C8(cold idle 102>230) 262(cold lift  4>68) 280(cold cruis 61>0) 27C(cold cruis 61>0) 399(cold lift  130>174)
+     auto: IDLE VALVE idle in gear-1.2 pull away-1.1 idle neutral-0.8 cruise 60-0.5 | RAM 388(stop in ge 192>38) 27C(pull away 122>0) 389(stop in ge 125>24) 280(idle neutr 152>108) 0C8(idle in ge 91>61)
+691C Idle Valve Air Addition vs Intake Air Temperature
+     warm: RAM 090(cruise lea 8>19) 108(cruise ric 12>1)
+     cold: RAM 30E(tepid idle 118>124) 202(cold tip i 206>211) 25A(cranking 68>72) 1DD(cold cruis 233>229) 108(cold cruis 11>15)
+     auto: RAM 388(stop in ge 192>55) 389(stop in ge 125>7) 1B6(idle neutr 188>196) 202(stop in ge 84>78) 108(stall test 6>1)
+69E6 Ignition Dwell vs RPM
+     warm: DWELL cruise+25% cruise rich+25% lift off+25% cruise lean+25% tip in+24% +8 | CUT full throttle stop 7565>stop 7559 | RAM 35F(cruise lea 24>250) 357(cruise ric 157>31) 35B(cruise ric 157>31) 0D1(cruise ric 157>31) 24A(full throt 135>169)
+     cold: DWELL cold idle+26% after start+26% tepid idle+26% cold tip in+25% cold cruise+25% +3 | RAM 357(tepid idle 23>196) 35B(tepid idle 23>196) 0D1(tepid idle 23>196) 0D0(cold pull 1>80) 356(cold pull 1>80)
+     auto: DWELL stop in gear+27% idle in gear+27% cruise 60+25% pull away+25% stall test+25% +6 | SPARK stall test+0.5deg | RAM 35F(cruise 100 6>232) 357(stall test 99>230) 35B(stall test 99>230) 0D1(stall test 100>231) 0E0(idle in ge 57>24)
+6A1A Ignition Delay Compensation Advance vs RPM
+     warm: SPARK full throttle+2.0deg load+1.2deg lift off+1.2deg cruise rich+0.8deg cruise lean+0.8deg +8 | CUT full throttle stop 7565>stop 7553 | RAM 35F(load 6>252) 355(full throt 137>123) 359(full throt 137>123) 35D(full throt 137>123) 0CF(full throt 138>123)
+     cold: SPARK cold tip in+0.9deg tepid idle+0.5deg cool idle+0.5deg cold pull+0.5deg cold idle+0.5deg +1 | DWELL tepid idle-1% | RAM 0CF(cold tip i 60>52) 0D1(cold tip i 50>42) 355(cold tip i 60>52) 357(cold tip i 50>42) 359(cold tip i 60>52)
+     auto: SPARK kick down+1.2deg cruise 100+1.0deg idle neutral 2+0.8deg lift off+0.6deg pull away+0.6deg +6 | RAM 35F(stop in ge 4>254) 388(stop in ge 192>53) 389(stop in ge 125>9) 0E0(idle neutr 67>52) 0D1(kick down 80>70)
+6AC1 Open-Loop Ignition Advance vs RPM
+     warm: SPARK full throttle+0.7deg
+     cold: RAM 30E(tepid idle 118>114) 291(cold lift  12>7) 355(cold pull 41>37) 359(cold pull 41>37) 35D(cold pull 41>37)
+     auto: SPARK kick down+0.7deg | RAM 389(stop in ge 125>148) 388(stop in ge 192>170) 0CF(kick down 179>173) 355(kick down 179>173) 359(kick down 179>173)
+6AD9 Tip-In Ignition Retard Throttle Limit vs Engine Speed
+     warm: -
+     cold: RAM 231(cranking 142>137)
+     auto: RAM 231(pull away 119>55) 085(cranking 6>5)
+6AE7 Tip-In Ignition Retard vs Engine Speed
+     warm: RAM 08B(full throt 76>67)
+     cold: -
+     auto: -
+6AF5 High Vacuum Ignition Retard vs RPM
+     warm: SPARK lift off-0.5deg cruise-0.5deg after start-0.5deg low battery-0.4deg idle again-0.4deg +5 | RAM 0E0(low batter 62>30)
+     cold: -
+     auto: SPARK cruise 100-0.9deg lift off-0.6deg idle in gear-0.5deg after start-0.5deg idle neutral-0.4deg +2 | RAM 100(cruise 100 6>30) 35F(lift off 127>114) 0E0(stop in ge 57>66) 357(cruise 100 104>112) 35B(cruise 100 104>112)
+6000 Adjuster Input Option Bits
+     warm: SPARK low battery+29.8deg hot air+29.8deg idle ac+29.8deg idle again+29.7deg idle+29.7deg +8 | DWELL cruise+3% load+3% full throttle+2% lift off+2% tip in+2% +2 | RAM 355(tip in 212>4) 359(tip in 212>4) 35D(tip in 212>4) 0CF(tip in 211>4) 35B(cruise 158>10)
+     cold: SPARK tepid idle+26.8deg cool idle+15.1deg cold tip in+5.4deg cold pull+3.3deg cold idle+3.1deg +2 | DWELL cold tip in+2% cold pull+2% cold idle+2% cool idle+2% after start+1% +1 | RAM 355(tepid idle 235>2) 359(tepid idle 235>2) 35D(tepid idle 235>2) 0CF(tepid idle 235>2) 0D1(cold tip i 50>247)
+     auto: SPARK stop in gear+29.8deg idle neutral 2+29.8deg idle neutral+29.8deg idle in gear+29.8deg after start+29.1deg +6 | DWELL kick down+3% cruise 100+2% cruise 60+2% lift off+2% pull away+2% | RAM 0D7(pull away 54>243) 0CF(kick down 179>2) 355(kick down 179>2) 359(kick down 179>2) 35D(kick down 179>2)
+6007 Load Ignition Retard Enable (Moving, Above 1750 rpm)
+     warm: NOTE nothing to change
+     cold: NOTE nothing to change
+     auto: NOTE nothing to change
+6008 Part-Load Fuel Map Extended Region Enable
+     warm: NOTE nothing to change
+     cold: NOTE nothing to change
+     auto: NOTE nothing to change
+600C Shift-Up Indicator by Variant Strap Enable
+     warm: PIN INTERLOCK tip in 0>100% at ->2600 low battery 0>100% at ->800 load 0>100% at ->3500 lift off 0>100% at ->6000 key on 0>30% at ->0 +10 | RAM 3A9(cranking 0>255) 2CC(after star 0>255) 2CB(tip in 0>255) 2CD(idle again 0>230) 2CA(cruise 0>220)
+     cold: PIN INTERLOCK tepid idle 0>100% at ->1000 key on 0>30% at ->0 cranking 0>100% at ->250 cool idle 0>100% at ->1300 cold tip in 0>100% at ->2700 +5 | RAM 3A9(cranking 0>255) 2CC(cranking 0>255) 2CA(cold tip i 0>255) 2CB(cold tip i 0>255) 2CD(cool idle 0>226)
+     auto: PIN INTERLOCK stop in gear 0>100% at 750>750 idle in gear 1>100% at 750>750 | RAM 3A0(stop in ge 193>65) 225(pull away 131>3) 399(lift off 101>50) 100(cruise 100 6>31) 284(idle neutr 56>70)
+600D O2 Feedback Inhibit Strap Enable
+     warm: RAM 397(cranking 4>32) 25A(after star 138>118) 1DD(cruise ric 221>242) 1DC(cruise ric 197>215)
+     cold: CUT cold lift off stop 3880 resume 2519>stop 3876 resume 2519 | RAM 397(cranking 4>32) 229(cold idle 15>22) 30E(tepid idle 118>112) 2EE(cold tip i 144>148) 1DD(cold cruis 233>229)
+     auto: RAM 397(cranking 4>32) 2EE(stall test 108>122) 22A(cranking 17>10) 291(stop in ge 141>147) 108(stall test 6>1)
+600E O2 Feedback Inhibit Strap Enable (Variant Strap Set)
+     warm: RAM 397(cranking 4>32) 1DD(cruise lea 223>237)
+     cold: RAM 229(cold idle 15>64) 1DD(cold cruis 233>189) 1DC(cold cruis 207>168) 397(cranking 4>32) 0A0(cold cruis 93>81)
+     auto: RAM 388(stop in ge 192>58) 389(stop in ge 125>4) 397(cranking 4>32) 0E0(idle neutr 67>56) 22A(cranking 17>8)
+600F Ignore Gearbox Variant Strap (Use Alternate Strap Bit)
+     warm: IDLE VALVE low battery+1.6 idle again+1.2 idle ac+0.8 idle+0.7 tip in+0.6 +6 | FUEL tip in+0% | SPARK idle again-1.1deg low battery-1.1deg hot air-1.1deg | RAM 35F(low batter 246>0) 268(low batter 236>40) 28C(low batter 236>40) 28E(low batter 236>40) 258(cruise lea 4>196)
+     cold: RAM 127(cold idle 128>0) 0C4(cranking 128>37) 0F7(cranking 128>37) 0F8(after star 128>37) 224(cold lift  38>102)
+     auto: IDLE VALVE idle in gear+3.8 stop in gear+2.4 pull away+1.4 kick down+1.4 cruise 60+1.4 +5 | SPARK idle in gear+3.4deg stop in gear+1.9deg pull away-0.8deg idle neutral 2+0.4deg | INJECTIONS lift off 38>47 | CUT lift off stop 3370 resume 911>stop 3370 resume 986 | FUEL stop in gear+1% | RAM 240(stop in ge 248>2) 35F(stop in ge 4>242) 130(stall test 35>245) 258(cruise 100 4>196) 30F(stall test 0>157)
+6014 Debug Mode: Calibration Set Select (O2/Idle Tables)
+     warm: NOTE nothing to change
+     cold: NOTE nothing to change
+     auto: NOTE nothing to change
+6015 Debug Mode: Electrical Load Detector Fitted
+     warm: NOTE nothing to change
+     cold: NOTE nothing to change
+     auto: NOTE nothing to change
+601B Debug Mode: Serial Data Link Enable
+     warm: NOTE nothing to change
+     cold: NOTE nothing to change
+     auto: NOTE nothing to change
+601C Injection Timing Position by Coolant and Vacuum
+     warm: FUEL idle again-3% | RAM 202(cruise lea 181>166)
+     cold: FUEL cool idle+11% cold lift off+3% after start+1% cold tip in-0% | INJECTIONS cool idle 261>239 cold lift off 239>168 | CUT cool idle ->stop 1300 resume 1300 cold lift off stop 3880 resume 2519>stop 3802 resume 2519 stop 1595 | RAM 1B6(cold lift  192>141) 1BE(cold lift  64>30) 100(cold lift  38>8) 30E(tepid idle 118>104) 1B8(cold tip i 31>24)
+     auto: CUT lift off stop 3370 resume 911>stop 3368 resume 908 | FUEL stall test+1% | RAM 100(stop in ge 0>36) 0E0(idle neutr 67>55) 291(stall test 55>64) 101(stop in ge 0>8) 1B6(idle neutr 188>196)
+602C Coolant Fuel Correction MAP Blend Points
+     warm: -
+     cold: RAM 1BA(cold tip i 6>8) 1B8(cold tip i 31>30) 1BC(cold tip i 3>2)
+     auto: -
+608F After-Start Enrichment Decay Rates (Manual)
+     warm: FUEL after start-1% idle-1% | RAM 15F(idle 41>160) 1E4(idle 99>41) 14A(idle 58>13) 160(idle 58>13) 170(idle 82>69)
+     cold: FUEL cold tip in-19% cold cruise-11% cold idle-5% cold pull-5% after start-1% | RAM 1E4(cold tip i 18>177) 14A(cold tip i 132>0) 160(cold tip i 132>0) 146(cold tip i 184>93) 170(cold tip i 142>64)
+     auto: -
+6097 After-Start Enrichment Decay Rates (Auto, Park/Neutral)
+     warm: -
+     cold: -
+     auto: FUEL idle neutral-1% after start-1% | RAM 388(stop in ge 192>49) 15F(idle neutr 41>163) 389(stop in ge 125>13) 1E4(idle neutr 148>55) 14A(idle neutr 93>21)
+60BC Long Term Fuel Trim Learning Rates
+     warm: RAM 30A(cruise lea 0>188) 306(cruise ric 0>170) 304(tip in 139>22) 30B(cruise lea 124>209) 308(cruise lea 149>222)
+     cold: -
+     auto: RAM 30A(cruise 60 0>162) 308(cruise 60 141>16) 30B(cruise 60 192>234) 309(cruise 60 134>137)
+60CC Closed Loop Min Coolant Temp vs Intake Temp (Moving)
+     warm: -
+     cold: RAM 202(cold tip i 206>214) 1DD(cold cruis 233>229) 1DC(cold cruis 207>204) 100(cool idle 3>7) 08A(cold tip i 113>116)
+     auto: -
+60D0 Closed Loop Integral Update Interval (Lean, Rich)
+     warm: FUEL hot air+15% tip in+6% cruise-6% low battery-6% cruise rich+4% +5 | CUT full throttle stop 7565>stop 7559 | RAM 307(tip in 248>120) 3AC(hot air 86>182) 3D4(hot air 86>182) 308(cruise lea 149>233) 146(hot air 239>160)
+     cold: RAM 30E(tepid idle 118>114) 146(tepid idle 42>38) 3AC(tepid idle 119>116) 3D4(tepid idle 119>116) 20B(tepid idle 8>6)
+     auto: FUEL pull away-5% cruise 60-2% stop in gear-2% idle in gear-2% idle neutral-1% | RAM 30B(cruise 60 192>0) 388(stop in ge 192>38) 308(cruise 60 141>33) 389(stop in ge 125>24) 100(cruise 60 172>133)
+60D2 Closed Loop Integral Step
+     warm: FUEL cruise rich-30% idle+13% after start+12% idle ac+10% hot air+9% +5 | RAM 30B(cruise lea 124>0) 146(hot air 239>128) 3AC(after star 192>108) 3D4(after star 192>108) 307(tip in 248>170)
+     cold: FUEL tepid idle+12% | RAM 146(tepid idle 42>116) 3AC(tepid idle 119>147) 3D4(tepid idle 119>147) 149(tepid idle 130>151) 148(tepid idle 98>112)
+     auto: FUEL pull away+15% idle neutral 2+14% after start+12% idle neutral+12% idle in gear+11% +2 | PIN PURGE OFF cruise 100 100>90% at 3000>3000 | RAM 146(idle neutr 20>127) 3AC(idle neutr 70>158) 3D4(idle neutr 70>158) 09D(pull away 0>64) 30B(cruise 60 192>132)
+60EA Closed Loop Proportional Step
+     warm: FUEL tip in-1% cruise rich-1% load-0%
+     cold: -
+     auto: -
+6132 Open Loop MAP Threshold Altitude Offset
+     warm: RAM 16E(cranking 18>21)
+     cold: RAM 16E(cranking 18>21)
+     auto: RAM 16E(cranking 18>21)
+61EB Acceleration Enrichment vs Throttle Opening Rate
+     warm: FUEL tip in+1% cruise+1% full throttle+0%
+     cold: FUEL cold tip in+18% cold cruise+12% cold pull+5% | IDLE VALVE cold lift off+4.4 | RAM 262(cold lift  4>54) 0C8(cold lift  213>165) 399(cold lift  130>174) 1E2(cold tip i 170>200) 25B(cold lift  137>163)
+     auto: FUEL pull away+1% stall test+1% kick down+1% cruise 100+0% | RAM 388(stop in ge 192>51) 389(stop in ge 125>11) 0E0(idle neutr 67>57) 291(stall test 55>63) 108(stall test 6>1)
+6221 Acceleration Enrichment Decay Thresholds and Rate
+     warm: FUEL tip in-1% cruise-1% full throttle-0% | RAM 1E2(tip in 38>4) 13A(tip in 20>4)
+     cold: FUEL cold tip in-2% cold cruise-2% cold pull-1% | RAM 1E2(cold tip i 170>58) 13A(cold tip i 86>32) 100(cold pull 26>36) 3AC(cold cruis 98>107) 3D4(cold cruis 98>107)
+     auto: FUEL pull away-2% stall test-1% kick down-1% cruise 100-1% | RAM 389(stop in ge 125>148) 388(stop in ge 192>170) 1E2(kick down 19>2) 13A(pull away 15>2) 0E0(idle neutr 67>56)
+627B Throttle Closing Fuel Reduction vs Closing Rate
+     warm: -
+     cold: RAM 0E2(cool idle 129>127) 30E(tepid idle 118>120) 085(tepid idle 4>3) 1DA(cold lift  114>113) 22A(cold lift  17>16)
+     auto: RAM 0E0(idle neutr 67>56) 291(stall test 55>63) 284(stall test 96>91) 255(stall test 116>112) 260(idle neutr 61>56)
+6293 Tip-In Fuel Barometric Factor
+     warm: RAM 1E4(after star 165>153)
+     cold: FUEL cold tip in-0% cold pull-0% | RAM 1E4(tepid idle 6>227) 30E(tepid idle 118>113) 13A(cold tip i 86>82) 1DD(cold cruis 233>230) 202(cold cruis 247>250)
+     auto: RAM 1E4(after star 165>153) 171(cranking 99>98)
+6317 Cranking Fuel Factor vs Cranking Speed
+     warm: FUEL cranking+1% | RAM 08A(cranking 13>0) 3AC(cranking 179>181) 3D4(cranking 179>181)
+     cold: FUEL cranking+1% | RAM 08A(cranking 8>12) 3AC(cranking 68>67) 3D4(cranking 68>67)
+     auto: FUEL cranking+0% | RAM 08A(cranking 13>0) 3AC(cranking 179>181) 3D4(cranking 179>181)
+636F Decel Fuel Cut MAP Threshold Altitude Offset
+     warm: RAM 17C(cranking 8>10)
+     cold: RAM 17C(cranking 8>10)
+     auto: RAM 17C(cranking 8>10)
+6373 Rev Limit Resume (Low Cam) (Whole Entry)
+     warm: RAM 182(full throt 1>29)
+     cold: INJECTIONS cold lift off 239>220 | CUT cold lift off stop 3880 resume 2519>stop 3880 resume 2428 | RAM 3AC(cold lift  100>174) 08B(cold lift  99>35) 100(cold lift  38>9) 08A(cold lift  118>138) 30E(tepid idle 118>102)
+     auto: RAM 182(cranking 1>3) 183(cranking 1>3)
+6379 Rev Limit Cut (Low Cam) (Whole Entry)
+     warm: FUEL load-31% cruise lean-28% tip in-19% cruise-19% cruise rich-18% +1 | INJECTIONS tip in 174>85 load 465>233 full throttle 1504>956 cruise rich 249>124 cruise lean 249>124 +1 | IDLE VALVE lift off-3.4 | RAM 307(tip in 248>0) 146(cruise lea 255>14) 308(cruise lea 149>0) 3AC(cruise lea 28>176) 304(tip in 139>0)
+     cold: FUEL cold lift off+219% cold tip in+10% cold cruise+5% cold pull+4% | INJECTIONS cold tip in 179>90 cold pull 899>448 cold lift off 239>229 cold cruise 417>210 | IDLE VALVE cold lift off+4.5 | CUT cold lift off stop 3880 resume 2519>stop 3897 resume 2519 | RAM 262(cold lift  4>67) 3D4(cold tip i 116>58) 0C8(cold lift  213>164) 399(cold lift  130>174) 3AC(cold lift  100>137)
+     auto: INJECTIONS pull away 268>259 lift off 38>12 kick down 349>174 cruise 100 800>398 | FUEL lift off+403% cruise 100-18% cruise 60-8% | IDLE VALVE lift off-1.0 | CUT lift off stop 3370 resume 911>stop 3432 resume 911 | RAM 146(cruise 100 253>13) 3D4(cruise 100 156>2) 3AC(cruise 100 157>13) 09D(cruise 100 92>0) 100(cruise 60 172>98)
+637F Rev Limit Resume (High Cam) (Whole Entry)
+     warm: IDLE VALVE lift off-9.3 | RAM 274(lift off 189>84) 399(lift off 176>82) 0C8(lift off 104>177) 08B(lift off 197>142) 3CF(lift off 170>116)
+     cold: -
+     auto: -
+6385 Rev Limit Cut (High Cam) (Whole Entry)
+     warm: FUEL full throttle-1% | INJECTIONS full throttle 1504>1023 | CUT full throttle stop 7565>stop 7434 | IDLE VALVE lift off-5.0 | RAM 274(lift off 189>131) 399(lift off 176>124) 0C8(lift off 104>139) 25B(lift off 169>140) 3CF(lift off 170>141)
+     cold: -
+     auto: -
+638B Fuel Trim by Adjustment Input
+     warm: FUEL full throttle+2% lift off+2% tip in+1% load+1% cruise+1% +8 | RAM 146(cruise lea 255>10) 100(tip in 58>12)
+     cold: FUEL cold pull+1% cold idle+1% after start+1% cold cruise+1% cool idle+1% +2 | RAM 3D4(cold pull 107>145) 3AC(cold pull 107>145) 146(cold idle 134>152) 0C8(cold idle 102>97) 100(cold cruis 5>10)
+     auto: FUEL kick down+2% stall test+1% cruise 100+1% pull away+1% cruise 60+1% +6 | RAM 146(cruise 100 253>9) 388(stop in ge 192>49) 389(stop in ge 125>13) 3AC(kick down 28>62) 3D4(kick down 28>62)
+63A3 Closed Loop Step by Adjustment Input
+     warm: RAM 166(cranking 192>194) 167(cranking 4>6) 168(cranking 80>82) 169(cranking 5>7)
+     cold: RAM 166(cranking 192>194) 167(cranking 4>6) 168(cranking 80>82) 169(cranking 5>7)
+     auto: -
+63D3 Closed Loop Step by Adjustment Input (Automatic)
+     warm: -
+     cold: -
+     auto: RAM 166(cranking 192>194) 167(cranking 4>6) 168(cranking 80>82) 169(cranking 5>7)
+6403 Gear Detection Thresholds
+     warm: SPARK tip in-0.5deg | RAM 250(cruise lea 102>0) 232(load 32>0)
+     cold: RAM 250(cold tip i 128>0) 30E(tepid idle 118>109) 291(cold lift  12>8) 08B(cold lift  99>96) 0A0(cold pull 126>124)
+     auto: -
+6424 Fan and Alternator Control Thresholds
+     warm: -
+     cold: RAM 202(cold tip i 206>212) 1DD(cold cruis 233>229) 1DC(cold cruis 207>204) 0E2(cold tip i 130>133) 08A(cold tip i 113>116)
+     auto: RAM 388(stop in ge 192>47) 389(stop in ge 125>15) 291(stop in ge 141>147) 108(stall test 6>1) 298(lift off 57>62)
+6456 VTEC MAP Threshold Altitude Offset
+     warm: RAM 159(cranking 28>32)
+     cold: RAM 159(cranking 28>32)
+     auto: RAM 159(cranking 28>32)
+645A Lock-Up Speed, RPM and Throttle Switch Points
+     warm: -
+     cold: -
+     auto: RAM 38A(stop in ge 252>146) 29C(stop in ge 81>23) 388(stop in ge 192>181) 389(stop in ge 125>134) 108(stall test 6>1)
+6639 Idle Control Switch Thresholds
+     warm: -
+     cold: IDLE VALVE cold pull+0.7 | RAM 25A(cold lift  131>138) 25B(cold pull 127>131) 3CF(cold pull 130>133) 0CD(cold pull 135>138) 0C8(tepid idle 244>241)
+     auto: RAM 202(stop in ge 84>86) 108(stall test 6>4) 203(stall test 4>6) 291(idle neutr 130>129) 20B(idle neutr 7>6)
+6747 Idle Feedback Gains (Small RPM Error)
+     warm: RAM 284(idle 185>208) 25A(idle 144>135)
+     cold: -
+     auto: RAM 100(cruise 100 6>24) 284(idle neutr 56>70) 0E0(idle neutr 67>55) 388(stop in ge 192>202) 389(stop in ge 125>115)
+674D Idle Feedback Gains (Large RPM Error)
+     warm: RAM 284(idle 185>172)
+     cold: RAM 284(cold idle 221>24) 25A(tepid idle 119>73) 0C8(cold idle 102>143) 22A(tepid idle 18>12) 08A(cold tip i 113>108)
+     auto: RAM 388(stop in ge 192>49) 389(stop in ge 125>13) 100(cruise 100 6>35) 0E0(idle neutr 67>55) 284(idle in ge 127>138)
+6753 Idle Feedback Gains (After Start, RPM Above Target)
+     warm: RAM 090(cruise lea 8>20) 108(cruise lea 6>18)
+     cold: RAM 284(cold idle 221>157) 08A(cold idle 140>129) 0C8(cold idle 102>112) 1DD(cold cruis 233>224) 1DC(cold cruis 207>200)
+     auto: RAM 388(stop in ge 192>47) 389(stop in ge 125>15) 25A(after star 124>140) 284(idle neutr 56>67) 0E0(idle neutr 67>56)
+6759 Idle Feedback Gains (Vehicle Moving or RPM High)
+     warm: IDLE VALVE cruise-1.2 cruise lean-1.1 cruise rich-0.8 tip in-0.5 | CUT full throttle stop 7565>stop 7559 | RAM 284(low batter 11>236) 25A(load 104>159) 0C8(cruise 70>40)
+     cold: IDLE VALVE cold tip in-2.4 cold pull-2.3 cold lift off-1.3 cold cruise-0.9 | RAM 25A(cold pull 160>37) 0C8(cold tip i 227>165) 284(cold lift  68>107) 399(cold pull 136>97) 3CF(cold tip i 141>127)
+     auto: IDLE VALVE cruise 60-1.1 stall test-1.0 pull away-0.9 | RAM 284(cruise 60 125>85) 25A(cruise 100 145>184) 0C8(cruise 60 93>64) 399(cruise 60 65>54) 0E0(idle neutr 67>56)
+6765 Idle Feedback Gains (After Brake Release)
+     warm: -
+     cold: -
+     auto: RAM 284(idle neutr 137>135) 0C8(idle neutr 84>82) 085(idle neutr 7>5) 22A(idle neutr 9>8) 25A(idle neutr 132>131)
+686C Idle Valve In-Gear Addition vs Coolant Temp (Automatic)
+     warm: -
+     cold: -
+     auto: RAM 388(stop in ge 192>45) 25A(kick down 184>69) 389(stop in ge 125>17) 264(pull away 93>2) 280(cruise 100 93>2)
+6887 Idle Valve In-Gear Addition vs Idle Target (Automatic)
+     warm: -
+     cold: -
+     auto: IDLE VALVE kick down+2.0 cruise 100+1.9 stop in gear+1.7 idle in gear+1.7 stall test+1.6 +3 | RAM 388(stop in ge 192>46) 389(stop in ge 125>16) 264(pull away 93>2) 280(cruise 100 93>2) 0C8(kick down 51>102)
+689B Dashpot Step vs Throttle Closing Rate (Automatic)
+     warm: -
+     cold: -
+     auto: IDLE VALVE kick down+18.5 lift off+1.9 cruise 100+1.1 | RAM 399(kick down 49>244) 262(kick down 0>141) 3CF(kick down 101>208) 25B(kick down 101>208) 0CD(kick down 111>204)
+68A1 Dashpot Step vs Throttle Closing Rate (Manual)
+     warm: IDLE VALVE load+21.0 cruise lean+14.7 cruise rich+14.2 cruise+13.0 full throttle+11.9 +2 | RAM 262(full throt 0>224) 399(load 38>254) 25B(load 95>216) 3CF(load 95>216) 0C8(cruise lea 51>171)
+     cold: IDLE VALVE cold tip in+13.2 cold pull+12.2 cold cruise+11.4 cold lift off+6.1 | RAM 262(cold pull 0>218) 0C8(cold tip i 227>53) 399(cold pull 136>255) 25B(cold tip i 141>217) 3CF(cold tip i 141>217)
+     auto: -
+68CE Idle Valve Opening on Deceleration vs Speed (Low Cam)
+     warm: RAM 274(lift off 189>153)
+     cold: -
+     auto: RAM 274(lift off 100>65) 388(stop in ge 192>206) 389(stop in ge 125>111) 090(stall test 10>5) 108(stall test 6>2)
+692E Idle Valve Barometric Correction Factor
+     warm: RAM 25A(low batter 229>29) 22A(low batter 28>7)
+     cold: IDLE VALVE cranking+0.9 after start+0.9 cold idle+0.6 cold cruise+0.6 cold tip in+0.5 +2 | RAM 272(tepid idle 198>31) 0C8(cold idle 102>20) 25A(cranking 68>130) 30E(tepid idle 118>105) 399(after star 196>204)
+     auto: RAM 25A(kick down 184>32) 100(cruise 100 6>28) 22A(kick down 22>11) 0E0(idle neutr 67>56) 291(stall test 55>63)
+6932 Idle Valve Altitude Air Reference vs Coolant (Manual)
+     warm: RAM 25A(low batter 229>73) 272(after star 0>32) 22A(cranking 25>7) 1DD(cruise 224>208)
+     cold: RAM 272(cool idle 44>60) 25A(cranking 68>52) 22A(cranking 15>24) 202(cold tip i 206>212) 1DD(cold cruis 233>229)
+     auto: -
+694D Idle Valve Altitude Air Reference vs Coolant (Automatic)
+     warm: -
+     cold: -
+     auto: RAM 25A(cranking 230>35) 272(after star 0>32) 389(stop in ge 125>148) 388(stop in ge 192>170) 0E0(idle neutr 67>56)
+6968 Idle Valve Target Current vs Valve Command
+     warm: IDLE VALVE low battery-1.2 hot air-0.8 lift off-0.8 tip in-0.5 load-0.5 +6 | RAM 25A(cranking 36>187) 0C8(low batter 75>45)
+     cold: IDLE VALVE cranking-0.4 | RAM 25A(cold tip i 164>115) 0C8(cold idle 102>137) 30E(tepid idle 118>109) 202(cold tip i 206>212) 22A(cranking 15>10)
+     auto: IDLE VALVE kick down-0.5 cruise 100-0.5 stall test-0.4 cruise 60-0.4 stop in gear-0.4 +2 | RAM 388(stop in ge 192>50) 25A(kick down 184>46) 389(stop in ge 125>12) 284(after star 134>121) 22A(kick down 22>10)
+6988 Idle Valve Current Sense Scale vs PWM On-Time
+     warm: IDLE VALVE full throttle+9.2 after start+6.0 cranking+5.9 idle ac+5.8 low battery+5.8 +9 | RAM 0C8(hot air 222>59) 0CD(full throt 80>123) 3CF(key on 31>0) 1DD(cruise 224>196) 1DC(cruise 199>174)
+     cold: IDLE VALVE cold pull+6.6 cold lift off+5.7 cool idle+5.6 cold cruise+5.5 tepid idle+5.5 +4 | RAM 0C8(tepid idle 244>129) 229(cold idle 15>56) 1DD(cold cruis 233>198) 0CD(cold pull 135>168) 1DC(cold cruis 207>176)
+     auto: IDLE VALVE stall test+6.2 pull away+6.2 cruise 60+6.1 after start+6.1 stop in gear+6.0 +7 | SPARK stall test+0.6deg | RAM 388(stop in ge 192>38) 0C8(idle neutr 75>225) 389(stop in ge 125>24) 0CD(stall test 119>150) 3CF(key on 31>0)
+69A8 Shift-Up Indicator Condition Thresholds
+     warm: NOTE nothing to change
+     cold: NOTE nothing to change
+     auto: NOTE nothing to change
+69BE Shift-Up Indicator Road Speed by Gear and Condition
+     warm: NOTE nothing to change
+     cold: NOTE nothing to change
+     auto: NOTE nothing to change
+69F6 Ignition Dwell Battery Voltage Factor
+     warm: DWELL tip in+5% lift off+4% full throttle+4% cruise+4% cruise rich+4% +8 | RAM 0D1(load 56>32) 357(load 56>32) 35B(load 56>32) 1DD(cruise 224>202) 1DC(cruise 199>180)
+     cold: DWELL cold tip in+5% cold cruise+4% cold pull+4% cool idle+4% cold lift off+4% +2 | RAM 357(cold cruis 10>246) 35B(cold cruis 10>246) 0D1(cold cruis 10>246) 229(cold idle 15>70) 1DD(cold cruis 233>181)
+     auto: DWELL cruise 100+4% kick down+4% lift off+4% cruise 60+4% pull away+4% +6 | RAM 388(stop in ge 192>44) 389(stop in ge 125>18) 0E0(stall test 29>56) 0D1(kick down 80>56) 357(kick down 80>56)
+6A53 Coolant Ignition Correction MAP Breakpoints
+     warm: -
+     cold: RAM 0CF(cold tip i 60>58) 0D1(cold tip i 50>48) 355(cold tip i 60>58) 357(cold tip i 50>48) 359(cold tip i 60>58)
+     auto: -
+6A79 Idle Ignition Correction vs Speed Error (Below Target)
+     warm: -
+     cold: RAM 30E(tepid idle 118>113) 284(tepid idle 134>136) 2EE(tepid idle 126>125) 085(tepid idle 4>5) 230(tepid idle 60>61)
+     auto: RAM 388(stop in ge 192>51) 389(stop in ge 125>11) 0E0(idle neutr 67>56) 291(stall test 55>63) 240(cranking 0>7)
+6A89 Idle Ignition Correction vs Speed Error (Above Target)
+     warm: SPARK low battery-1.4deg idle again-1.4deg hot air-1.4deg after start-1.0deg | RAM 35F(low batter 246>2) 0E0(low batter 62>38) 202(low batter 90>77)
+     cold: -
+     auto: SPARK after start-1.0deg | RAM 388(stop in ge 192>43) 389(stop in ge 125>19) 240(lift off 0>20) 0E0(after star 58>74) 291(stall test 55>63)
+6A99 Minimum Ignition Advance vs RPM (High Cam)
+     warm: RAM 249(full throt 27>28)
+     cold: -
+     auto: -
+6B13 Tip-In Ignition Retard Gear Factor
+     warm: CUT full throttle stop 7565>stop 7559
+     cold: RAM 250(cranking 0>2)
+     auto: RAM 250(cranking 32>34)
+6B56 Serial Link RAM Address List
+     warm: RAM 1AF(cranking 25>27) 1B0(cranking 120>122) 1B1(cranking 25>27) 1B2(cranking 25>27) 1B3(cranking 25>27)
+     cold: RAM 1AF(cranking 25>27) 1B0(cranking 120>122) 1B1(cranking 25>27) 1B2(cranking 25>27) 1B3(cranking 25>27)
+     auto: RAM 1AF(cranking 25>27) 1B0(cranking 120>122) 1B1(cranking 25>27) 1B2(cranking 25>27) 1B3(cranking 25>27)
+6CCA Data Link Identification Bytes
+     warm: RAM 394(cranking 32>34) 395(cranking 146>148) 396(cranking 5>7)
+     cold: RAM 394(cranking 32>34) 395(cranking 146>148) 396(cranking 5>7)
+     auto: RAM 394(cranking 32>34) 395(cranking 146>148) 396(cranking 5>7)
+6CCD Fault Recovery Counter Limits (Fault Bits 39-43)
+     warm: -
+     cold: RAM 30E(tepid idle 118>112) 1DD(cold cruis 233>228) 1DC(cold cruis 207>203) 0C8(cold idle 102>97) 202(cold tip i 206>210)
+     auto: RAM 100(cruise 100 6>32) 389(stop in ge 125>137) 0E0(idle neutr 67>55) 388(stop in ge 192>181) 291(stall test 55>64)
+6CD2 Injection Done Flag Reset Mask by Crank Position
+     warm: FUEL hot air+267% idle+266% idle again+241% idle ac+231% after start+189% +9 | INJECTIONS tip in 174>0 low battery 133>0 load 465>0 idle again 159>0 idle ac 106>0 +8 | CUT tip in ->stop 2600 low battery ->stop 800 load ->stop 3500 idle again ->stop 800 idle ac ->stop 800 +8 | RAM 1B8(full throt 86>1) 2EE(tip in 170>88) 1BA(full throt 43>1) 1B6(idle ac 188>221)
+     cold: FUEL cold lift off+2305% tepid idle+2281% cool idle+1586% cold idle+1119% after start+709% +4 | INJECTIONS tepid idle 200>0 cranking 14>4 cool idle 261>0 cold tip in 179>0 cold pull 899>0 +4 | CUT tepid idle ->stop 1000 cranking stop 250 resume 250>stop 250 cool idle ->stop 1300 cold tip in ->stop 2700 cold pull ->stop 2667 +4 | RAM 1B8(cold pull 120>1) 1C7(cold lift  2>61) 1BA(cold pull 60>1) 1B6(cold pull 190>221) 2EE(cold tip i 144>120)
+     auto: FUEL lift off+398% idle neutral+266% idle neutral 2+251% idle in gear+240% stop in gear+238% +7 | INJECTIONS stop in gear 125>0 stall test 219>0 pull away 268>0 lift off 38>0 kick down 349>0 +7 | CUT stop in gear ->stop 750 stall test ->stop 2200 pull away ->stop 1562 lift off stop 3370 resume 911>stop 3432 kick down ->stop 3500 +7 | RAM 388(stop in ge 192>43) 389(stop in ge 125>19) 2EE(cruise 100 143>108) 1B6(idle neutr 188>221) 0E0(idle neutr 67>56)
+6CEA Injection Phase by Crank Position Counter
+     warm: FUEL idle again-1%
+     cold: FUEL after start-1% | INJECTIONS cold lift off 239>265 | CUT cold lift off stop 3880 resume 2519>stop 3798 resume 2523 | RAM 08A(cold idle 140>118) 100(cold idle 14>21) 202(cold cruis 247>254) 1B8(cold tip i 31>24) 22A(cranking 15>10)
+     auto: CUT lift off stop 3370 resume 911>stop 3370 resume 905 | FUEL stop in gear-1% | RAM 100(cruise 100 6>27) 0E0(idle neutr 67>55) 388(stop in ge 192>183) 389(stop in ge 125>134) 291(stall test 55>63)
+6D08 RPM Code Octave Crank Period Thresholds
+     warm: SPARK tip in+2.8deg load+2.6deg low battery+2.4deg idle+2.4deg hot air+2.4deg +7 | FUEL load-20% cruise rich-2% cruise lean-2% cruise-2% tip in-2% +1 | IDLE VALVE full throttle-3.6 lift off+3.0 tip in+2.1 load+2.1 cruise rich+1.9 +3 | PIN VTEC SOLENOID tip in 0>100% at ->2600 load 0>100% at ->3500 lift off 27>71% at 6000>6000 full throttle 58>93% at 4879>2000 | CUT full throttle stop 7565>stop 7559 | RAM 267(cruise lea 0>255) 138(cruise lea 7>243) 35F(load 6>240) 3AC(cruise lea 28>255) 3D4(cruise lea 28>255)
+     cold: FUEL cold tip in+36% cold pull+14% cold lift off+13% cold idle+8% after start+2% +2 | SPARK cold tip in+5.3deg cool idle+3.7deg cold pull+2.7deg cold idle+2.6deg after start+1.4deg +1 | IDLE VALVE cold pull-11.8 cold lift off+4.5 cold cruise+0.6 cold tip in+0.5 | DWELL cold tip in+2% | INJECTIONS cold lift off 239>167 | CUT cold lift off stop 3880 resume 2519>stop 3765 resume 1900 | RAM 138(cold idle 245>33) 1DA(cold tip i 204>0) 0D1(cold tip i 50>246) 357(cold tip i 50>246) 35B(cold tip i 50>246)
+     auto: SPARK stall test+7.8deg cruise 100+7.6deg pull away+5.0deg cruise 60+3.1deg idle neutral 2+2.5deg +2 | FUEL stall test+4% cruise 60+3% pull away+2% cruise 100-1% kick down-1% | IDLE VALVE lift off+4.8 cruise 100+1.6 kick down+1.5 cruise 60+0.8 | PIN VTEC SOLENOID lift off 0>37% at ->3500 kick down 0>100% at ->3500 cruise 100 0>13% at ->3000 | INJECTIONS lift off 38>33 | CUT lift off stop 3370 resume 911>stop 3362 resume 835 | RAM 35F(idle neutr 4>237) 3AC(kick down 28>217) 3D4(kick down 28>217) 138(stall test 182>13) 146(cruise 100 253>88)
+6D12 Injector Output Sequence Check Table
+     warm: FUEL cruise lean-30% cruise rich-24% cruise-23% full throttle-23% tip in-20% +8
+     cold: FUEL cranking-60% cold pull-48% after start-45% cold idle-42% cold tip in-39% +3 | RAM 1B8(cold tip i 31>54) 1BA(cold pull 60>42) 30E(tepid idle 118>103) 1BE(cold pull 64>73) 2EE(cold tip i 144>139)
+     auto: FUEL stall test-32% pull away-31% cruise 60-19% stop in gear-12% kick down-10% +6 | RAM 388(stop in ge 192>53) 389(stop in ge 125>9) 0E0(idle neutr 67>56) 2EE(idle neutr 134>124) 291(stall test 55>63)
+
+231 items, 64 changed nothing; RAM bytes left out as moving for anything: 080 081 082 083 084 088 089 08C 08D 094 095 0CA 0CC 0D4 0D6 0D8 0DC 102 104 106 107 109 10A 10C 10E 10F 11B 132 1C6 1D0 1D1 200 201 204 205 206 207 208 209 20A 20C 20D 20E 20F 21B 256 25C 25E 286 288 289 28A 2EA 3AE 3B0 3B2 3B4 3CE
+left out of build/emu/cold/effects.tsv as common to the drive: cut cold lift off stop 3880 resume 2519>stop 3802 resume 2519; fuel cold lift off-1%; injections cold lift off 239>264
+left out of build/emu/auto/effects.tsv as common to the drive: fuel idle neutral 2-1%

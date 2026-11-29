@@ -1,0 +1,229 @@
+6000	60E5	sure	code 10, order
+6001	60E6	sure	code 10, order
+6002	60E7	sure	code 8, order
+6003	60E8	?	order
+6004	60E6	?	code 4
+6005	60EE	?	code 4
+6006	60EC	sure	code 8
+6007	60ED	sure	code 8
+6008	60EE	sure	code 12
+6009	60F0	sure	code 12
+600A	60F1	sure	code 10
+600B	60F2	sure	code 12
+600C	60F3	sure	code 8
+600D	60F2	?	order
+600E	60F5	?	code 5
+600F	60EA	?	code 4
+6010	60FA	sure	code 12
+6011	60FB	sure	code 12, order
+6012	60FC	?	order
+6013	6100	?	code 5
+6014	60FE	sure	code 6, order
+6015	60FF	?	order
+6016	6100	sure	code 8, order
+6017	6101	sure	code 12, order
+6018	6102	sure	code 10, order
+6019	6103	sure	code 6, order
+601A	60FE	?	code 6
+601B	6105	sure	code 10, order
+601C	6106	sure	code 12, order
+6022	610C	sure	code 10, order, bytes 100%
+6026	6110	sure	code 8
+602C	-	-	
+6034	612C	?	order
+6042	612C	sure	bytes 100%
+6050	6364	?	code 4
+605E	6156	?	order
+606C	6156	sure	bytes 100%
+607A	6172	sure	order, bytes 86%
+608F	6187	sure	code 4, order
+6097	618F	sure	code 4, order
+609F	6197	sure	code 4, order, bytes 100%
+60A7	-	-	
+60BC	61B7	sure	code 12, order, bytes 100%
+60C8	61C3	?	order
+60CC	61C7	?	order
+60D0	-	-	
+60D2	61CF	sure	code 8, order, bytes 92%
+60EA	61E7	sure	code 10
+6122	622F	sure	code 4, order
+6132	623F	sure	order, bytes 100%
+6136	6243	sure	code 8, order
+6146	625F	?	order
+6152	625F	sure	code 8, bytes 100%
+615E	626B	sure	code 8, bytes 100%
+616A	6277	?	code 4
+6176	6283	?	code 5
+6182	645B	sure	bytes 100%
+6190	629D	sure	order, bytes 93%
+619E	62AB	sure	order, bytes 100%
+61AC	62B9	sure	order, bytes 100%
+61BA	62C7	sure	code 8, order, bytes 100%
+61BE	62CB	sure	order, bytes 92%
+61CA	6C7A	?	code 4
+61D6	62E3	sure	order, bytes 100%
+61EB	62F8	sure	code 8, order, bytes 94%
+6221	632E	sure	code 12, order, bytes 100%
+6257	6364	sure	order, bytes 100%
+6269	6364	sure	bytes 100%
+627B	6394	sure	code 8
+6293	63A0	sure	order, bytes 100%
+6297	-	-	
+62A3	63A4	sure	code 8, order, bytes 100%
+62B8	63B9	sure	order, bytes 100%
+62C7	63C8	sure	order, bytes 100%
+62D5	63D6	sure	order, bytes 100%
+62E3	63E4	sure	code 4, order, bytes 100%
+62F1	63F2	sure	code 4, order, bytes 100%
+62FF	-	-	
+6317	-	-	
+631B	643B	sure	order, bytes 100%
+631F	645B	sure	bytes 100%
+632D	644D	sure	order, bytes 93%
+633B	645B	sure	order, bytes 100%
+6349	6469	sure	order, bytes 100%
+6357	6477	sure	code 6, order, bytes 100%
+6363	6483	sure	code 6, order, bytes 100%
+636F	648F	sure	order, bytes 100%
+6373	6493	sure	code 12, order
+6379	6499	sure	code 12, order, bytes 100%
+637F	649F	sure	code 8, order
+6385	64A5	sure	code 8
+638B	64B5	sure	code 12, order, bytes 100%
+63A3	64CD	sure	code 12, order
+63D3	64FD	sure	code 12, order
+6403	652D	sure	code 12, order, bytes 100%
+640B	6F89	sure	code 8
+6417	6535	sure	order, bytes 100%
+641C	653A	sure	code 12, order
+6420	653E	sure	code 8, order
+6424	-	-	
+6432	6542	sure	code 12, order
+6436	6546	sure	code 12, order
+643A	654A	sure	code 12, order
+6448	6558	sure	code 12, order
+6456	6566	sure	order, bytes 100%
+645A	-	-	
+6480	656A	sure	order, bytes 86%
+648E	65F4	sure	order, bytes 100%
+64A6	660C	sure	order, bytes 100%
+64BE	6624	?	order
+64D6	663C	?	order
+64EE	6654	sure	order, bytes 100%
+64F8	665E	sure	order, bytes 100%
+6502	6686	sure	order, bytes 100%
+6510	6694	sure	order, bytes 100%
+651E	66A2	sure	order, bytes 100%
+652C	66B0	sure	order, bytes 100%
+653A	6364	?	code 4
+6548	-	-	
+656E	675E	?	order
+65C6	67B6	sure	code 8, order, bytes 100%
+65CC	67BC	sure	order, bytes 100%
+65E1	67D1	sure	code 4, order
+660D	67FD	sure	code 5, order
+6639	-	-	
+6643	6829	sure	code 4, order, bytes 100%
+665E	6844	sure	code 5, order
+6679	685F	sure	code 8, order, bytes 100%
+6694	687A	sure	code 8, order
+66AF	6895	sure	code 4, order, bytes 100%
+66CA	68B0	sure	code 4, order
+66E5	68CB	sure	code 8, order, bytes 100%
+66FA	68E0	sure	code 4, order, bytes 100%
+670F	68F5	sure	order, bytes 100%
+672B	6911	sure	order, bytes 100%
+6747	6981	sure	order, bytes 100%
+674D	6987	sure	code 6, order, bytes 100%
+6753	698D	sure	code 6, order, bytes 100%
+6759	6993	sure	code 6, order, bytes 100%
+675F	6999	sure	code 5, order, bytes 100%
+6765	699F	sure	code 6, order, bytes 100%
+676B	69C9	sure	order, bytes 100%
+676F	69CD	sure	order, bytes 100%
+677D	69DB	sure	code 6, order, bytes 100%
+6792	69FE	?	order
+67A0	6A0C	?	order
+67AE	6A1A	sure	code 12, order, bytes 100%
+67BA	6A26	sure	code 12, order
+67C6	6A32	sure	code 8, order
+67D2	6A3E	sure	code 8, order
+67DE	6A4A	sure	code 12, order
+67EA	6A56	sure	code 12, order, bytes 100%
+67FC	6A68	sure	code 12, order
+680E	6A7A	sure	code 10, order
+6820	6A8C	sure	code 8, order
+6832	6A9E	sure	code 10, order
+6844	6ABA	?	order
+6853	6AC9	?	order
+6862	6AD8	?	order
+686C	6AE2	sure	code 8, order, bytes 96%
+6887	6AFD	sure	code 6, order, bytes 100%
+689B	6B11	sure	order, bytes 100%
+68A1	6B17	sure	order, bytes 100%
+68A7	6B1D	sure	order, bytes 93%
+68B6	6B4A	?	code 4
+68CE	6B62	sure	order, bytes 96%
+68E6	6B7A	sure	code 6, order, bytes 100%
+68F8	6B8C	sure	code 6, order, bytes 100%
+690A	6B9E	sure	code 8, order, bytes 100%
+691C	-	-	
+692E	6BC2	sure	order, bytes 100%
+6932	6BC6	sure	order, bytes 100%
+694D	6BE1	sure	order, bytes 100%
+6968	6BFC	sure	code 6, order, bytes 100%
+6988	6C1C	sure	code 8, order, bytes 100%
+69A8	6C3C	sure	code 6, order, bytes 100%
+69BE	6C52	sure	code 12, order, bytes 100%
+69E6	6C7A	sure	order, bytes 100%
+69F6	6C8A	sure	code 8
+6A1A	6C9E	sure	order, bytes 100%
+6A28	6CAC	?	order
+6A34	6CB8	sure	code 8
+6A37	6CBA	sure	code 6, order, bytes 100%
+6A45	6CC8	sure	code 5, order, bytes 100%
+6A53	6CD6	sure	code 8, order
+6A57	6CDA	sure	code 5, order, bytes 100%
+6A63	6CE6	sure	code 6, order, bytes 100%
+6A6F	6CF2	sure	code 8, order, bytes 100%
+6A79	6CFC	sure	code 6, order, bytes 100%
+6A89	6D0C	sure	code 6, order, bytes 100%
+6A99	6D1C	sure	code 12
+6AB3	6D6B	?	code 6
+6AC1	6D6C	sure	code 8, order
+6ACD	6D78	sure	code 8, order
+6AD9	6D84	sure	order, bytes 100%
+6AE7	6D92	?	code 4
+6AF5	6DB1	sure	code 8, order, bytes 100%
+6B07	6DC3	sure	order, bytes 100%
+6B13	6DCF	sure	code 8, order, bytes 100%
+6B1B	6DD7	sure	code 8, order, bytes 100%
+6B1F	6DDB	sure	code 4, order, bytes 100%
+6B24	6DE0	sure	order, bytes 100%
+6B2A	6DE6	sure	order, bytes 100%
+6B30	6DEC	sure	code 8, order, bytes 100%
+6B34	6DF0	sure	code 12, order
+6B48	6E04	sure	code 8, order
+6B56	6E12	sure	code 12, order
+6C68	6F24	sure	code 8, order, bytes 98%
+6C99	6F55	sure	code 8, order, bytes 92%
+6CCA	6F86	?	order
+6CCD	6F95	sure	code 6, order, bytes 100%
+6CD2	6F9A	sure	code 8, order, bytes 100%
+6CEA	6FB2	sure	code 12, order, bytes 100%
+6D08	7000	?	order
+6D12	6FD0	sure	code 10
+7000	7000	sure	code 12
+700A	7014	sure	code 6, order
+701E	7028	sure	code 6, order, bytes 100%
+7032	7050	?	order
+7104	7122	sure	code 8
+7133	7133	sure	code 12
+71D6	71F4	?	order
+724E	-	-	
+72FA	72FA	sure	code 12
+7316	73AC	sure	order, bytes 100%
+73DE	76E0	sure	bytes 100%
+744C	7550	sure	code 8, order, bytes 100%
+7514	7618	sure	code 8, order, bytes 100%
+75DC	76E0	sure	order, bytes 100%

@@ -1,0 +1,32 @@
+643A	VTEC Load Threshold (Copy 1)
+6448	VTEC Load Threshold (Copy 2)
+66E5	Idle Speed vs Coolant Temperature
+66FA	Idle Speed vs Coolant Temperature (Moving)
+607A	Intake Air Temperature Fuel Correction
+6034	Coolant Temperature Fuel Correction 1
+6042	Coolant Temperature Fuel Correction 2
+6050	Coolant Temperature Fuel Correction 3
+605E	Coolant Temperature Fuel Correction 4
+606C	Coolant Temperature Fuel Correction 5
+60A7	After-Start Fuel vs Coolant Temperature
+62FF	Cranking Fuel vs Coolant Temperature
+6A63	Coolant Temperature Ignition Correction 1
+6A57	Coolant Temperature Ignition Correction 2
+6A45	Coolant Temperature Ignition Correction 3
+6A37	Coolant Temperature Ignition Correction 4
+6A28	Coolant Temperature Ignition Correction 5
+6A6F	Intake Air Temperature Ignition Correction
+6432	VTEC Switch Points
+61BA	Individual Cylinder Fuel Trim
+6001	VTEC Enabled
+6002	Knock Sensor Enabled
+6003	Oxygen Sensor Heater Enabled
+6004	Barometric Sensor Enabled
+6005	Oxygen Sensor Enabled (Option 6005)
+6006	Injector Test Disabled
+6009	EGR Enabled
+600B	Speed Limiter Disabled
+6010	VTEC Speed Check Disabled
+6011	Test Mode (Option 6011)
+6012	Automatic Gearbox (Option 6012)
+6013	Speed Limiter in Test Mode (Option 6013)

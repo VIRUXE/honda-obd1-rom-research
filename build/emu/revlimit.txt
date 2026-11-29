@@ -1,0 +1,8 @@
+key on;      3;   rpm=0 map=140
+cranking;    1.5; rpm=300 map=130 starter
+idle;        4;   rpm=800 map=38
+pull still;  12;  rpm=3000..8800 map=149 tps=100 speed=0
+gap;         3;   rpm=2000 map=60 tps=10 speed=0
+pull moving; 12;  rpm=3000..8800 map=149 tps=100 speed=100 in_gear
+gap2;        3;   rpm=2000 map=60 tps=10 speed=30
+pull slow;   12;  rpm=3000..8800 map=149 tps=100 speed=10

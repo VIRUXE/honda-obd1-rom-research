@@ -1,0 +1,112 @@
+unchanged ROM: Recorded 6450 lines, 64.5 s of ECU time over 13 legs, to build/emu/auto\base.csv
+6A99	param	Minimum Ignition Advance (High Cam)	20		2EA: cranking 132.9>135.5; 208: cruise 60 36.1>35.1	
+6AAD	param	Minimum Ignition Advance (High Cam, Torque Reduction)	20		2EA: cranking 132.9>135.4; 208: cruise 60 36.1>35.1	
+58E6	param	Minimum Ignition Advance (Low Cam)	20		2EA: cranking 132.9>116.4; 0D6: stall test 23.4>12.6; 0CC: idle neutral 2 91.0>99.5; 3CE: idle neutral 2 122.8>130.5; 288: idle neutral 2 137.1>130.6; 289: idle neutral 2 136.3>130
+58FA	param	Minimum Ignition Advance (Low Cam, Torque Reduction)	20		2EA: cranking 132.9>115.9; 208: cranking 37.1>39.3	
+6B34	param	Knock Control Failsafe Retard (High Cam)	20		2EA: lift off 129.8>126.7; 208: cruise 60 36.1>35.0	
+6B48	param	Knock Control Failsafe Retard (Low Cam)	20		2EA: cranking 132.9>130.5; 208: kick down 37.7>39.3	
+6007	flag	Load Ignition Retard Enable (Moving, Above 1750 rpm)	1		227: cranking 144.0>16.0; 0D8: stop in gear 125.0>218.0; 0DC: stop in gear 134.0>227.0; 0D6: stall test 23.4>101.7; 288: idle in gear 154.6>79.1; 289: idle in gear 
+6008	flag	Part-Load Fuel Map Extended Region Enable	1		0D6: stall test 23.4>193.0; 10A: stop in gear 60.2>117.3; 1D0: stop in gear 48.0>0.0; 206: stop in gear 206.1>247.5; 088: stop in gear 152.3>190.0; 204: stop in gear 45.2>15.0
+600A	flag	Brake-Switch Alternator Control and P1.6 Output Enable	1		388: stop in gear 192.0>46.0; 0D8: stop in gear 125.0>1.0; 0DC: stop in gear 134.0>11.0; 389: stop in gear 125.0>16.0; 3CE: key on 182.5>123.0; 0D6: stall test 23
+600C	flag	Shift-Up Indicator by Variant Strap Enable	1	idle in gear: interlock 1%>100% (first high at 750>750 rpm) | stop in gear: interlock 0%>100% (first high at 750>750 rpm)	3A0: stop in gear 193.0>65.0; 225: pull away 131.0>3.
+600D	flag	O2 Feedback Inhibit Strap Enable	1		0D6: stall test 23.4>188.0; 10A: stop in gear 60.2>117.3; 3CE: cranking 133.1>84.3; 1D0: stop in gear 48.0>0.0; 206: stop in gear 206.1>247.5; 088: stop in gear 152.3>190.0; 204: stop 
+600E	flag	O2 Feedback Inhibit Strap Enable (Variant Strap Set)	1	idle neutral 2: inj1 2536>2519us	388: stop in gear 192.0>58.0; 389: stop in gear 125.0>4.0; 0D8: stop in gear 125.0>5.0; 0DC: stop in gear 134.0>14.0; 3CE: cranking 
+600F	flag	Ignore Gearbox Variant Strap (Use Alternate Strap Bit)	1	idle neutral: iacv 22.9>23.3% | idle in gear: ign 175.7>172.3deg, iacv 23.5>27.3% | pull away: ign 162.5>163.3deg, iacv 24.7>26.1% | cruise 60: iacv 23.6>25.0% | c
+6014	flag	Debug Mode: Calibration Set Select (O2/Idle Tables)	1			
+6015	flag	Debug Mode: Electrical Load Detector Fitted	1			
+6016	flag	Debug Mode: Torque Reduction Input Fitted (A/D Channel 5)	1		2EA: kick down 132.4>138.8	
+6017	flag	Debug Mode: Unused Strap Substitute (No Effect)	1		2EA: kick down 132.4>138.8	
+6018	flag	Debug Mode: Shift-Up Indicator Enable	1		2EA: kick down 132.4>138.8	
+6019	flag	Debug Mode: No A/T Lock-Up Control	1		2EA: kick down 132.4>138.8	
+601A	flag	Debug Mode: O2 Feedback Inhibit	1		2EA: kick down 132.4>138.8	
+601B	flag	Debug Mode: Serial Data Link Enable	1			
+6A53	grid	Ignition Temperature Correction MAP Blend Points	4	idle neutral 2: inj1 2536>2519us	0DC: stop in gear 134.0>17.0; 0D8: stop in gear 125.0>8.0; 10A: stop in gear 60.2>117.3; 1D0: stop in gear 48.0>0.0; 206: stop in gear 2
+6A34	grid	Part Load Ignition Retard MAP Fade Points	3		0D6: stall test 23.4>135.7; 10A: stop in gear 60.2>105.8; 206: stop in gear 206.1>247.5; 1D0: stop in gear 48.0>8.8; 288: stop in gear 166.9>128.1; 289: stop in gear 166.8>128
+601C	grid	Injection Timing Position by Coolant and Vacuum	6	lift off: fuel stops,resumes at stop 3370 resume 911>stop 3368 resume 908 rpm | stall test: inj1 8840>8891us	106: kick down 213.6>35.5; 088: stop in gear 152.3>56.8; 089:
+6022	grid	MAP Prediction Delta Dead Band and Limit	4		2EA: cranking 132.9>127.9	
+6026	grid	MAP Prediction Gain (Rising, Falling) by MAP Band	6	idle neutral 2: inj1 2536>2519us	0DC: stop in gear 134.0>226.0; 0D8: stop in gear 125.0>213.0; 0D6: stall test 23.4>93.7; 10A: stop in gear 60.2>117.3; 1D0: stop in gea
+602C	grid	Coolant Fuel Correction MAP Blend Points	8		0D6: stall test 23.4>197.0; 0D8: stop in gear 125.0>8.0; 0DC: stop in gear 134.0>17.0; 10A: stop in gear 60.2>117.3; 1D0: stop in gear 48.0>0.0; 206: stop in gear 206.1>247.5; 
+608F	grid	After-Start Enrichment Decay Rates (Manual)	6		2EA: cranking 132.9>121.6; 208: cranking 37.1>39.1	
+6097	grid	After-Start Enrichment Decay Rates (Auto, Park/Neutral)	6	after start: inj1 3078>3037us | idle neutral: inj1 2436>2411us | idle neutral 2: inj1 2536>2519us	15F: idle in gear 41.0>243.0; 388: stop in gear 192.0>53.0; 389:
+609F	grid	After-Start Enrichment Decay Rates (Auto, In Gear)	5		2EA: stall test 133.3>138.1; 208: cranking 37.1>39.0	
+60BC	grid	Long Term Fuel Trim Learning Rates	6		30B: cruise 60 192.0>28.0; 308: cruise 60 141.0>220.0; 2EA: cranking 132.9>125.8; 208: kick down 37.7>38.9; 309: cruise 60 134.0>135.0	
+60D0	grid	Closed Loop Integral Update Interval (Lean, Rich)	2	idle neutral: inj1 2436>2405us | idle in gear: inj1 2618>2566us | pull away: inj1 6444>6150us | cruise 60: inj1 4750>4647us | stop in gear: inj1 2634>2577us	30B: cruise
+60D2	grid	Closed Loop Integral Step	12	idle neutral: inj1 2436>2458us | idle in gear: inj1 2618>2657us | pull away: inj1 6444>6658us | stop in gear: inj1 2634>2672us	30B: cruise 60 192.0>40.0; 388: stop in gear 192.0>42.0; 389: st
+60EA	grid	Closed Loop Proportional Step	22		2EA: cranking 132.9>126.6; 208: kick down 37.7>39.4	
+6221	grid	Acceleration Enrichment Decay Thresholds and Rate	36	idle neutral 2: inj1 2536>2519us	0D8: stop in gear 125.0>8.0; 0DC: stop in gear 134.0>17.0; 10A: stop in gear 60.2>117.3; 1D0: stop in gear 48.0>0.0; 206: stop in gear
+638B	grid	Fuel Trim by Adjustment Input	22	after start: inj1 3078>3646us | idle neutral: inj1 2436>2898us | idle in gear: inj1 2618>3123us | pull away: inj1 6444>7872us | cruise 60: inj1 4750>5789us | cruise 100: inj1 5784>7080us 
+63A3	grid	Closed Loop Step by Adjustment Input	46		2EA: stall test 133.3>137.9; 208: cranking 37.1>38.3	
+63D3	grid	Closed Loop Step by Adjustment Input (Automatic)	46		168: cranking 80.0>164.0; 166: cranking 192.0>240.0; 2EA: stall test 133.3>137.9; 208: kick down 37.7>38.9; 167: cranking 4.0>5.0; 169: cranking 5.0>6.0	
+6403	grid	Gear Detection Thresholds	5		2EA: stall test 133.3>136.5; 208: idle neutral 2 39.8>41.1	
+6417	grid	EGR Command Scaling by Analog Input	1		2EA: idle neutral 2 126.6>130.0; 208: kick down 37.7>38.2	
+6424	grid	Fan and Alternator Control Thresholds	14		388: stop in gear 192.0>50.0; 389: stop in gear 125.0>12.0; 0D6: stall test 23.4>129.7; 224: cranking 160.0>224.0; 206: stop in gear 206.1>247.5; 10A: stop in gear 60.2>101.6; 08
+645A	grid	Lock-Up Speed, RPM and Throttle Switch Points	38	lift off: lock-up 48%>61% (first high at 2820>3476 rpm) | idle neutral 2: inj1 2536>2519us	388: stop in gear 192.0>8.0; 38A: stop in gear 252.0>104.0; 0D8: stop in gear 12
+65C6	grid	Torque Reduction Fuel Cut Cylinder Pattern	5		2EA: stall test 133.3>137.4; 208: idle in gear 34.9>34.2	
+6639	grid	Idle Control Switch Thresholds	10	idle neutral: iacv 22.9>23.3% | idle in gear: ign 175.7>173.9deg, iacv 23.5>26.0% | pull away: iacv 24.7>25.5% | cruise 60: iacv 23.6>24.6% | cruise 100: iacv 22.3>23.5% | kick down: iac
+6747	grid	Idle Feedback Gains (Small RPM Error)	4	idle neutral 2: inj1 2536>2520us	388: stop in gear 192.0>58.0; 389: stop in gear 125.0>4.0; 0D8: stop in gear 125.0>245.0; 0DC: stop in gear 134.0>254.0; 10A: stop in gear 60.2>117
+674D	grid	Idle Feedback Gains (Large RPM Error)	6		0D6: stall test 23.4>166.0; 388: stop in gear 192.0>57.0; 389: stop in gear 125.0>5.0; 10A: stop in gear 60.2>117.3; 1D0: stop in gear 48.0>0.0; 288: stop in gear 166.9>124.6; 206
+6753	grid	Idle Feedback Gains (After Start, RPM Above Target)	5		388: stop in gear 192.0>53.0; 389: stop in gear 125.0>9.0; 0D6: stall test 23.4>108.7; 0D8: stop in gear 125.0>190.0; 0DC: stop in gear 134.0>198.0; 10A: stop in gea
+6759	grid	Idle Feedback Gains (Vehicle Moving or RPM High)	3	idle neutral 2: inj1 2536>2519us	288: kick down 0.0>224.0; 289: kick down 0.0>224.0; 388: stop in gear 192.0>37.0; 0D8: stop in gear 125.0>254.0; 0DC: stop in gear 134.0
+675F	grid	Idle Feedback Gains (Default)	3		2EA: stall test 133.3>135.8; 208: cruise 60 36.1>35.4	
+6765	grid	Idle Feedback Gains (After Brake Release)	5		289: idle neutral 2 136.3>119.8; 288: idle neutral 2 137.1>121.7; 2EA: idle neutral 2 126.6>130.7; 11B: idle neutral 2 7.1>3.6; 21B: idle neutral 2 7.1>3.6; 083: idle neutral 
+6887	grid	Idle Valve In-Gear Addition vs Idle Target (Automatic)	15	idle in gear: iacv 23.5>25.1% | pull away: iacv 24.7>26.0% | cruise 60: iacv 23.6>25.1% | cruise 100: iacv 22.3>24.1% | kick down: iacv 22.0>23.9% | lift off: iac
+6968	grid	Idle Valve Target Current vs Valve Command	25	cranking: iacv 25.4>28.8% | after start: iacv 25.1>28.5% | idle neutral: iacv 22.9>26.1% | idle in gear: iacv 23.5>26.7% | pull away: iacv 24.7>28.0% | cruise 60: iacv 23.6>2
+6988	grid	Idle Valve Current Sense Scale vs PWM On-Time	23	cranking: iacv 25.4>22.2% | after start: iacv 25.1>22.1% | idle neutral: iacv 22.9>20.3% | idle in gear: iacv 23.5>20.8% | pull away: iacv 24.7>21.7% | cruise 60: iacv 23.
+69A8	grid	Shift-Up Indicator Condition Thresholds	22		2EA: cranking 132.9>137.2; 208: cruise 60 36.1>35.1	
+69BE	grid	Shift-Up Indicator Road Speed by Gear and Condition	40		2EA: cranking 132.9>133.8	
+6A79	grid	Idle Ignition Correction vs Speed Error (Below Target)	7		0D6: stall test 23.4>151.7; 10A: stop in gear 60.2>106.7; 1D0: stop in gear 48.0>6.5; 206: stop in gear 206.1>247.5; 288: stop in gear 166.9>128.1; 289: stop in g
+6A89	grid	Idle Ignition Correction vs Speed Error (Above Target)	7	after start: ign 168.8>169.8deg | idle neutral 2: inj1 2536>2519us	0D4: after start 155.8>36.3; 10A: after start 76.5>9.2; 1D0: stop in gear 48.0>0.0; 206: stop in
+6B13	grid	Tip-In Ignition Retard Gear Factor	5		250: cranking 32.0>40.0; 2EA: kick down 132.4>128.9; 208: cranking 37.1>37.7	
+6B1F	grid	Substitute Coolant Temperature While Cranking	5		2EA: stall test 133.3>136.2; 208: cranking 37.1>38.2	
+6B5C	grid	Serial Link RAM Address List	196		2EA: stall test 133.3>136.0; 208: cruise 60 36.1>35.1	
+6C5C	grid	RAM Start-Up Values (1A9h to 1B4h)	10		1B0: cranking 120.0>150.0; 1A9: key on 44.5>55.4; 1AA: key on 44.5>55.4; 1AF: cranking 25.0>31.0; 1B1: cranking 25.0>31.0; 1B2: cranking 25.0>31.0; 1B3: cranking 25.0>31.0; 2EA: sta
+6D08	grid	RPM Code Octave Crank Period Thresholds	9	idle neutral: ign 173.6>171.3deg | kick down: inj1 9353>9492us, ign 156.1>155.4deg | lift off: inj1 1788>1835us, ign 156.8>156.4deg, iacv 26.0>26.8%, injections 38>30, fuel stops
+6D12	grid	Injector Output Sequence Check Table	26	cranking: inj1 7180>6868us | after start: inj1 3078>2996us | idle neutral: inj1 2436>2244us | idle in gear: inj1 2618>2348us | pull away: inj1 6444>4428us | cruise 60: inj1 4750>38
+60C8	curve	Closed Loop Min Coolant Temp vs Intake Temp (Stopped)	2		2EA: cranking 132.9>128.1; 208: cruise 60 36.1>35.4	
+60CC	curve	Closed Loop Min Coolant Temp vs Intake Temp (Moving)	2		2EA: cranking 132.9>127.2; 208: cranking 37.1>37.8; 20E: kick down 117.5>118.1	
+6132	curve	Open Loop MAP Threshold Altitude Offset	2		16E: cranking 18.0>23.0; 2EA: kick down 132.4>135.7; 208: pull away 35.0>34.5	
+61EB	curve	Acceleration Enrichment vs Throttle Opening Rate (Pulling Away)	3	pull away: inj1 6444>6469us | stall test: inj1 8840>8859us	388: stop in gear 192.0>46.0; 389: stop in gear 125.0>16.0; 0DC: stop in gear 134.0>230.0; 0D8
+61F1	curve	Acceleration Enrichment vs Throttle Opening Rate (Below 1600 rpm)	3		2EA: cranking 132.9>127.9	
+61F7	curve	Acceleration Enrichment vs Throttle Opening Rate (Below 1600 rpm, After Fuel Cut)	3		2EA: cranking 132.9>127.9	
+61FD	curve	Acceleration Enrichment vs Throttle Opening Rate (1600 to 2400 rpm)	3			
+6203	curve	Acceleration Enrichment vs Throttle Opening Rate (1600 to 2400 rpm, After Fuel Cut)	3		2EA: cranking 132.9>131.5; 208: kick down 37.7>37.0	
+6209	curve	Acceleration Enrichment vs Throttle Opening Rate (2400 to 3600 rpm)	3	kick down: inj1 9353>9373us	0D6: stall test 23.4>223.1; 0DC: stop in gear 134.0>17.0; 0D8: stop in gear 125.0>8.0; 10A: stop in gear 60.2>117.3; 1D0:
+620F	curve	Acceleration Enrichment vs Throttle Opening Rate (2400 to 3600 rpm, After Fuel Cut)	3		2EA: kick down 132.4>135.5; 208: pull away 35.0>34.5	
+6215	curve	Acceleration Enrichment vs Throttle Opening Rate (Above 3600 rpm)	3		2EA: kick down 132.4>135.5; 208: pull away 35.0>34.5	
+621B	curve	Acceleration Enrichment vs Throttle Opening Rate (Above 3600 rpm, After Fuel Cut)	3		2EA: kick down 132.4>136.1	
+627B	curve	Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, Below 2400 rpm)	3		2EA: stall test 133.3>138.7; 208: cruise 60 36.1>35.1	
+6281	curve	Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, Below 2400 rpm)	3		2EA: stall test 133.3>138.7; 208: cruise 60 36.1>35.1	
+6287	curve	Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, From 2400 rpm)	3	cruise 60: inj1 4750>4523us | lift off: inj1 1788>1121us | idle neutral 2: inj1 2536>2519us	0D8: stop in gear 125.0>13.0; 0DC: stop in gea
+628D	curve	Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, From 2400 rpm)	3		2EA: stall test 133.3>138.5; 208: cruise 60 36.1>35.0	
+6293	curve	Tip-In Fuel Barometric Factor	2	pull away: inj1 6444>6469us | kick down: inj1 9353>9374us | stall test: inj1 8840>8860us	1E4: idle in gear 17.0>215.0; 388: stop in gear 192.0>21.0; 0D6: stall test 23.4>134.7; 0DC: stop 
+6317	curve	Cranking Fuel Factor vs Cranking Speed	2	cranking: inj1 7180>8750us | after start: inj1 3078>3131us	3AC: cranking 179.0>70.5; 3D4: cranking 179.0>70.5; 0DC: stop in gear 134.0>239.0; 0D8: stop in gear 125.0>230.0; 0D6: 
+631B	curve	Cranking Fuel Factor vs Barometric Pressure	2	cranking: inj1 7180>8747us | after start: inj1 3078>3131us	3AC: cranking 179.0>71.1; 3D4: cranking 179.0>71.1; 0DC: stop in gear 134.0>239.0; 0D8: stop in gear 125.0>230.0; 
+636F	curve	Decel Fuel Cut MAP Threshold Altitude Offset	2		17C: cranking 8.0>12.0; 2EA: kick down 132.4>135.3; 209: stop in gear 12.1>13.7; 208: kick down 37.7>37.1	
+640B	curve	EGR Valve Command vs RPM (Test Mode)	6		2EA: lift off 129.8>127.9; 208: idle neutral 2 39.8>40.8	
+6456	curve	VTEC MAP Threshold Altitude Offset	2		159: cranking 28.0>37.0; 2EA: kick down 132.4>135.7; 209: stall test 8.3>9.7; 20F: stall test 67.9>67.3	
+653A	curve	Coolant Fuel Correction (Cylinder Cut Mode)	7		15E: cranking 255.0>191.0; 2EA: kick down 132.4>126.6; 20F: lift off 77.7>76.8; 20E: kick down 117.5>116.7; 208: cruise 60 36.1>35.3	
+6548	curve	Torque Reduction Fuel Factor vs MAP	7		2EA: kick down 132.4>126.4; 208: cruise 60 36.1>35.3	
+656E	curve	Torque Reduction Ignition Retard vs RPM (Flag 223h.4 Clear)	22		2EA: lift off 129.8>127.8; 208: cruise 60 36.1>35.1	
+659A	curve	Torque Reduction Ignition Retard vs RPM (Flag 223h.4 Set)	22		2EA: lift off 129.8>127.8; 208: cruise 60 36.1>35.1	
+65CC	curve	Cylinder Cut Recovery Fuel vs Coolant Temperature	7		145: cranking 255.0>191.0; 2EA: kick down 132.4>126.0; 20F: key on 81.6>76.5; 208: cruise 60 36.1>35.3	
+65E1	curve	Torque Reduction Base Ignition vs RPM (High Cam)	22		2EA: lift off 129.8>127.5; 208: cruise 60 36.1>35.1	
+660D	curve	Torque Reduction Base Ignition vs RPM (Low Cam)	22		2EA: lift off 129.8>127.9; 208: cruise 60 36.1>35.1	
+676B	curve	Idle Learning Vacuum Threshold Offset vs Barometer	2		2EA: cranking 132.9>130.7; 208: pull away 35.0>34.4	
+686C	curve	Idle Valve In-Gear Addition vs Coolant Temp (Automatic)	15		082: cruise 60 119.5>127.2; 2EA: cranking 132.9>136.7; 20E: kick down 117.5>120.1; 208: cranking 37.1>37.7	
+689B	curve	Dashpot Step vs Throttle Closing Rate (Automatic)	2		2EA: cruise 60 133.4>134.6; 208: pull away 35.0>34.4	
+68A1	curve	Dashpot Step vs Throttle Closing Rate (Manual)	2		2EA: kick down 132.4>136.4; 208: pull away 35.0>34.5	
+68CE	curve	Idle Valve Opening on Deceleration vs Speed (Low Cam)	9	lift off: iacv 26.0>27.5% | idle neutral 2: inj1 2536>2519us	0D8: stop in gear 125.0>254.0; 0DC: stop in gear 134.0>7.0; 10A: stop in gear 60.2>117.3; 1D0: stop in
+692E	curve	Idle Valve Barometric Correction Factor	2	cranking: iacv 25.4>27.0% | after start: iacv 25.1>26.6% | idle neutral: iacv 22.9>24.4% | idle in gear: iacv 23.5>24.9% | pull away: iacv 24.7>26.1% | cruise 60: iacv 23.6>25.0
+6932	curve	Idle Valve Altitude Air Reference vs Coolant (Manual)	13		2EA: stall test 133.3>137.7; 208: cranking 37.1>37.9	
+694D	curve	Idle Valve Altitude Air Reference vs Coolant (Automatic)	13		25C: cranking 238.1>19.2; 25A: cranking 230.4>27.8; 0D6: stall test 23.4>188.0; 388: stop in gear 192.0>48.0; 389: stop in gear 125.0>14.0; 0CA: idle neutral 
+69F6	curve	Ignition Dwell Battery Voltage Factor	9	after start: ign 4569>5625us | idle neutral: ign 4545>5574us | idle in gear: ign 4539>5630us | pull away: ign 4305>5357us | cruise 60: ign 4209>5221us | cruise 100: ign 3595>4492u
+6B1B	curve	MAP Sensor Failure Substitute MAP vs Throttle	2		2EA: stall test 133.3>136.3; 208: kick down 37.7>38.4	
+6B24	curve	Idle Valve Fault Check Upper Current vs Battery	4		2EA: cranking 132.9>130.9; 20E: cruise 100 113.6>115.0; 20A: kick down 38.3>37.3; 208: kick down 37.7>38.7	
+6B2A	curve	Idle Valve Fault Check Lower Current vs Battery	4		20E: stop in gear 131.9>137.0; 2EA: stall test 133.3>136.4; 20A: lift off 38.7>40.7; 208: cranking 37.1>38.2	
+6B30	curve	Idle Valve Fault Fuel Cut RPM vs Throttle	2		2EA: kick down 132.4>127.2; 208: cruise 60 36.1>35.4	
+6102	block	Unused Bytes 6102 to 6121	32		2EA: kick down 132.4>121.7; 208: cruise 60 36.1>35.3	
+6556	block	Unused Bytes 6556 to 656D	24		2EA: stop in gear 133.4>129.6	
+6A08	block	Ignition Dwell Battery Voltage Factor: Bytes 6A08 to 6A19	18		2EA: stall test 133.3>135.8; 208: cruise 60 36.1>35.3	
+6B18	block	Unused Bytes 6B18 to 6B1A	0			nothing to change
+6D32	block	Unused Bytes 6D32 to 6FF1	0			nothing to change
+6FF2	block	Unused Bytes 6FF2 to 6FFF	0			nothing to change

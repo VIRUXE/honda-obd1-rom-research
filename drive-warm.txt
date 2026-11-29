@@ -1,0 +1,18 @@
+# A warm car, from the key to a full-throttle pull and back. MAP is in the emulator's own
+# scale (a 2.5 bar sensor): 38 reads as about 30 kPa on the stock sensor, 63 as 45, 120 as 80,
+# 149 as 98.
+key on;        3;    rpm=0 map=140
+cranking;      1.5;  rpm=300 map=130 starter
+after start;   5;    rpm=1000 map=45
+idle;          8;    rpm=800 map=38
+idle ac;       4;    rpm=800 map=42 ac
+cruise;        5;    rpm=2500 map=63 tps=15 speed=60 in_gear
+cruise lean;   3;    rpm=2500 map=63 tps=15 speed=60 in_gear o2=0.1
+cruise rich;   3;    rpm=2500 map=63 tps=15 speed=60 in_gear o2=0.85
+tip in;        2;    rpm=2600 map=120 tps=60 speed=62 in_gear
+load;          4;    rpm=3500 map=120 tps=60 speed=75 in_gear
+full throttle; 12;   rpm=2000..8800 map=149 tps=100 speed=100 in_gear
+lift off;      14;   rpm=6000..1100 map=30 tps=0 speed=80 in_gear
+idle again;    6;    rpm=800 map=38
+low battery;   5;    rpm=800 map=38 vbatt=11
+hot air;       5;    rpm=800 map=38 iat=70

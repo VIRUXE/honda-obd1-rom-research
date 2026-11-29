@@ -1,0 +1,276 @@
+7032 Fuel Map (Low Cam)
+     FUEL tip in+23% cruise lean+22% load+22% cruise rich+22% cruise+22% +7 | RAM 106(load 209>11) 138(cruise lea 7>201) 3AE(idle ac 76>229) 3B0(idle ac 76>229) 3B2(idle ac 76>229)
+7104 Fuel Map (High Cam)
+     FUEL lift off+11% full throttle+6% | RAM 138(full throt 160>194) 1C6(full throt 157>123) 3AE(full throt 157>123) 3B0(full throt 157>123) 3B2(full throt 157>123)
+724E Ignition Map (Low Cam)
+     SPARK cruise rich+9.9deg cruise lean+9.9deg load+9.2deg cruise+9.1deg tip in+8.0deg +8 | RAM 355(after star 42>238) 359(after star 42>238) 35D(after star 42>238) 0CF(after star 42>238) 0D1(load 56>234)
+7316 Ignition Map (High Cam)
+     SPARK full throttle+4.5deg lift off+1.0deg | RAM 35F(full throt 141>102) 0CF(full throt 138>98) 355(full throt 137>98) 359(full throt 137>98) 35D(full throt 137>98)
+744C Secondary Map (Low Cam)
+     FUEL full throttle+6% | RAM 146(full throt 98>137) 1D1(low batter 201>192) 1D0(low batter 34>26) 21B(low batter 3>11) 1B8(full throt 86>94)
+7514 Secondary Map (High Cam)
+     FUEL lift off+14% full throttle+8% idle again+1% | RAM 3AC(full throt 95>146) 146(full throt 98>149) 3D4(full throt 87>110) 21B(low batter 3>18) 11B(low batter 3>18)
+6001 VTEC Enabled
+     PIN VTEC SERIES tip in 100>0% at 2600>- low battery 100>0% at 800>- load 100>0% at 3500>- lift off 100>0% at 6000>- idle again 100>0% at 800>- +9 | FUEL lift off-2% full throttle-2% | PIN VTEC SOLENOID lift off 27>0% at 6000>- full throttle 58>0% at 4879>- | RAM 3AC(full throt 95>171) 39C(full throt 58>132) 3D4(full throt 87>123) 1DD(cruise ric 221>190) 1DC(cruise ric 197>169)
+6002 Knock Sensor Enabled
+     PIN MIL tip in 0>100% at ->2600 low battery 0>100% at ->800 load 0>100% at ->3500 lift off 0>100% at ->6000 idle again 0>100% at ->800 +4 | RAM 2C1(cranking 8>244) 0EE(full throt 0>194) 232(after star 0>192) 114(cruise ric 0>128) 214(cruise ric 0>128)
+6003 Oxygen Sensor Heater Enabled
+     PIN O2 HEATER OFF tip in 0>100% at ->2600 low battery 0>100% at ->800 load 0>100% at ->3500 lift off 0>100% at 1902>6000 idle again 0>100% at 800>800 +9 | RAM 148(hot air 102>21) 216(cranking 83>19) 110(after star 87>23) 116(cranking 83>19) 210(after star 87>23)
+6004 Barometric Sensor Enabled
+     FUEL cranking+8% hot air-3% cruise lean-3% idle-3% idle again-3% +9 | IDLE VALVE idle ac-0.5 | CUT full throttle stop 7565>stop 7559 | RAM 1E4(idle ac 17>247) 3AC(cruise lea 28>251) 3D4(cruise lea 28>251) 25A(low batter 229>10) 25C(low batter 42>236)
+6005 Oxygen Sensor Enabled (Option 6005)
+     IDLE VALVE low battery+6.1 hot air+5.0 idle again+2.8 tip in+1.3 load+1.3 +8 | PIN O2 HEATER OFF tip in 0>100% at ->2600 low battery 0>100% at ->800 load 0>100% at ->3500 lift off 0>100% at 1902>6000 idle again 0>100% at 800>800 +9 | FUEL load-29% cruise lean-27% cruise-18% cruise rich-17% tip in-16% +5 | SPARK low battery+0.7deg hot air+0.7deg idle again+0.6deg | RAM 240(low batter 254>1) 307(tip in 248>0) 146(cruise lea 255>18) 106(load 209>11) 0B2(low batter 221>28)
+6006 Injector Test Disabled
+     RAM 09D(key on 0>93) 1DD(cruise 224>178) 1DC(cruise 199>158) 21B(cruise 17>49) 11B(cruise lea 16>42)
+6009 EGR Enabled
+     RAM 384(cranking 0>255) 385(cranking 0>255) 2F5(cranking 0>147) 216(cranking 83>211) 116(cranking 83>211)
+600B Speed Limiter Disabled
+     RAM 1DD(cruise lea 223>183) 1DC(cruise lea 199>163) 0D8(idle again 54>88) 0DC(idle again 167>201) 11B(cruise lea 16>42)
+6010 VTEC Speed Check Disabled
+     RAM 132(cruise 128>0) 0DC(idle again 167>190) 0D8(load 116>134) 082(tip in 93>106) 20C(load 82>71)
+6011 Test Mode (Option 6011)
+     RAM 132(idle 114>84) 21B(cranking 70>89) 11B(cranking 70>89) 088(low batter 187>170) 10A(tip in 94>79)
+637B Rev Limit Cut (Low Cam)
+     RAM 180(cranking 253>60) 256(idle again 130>138) 11B(idle again 11>5) 21B(idle again 10>5) 083(idle again 85>80)
+6375 Rev Limit Resume (Low Cam)
+     RAM 182(cranking 1>65) 256(idle again 130>138) 11B(idle again 11>5) 21B(idle again 10>5) 083(idle again 85>80)
+6387 Rev Limit Cut (High Cam)
+     FUEL full throttle+0% | INJECTIONS full throttle 1504>1185 | CUT full throttle stop 7565>stop 7451 | RAM 180(full throt 253>144) 256(idle again 130>140) 1D1(low batter 201>192) 1D0(low batter 34>26) 11B(hot air 12>6)
+6381 Rev Limit Resume (High Cam)
+     IDLE VALVE lift off-0.7 | RAM 182(full throt 1>37) 296(lift off 61>32) 274(lift off 189>180) 21B(low batter 3>12) 11B(low batter 3>11)
+6432 VTEC Switch Points
+     FUEL lift off-2% full throttle-2% | CUT full throttle stop 7565>stop 7559 | PIN VTEC SOLENOID lift off 27>0% at 6000>- full throttle 58>0% at 4879>- | RAM 3AC(full throt 95>170) 39C(full throt 58>132) 3D4(full throt 87>123) 110(full throt 105>87) 210(full throt 105>87)
+61BA Individual Cylinder Fuel Trim
+     FUEL load+23% tip in+23% cruise lean+22% cruise rich+22% cruise+21% +6 | CUT full throttle stop 7565>stop 7559 | RAM 3AE(idle ac 76>228) 3B0(idle ac 76>228) 3B2(idle ac 76>228) 3B4(idle ac 76>228) 1C6(idle ac 76>227)
+6448 VTEC Load Threshold (Copy 2)
+     RAM 158(after star 208>255) 256(idle again 130>139) 1D1(low batter 201>192) 1D0(low batter 34>26)
+66FA Idle Speed vs Coolant Temperature (After Start)
+     SPARK after start+0.9deg | IDLE VALVE idle ac-1.6 after start-0.5 idle-0.4 | CUT full throttle stop 7565>stop 7576 | RAM 240(after star 250>0) 268(idle ac 48>236) 0B2(after star 182>0) 124(idle 129>0) 132(cruise 128>0)
+607A Intake Air Temperature Fuel Correction
+     FUEL lift off+24% full throttle+24% load+24% tip in+23% cruise lean+22% +8 | RAM 106(load 209>12) 1E4(idle ac 17>213) 146(full throt 98>251) 3AE(idle ac 76>229) 3B0(idle ac 76>229)
+6034 Coolant Fuel Correction (Open Loop, Light Load)
+     FUEL after start+2% | CUT full throttle stop 7565>stop 7559 | RAM 3AC(after star 192>212) 3D4(after star 192>212) 15A(cranking 65>81) 201(idle again 230>245) 0DC(tip in 136>123)
+6042 Coolant Fuel Correction (Open Loop, High Load)
+     FUEL lift off-13% full throttle-12% idle again-1% | CUT full throttle stop 7565>stop 7559 | RAM 146(full throt 98>18) 3AC(full throt 95>152) 3B4(full throt 157>100) 3B2(full throt 157>100) 3AE(full throt 157>100)
+6050 Coolant Fuel Correction (Closed Loop, Light Load)
+     FUEL cruise lean+21% cruise rich+20% cruise+20% idle ac+19% idle+19% +6 | CUT full throttle stop 7565>stop 7570 | RAM 146(load 249>44) 106(load 209>32) 3AE(idle ac 76>228) 3B0(idle ac 76>228) 3B2(idle ac 76>228)
+605E Coolant Fuel Correction (Closed Loop, High Load)
+     FUEL load+19% tip in+18% cruise+1% cruise rich+1% cruise lean+1% | RAM 146(cruise lea 255>10) 106(load 209>28) 3B0(load 205>47) 3B2(load 205>47) 3AE(load 205>47)
+606C Transient Fuel Coolant Multiplier
+     FUEL tip in+1% | CUT full throttle stop 7565>stop 7570 | RAM 1E4(idle ac 17>213) 16F(cranking 64>80) 20C(low batter 88>97)
+60A7 After-Start Fuel vs Coolant Temperature
+     FUEL idle+5% after start+5% idle ac+1% | RAM 3AE(idle 245>28) 3B0(idle 245>28) 3B2(idle 245>28) 3B4(idle 245>28) 1C6(idle 244>28)
+62FF Cranking Fuel vs Coolant Temperature
+     FUEL cranking+22% after start+2% | RAM 138(cranking 218>27) 3AC(cranking 179>75) 3D4(cranking 179>75) 1C6(cranking 115>86) 3AE(cranking 109>85)
+6A45 Coolant Temperature Ignition Correction 3
+     SPARK full throttle+0.5deg | CUT full throttle stop 7565>stop 7553 | RAM 21B(low batter 3>12) 080(tip in 127>118) 11B(low batter 3>12) 256(load 120>126) 20A(load 40>34)
+6A37 Coolant Temperature Ignition Correction 4
+     SPARK low battery+0.5deg lift off+0.5deg idle+0.5deg idle again+0.5deg idle ac+0.5deg +5 | RAM 0D4(after star 156>215) 0DC(tip in 136>121) 0D6(cruise 155>144) 0D8(idle again 54>65) 10A(idle 19>9)
+6A28 Coolant Temperature Ignition Correction 5
+     SPARK cruise-0.4deg cruise rich-0.4deg cruise lean-0.4deg | RAM 28A(full throt 12>106) 0D4(tip in 48>6) 10A(tip in 94>53) 1DD(cruise ric 221>230)
+6A6F Intake Air Temperature Ignition Correction
+     SPARK tip in-0.5deg load-0.5deg full throttle-0.4deg | RAM 28A(full throt 12>107) 0D4(tip in 48>7) 10A(tip in 94>53) 082(tip in 93>105) 1D1(low batter 201>192)
+6122 Open Loop MAP Threshold vs RPM
+     RAM 088(hot air 192>175) 291(idle again 173>158) 201(idle again 230>244) 1D1(idle again 192>206) 1D0(idle again 26>38)
+6136 Open Loop MAP Threshold vs RPM (High RPM, Delayed)
+     RAM 28A(full throt 12>107) 21B(low batter 3>13) 11B(low batter 3>13) 08B(full throt 76>67) 201(hot air 237>245)
+6146 Open Loop Fuel Map Coolant Multiplier
+     FUEL lift off+14% full throttle+14% idle again+1% | RAM 146(full throt 98>188) 3AC(full throt 95>141) 16D(cranking 128>160) 3D4(full throt 87>104) 1BA(full throt 43>57)
+6182 Decel Lean-Out Entry RPM vs Coolant Temp
+     RAM 1EB(cranking 91>114) 21B(low batter 3>9) 11B(low batter 3>8) 256(idle again 130>135) 084(idle again 87>91)
+6190 Decel Lean-Out Exit RPM vs Coolant Temp
+     RAM 1EA(cranking 62>78) 21B(low batter 3>12) 1D1(low batter 201>192) 1D0(low batter 34>26) 11B(low batter 3>11)
+61BE Barometric Fuel Correction Gain
+     FUEL full throttle+1% lift off+1% idle+1% idle again+1% after start+1% +8 | RAM 146(cruise lea 255>4) 3B4(full throt 157>81) 1C6(full throt 157>81) 3AE(full throt 157>81) 3B2(full throt 157>81)
+61CA Barometric Fuel Correction Gain vs MAP
+     RAM 10F(cruise ric 5>24) 10E(cruise ric 5>24) 132(idle 114>99) 0DC(tip in 136>122) 094(cruise ric 47>58)
+61D6 Injector Dead Time vs Battery Voltage
+     FUEL low battery+8% hot air+6% idle+6% idle again+6% idle ac+5% +9 | RAM 3AE(idle 245>37) 3B0(idle 245>37) 3B2(idle 245>37) 3B4(idle 245>37) 102(idle 244>37)
+6257 Tip-In Fuel Decay Rate vs Coolant Temperature
+     RAM 1E6(cranking 0>64) 08A(tip in 114>116)
+6269 Tip-In Fuel Decay Rate vs Coolant Temp (Mid Band)
+     FUEL tip in-0% | RAM 28A(full throt 12>109) 1E8(cranking 0>64) 084(tip in 84>92) 20A(tip in 40>32)
+6297 Tip-In Fuel Multiplier vs Coolant Temperature
+     RAM 175(cranking 32>40)
+62B8 Fuel Cut Recovery Fuel Decay Step vs Coolant
+     RAM 1E0(cranking 125>156)
+62C7 MAP Rise Fuel Gain vs Coolant Temp
+     RAM 173(cranking 20>25) 13E(idle again 3>4) 3AC(idle again 115>116) 3D4(idle again 115>116) 1C6(idle ac 76>77)
+62E3 MAP Fall Fuel Gain vs Coolant Temp
+     RAM 174(cranking 8>10)
+631F Decel Fuel Cut Entry RPM vs Coolant Temp
+     RAM 127(idle 8>136) 28A(full throt 12>107) 17B(cranking 91>114) 0DC(tip in 136>126) 1DD(cruise lea 223>232)
+632D Decel Fuel Cut Resume RPM vs Coolant Temp
+     RAM 17A(cranking 64>80) 20A(after star 35>35)
+6643 Idle Valve Base Opening vs Coolant Temp (Manual)
+     RAM 1DD(cruise lea 223>210) 1DC(cruise lea 199>187) 083(cruise ric 75>86) 080(low batter 123>133) 11B(cruise lea 16>25)
+6679 Idle Valve Opening While Cranking vs Coolant (Manual)
+     IDLE VALVE after start+0.6 cranking+0.5 | RAM 27A(after star 0>192) 25E(cranking 0>184) 25C(idle 89>148) 25A(idle 144>112) 284(idle 185>162)
+66AF After-Start Idle Valve Base Opening vs Coolant (Manual)
+     IDLE VALVE idle ac+0.4 | RAM 286(idle 184>27) 284(idle 185>27) 25E(idle 183>30) 28E(idle ac 236>91) 278(after star 0>128)
+670F High Engine Speed Flag Clear Speed vs Coolant Temperature
+     FUEL idle again-3% | IDLE VALVE idle again-0.5 | RAM 284(low batter 11>236) 286(low batter 11>236) 25A(idle again 130>165) 222(idle again 0>32) 292(cruise lea 66>82)
+671D High Engine Speed Flag Set Speed vs Coolant Temperature
+     RAM 293(cruise lea 77>96)
+672B Off-Idle Engine Speed vs Coolant, Lower (After Start)
+     RAM 292(after star 77>96)
+6739 Off-Idle Engine Speed vs Coolant, Upper (After Start)
+     RAM 293(after star 90>112)
+676F Idle Speed Drop Catch Speed vs Coolant Temperature
+     RAM 2E0(idle again 49>30) 260(idle again 9>0) 22B(lift off 205>198) 20C(low batter 88>94) 25E(idle again 154>160)
+6792 Idle Speed Drop Catch Window vs Coolant Temperature
+     RAM 294(after star 240>255) 2E0(after star 239>254) 11B(low batter 3>9) 21B(low batter 3>8) 256(hot air 135>140)
+67A0 Idle Speed Drop Catch Gain vs Coolant Temperature
+     RAM 260(idle again 9>19) 11B(low batter 3>12) 21B(low batter 3>11) 25E(idle again 154>147) 0C8(idle again 118>125)
+67AE Alternator Load Speed Factor (ELD, Idle Target Low)
+     IDLE VALVE low battery+0.8 hot air+0.6 idle again+0.5 | RAM 25C(full throt 198>28) 25E(low batter 236>80) 268(low batter 236>80) 28C(low batter 236>80) 28E(low batter 236>80)
+67C6 Alternator Load Speed Factor (ELD, Idle Target High)
+     IDLE VALVE tip in+0.7 load+0.7 idle+0.7 cruise+0.7 cruise rich+0.7 +3 | RAM 268(idle ac 48>220) 286(idle ac 60>230) 25E(idle ac 60>230) 284(idle ac 60>230) 25C(full throt 198>88)
+67EA Idle Valve Alternator Load Addition (ELD, Target Low)
+     IDLE VALVE low battery+0.4 idle again+0.4 | RAM 25C(low batter 42>241) 284(low batter 11>167) 286(low batter 11>167) 25E(low batter 236>167) 268(low batter 236>167)
+680E Idle Valve Alternator Load Addition (ELD, Target High)
+     RAM 268(idle ac 48>188) 28C(idle ac 92>232) 25E(idle ac 60>199) 284(idle ac 60>199) 286(idle ac 60>199)
+6853 Idle Valve A/C Addition vs Intake Air Temp (Manual)
+     IDLE VALVE idle ac+0.6 | RAM 10F(cruise lea 32>15) 10E(cruise lea 31>16) 0C8(idle ac 187>202) 28A(idle ac 189>204) 25A(idle ac 129>118)
+6862 Idle Valve A/C Addition Speed Factor
+     IDLE VALVE idle ac+0.6 | RAM 10F(cruise lea 32>15) 10E(cruise lea 31>16) 0C8(idle ac 187>202) 28A(idle ac 189>204) 25A(idle ac 129>118)
+68A7 Dashpot Maximum Opening vs Engine Speed
+     RAM 084(low batter 85>90)
+68B6 Idle Valve Opening on Deceleration vs Speed (High Cam)
+     RAM 25F(lift off 44>49) 275(lift off 40>44)
+68E6 Idle Valve After-Start Air vs Coolant Temperature
+     IDLE VALVE idle+0.6 cruise+0.5 cruise rich+0.5 cruise lean+0.5 after start+0.5 | CUT full throttle stop 7565>stop 7553 | RAM 27C(tip in 0>112) 280(tip in 0>112) 25C(cranking 46>127) 25A(cranking 36>77) 0DC(idle again 167>188)
+690A Idle Valve After-Start Air Decay Step (Slow)
+     IDLE VALVE idle ac-1.0 cruise-1.0 idle-0.9 cruise lean-0.4 | RAM 27C(cruise 140>0) 280(cruise lea 128>0) 25C(cruise ric 118>155) 0D8(idle again 54>89) 0DC(idle again 167>201)
+691C Idle Valve Air Addition vs Intake Air Temperature
+     RAM 0D8(idle again 54>81) 0DC(idle again 167>194) 1D1(cruise lea 199>211) 090(cruise lea 8>19) 204(cruise ric 28>39)
+69E6 Ignition Dwell vs RPM
+     DWELL cruise+25% cruise rich+25% lift off+25% cruise lean+25% tip in+24% +8 | CUT full throttle stop 7565>stop 7559 | RAM 35F(cruise lea 24>250) 201(cruise lea 27>246) 357(cruise ric 157>31) 35B(cruise ric 157>31) 0D1(cruise ric 157>31)
+6A1A Ignition Delay Compensation Advance vs RPM
+     SPARK full throttle+2.0deg load+1.2deg lift off+1.2deg cruise rich+0.8deg cruise lean+0.8deg +8 | CUT full throttle stop 7565>stop 7553 | RAM 35F(load 6>252) 201(load 12>199) 0D4(after star 156>215) 10A(load 19>60) 0DC(idle again 167>183)
+6AC1 Open-Loop Ignition Advance vs RPM
+     SPARK full throttle+0.7deg | RAM 256(idle again 130>137) 1D0(low batter 34>29) 201(hot air 237>232) 1D1(low batter 201>196) 20C(idle again 92>87)
+6AD9 Tip-In Ignition Retard Throttle Limit vs Engine Speed
+     RAM 0DC(idle again 167>188) 0D8(idle again 54>72) 0D6(cranking 121>106) 084(cranking 81>90) 132(idle 114>122)
+6AE7 Tip-In Ignition Retard vs Engine Speed
+     RAM 28A(full throt 12>108) 080(tip in 127>118) 256(low batter 139>130) 08B(full throt 76>67) 1D1(low batter 201>193)
+6AF5 High Vacuum Ignition Retard vs RPM
+     SPARK lift off-0.5deg cruise-0.5deg after start-0.5deg low battery-0.4deg idle-0.4deg +5 | RAM 0D4(after star 156>13) 10A(after star 76>1) 0E0(low batter 62>30) 21B(low batter 3>13) 0DC(tip in 136>127)
+6000 Adjuster Input Option Bits
+     SPARK low battery+29.8deg hot air+29.8deg idle ac+29.8deg idle+29.7deg idle again+29.7deg +8 | DWELL cruise+3% load+3% full throttle+2% lift off+2% tip in+2% +2 | RAM 355(tip in 212>4) 359(tip in 212>4) 35D(tip in 212>4) 0CF(tip in 211>4) 35B(cruise 158>10)
+6007 Load Ignition Retard Enable (Moving, Above 1750 rpm)
+     NOTE nothing to change
+6008 Part-Load Fuel Map Extended Region Enable
+     NOTE nothing to change
+600C Shift-Up Indicator by Variant Strap Enable
+     PIN INTERLOCK tip in 0>100% at ->2600 low battery 0>100% at ->800 load 0>100% at ->3500 lift off 0>100% at ->6000 key on 0>30% at ->0 +10 | RAM 3A9(cranking 0>255) 2CC(after star 0>255) 2CB(tip in 0>255) 2CD(idle again 0>230) 2CA(cruise 0>220)
+600D O2 Feedback Inhibit Strap Enable
+     RAM 0D8(idle again 54>94) 0DC(idle again 167>206) 11B(after star 13>44) 21B(after star 13>44) 397(cranking 4>32)
+600E O2 Feedback Inhibit Strap Enable (Variant Strap Set)
+     RAM 28A(full throt 12>109) 397(cranking 4>32) 10F(cruise lea 32>12) 10E(cruise ric 5>24) 11B(after star 13>30)
+600F Ignore Gearbox Variant Strap (Use Alternate Strap Bit)
+     IDLE VALVE low battery+1.6 idle again+1.2 idle ac+0.8 idle+0.7 tip in+0.6 +6 | FUEL tip in+0% | SPARK idle again-1.1deg low battery-1.1deg hot air-1.1deg | RAM 35F(low batter 246>0) 201(hot air 237>2) 25C(hot air 42>242) 25E(hot air 236>40) 268(low batter 236>40)
+6014 Debug Mode: Calibration Set Select (O2/Idle Tables)
+     NOTE nothing to change
+6015 Debug Mode: Electrical Load Detector Fitted
+     NOTE nothing to change
+601B Debug Mode: Serial Data Link Enable
+     NOTE nothing to change
+601C Injection Timing Position by Coolant and Vacuum
+     FUEL idle again-3% | RAM 106(load 209>14) 28A(full throt 12>108) 1D1(cruise ric 223>196) 201(cruise lea 27>51) 204(cruise lea 21>38)
+608F After-Start Enrichment Decay Rates (Manual)
+     FUEL after start-1% idle-1% | RAM 15F(idle 41>160) 1E4(idle 99>41) 14A(idle 58>13) 160(idle 58>13) 10F(cruise lea 32>1)
+60BC Long Term Fuel Trim Learning Rates
+     RAM 30A(cruise lea 0>188) 306(cruise ric 0>170) 304(tip in 139>22) 30B(cruise lea 124>209) 308(cruise lea 149>222)
+60D0 Closed Loop Integral Update Interval (Lean, Rich)
+     FUEL hot air+15% tip in+6% cruise-6% low battery-6% cruise rich+4% +5 | CUT full throttle stop 7565>stop 7559 | RAM 307(tip in 248>120) 1C6(low batter 77>194) 3AE(low batter 77>194) 3B0(low batter 77>194) 3B2(low batter 77>194)
+60D2 Closed Loop Integral Step
+     FUEL cruise rich-30% idle+13% after start+12% idle ac+10% hot air+9% +5 | RAM 30B(cruise lea 124>0) 102(idle 244>131) 3AE(idle 245>132) 3B0(idle 245>132) 3B2(idle 245>132)
+60EA Closed Loop Proportional Step
+     FUEL tip in-1% cruise rich-1% load-0% | RAM 28A(full throt 12>108) 256(low batter 139>127) 21B(low batter 3>15) 11B(low batter 3>14) 3AE(tip in 133>123)
+6132 Open Loop MAP Threshold Altitude Offset
+     RAM 16E(cranking 18>21)
+61EB Acceleration Enrichment vs Throttle Opening Rate
+     FUEL tip in+1% cruise+1% full throttle+0% | RAM 080(cruise 116>127) 084(tip in 84>94) 20C(load 82>90) 1D0(low batter 34>28)
+6221 Acceleration Enrichment Decay Thresholds and Rate
+     FUEL tip in-1% cruise-1% full throttle-0% | RAM 1E2(tip in 38>4) 10F(cruise lea 32>12) 10E(cruise lea 31>12) 13A(tip in 20>4) 3AE(tip in 133>121)
+627B Throttle Closing Fuel Reduction vs Closing Rate
+     RAM 20C(hot air 88>97) 256(idle again 130>138) 1D1(low batter 201>194) 1D0(low batter 34>28)
+6293 Tip-In Fuel Barometric Factor
+     RAM 1E4(after star 165>153) 1D1(low batter 201>192) 1D0(low batter 34>26) 080(tip in 127>119) 256(idle again 130>138)
+6317 Cranking Fuel Factor vs Cranking Speed
+     FUEL cranking+1% | RAM 1C6(cranking 115>89) 3AE(cranking 109>94) 3B0(cranking 109>94) 3B2(cranking 109>94) 3B4(cranking 109>94)
+636F Decel Fuel Cut MAP Threshold Altitude Offset
+     RAM 17C(cranking 8>10) 209(low batter 13>12)
+6373 Rev Limit Resume (Low Cam) (Whole Entry)
+     RAM 182(full throt 1>29) 20C(idle again 92>83) 256(low batter 139>130) 1D1(low batter 201>192)
+6379 Rev Limit Cut (Low Cam) (Whole Entry)
+     FUEL load-31% cruise lean-28% tip in-19% cruise-19% cruise rich-18% +1 | INJECTIONS tip in 174>85 load 465>233 full throttle 1504>956 cruise rich 249>124 cruise lean 249>124 +1 | IDLE VALVE lift off-3.4 | RAM 307(tip in 248>0) 146(cruise lea 255>14) 106(load 209>15) 308(cruise lea 149>0) 3AC(cruise lea 28>176)
+637F Rev Limit Resume (High Cam) (Whole Entry)
+     IDLE VALVE lift off-9.3 | RAM 274(lift off 189>84) 399(lift off 176>82) 28A(lift off 103>177) 0C8(lift off 104>177) 25E(lift off 197>128)
+6385 Rev Limit Cut (High Cam) (Whole Entry)
+     FUEL full throttle-1% | INJECTIONS full throttle 1504>1023 | CUT full throttle stop 7565>stop 7434 | IDLE VALVE lift off-5.0 | RAM 274(lift off 189>131) 399(lift off 176>124) 25E(lift off 197>159) 0C8(lift off 104>139) 28A(lift off 103>137)
+638B Fuel Trim by Adjustment Input
+     FUEL full throttle+2% lift off+2% tip in+1% load+1% cruise+1% +8 | RAM 146(cruise lea 255>10) 3B2(load 205>28) 3AE(load 205>28) 3B0(load 205>28) 3B4(load 205>28)
+63A3 Closed Loop Step by Adjustment Input
+     RAM 166(cranking 192>194) 167(cranking 4>6) 168(cranking 80>82) 169(cranking 5>7)
+6403 Gear Detection Thresholds
+     SPARK tip in-0.5deg | RAM 250(cruise lea 102>0) 232(load 32>0) 10F(cruise lea 32>8) 10E(cruise lea 31>9) 082(tip in 93>104)
+6456 VTEC MAP Threshold Altitude Offset
+     RAM 159(cranking 28>32)
+6639 Idle Control Switch Thresholds
+     RAM 256(idle again 130>142) 1D0(low batter 34>26) 1D1(low batter 201>193) 11B(low batter 3>10) 21B(low batter 3>10)
+6747 Idle Feedback Gains (Small RPM Error)
+     RAM 10F(cruise lea 32>7) 25E(idle 183>206) 284(idle 185>208) 10E(cruise lea 31>8) 286(idle 184>208)
+674D Idle Feedback Gains (Large RPM Error)
+     RAM 28A(full throt 12>106) 132(idle 114>93) 286(idle 184>172) 25E(idle 183>171) 284(idle 185>172)
+6753 Idle Feedback Gains (After Start, RPM Above Target)
+     RAM 0D8(idle again 54>108) 0DC(idle again 167>219) 10A(tip in 94>79) 205(cruise 146>159) 090(cruise lea 8>20)
+6759 Idle Feedback Gains (Vehicle Moving or RPM High)
+     IDLE VALVE cruise-1.2 cruise lean-1.1 cruise rich-0.8 tip in-0.5 | CUT full throttle stop 7565>stop 7559 | RAM 284(low batter 11>236) 286(low batter 11>236) 25C(tip in 133>218) 25E(cruise lea 152>85) 25A(load 104>159)
+68A1 Dashpot Step vs Throttle Closing Rate (Manual)
+     IDLE VALVE load+21.0 cruise lean+14.7 cruise rich+14.2 cruise+13.0 full throttle+11.9 +2 | RAM 262(full throt 0>224) 399(load 38>254) 25B(load 95>216) 3CF(load 95>216) 0C8(cruise lea 51>171)
+68CE Idle Valve Opening on Deceleration vs Speed (Low Cam)
+     RAM 274(lift off 189>153) 25E(lift off 197>162) 080(idle again 121>127) 11B(hot air 12>6) 20C(idle again 92>86)
+692E Idle Valve Barometric Correction Factor
+     RAM 25A(low batter 229>29) 25C(cranking 46>119) 132(idle 114>86) 0D8(idle again 54>78) 0DC(idle again 167>191)
+6932 Idle Valve Altitude Air Reference vs Coolant (Manual)
+     RAM 25A(low batter 229>73) 25C(low batter 42>74) 272(after star 0>32) 22A(cranking 25>7) 1DD(cruise 224>208)
+6968 Idle Valve Target Current vs Valve Command
+     IDLE VALVE low battery-1.2 hot air-0.8 lift off-0.8 tip in-0.5 load-0.5 +6 | RAM 25A(cranking 36>187) 28A(full throt 12>99) 0D8(idle again 54>85) 0DC(idle again 167>198) 0C8(low batter 75>45)
+6988 Idle Valve Current Sense Scale vs PWM On-Time
+     IDLE VALVE full throttle+9.2 after start+6.0 cranking+5.9 idle ac+5.8 low battery+5.8 +9 | RAM 0C8(hot air 222>59) 28A(hot air 222>59) 0CD(full throt 80>123) 132(idle 114>80) 3CF(key on 31>0)
+69A8 Shift-Up Indicator Condition Thresholds
+     NOTE nothing to change
+69BE Shift-Up Indicator Road Speed by Gear and Condition
+     NOTE nothing to change
+69F6 Ignition Dwell Battery Voltage Factor
+     DWELL tip in+5% lift off+4% full throttle+4% cruise+4% cruise rich+4% +8 | RAM 0D1(load 56>32) 357(load 56>32) 35B(load 56>32) 11B(after star 13>36) 21B(after star 13>36)
+6A79 Idle Ignition Correction vs Speed Error (Below Target)
+     RAM 11B(cranking 70>57) 21B(cranking 70>57) 256(idle again 130>142) 084(cranking 81>91) 080(low batter 123>133)
+6A89 Idle Ignition Correction vs Speed Error (Above Target)
+     SPARK low battery-1.4deg idle again-1.4deg hot air-1.4deg after start-1.0deg | RAM 35F(low batter 246>2) 201(hot air 237>4) 0D4(after star 156>36) 10A(after star 76>9) 0E0(low batter 62>38)
+6A99 Minimum Ignition Advance vs RPM (High Cam)
+     RAM 249(full throt 27>28)
+6B13 Tip-In Ignition Retard Gear Factor
+     CUT full throttle stop 7565>stop 7559 | RAM 080(full throt 131>124) 21B(low batter 3>10) 1D1(low batter 201>195) 11B(low batter 3>9)
+6B24 Idle Valve Fault Check Upper Current vs Battery
+     RAM 20A(lift off 33>32)
+6B2A Idle Valve Fault Check Lower Current vs Battery
+     RAM 20A(idle 30>22)
+6B56 Serial Link RAM Address List
+     RAM 1AF(cranking 25>27) 1B0(cranking 120>122) 1B1(cranking 25>27) 1B2(cranking 25>27) 1B3(cranking 25>27)
+6CCA Data Link Identification Bytes
+     RAM 394(cranking 32>34) 395(cranking 146>148) 396(cranking 5>7)
+6CCD Fault Recovery Counter Limits (Fault Bits 39-43)
+     RAM 10E(cruise ric 5>36) 10F(cruise lea 32>3) 088(load 179>167) 08C(cruise ric 146>158) 107(load 12>22)
+6CD2 Injection Done Flag Reset Mask by Crank Position
+     FUEL hot air+267% idle+266% idle again+241% idle ac+231% after start+189% +9 | INJECTIONS tip in 174>0 low battery 133>0 load 465>0 idle again 159>0 idle ac 106>0 +8 | CUT tip in ->stop 2600 low battery ->stop 800 load ->stop 3500 idle again ->stop 800 idle ac ->stop 800 +8 | RAM 1C6(idle 244>105) 28A(full throt 12>107) 1B8(full throt 86>1) 2EE(tip in 170>88) 1BA(full throt 43>1)
+6CEA Injection Phase by Crank Position Counter
+     FUEL idle again-1% | RAM 0D8(idle again 54>84) 0DC(idle again 167>196) 1D1(cruise ric 223>199) 1D0(cruise ric 52>32) 106(cruise ric 27>46)
+6D08 RPM Code Octave Crank Period Thresholds
+     SPARK tip in+2.8deg load+2.6deg low battery+2.4deg idle+2.4deg hot air+2.4deg +7 | FUEL load-20% cruise rich-2% cruise lean-2% cruise-2% tip in-2% +1 | IDLE VALVE full throttle-3.6 lift off+3.0 tip in+2.1 load+2.1 cruise rich+1.9 +3 | PIN VTEC SOLENOID tip in 0>100% at ->2600 load 0>100% at ->3500 lift off 27>71% at 6000>6000 full throttle 58>93% at 4879>2000 | CUT full throttle stop 7565>stop 7559 | RAM 267(cruise lea 0>255) 138(cruise lea 7>243) 35F(load 6>240) 3AC(cruise lea 28>255) 3D4(cruise lea 28>255)
+6D12 Injector Output Sequence Check Table
+     FUEL cruise lean-30% cruise rich-24% cruise-23% full throttle-23% tip in-20% +8 | RAM 0DC(idle again 167>226) 0D8(idle again 54>106) 10A(tip in 94>73) 204(cruise ric 28>47) 1D1(cruise ric 223>204)
+
+231 items, 94 changed nothing; RAM bytes left out as moving for anything: 0CA 0CC 206 207 208 20E 20F 288 289 2EA 3CE

@@ -1,0 +1,231 @@
+7032 Fuel Map (Low Cam)                                         | W: fuel tip in+23% cruise lean+22% load+22% +9 || C: fuel cold idle+22% after start+21% cold cruise+21% +5; injections cold lift off 239>265 || A: fuel stall test+23% kick down+23% cruise 100+22% +8
+7104 Fuel Map (High Cam)                                        | W: fuel lift off+11% full throttle+6%
+724E Ignition Map (Low Cam)                                     | W: spark cruise rich+9.9deg cruise lean+9.9deg load+9.2deg +10 || C: spark cool idle+7.3deg tepid idle+6.5deg cold tip in+5.4deg +4; dwell cold tip in+2% cold idle+2% after start+1%; idle valve cold lift off+4.5 || A: spark cruise 100+11.1deg cruise 60+9.7deg lift off+9.2deg +8
+7316 Ignition Map (High Cam)                                    | W: spark full throttle+4.5deg lift off+1.0deg
+71D6 Fuel Map (Low Cam, EGR On)                                 | -
+73DE Ignition Map (Low Cam, EGR On)                             | -
+744C Secondary Map (Low Cam)                                    | W: fuel full throttle+6% || A: fuel kick down+14% stall test+13% idle neutral 2+1%
+7514 Secondary Map (High Cam)                                   | W: fuel lift off+14% full throttle+8% idle again+1%
+75DC EGR Valve Lift Target Map                                  | -
+6001 VTEC Enabled                                               | W: pin VTEC series tip in 100>0% at 2600>- low battery 100>0% at 800>- load 100>0% at 3500>- +11; fuel lift off-2% full throttle-2%; pin VTEC solenoid lift off 27>0% at 6000>- full throttle 58>0% at 4879>- || C: pin VTEC series tepid idle 100>0% at 1000>- cranking 95>0% at 250>- cool idle 100>0% at 1300>- +6 || A: pin VTEC series stop in gear 100>0% at 750>- stall test 100>0% at 2200>- pull away 100>0% at 1500>- +9
+6002 Knock Sensor Enabled                                       | W: pin MIL tip in 0>100% at ->2600 low battery 0>100% at ->800 load 0>100% at ->3500 +6 || C: fuel cool idle-12% cold lift off-10% cold pull-5% +2; pin MIL tepid idle 0>100% at ->1000 cool idle 0>100% at ->1300 cold pull 0>38% at ->5000 +1 || A: pin MIL stop in gear 0>100% at ->750 stall test 0>100% at ->2200 lift off 0>100% at ->3500 +4
+6003 Oxygen Sensor Heater Enabled                               | W: pin O2 heater off tip in 0>100% at ->2600 low battery 0>100% at ->800 load 0>100% at ->3500 +11 || C: pin O2 heater off tepid idle 0>100% at ->1000 cool idle 10>100% at 1300>1300 || A: pin O2 heater off stop in gear 0>100% at ->750 stall test 0>100% at ->2200 pull away 0>100% at ->1500 +9
+6004 Barometric Sensor Enabled                                  | W: fuel cranking+8% hot air-3% cruise lean-3% +11; idle valve idle ac-0.5; cut full throttle stop 7565>stop 7559 || C: fuel cranking+8% cold tip in+8% cold lift off-3% +6; idle valve cranking-2.6 after start-2.6 cold idle-2.2 +6 || A: fuel cranking+8% idle neutral 2-3% idle neutral-3% +9; idle valve lift off-0.4; spark stall test+1.6deg
+6005 Oxygen Sensor Enabled (Option 6005)                        | W: idle valve low battery+6.1 hot air+5.0 idle again+2.8 +10; pin O2 heater off tip in 0>100% at ->2600 low battery 0>100% at ->800 load 0>100% at ->3500 +11; fuel load-29% cruise lean-27% cruise-18% +7; spark low battery+0.7deg hot air+0.7deg idle again+0.6deg || C: fuel cold pull-14% cold idle-13% cold cruise-13% +5; pin O2 heater off tepid idle 0>100% at ->1000 cool idle 10>100% at 1300>1300 || A: idle valve idle in gear+3.8 stop in gear+3.6 kick down+2.2 +9; pin O2 heater off stop in gear 0>100% at ->750 stall test 0>100% at ->2200 pull away 0>100% at ->1500 +9; fuel cruise 100-28% cruise 60-27% pull away-12% +4; spark stop in gear+3.5deg idle in gear+3.4deg idle neutral 2+2.2deg +1; injections lift off 38>47; cut lift off stop 3370 resume 911>stop 3370 resume 986
+6006 Injector Test Disabled                                     | -
+6009 EGR Enabled                                                | A: pin lock-up lift off 48>0% at 2820>-
+600B Speed Limiter Disabled                                     | -
+6010 VTEC Speed Check Disabled                                  | -
+6011 Test Mode (Option 6011)                                    | A: pin interlock stall test 99>0% at 2200>- pull away 100>0% at 1502>- lift off 100>0% at 3500>- +8; idle valve stall test-2.7 stop in gear-2.7 cruise 60-2.0 +8; spark idle in gear+3.4deg idle neutral 2+1.6deg pull away-0.8deg; fuel lift off+6% stop in gear+1% pull away+0%; cut lift off stop 3370 resume 911>stop 3370 resume 919; pin lock-up lift off 48>0% at 2820>-
+6012 Automatic Gearbox (Option 6012)                            | -
+6013 Speed Limiter in Test Mode (Option 6013)                   | -
+637B Rev Limit Cut (Low Cam)                                    | C: injections cold pull 899>813; fuel cold lift off+229%; cut cold lift off stop 3880 resume 2519>stop 3897 resume 2519
+6375 Rev Limit Resume (Low Cam)                                 | -
+6387 Rev Limit Cut (High Cam)                                   | W: fuel full throttle+0%; injections full throttle 1504>1185; cut full throttle stop 7565>stop 7451
+6381 Rev Limit Resume (High Cam)                                | W: idle valve lift off-0.7
+1831 Speed Limit                                                | -
+11CA VTEC Minimum Coolant Temperature                           | -
+6432 VTEC Switch Points                                         | W: fuel lift off-2% full throttle-2%; cut full throttle stop 7565>stop 7559; pin VTEC solenoid lift off 27>0% at 6000>- full throttle 58>0% at 4879>-
+61BA Individual Cylinder Fuel Trim                              | W: fuel load+23% tip in+23% cruise lean+22% +8; cut full throttle stop 7565>stop 7559 || C: fuel tepid idle+16% || A: fuel cruise 100+22% pull away+22% cruise 60+22% +6
+643A VTEC Load Threshold (Copy 1)                               | -
+6448 VTEC Load Threshold (Copy 2)                               | -
+66E5 Idle Speed vs Coolant Temperature                          | C: injections cold lift off 239>265; idle valve tepid idle-6.6 cool idle-2.0; spark tepid idle-1.3deg
+66FA Idle Speed vs Coolant Temperature (After Start)            | W: spark after start+0.9deg; idle valve idle ac-1.6 after start-0.5 idle-0.4; cut full throttle stop 7565>stop 7576 || C: idle valve cold idle-4.2 after start-2.4 || A: spark after start+0.9deg; idle valve after start-0.5
+607A Intake Air Temperature Fuel Correction                     | W: fuel lift off+24% full throttle+24% load+24% +10 || C: fuel cold tip in+27% cold cruise+25% cold pull+25% +5; injections cold lift off 239>265 || A: fuel kick down+23% stall test+23% cruise 100+23% +8
+6034 Coolant Fuel Correction (Open Loop, Light Load)            | W: fuel after start+2%; cut full throttle stop 7565>stop 7559 || C: fuel cold idle+22% after start+22% cool idle+21% +4; injections cold lift off 239>265 || A: fuel after start+2%
+6042 Coolant Fuel Correction (Open Loop, High Load)             | W: fuel lift off-13% full throttle-12% idle again-1%; cut full throttle stop 7565>stop 7559 || C: fuel cold tip in+11% cold cruise+5% cold pull+3% || A: fuel stall test-12% kick down-12%
+6050 Coolant Fuel Correction (Closed Loop, Light Load)          | W: fuel cruise lean+21% cruise rich+20% cruise+20% +8; cut full throttle stop 7565>stop 7570 || C: fuel tepid idle+16% || A: fuel cruise 100+22% cruise 60+22% idle in gear+19% +5
+605E Coolant Fuel Correction (Closed Loop, High Load)           | W: fuel load+19% tip in+18% cruise+1% +2 || A: fuel pull away+11%
+606C Transient Fuel Coolant Multiplier                          | W: fuel tip in+1%; cut full throttle stop 7565>stop 7570 || C: fuel cold tip in+8% cold cruise+5% cold pull+2%; idle valve cold lift off+4.4 || A: fuel pull away+0% stall test+0% kick down+0%
+60A7 After-Start Fuel vs Coolant Temperature                    | W: fuel idle+5% after start+5% idle ac+1% || C: fuel after start+20% cold tip in+15% cold pull+14% +3 || A: fuel idle neutral+5% after start+5% idle in gear+4% +1
+62FF Cranking Fuel vs Coolant Temperature                       | W: fuel cranking+22% after start+2% || C: fuel cranking+23% after start+2% || A: fuel cranking+22% after start+2%
+6A63 Coolant Temperature Ignition Correction 1                  | -
+6A57 Coolant Temperature Ignition Correction 2                  | -
+6A45 Coolant Temperature Ignition Correction 3                  | W: spark full throttle+0.5deg; cut full throttle stop 7565>stop 7553 || C: spark cold tip in+4.4deg cold pull+1.6deg || A: spark kick down+0.5deg stall test+0.4deg
+6A37 Coolant Temperature Ignition Correction 4                  | W: spark low battery+0.5deg lift off+0.5deg idle again+0.5deg +7 || C: spark cool idle+3.3deg cold idle+3.1deg tepid idle+1.5deg +2; dwell cold idle+2% after start+1%; idle valve cold lift off+4.5 || A: spark idle neutral 2+0.6deg stop in gear+0.5deg idle neutral+0.5deg +5
+6A28 Coolant Temperature Ignition Correction 5                  | W: spark cruise rich-0.4deg cruise lean-0.4deg cruise-0.4deg
+6A6F Intake Air Temperature Ignition Correction                 | W: spark tip in-0.5deg load-0.5deg full throttle-0.4deg || C: spark cold tip in-0.5deg || A: spark stall test-0.5deg kick down-0.4deg
+6122 Open Loop MAP Threshold vs RPM                             | C: idle valve cold lift off+4.5
+6136 Open Loop MAP Threshold vs RPM (High RPM, Delayed)         | -
+6146 Open Loop Fuel Map Coolant Multiplier                      | W: fuel lift off+14% full throttle+14% idle again+1% || A: fuel kick down+14% stall test+13% idle neutral 2+1%
+6152 Full Throttle TPS Threshold vs RPM (Exit)                  | -
+615E Full Throttle TPS Threshold vs RPM (Enter)                 | -
+616A Open Loop Enrichment Trim vs RPM (Low Cam)                 | -
+6176 Open Loop Enrichment Trim vs RPM (High Cam)                | -
+6182 Decel Lean-Out Entry RPM vs Coolant Temp                   | C: fuel cold lift off+12%; cut cold lift off stop 3880 resume 2519>stop 3876 resume 2523
+6190 Decel Lean-Out Exit RPM vs Coolant Temp                    | C: fuel cold lift off+1%; cut cold lift off stop 3880 resume 2519>stop 3880 resume 2523
+619E Decel Lean-Out Entry RPM vs Coolant Temp (Automatic)       | -
+61AC Decel Lean-Out Exit RPM vs Coolant Temp (Automatic)        | A: fuel stop in gear+1%
+61BE Barometric Fuel Correction Gain                            | W: fuel full throttle+1% lift off+1% idle+1% +10 || C: fuel after start+1% cold idle+1% cool idle+1% +3 || A: fuel kick down+1% cruise 60+1% idle in gear+1% +6
+61CA Barometric Fuel Correction Gain vs MAP                     | -
+61D6 Injector Dead Time vs Battery Voltage                      | W: fuel low battery+8% hot air+6% idle+6% +11 || C: fuel cold lift off+6% tepid idle+5% cool idle+4% +6 || A: fuel lift off+8% idle neutral+6% idle neutral 2+6% +9
+6257 Tip-In Fuel Decay Rate vs Coolant Temperature              | C: fuel cold tip in-0%
+6269 Tip-In Fuel Decay Rate vs Coolant Temp (Mid Band)          | W: fuel tip in-0% || C: fuel cold tip in-1% cold cruise-1% cold pull-0% || A: fuel stall test-0%
+6297 Tip-In Fuel Multiplier vs Coolant Temperature              | -
+62A3 Fuel Resume Enrichment RPM Drop Threshold vs RPM           | -
+62B8 Fuel Cut Recovery Fuel Decay Step vs Coolant               | -
+62C7 MAP Rise Fuel Gain vs Coolant Temp                         | C: fuel cool idle+0%
+62D5 MAP Rise Fuel Gain vs Coolant Temp (Automatic)             | -
+62E3 MAP Fall Fuel Gain vs Coolant Temp                         | -
+62F1 MAP Fall Fuel Gain vs Coolant Temp (Automatic)             | -
+631F Decel Fuel Cut Entry RPM vs Coolant Temp                   | C: fuel cold lift off-3%; injections cold lift off 239>622; cut cold lift off stop 3880 resume 2519>-
+632D Decel Fuel Cut Resume RPM vs Coolant Temp                  | C: fuel cold lift off-3%; injections cold lift off 239>520; cut cold lift off stop 3880 resume 2519>stop 3880 resume 3649
+633B Decel Fuel Cut Entry RPM vs Coolant Temp (Automatic)       | -
+6349 Decel Fuel Cut Resume RPM vs Coolant Temp (Automatic)      | A: injections lift off 38>58; cut lift off stop 3370 resume 911>stop 3370 resume 1075
+6357 Decel Fuel Cut MAP Threshold vs RPM (Cut Active)           | -
+6363 Decel Fuel Cut MAP Threshold vs RPM                        | -
+641C EGR Map Switch-On Delay vs MAP                             | -
+6420 EGR Map Switch-Off Delay vs MAP                            | -
+6480 Lock-Up Throttle Line Margin vs Road Speed                 | -
+648E Lock-Up Release Throttle vs Road Speed (D3)                | -
+64A6 Lock-Up Re-Engage Throttle vs Road Speed (D3)              | -
+64BE Lock-Up Release Throttle vs Road Speed (D4)                | -
+64D6 Lock-Up Re-Engage Throttle vs Road Speed (D4)              | -
+64EE Lock-Up Throttle Open Threshold vs Road Speed (Clear)      | -
+64F8 Lock-Up Throttle Open Threshold vs Road Speed (Set)        | -
+6502 Lock-Up Slip Control Throttle Low Limit (3rd Gear)         | -
+6510 Lock-Up Slip Control Throttle High Limit (3rd Gear)        | -
+651E Lock-Up Slip Control Throttle Low Limit (4th Gear)         | -
+652C Lock-Up Slip Control Throttle High Limit (4th Gear)        | -
+6643 Idle Valve Base Opening vs Coolant Temp (Manual)           | C: idle valve tepid idle+1.0 cold cruise+1.0 cool idle+0.9 +3
+665E Idle Valve Base Opening vs Coolant Temp (Automatic)        | -
+6679 Idle Valve Opening While Cranking vs Coolant (Manual)      | W: idle valve after start+0.6 cranking+0.5 || C: idle valve cranking+3.6 after start+3.1 cold idle+1.8
+6694 Idle Valve Opening While Cranking vs Coolant (Automatic)   | A: idle valve idle neutral+1.0 after start+0.7 cranking+0.6
+66AF After-Start Idle Valve Base Opening vs Coolant (Manual)    | W: idle valve idle ac+0.4
+66CA After-Start Idle Valve Base Opening vs Coolant (Automatic) | -
+670F High Engine Speed Flag Clear Speed vs Coolant Temperature  | W: fuel idle again-3%; idle valve idle again-0.5 || C: idle valve tepid idle-0.5 cool idle-0.5 || A: idle valve stop in gear-0.6
+671D High Engine Speed Flag Set Speed vs Coolant Temperature    | -
+672B Off-Idle Engine Speed vs Coolant, Lower (After Start)      | -
+6739 Off-Idle Engine Speed vs Coolant, Upper (After Start)      | -
+676F Idle Speed Drop Catch Speed vs Coolant Temperature         | -
+677D Idle Speed Drop Catch Minimum Drop Rate vs Coolant Temp    | -
+6792 Idle Speed Drop Catch Window vs Coolant Temperature        | -
+67A0 Idle Speed Drop Catch Gain vs Coolant Temperature          | A: idle valve idle neutral 2+2.1
+67AE Alternator Load Speed Factor (ELD, Idle Target Low)        | W: idle valve low battery+0.8 hot air+0.6 idle again+0.5 || A: idle valve stall test+0.7 cruise 60+0.6 cruise 100+0.6 +4
+67BA Alternator Load Speed Factor (ELD, Idle Target Mid)        | -
+67C6 Alternator Load Speed Factor (ELD, Idle Target High)       | W: idle valve tip in+0.7 load+0.7 idle+0.7 +5 || C: idle valve after start+1.4 cold lift off+0.9 cold idle+0.9 +5 || A: idle valve idle neutral+0.7 idle in gear+0.5 after start+0.5
+67D2 Alternator Load Speed Factor (No ELD, Idle Target Low)     | -
+67DE Alternator Load Speed Factor (No ELD, Idle Target High)    | -
+67EA Idle Valve Alternator Load Addition (ELD, Target Low)      | W: idle valve low battery+0.4 idle again+0.4 || A: idle valve stop in gear+0.4 kick down+0.4 idle neutral 2+0.4
+67FC Idle Valve Alternator Load Addition (ELD, Target Mid)      | -
+680E Idle Valve Alternator Load Addition (ELD, Target High)     | C: idle valve after start+0.8 cold idle+0.6 cold cruise+0.6 +3 || A: idle valve idle neutral+0.4
+6820 Idle Valve Alternator Load Addition (No ELD, Target Low)   | -
+6832 Idle Valve Alternator Load Addition (No ELD, Target High)  | -
+6844 Idle Valve A/C Addition vs Intake Air Temp (Automatic)     | -
+6853 Idle Valve A/C Addition vs Intake Air Temp (Manual)        | W: idle valve idle ac+0.6
+6862 Idle Valve A/C Addition Speed Factor                       | W: idle valve idle ac+0.6
+68A7 Dashpot Maximum Opening vs Engine Speed                    | -
+68B6 Idle Valve Opening on Deceleration vs Speed (High Cam)     | -
+68E6 Idle Valve After-Start Air vs Coolant Temperature          | W: idle valve idle+0.6 cruise rich+0.5 cruise lean+0.5 +2; cut full throttle stop 7565>stop 7553 || C: idle valve cranking+1.9 after start+1.7 cold idle+1.1 +1 || A: idle valve idle neutral+0.5 idle in gear+0.5 cruise 60+0.5
+68F8 Idle Valve After-Start Air Decay Step (Fast)               | -
+690A Idle Valve After-Start Air Decay Step (Slow)               | W: idle valve idle ac-1.0 cruise-1.0 idle-0.9 +1 || C: idle valve cold lift off+4.5 cold idle-1.2 after start-0.5 || A: idle valve idle in gear-1.2 pull away-1.1 idle neutral-0.8 +1
+691C Idle Valve Air Addition vs Intake Air Temperature          | -
+69E6 Ignition Dwell vs RPM                                      | W: dwell cruise+25% cruise rich+25% lift off+25% +10; cut full throttle stop 7565>stop 7559 || C: dwell cold idle+26% after start+26% tepid idle+26% +5 || A: dwell stop in gear+27% idle in gear+27% cruise 60+25% +8; spark stall test+0.5deg
+6A1A Ignition Delay Compensation Advance vs RPM                 | W: spark full throttle+2.0deg load+1.2deg lift off+1.2deg +10; cut full throttle stop 7565>stop 7553 || C: spark cold tip in+0.9deg tepid idle+0.5deg cool idle+0.5deg +3; dwell tepid idle-1% || A: spark kick down+1.2deg cruise 100+1.0deg idle neutral 2+0.8deg +8
+6AC1 Open-Loop Ignition Advance vs RPM                          | W: spark full throttle+0.7deg || A: spark kick down+0.7deg
+6ACD Open-Loop Ignition Advance vs RPM (Sustained Load)         | -
+6AD9 Tip-In Ignition Retard Throttle Limit vs Engine Speed      | -
+6AE7 Tip-In Ignition Retard vs Engine Speed                     | -
+6AF5 High Vacuum Ignition Retard vs RPM                         | W: spark lift off-0.5deg cruise-0.5deg after start-0.5deg +7 || A: spark cruise 100-0.9deg lift off-0.6deg idle in gear-0.5deg +4
+6B07 A/T Brake Stall Ignition Retard vs Throttle                | -
+6000 Adjuster Input Option Bits                                 | W: spark low battery+29.8deg hot air+29.8deg idle ac+29.8deg +10; dwell cruise+3% load+3% full throttle+2% +4 || C: spark tepid idle+26.8deg cool idle+15.1deg cold tip in+5.4deg +4; dwell cold tip in+2% cold pull+2% cold idle+2% +3 || A: spark stop in gear+29.8deg idle neutral 2+29.8deg idle neutral+29.8deg +8; dwell kick down+3% cruise 100+2% cruise 60+2% +2
+6007 Load Ignition Retard Enable (Moving, Above 1750 rpm)       | - nothing to change
+6008 Part-Load Fuel Map Extended Region Enable                  | - nothing to change
+600A Brake-Switch Alternator Control and P1.6 Output Enable     | -
+600C Shift-Up Indicator by Variant Strap Enable                 | W: pin interlock tip in 0>100% at ->2600 low battery 0>100% at ->800 load 0>100% at ->3500 +12 || C: pin interlock tepid idle 0>100% at ->1000 key on 0>30% at ->0 cranking 0>100% at ->250 +7 || A: pin interlock stop in gear 0>100% at 750>750 idle in gear 1>100% at 750>750
+600D O2 Feedback Inhibit Strap Enable                           | C: cut cold lift off stop 3880 resume 2519>stop 3876 resume 2519
+600E O2 Feedback Inhibit Strap Enable (Variant Strap Set)       | -
+600F Ignore Gearbox Variant Strap (Use Alternate Strap Bit)     | W: idle valve low battery+1.6 idle again+1.2 idle ac+0.8 +8; fuel tip in+0%; spark idle again-1.1deg low battery-1.1deg hot air-1.1deg || A: idle valve idle in gear+3.8 stop in gear+2.4 pull away+1.4 +7; spark idle in gear+3.4deg stop in gear+1.9deg pull away-0.8deg +1; injections lift off 38>47; cut lift off stop 3370 resume 911>stop 3370 resume 986; fuel stop in gear+1%
+6014 Debug Mode: Calibration Set Select (O2/Idle Tables)        | - nothing to change
+6015 Debug Mode: Electrical Load Detector Fitted                | - nothing to change
+6016 Debug Mode: Torque Reduction Input Fitted (A/D Channel 5)  | -
+6017 Debug Mode: Unused Strap Substitute (No Effect)            | -
+6018 Debug Mode: Shift-Up Indicator Enable                      | -
+6019 Debug Mode: No A/T Lock-Up Control                         | -
+601A Debug Mode: O2 Feedback Inhibit                            | -
+601B Debug Mode: Serial Data Link Enable                        | - nothing to change
+601C Injection Timing Position by Coolant and Vacuum            | W: fuel idle again-3% || C: fuel cool idle+11% cold lift off+3% after start+1% +1; injections cool idle 261>239 cold lift off 239>168; cut cool idle ->stop 1300 resume 1300 cold lift off stop 3880 resume 2519>stop 3802 resume 2519 stop 1595 || A: cut lift off stop 3370 resume 911>stop 3368 resume 908; fuel stall test+1%
+6022 MAP Prediction Delta Dead Band and Limit                   | -
+6026 MAP Prediction Gain (Rising, Falling) by MAP Band          | -
+602C Coolant Fuel Correction MAP Blend Points                   | -
+608F After-Start Enrichment Decay Rates (Manual)                | W: fuel after start-1% idle-1% || C: fuel cold tip in-19% cold cruise-11% cold idle-5% +2
+6097 After-Start Enrichment Decay Rates (Auto, Park/Neutral)    | A: fuel idle neutral-1% after start-1%
+609F After-Start Enrichment Decay Rates (Auto, In Gear)         | -
+60BC Long Term Fuel Trim Learning Rates                         | -
+60C8 Closed Loop Min Coolant Temp vs Intake Temp (Stopped)      | -
+60CC Closed Loop Min Coolant Temp vs Intake Temp (Moving)       | -
+60D0 Closed Loop Integral Update Interval (Lean, Rich)          | W: fuel hot air+15% tip in+6% cruise-6% +7; cut full throttle stop 7565>stop 7559 || A: fuel pull away-5% cruise 60-2% stop in gear-2% +2
+60D2 Closed Loop Integral Step                                  | W: fuel cruise rich-30% idle+13% after start+12% +7 || C: fuel tepid idle+12% || A: fuel pull away+15% idle neutral 2+14% after start+12% +4; pin purge off cruise 100 100>90% at 3000>3000
+60EA Closed Loop Proportional Step                              | W: fuel tip in-1% cruise rich-1% load-0%
+6132 Open Loop MAP Threshold Altitude Offset                    | -
+61EB Acceleration Enrichment vs Throttle Opening Rate           | W: fuel tip in+1% cruise+1% full throttle+0% || C: fuel cold tip in+18% cold cruise+12% cold pull+5%; idle valve cold lift off+4.4 || A: fuel pull away+1% stall test+1% kick down+1% +1
+6221 Acceleration Enrichment Decay Thresholds and Rate          | W: fuel tip in-1% cruise-1% full throttle-0% || C: fuel cold tip in-2% cold cruise-2% cold pull-1% || A: fuel pull away-2% stall test-1% kick down-1% +1
+627B Throttle Closing Fuel Reduction vs Closing Rate            | -
+6293 Tip-In Fuel Barometric Factor                              | C: fuel cold tip in-0% cold pull-0%
+6317 Cranking Fuel Factor vs Cranking Speed                     | W: fuel cranking+1% || C: fuel cranking+1% || A: fuel cranking+0%
+631B Cranking Fuel Factor vs Barometric Pressure                | -
+636F Decel Fuel Cut MAP Threshold Altitude Offset               | -
+6373 Rev Limit Resume (Low Cam) (Whole Entry)                   | C: injections cold lift off 239>220; cut cold lift off stop 3880 resume 2519>stop 3880 resume 2428
+6379 Rev Limit Cut (Low Cam) (Whole Entry)                      | W: fuel load-31% cruise lean-28% tip in-19% +3; injections tip in 174>85 load 465>233 full throttle 1504>956 +3; idle valve lift off-3.4 || C: fuel cold lift off+219% cold tip in+10% cold cruise+5% +1; injections cold tip in 179>90 cold pull 899>448 cold lift off 239>229 +1; idle valve cold lift off+4.5; cut cold lift off stop 3880 resume 2519>stop 3897 resume 2519 || A: injections pull away 268>259 lift off 38>12 kick down 349>174 +1; fuel lift off+403% cruise 100-18% cruise 60-8%; idle valve lift off-1.0; cut lift off stop 3370 resume 911>stop 3432 resume 911
+637F Rev Limit Resume (High Cam) (Whole Entry)                  | W: idle valve lift off-9.3
+6385 Rev Limit Cut (High Cam) (Whole Entry)                     | W: fuel full throttle-1%; injections full throttle 1504>1023; cut full throttle stop 7565>stop 7434; idle valve lift off-5.0
+638B Fuel Trim by Adjustment Input                              | W: fuel full throttle+2% lift off+2% tip in+1% +10 || C: fuel cold pull+1% cold idle+1% after start+1% +4 || A: fuel kick down+2% stall test+1% cruise 100+1% +8
+63A3 Closed Loop Step by Adjustment Input                       | -
+63D3 Closed Loop Step by Adjustment Input (Automatic)           | -
+6403 Gear Detection Thresholds                                  | W: spark tip in-0.5deg
+640B EGR Valve Command vs RPM (Test Mode)                       | -
+6417 EGR Command Scaling by Analog Input                        | -
+6424 Fan and Alternator Control Thresholds                      | -
+6456 VTEC MAP Threshold Altitude Offset                         | -
+645A Lock-Up Speed, RPM and Throttle Switch Points              | -
+653A Coolant Fuel Correction (Cylinder Cut Mode)                | -
+6548 Torque Reduction Fuel Factor vs MAP                        | -
+656E Torque Reduction Ignition Retard vs RPM                    | -
+65C6 Torque Reduction Fuel Cut Cylinder Pattern                 | -
+65CC Cylinder Cut Recovery Fuel vs Coolant Temperature          | -
+65E1 Torque Reduction Base Ignition vs RPM (High Cam)           | -
+660D Torque Reduction Base Ignition vs RPM (Low Cam)            | -
+6639 Idle Control Switch Thresholds                             | C: idle valve cold pull+0.7
+6747 Idle Feedback Gains (Small RPM Error)                      | -
+674D Idle Feedback Gains (Large RPM Error)                      | -
+6753 Idle Feedback Gains (After Start, RPM Above Target)        | -
+6759 Idle Feedback Gains (Vehicle Moving or RPM High)           | W: idle valve cruise-1.2 cruise lean-1.1 cruise rich-0.8 +1; cut full throttle stop 7565>stop 7559 || C: idle valve cold tip in-2.4 cold pull-2.3 cold lift off-1.3 +1 || A: idle valve cruise 60-1.1 stall test-1.0 pull away-0.9
+675F Idle Feedback Gains (Default)                              | -
+6765 Idle Feedback Gains (After Brake Release)                  | -
+676B Idle Learning Vacuum Threshold Offset vs Barometer         | -
+686C Idle Valve In-Gear Addition vs Coolant Temp (Automatic)    | -
+6887 Idle Valve In-Gear Addition vs Idle Target (Automatic)     | A: idle valve kick down+2.0 cruise 100+1.9 stop in gear+1.7 +5
+689B Dashpot Step vs Throttle Closing Rate (Automatic)          | A: idle valve kick down+18.5 lift off+1.9 cruise 100+1.1
+68A1 Dashpot Step vs Throttle Closing Rate (Manual)             | W: idle valve load+21.0 cruise lean+14.7 cruise rich+14.2 +4 || C: idle valve cold tip in+13.2 cold pull+12.2 cold cruise+11.4 +1
+68CE Idle Valve Opening on Deceleration vs Speed (Low Cam)      | -
+692E Idle Valve Barometric Correction Factor                    | C: idle valve cranking+0.9 after start+0.9 cold idle+0.6 +4
+6932 Idle Valve Altitude Air Reference vs Coolant (Manual)      | -
+694D Idle Valve Altitude Air Reference vs Coolant (Automatic)   | -
+6968 Idle Valve Target Current vs Valve Command                 | W: idle valve low battery-1.2 hot air-0.8 lift off-0.8 +8 || C: idle valve cranking-0.4 || A: idle valve kick down-0.5 cruise 100-0.5 stall test-0.4 +4
+6988 Idle Valve Current Sense Scale vs PWM On-Time              | W: idle valve full throttle+9.2 after start+6.0 cranking+5.9 +11 || C: idle valve cold pull+6.6 cold lift off+5.7 cool idle+5.6 +6 || A: idle valve stall test+6.2 pull away+6.2 cruise 60+6.1 +9; spark stall test+0.6deg
+69A8 Shift-Up Indicator Condition Thresholds                    | - nothing to change
+69BE Shift-Up Indicator Road Speed by Gear and Condition        | - nothing to change
+69F6 Ignition Dwell Battery Voltage Factor                      | W: dwell tip in+5% lift off+4% full throttle+4% +10 || C: dwell cold tip in+5% cold cruise+4% cold pull+4% +4 || A: dwell cruise 100+4% kick down+4% lift off+4% +8
+6A34 Cold Ignition Retard MAP Fade Breakpoints                  | -
+6A53 Coolant Ignition Correction MAP Breakpoints                | -
+6A79 Idle Ignition Correction vs Speed Error (Below Target)     | -
+6A89 Idle Ignition Correction vs Speed Error (Above Target)     | W: spark low battery-1.4deg idle again-1.4deg hot air-1.4deg +1 || A: spark after start-1.0deg
+6A99 Minimum Ignition Advance vs RPM (High Cam)                 | -
+6AB3 Index Base for RAM Start-Up Values (Not a Table)           | -
+6B13 Tip-In Ignition Retard Gear Factor                         | W: cut full throttle stop 7565>stop 7559
+6B1B MAP Sensor Failure Substitute MAP vs Throttle              | -
+6B1F Substitute Coolant Temperature While Cranking              | -
+6B24 Idle Valve Fault Check Upper Current vs Battery            | -
+6B2A Idle Valve Fault Check Lower Current vs Battery            | -
+6B30 Idle Valve Fault Fuel Cut RPM vs Throttle                  | -
+6B34 Knock Control Failsafe Retard vs RPM (High Cam)            | -
+6B48 Knock Control Failsafe Retard vs RPM (Low Cam)             | -
+6B56 Serial Link RAM Address List                               | -
+6C68 Fault Confirmation Delay per Fault Index                   | -
+6C99 Fault Code Numbers by Fault Index                          | -
+6CCA Data Link Identification Bytes                             | -
+6CCD Fault Recovery Counter Limits (Fault Bits 39-43)           | -
+6CD2 Injection Done Flag Reset Mask by Crank Position           | W: fuel hot air+267% idle+266% idle again+241% +11; injections tip in 174>0 low battery 133>0 load 465>0 +10; cut tip in ->stop 2600 low battery ->stop 800 load ->stop 3500 +10 || C: fuel cold lift off+2305% tepid idle+2281% cool idle+1586% +6; injections tepid idle 200>0 cranking 14>4 cool idle 261>0 +6; cut tepid idle ->stop 1000 cranking stop 250 resume 250>stop 250 cool idle ->stop 1300 +6 || A: fuel lift off+398% idle neutral+266% idle neutral 2+251% +9; injections stop in gear 125>0 stall test 219>0 pull away 268>0 +9; cut stop in gear ->stop 750 stall test ->stop 2200 pull away ->stop 1562 +9
+6CEA Injection Phase by Crank Position Counter                  | W: fuel idle again-1% || C: fuel after start-1%; injections cold lift off 239>265; cut cold lift off stop 3880 resume 2519>stop 3798 resume 2523 || A: cut lift off stop 3370 resume 911>stop 3370 resume 905; fuel stop in gear-1%
+6D08 RPM Code Octave Crank Period Thresholds                    | W: spark tip in+2.8deg load+2.6deg low battery+2.4deg +9; fuel load-20% cruise rich-2% cruise lean-2% +3; idle valve full throttle-3.6 lift off+3.0 tip in+2.1 +5; pin VTEC solenoid tip in 0>100% at ->2600 load 0>100% at ->3500 lift off 27>71% at 6000>6000 +1; cut full throttle stop 7565>stop 7559 || C: fuel cold tip in+36% cold pull+14% cold lift off+13% +4; spark cold tip in+5.3deg cool idle+3.7deg cold pull+2.7deg +3; idle valve cold pull-11.8 cold lift off+4.5 cold cruise+0.6 +1; dwell cold tip in+2%; injections cold lift off 239>167; cut cold lift off stop 3880 resume 2519>stop 3765 resume 1900 || A: spark stall test+7.8deg cruise 100+7.6deg pull away+5.0deg +4; fuel stall test+4% cruise 60+3% pull away+2% +2; idle valve lift off+4.8 cruise 100+1.6 kick down+1.5 +1; pin VTEC solenoid lift off 0>37% at ->3500 kick down 0>100% at ->3500 cruise 100 0>13% at ->3000; injections lift off 38>33; cut lift off stop 3370 resume 911>stop 3362 resume 835
+6D12 Injector Output Sequence Check Table                       | W: fuel cruise lean-30% cruise rich-24% cruise-23% +10 || C: fuel cranking-60% cold pull-48% after start-45% +5 || A: fuel stall test-32% pull away-31% cruise 60-19% +8

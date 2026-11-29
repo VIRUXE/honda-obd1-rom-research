@@ -1,0 +1,28 @@
+65C6	Data 65C6 (6 bytes)	first read at 114D
+61EB	Data 61EB (54 bytes)	first read at 1332
+627B	Data 627B (24 bytes)	first read at 1352
+6221	Data 6221 (54 bytes)	first read at 137F
+6317	Data 6317 (4 bytes)	first read at 13DA
+631B	Data 631B (4 bytes)	first read at 13E2
+608F	Data 608F (8 bytes)	first read at 1513
+6097	Data 6097 (8 bytes)	first read at 1519
+609F	Data 609F (8 bytes)	first read at 151F
+6152	Curve 6152 by engine speed	first read at 15AB
+615E	Curve 615E by engine speed	first read at 15B1
+6122	Curve 6122 by engine speed	first read at 15BD
+6136	Curve 6136 by engine speed	first read at 15F6616A	Curve 616A by engine speed	first read at 172C
+6176	Curve 6176 by engine speed	first read at 1734
+6363	Curve 6363 by engine speed	first read at 1767
+6357	Curve 6357 by engine speed	first read at 176D
+6B30	Data 6B30 (4 bytes)	first read at 17F3
+6548	Data 6548 (38 bytes)	first read at 18DD
+60D0	Data 60D0 (2 bytes)	first read at 1AD2
+60D2	Data 60D2 (24 bytes)	first read at 1B7F
+60EA	Data 60EA (56 bytes)	first read at 1B89
+60BC	Data 60BC (12 bytes)	first read at 1C55
+602C	Data 602C (8 bytes)	first read at 1C77
+61CA	Curve 61CA by manifold pressure	first read at 1C9B
+62A3	Curve 62A3 by engine speed	first read at 1E7C
+601C	Data 601C (6 bytes)	first read at 203A
+640B	Data 640B (12 bytes)	first read at 210E
+6417	Data 6417 (5 bytes)	first read at 21A3

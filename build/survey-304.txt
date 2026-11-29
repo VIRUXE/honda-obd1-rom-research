@@ -1,0 +1,5794 @@
+== 60E5 len 1 
+   00
+     1334 CMPB A, r3
+     1335 JLE label_133e
+     1337 LB A, r4
+     1338 SUBB r3, A
+     133A MOVB r1, #00bh
+     133C MOV X1, DP
+     133E SB PSWL.5
+     1340 CAL label_59e4
+   > 1343 LCB A, tbl_60e5
+     1347 MOV A, er2
+     1349 JEQ label_134e
+     134B CAL label_5a55
+     134E ST A, off(00140h)
+     1350 LB A, off(00182h)
+     1352 JBS off(0011fh).5, label_135a
+     1355 JBS off(0012ch).4, label_1372
+     1358 SJ label_136e
+     --
+     2484 MOVB r1, #014h
+     2486 MOVB r3, off(001c8h)
+     2489 MOVB r2, r6
+     248B MOV er3, X2
+     248D MOV X2, A
+     248E MOV X1, #tbl_76e0
+     2491 RB PSWL.5
+     2493 CAL label_59e4
+   > 2496 LCB A, tbl_60e5
+     249A MOVB A, r4
+     249C JEQ label_24b0
+     249E LB A, (0029dh-00280h)[USP]
+     24A0 MB C, ACC.7
+     24A3 JGE label_24ab
+     24A5 ADDB A, r4
+     24A6 JLT label_24b0
+     24A8 CLRB A
+     --
+     3739 SLL A
+     373A L A, er1
+     373B ROL A
+     373C JGE label_3741
+     373E L A, #0ffffh
+     3741 ST A, er3
+     3742 L A, off(00284h)
+     3744 VCAL 5
+   > 3745 LCB A, tbl_60e5
+     3749 JEQ label_374e
+     374B L A, off(00286h)
+     374D VCAL 4
+     374E L A, er3
+     374F JNE label_3756
+     3751 JBS off(0021ah).4, label_3768
+     3754 SJ label_3770
+     3756 MOV er3, #03fffh
+     --
+     4945 STB A, (0015eh-00180h)[USP]
+     4947 VCAL 3
+     4948 CLR A
+     4949 LB A, #0aah
+     494B JBS off(00223h).4, label_4950
+     494E LB A, #0b0h
+     4950 CMPB A, off(00238h)
+     4952 MB off(00223h).4, C
+   > 4955 LCB A, tbl_60e5
+     4959 SRLB A
+     495A SRLB A
+     495B CLRB r2
+     495D MOV DP, #003cah
+     4960 LB A, [DP]
+     4961 JLT label_4986
+     4963 CMPB A, #0f0h
+     4965 JLT label_4969
+     --
+     4991 MOV DP, #003d4h
+     4994 LB A, [DP]
+     4995 JBS off(00219h).3, label_499a
+     4998 LB A, 0e3h
+     499A ADDB A, #080h
+     499C STB A, r0
+     499D LCB A, tbl_60fb
+     49A1 JEQ label_49ae
+   > 49A3 LCB A, tbl_60e5
+     49A7 SRLB A
+     49A8 CLRB A
+     49A9 XCHGB A, r0
+     49AB JLT label_49ae
+     49AD CLRB A
+     49AE STB A, (0013fh-00180h)[USP]
+     49B0 LB A, r0
+     49B1 STB A, (00149h-00180h)[USP]
+     --
+     49A9 XCHGB A, r0
+     49AB JLT label_49ae
+     49AD CLRB A
+     49AE STB A, (0013fh-00180h)[USP]
+     49B0 LB A, r0
+     49B1 STB A, (00149h-00180h)[USP]
+     49B3 CLRB A
+     49B4 MOV DP, #003d3h
+   > 49B7 LCB A, tbl_60e5
+     49BB SRLB A
+     49BC SRLB A
+     49BD SRLB A
+     49BE JGE label_49c7
+     49C0 LB A, [DP]
+     49C1 ADDB A, #080h
+     49C3 CLR er0
+     49C5 SJ label_49d6
+     --
+== 60E6 len 1 
+   ff
+     5F39 STB A, r0
+     5F3A LB A, r1
+     5F3B XORB A, [DP]
+     5F3D STB A, r1
+     5F3E CMP DP, #00353h
+     5F42 JNE label_5f35
+     5F44 RT
+     5F45 CLRB A
+   > 5F46 LCB A, tbl_60e6
+     5F4A SLLB A
+     5F4B MB off(00216h).4, C
+     5F4E LCB A, tbl_60e7
+     5F52 SLLB A
+     5F53 MB off(00227h).6, C
+     5F56 J label_5f5e
+     5F5E LCB A, tbl_60eb
+     5F62 SLLB A
+     --
+== 60E7 len 1 
+   00
+     5F3D STB A, r1
+     5F3E CMP DP, #00353h
+     5F42 JNE label_5f35
+     5F44 RT
+     5F45 CLRB A
+     5F46 LCB A, tbl_60e6
+     5F4A SLLB A
+     5F4B MB off(00216h).4, C
+   > 5F4E LCB A, tbl_60e7
+     5F52 SLLB A
+     5F53 MB off(00227h).6, C
+     5F56 J label_5f5e
+     5F5E LCB A, tbl_60eb
+     5F62 SLLB A
+     5F63 MB off(00219h).3, C
+     5F66 LCB A, tbl_60ec
+     5F6A SLLB A
+     --
+== 60E8 len 1 
+   ff
+     7B71 LCB A, tbl_7ba5
+     7B75 JNE label_7b7d
+     7B77 LB A, r2
+     7B78 SLLB A
+     7B79 SLLB A
+     7B7A J label_5ff9
+     7B7D J label_5ffc
+     7B80 MB off(00216h).0, C
+   > 7B83 LCB A, tbl_60e8
+     7B87 SLLB A
+     7B88 LCB A, tbl_60f3
+     7B8C JEQ label_7b94
+     7B8E MB C, off(00216h).0
+     7B91 XORB PSWH, #080h
+     7B94 MB off(00216h).6, C
+     7B97 J label_5fff
+     7B9A JBR off(00227h).0, label_7b9e
+     --
+== 60E9 len 1 
+   ff
+     6014 LB A, r1
+     6015 SLLB A
+     6016 XORB PSWH, #080h
+     6019 MB PSWL.4, C
+     601B CMPB r0, #000h
+     601E JNE label_6026
+     6020 LCB A, tbl_60ea
+     6024 JNE label_602d
+   > 6026 LCB A, tbl_60e9
+     602A SLLB A
+     602B SJ label_6034
+     602D RB PSWL.4
+     602F LB A, r1
+     6030 SLLB A
+     6031 XORB PSWH, #080h
+     6034 MB off(00227h).4, C
+     6037 MB C, PSWL.4
+     --
+== 60EA len 1 
+   00
+     526E ROLB r0
+     5270 MB C, off(00216h).5
+     5273 ROLB r0
+     5275 MB C, off(00227h).4
+     5278 ROLB r0
+     527A MB C, off(00217h).6
+     527D ROLB r0
+     527F RC
+   > 5280 LCB A, tbl_60ea
+     5284 JNE label_528c
+     5286 MOV DP, #003c7h
+     5289 LB A, [DP]
+     528A SLLB A
+     528B SLLB A
+     528C ROLB r0
+     528E MB C, off(00216h).3
+     5291 ROLB r0
+     --
+     5F8F SLLB A
+     5F90 MB off(00227h).1, C
+     5F93 MOV DP, #003c7h
+     5F96 LB A, [DP]
+     5F97 STB A, r1
+     5F98 RC
+     5F99 LCB A, tbl_60fb
+     5F9D J label_7df4
+   > 5FA0 LCB A, tbl_60ea
+     5FA4 JEQ label_5fac
+     5FA6 LB A, r1
+     5FA7 SLLB A
+     5FA8 SLLB A
+     5FA9 ANDB r1, #080h
+     5FAC MB off(00227h).5, C
+     5FAF MOV DP, #003cfh
+     5FB2 LB A, [DP]
+     --
+     5FA6 LB A, r1
+     5FA7 SLLB A
+     5FA8 SLLB A
+     5FA9 ANDB r1, #080h
+     5FAC MB off(00227h).5, C
+     5FAF MOV DP, #003cfh
+     5FB2 LB A, [DP]
+     5FB3 STB A, r2
+   > 5FB4 LCB A, tbl_60ea
+     5FB8 JEQ label_5fc0
+     5FBA SLLB r2
+     5FBC MOVB r2, #080h
+     5FBE RORB r2
+     5FC0 LB A, r2
+     5FC1 CMPB r0, #000h
+     5FC4 JEQ label_5fca
+     5FC6 LCB A, tbl_60fc
+     --
+     600E LCB A, tbl_60f2
+     6012 JEQ label_6019
+     6014 LB A, r1
+     6015 SLLB A
+     6016 XORB PSWH, #080h
+     6019 MB PSWL.4, C
+     601B CMPB r0, #000h
+     601E JNE label_6026
+   > 6020 LCB A, tbl_60ea
+     6024 JNE label_602d
+     6026 LCB A, tbl_60e9
+     602A SLLB A
+     602B SJ label_6034
+     602D RB PSWL.4
+     602F LB A, r1
+     6030 SLLB A
+     6031 XORB PSWH, #080h
+     --
+== 60EB len 1 
+   ff
+     5F45 CLRB A
+     5F46 LCB A, tbl_60e6
+     5F4A SLLB A
+     5F4B MB off(00216h).4, C
+     5F4E LCB A, tbl_60e7
+     5F52 SLLB A
+     5F53 MB off(00227h).6, C
+     5F56 J label_5f5e
+   > 5F5E LCB A, tbl_60eb
+     5F62 SLLB A
+     5F63 MB off(00219h).3, C
+     5F66 LCB A, tbl_60ec
+     5F6A SLLB A
+     5F6B MB off(00217h).3, C
+     5F6E LCB A, tbl_60ed
+     5F72 SLLB A
+     5F73 MB off(00227h).7, C
+     --
+== 60EC len 1 
+   00
+     5F4B MB off(00216h).4, C
+     5F4E LCB A, tbl_60e7
+     5F52 SLLB A
+     5F53 MB off(00227h).6, C
+     5F56 J label_5f5e
+     5F5E LCB A, tbl_60eb
+     5F62 SLLB A
+     5F63 MB off(00219h).3, C
+   > 5F66 LCB A, tbl_60ec
+     5F6A SLLB A
+     5F6B MB off(00217h).3, C
+     5F6E LCB A, tbl_60ed
+     5F72 SLLB A
+     5F73 MB off(00227h).7, C
+     5F76 LCB A, tbl_60ee
+     5F7A SLLB A
+     5F7B MB off(00216h).1, C
+     --
+== 60ED len 1 
+   ff
+     5F53 MB off(00227h).6, C
+     5F56 J label_5f5e
+     5F5E LCB A, tbl_60eb
+     5F62 SLLB A
+     5F63 MB off(00219h).3, C
+     5F66 LCB A, tbl_60ec
+     5F6A SLLB A
+     5F6B MB off(00217h).3, C
+   > 5F6E LCB A, tbl_60ed
+     5F72 SLLB A
+     5F73 MB off(00227h).7, C
+     5F76 LCB A, tbl_60ee
+     5F7A SLLB A
+     5F7B MB off(00216h).1, C
+     5F7E LCB A, tbl_60f0
+     5F82 SLLB A
+     5F83 MB off(00216h).7, C
+     --
+== 60EE len 1 
+   ff
+     5F62 SLLB A
+     5F63 MB off(00219h).3, C
+     5F66 LCB A, tbl_60ec
+     5F6A SLLB A
+     5F6B MB off(00217h).3, C
+     5F6E LCB A, tbl_60ed
+     5F72 SLLB A
+     5F73 MB off(00227h).7, C
+   > 5F76 LCB A, tbl_60ee
+     5F7A SLLB A
+     5F7B MB off(00216h).1, C
+     5F7E LCB A, tbl_60f0
+     5F82 SLLB A
+     5F83 MB off(00216h).7, C
+     5F86 MOV DP, #00356h
+     5F89 MB [DP].0, C
+     5F8B LCB A, tbl_60f1
+     --
+== 60EF len 1 
+   00
+     1974 MOV DP, off(001a6h)
+     1977 L A, off(001a4h)
+     1979 JBR off(00124h).5, label_197d
+     197C L A, DP
+     197D CMP 0c4h, A
+     1980 JLT label_19ac
+     1982 JBS off(00121h).7, label_19c2
+     1985 JBS off(0011eh).2, label_198e
+   > 1988 LCB A, tbl_60ef
+     198C JEQ label_19b0
+     198E LB A, #0c8h
+     1990 CMPB A, off(00133h)
+     1992 JGE label_199e
+     1994 CMPB 0cch, #0ffh
+     1998 JGE label_19a4
+     199A LB A, off(001deh)
+     199C JNE label_19ac
+     --
+== 60F0 len 1 
+   00
+     5F6A SLLB A
+     5F6B MB off(00217h).3, C
+     5F6E LCB A, tbl_60ed
+     5F72 SLLB A
+     5F73 MB off(00227h).7, C
+     5F76 LCB A, tbl_60ee
+     5F7A SLLB A
+     5F7B MB off(00216h).1, C
+   > 5F7E LCB A, tbl_60f0
+     5F82 SLLB A
+     5F83 MB off(00216h).7, C
+     5F86 MOV DP, #00356h
+     5F89 MB [DP].0, C
+     5F8B LCB A, tbl_60f1
+     5F8F SLLB A
+     5F90 MB off(00227h).1, C
+     5F93 MOV DP, #003c7h
+     --
+== 60F1 len 1 
+   ff
+     5F76 LCB A, tbl_60ee
+     5F7A SLLB A
+     5F7B MB off(00216h).1, C
+     5F7E LCB A, tbl_60f0
+     5F82 SLLB A
+     5F83 MB off(00216h).7, C
+     5F86 MOV DP, #00356h
+     5F89 MB [DP].0, C
+   > 5F8B LCB A, tbl_60f1
+     5F8F SLLB A
+     5F90 MB off(00227h).1, C
+     5F93 MOV DP, #003c7h
+     5F96 LB A, [DP]
+     5F97 STB A, r1
+     5F98 RC
+     5F99 LCB A, tbl_60fb
+     5F9D J label_7df4
+     --
+     7999 J label_1f18
+     799C J label_1f3a
+     799F MB C, (002feh-00280h)[USP].0
+     79A2 JLT label_79aa
+     79A4 JBS off(0011ah).0, label_79aa
+     79A7 J label_243f
+     79AA J label_244c
+     79AD MOV DP, #0031dh
+   > 79B0 LCB A, tbl_60f1
+     79B4 JNE label_79ba
+     79B6 CLRB [DP]
+     79B8 SJ label_79c3
+     79BA LB A, #002h
+     79BC J label_7cd1
+     79BF SUBB A, #001h
+     79C1 JGE label_79bc
+     79C3 JBR off(00232h).4, label_79c9
+     --
+== 60F2 len 1 
+   ff
+     47CA LB A, 0beh
+     47CC CMPB A, #04bh
+     47CE JLT label_47d3
+     47D0 SB (00129h-00180h)[USP].3
+     47D3 CMPB A, #04bh
+     47D5 JLT label_47da
+     47D7 SB (00129h-00180h)[USP].0
+     47DA CLRB r0
+   > 47DC LCB A, tbl_60f2
+     47E0 JNE label_4838
+     47E2 L A, #0ffffh
+     47E5 JBS off(00234h).0, label_47eb
+     47E8 L A, #0ffffh
+     47EB CMP 0ceh, A
+     47EE MB off(00234h).0, C
+     47F1 L A, #0ffffh
+     47F4 JBS off(00234h).1, label_47fa
+     --
+     5152 ROLB A
+     5153 MB C, off(00211h).0
+     5156 ROLB A
+     5157 JBS off(00216h).3, label_515c
+     515A ANDB A, #08fh
+     515C MOV DP, #003ach
+     515F STB A, [DP]
+     5160 RC
+   > 5161 LCB A, tbl_60f2
+     5165 JNE label_516c
+     5167 MOV DP, #003c9h
+     516A LB A, [DP]
+     516B SLLB A
+     516C CLRB A
+     516D ROLB A
+     516E MB C, P4.6
+     5171 XORB PSWH, #080h
+     --
+     522C NOP
+     522D NOP
+     522E NOP
+     522F NOP
+     5230 NOP
+     5231 MOVB r0, #001h
+     5233 JBS off(00216h).2, label_5253
+     5236 MOVB r0, #002h
+   > 5238 LCB A, tbl_60f2
+     523C JEQ label_5253
+     523E LCB A, tbl_60f5
+     5242 JNE label_5253
+     5244 NOP
+     5245 NOP
+     5246 NOP
+     5247 MOVB r0, #008h
+     5249 JBR off(00216h).0, label_5253
+     --
+     5FF9 XORB PSWH, #080h
+     5FFC J label_7b80
+     5FFF CMPB r0, #000h
+     6002 JEQ label_600b
+     6004 LCB A, tbl_60ff
+     6008 SLLB A
+     6009 SJ label_6019
+     600B MB C, off(00216h).2
+   > 600E LCB A, tbl_60f2
+     6012 JEQ label_6019
+     6014 LB A, r1
+     6015 SLLB A
+     6016 XORB PSWH, #080h
+     6019 MB PSWL.4, C
+     601B CMPB r0, #000h
+     601E JNE label_6026
+     6020 LCB A, tbl_60ea
+     --
+     6037 MB C, PSWL.4
+     6039 MB off(00217h).6, C
+     603C CMPB r0, #000h
+     603F JEQ label_6048
+     6041 LCB A, tbl_6100
+     6045 SLLB A
+     6046 SJ label_6051
+     6048 RC
+   > 6049 LCB A, tbl_60f2
+     604D JNE label_6051
+     604F LB A, r1
+     6050 SLLB A
+     6051 MB off(00216h).5, C
+     6054 CMPB r0, #000h
+     6057 JEQ label_6060
+     6059 LCB A, tbl_6101
+     605D SLLB A
+     --
+     7B4A LCB A, tbl_7ba6
+     7B4E SLLB A
+     7B4F MB off(00227h).0, C
+     7B52 J label_5fce
+     7B55 SC
+     7B56 LCB A, tbl_7ba4
+     7B5A JNE label_7b6d
+     7B5C RC
+   > 7B5D LCB A, tbl_60f2
+     7B61 JNE label_7b6d
+     7B63 SC
+     7B64 LCB A, tbl_7ba5
+     7B68 JNE label_7b6d
+     7B6A J label_5fe1
+     7B6D J label_5fe7
+     7B70 SC
+     7B71 LCB A, tbl_7ba5
+     --
+== 60F3 len 1 
+   00
+     6062 SLLB A
+     6063 MB PSWL.4, C
+     6065 CMPB r0, #000h
+     6068 JEQ label_6071
+     606A LCB A, tbl_6102
+     606E SLLB A
+     606F SJ label_607b
+     6071 RC
+   > 6072 LCB A, tbl_60f3
+     6076 JEQ label_607b
+     6078 SC
+     6079 NOP
+     607A NOP
+     607B MB off(00227h).3, C
+     607E CMPB r0, #000h
+     6081 JEQ label_608a
+     6083 LCB A, tbl_6103
+     --
+     7B77 LB A, r2
+     7B78 SLLB A
+     7B79 SLLB A
+     7B7A J label_5ff9
+     7B7D J label_5ffc
+     7B80 MB off(00216h).0, C
+     7B83 LCB A, tbl_60e8
+     7B87 SLLB A
+   > 7B88 LCB A, tbl_60f3
+     7B8C JEQ label_7b94
+     7B8E MB C, off(00216h).0
+     7B91 XORB PSWH, #080h
+     7B94 MB off(00216h).6, C
+     7B97 J label_5fff
+     7B9A JBR off(00227h).0, label_7b9e
+     7B9D SC
+     7B9E MB off(00227h).2, C
+     --
+== 60F4 len 1 
+   00
+     520B MOVB [DP], A
+     520D INC X1
+     520E INC DP
+     520F CMP X1, #tbl_6f89
+     5213 JNE label_5209
+     5215 MOVB r0, #040h
+     5217 JBR off(00219h).3, label_5253
+     521A MOVB r0, #020h
+   > 521C LCB A, tbl_60f4
+     5220 JNE label_5253
+     5222 NOP
+     5223 NOP
+     5224 NOP
+     5225 NOP
+     5226 NOP
+     5227 NOP
+     5228 NOP
+     --
+== 60F5 len 1 
+   00
+     522E NOP
+     522F NOP
+     5230 NOP
+     5231 MOVB r0, #001h
+     5233 JBS off(00216h).2, label_5253
+     5236 MOVB r0, #002h
+     5238 LCB A, tbl_60f2
+     523C JEQ label_5253
+   > 523E LCB A, tbl_60f5
+     5242 JNE label_5253
+     5244 NOP
+     5245 NOP
+     5246 NOP
+     5247 MOVB r0, #008h
+     5249 JBR off(00216h).0, label_5253
+     524C MOVB r0, #010h
+     524E JBR off(00217h).6, label_5253
+     --
+== 60F6 len 2 
+   00 00
+     528A SLLB A
+     528B SLLB A
+     528C ROLB r0
+     528E MB C, off(00216h).3
+     5291 ROLB r0
+     5293 MOV DP, #003a8h
+     5296 LB A, r0
+     5297 STB A, [DP]
+   > 5298 LCB A, tbl_60f6
+     529C MOVB r0, A
+     529E L A, off(00260h)
+     52A0 SLL A
+     52A1 JLT label_52ab
+     52A3 CMPB r0, #000h
+     52A6 JNE label_52af
+     52A8 SLL A
+     52A9 JGE label_52af
+     --
+== 60F8 len 1 
+   00
+     2259 AND IE, #002a0h
+     225E ANDB PSWH, #0feh
+     2261 MOV off(00194h), X1
+     2264 ST A, off(00190h)
+     2266 ST A, off(00192h)
+     2268 ORB PSWH, #001h
+     226B L A, 0f8h
+     226D ST A, IE
+   > 226F LCB A, tbl_60f8
+     2273 JEQ label_229f
+     2275 MOV X1, #tbl_62c7
+     2278 INC DP
+     2279 INC DP
+     227A L A, er2
+     227B JBR off(00125h).1, label_228d
+     227E ST A, er0
+     227F CLR A
+     --
+== 60F9 len 1 
+   ff
+     4CCF LB A, #029h
+     4CD1 JBS off(00224h).6, label_4cd6
+     4CD4 LB A, #026h
+     4CD6 CMPB 0d9h, A
+     4CD9 MB off(00224h).6, C
+     4CDC SB PSWL.4
+     4CDE JBR off(00217h).6, label_4d0c
+     4CE1 JBS off(00217h).4, label_4d0c
+   > 4CE4 LCB A, tbl_60f9
+     4CE8 JNE label_4d09
+     4CEA JBS off(00212h).5, label_4d07
+     4CED MOV DP, #003d0h
+     4CF0 CMPB [DP], #0ffh
+     4CF3 JLT label_4cfa
+     4CF5 CLRB off(002bdh)
+     4CF8 SJ label_4d09
+     4CFA CMPB [DP], #0ffh
+     --
+== 60FA len 1 
+   00
+     127F JEQ label_1286
+     1281 RB P1.1
+     1284 SJ label_12aa
+     1286 SB P1.1
+     1289 CMPB 0f3h, #032h
+     128D JLT label_12aa
+     128F CMPB 0d9h, #044h
+     1293 JGE label_12aa
+   > 1295 LCB A, tbl_60fa
+     1299 JNE label_129e
+     129B JBR off(00131h).0, label_12aa
+     129E JBR off(0011eh).3, label_12a4
+     12A1 JBS off(00119h).5, label_12a7
+     12A4 JBS off(00131h).1, label_12b2
+     12A7 JBS off(00127h).1, label_12cb
+     12AA RB P1.0
+     12AD RB off(00127h).2
+     --
+== 60FB len 1 
+   00
+     2B8F STB A, 00398h[X2]
+     2B92 INC 00396h[X2]
+     2B96 CMP 00396h[X2], #00200h
+     2B9C JNE label_2bb6
+     2B9E CLR 00396h[X2]
+     2BA2 LB A, r0
+     2BA3 JEQ label_2bb6
+     2BA5 CLRB 00398h[X2]
+   > 2BA9 LCB A, tbl_60fb
+     2BAD JNE label_2bb6
+     2BAF MOVB 0f5h, #048h
+     2BB3 J label_24e9
+     2BB6 JBR off(00227h).0, label_2bbf
+     2BB9 CAL label_5d0e
+     2BBC CAL label_5d11
+     2BBF CLRB r2
+     2BC1 JBR off(00227h).0, label_2c3b
+     --
+     3D11 SC
+     3D12 JBS off(00214h).7, label_3d92
+     3D15 CLR A
+     3D16 LB A, 0039ah[X1]
+     3D19 STB A, r0
+     3D1A CMPB A, #020h
+     3D1C JLT label_3d2e
+     3D1E CLRB 0039ah[X1]
+   > 3D22 LCB A, tbl_60fb
+     3D26 JEQ label_3d92
+     3D28 LB A, 0afh
+     3D2A JEQ label_3d92
+     3D2C SJ label_3d6a
+     3D2E MOV DP, #00321h
+     3D31 CMPB A, #018h
+     3D33 JGE label_3d3e
+     3D35 DEC DP
+     --
+     3D95 JBR off(00210h).7, label_3db1
+     3D98 MOV DP, #0031eh
+     3D9B L A, [DP]
+     3D9C JNE label_3dae
+     3D9E INC DP
+     3D9F INC DP
+     3DA0 L A, [DP]
+     3DA1 JNE label_3dae
+   > 3DA3 LCB A, tbl_60fb
+     3DA7 JEQ label_3dad
+     3DA9 LB A, 0afh
+     3DAB JNE label_3dae
+     3DAD SC
+     3DAE MB P1.4, C
+     3DB1 JBR off(00227h).3, label_3df9
+     3DB4 MOV er2, 0ceh
+     3DB7 MOV er0, #00021h
+     --
+     498C ST A, (00162h-00180h)[USP]
+     498E MOVB off(00244h), r2
+     4991 MOV DP, #003d4h
+     4994 LB A, [DP]
+     4995 JBS off(00219h).3, label_499a
+     4998 LB A, 0e3h
+     499A ADDB A, #080h
+     499C STB A, r0
+   > 499D LCB A, tbl_60fb
+     49A1 JEQ label_49ae
+     49A3 LCB A, tbl_60e5
+     49A7 SRLB A
+     49A8 CLRB A
+     49A9 XCHGB A, r0
+     49AB JLT label_49ae
+     49AD CLRB A
+     49AE STB A, (0013fh-00180h)[USP]
+     --
+     4B88 JBS off(00218h).6, label_4bb1
+     4B8B MOV DP, #003d1h
+     4B8E LB A, [DP]
+     4B8F CMPB A, #0ffh
+     4B91 JGT label_4b97
+     4B93 CMPB A, #0fch
+     4B95 JGE label_4b9a
+     4B97 JBS off(00230h).6, label_4bb1
+   > 4B9A LCB A, tbl_60fb
+     4B9E JEQ label_4ba4
+     4BA0 LB A, 0afh
+     4BA2 JNE label_4bb1
+     4BA4 JBS off(00211h).0, label_4baa
+     4BA7 JBS off(00217h).4, label_4bac
+     4BAA STB A, off(002d1h)
+     4BAC RC
+     4BAD LB A, off(002d1h)
+     --
+     5F89 MB [DP].0, C
+     5F8B LCB A, tbl_60f1
+     5F8F SLLB A
+     5F90 MB off(00227h).1, C
+     5F93 MOV DP, #003c7h
+     5F96 LB A, [DP]
+     5F97 STB A, r1
+     5F98 RC
+   > 5F99 LCB A, tbl_60fb
+     5F9D J label_7df4
+     5FA0 LCB A, tbl_60ea
+     5FA4 JEQ label_5fac
+     5FA6 LB A, r1
+     5FA7 SLLB A
+     5FA8 SLLB A
+     5FA9 ANDB r1, #080h
+     5FAC MB off(00227h).5, C
+     --
+== 60FC len 1 
+   ff
+     5FB4 LCB A, tbl_60ea
+     5FB8 JEQ label_5fc0
+     5FBA SLLB r2
+     5FBC MOVB r2, #080h
+     5FBE RORB r2
+     5FC0 LB A, r2
+     5FC1 CMPB r0, #000h
+     5FC4 JEQ label_5fca
+   > 5FC6 LCB A, tbl_60fc
+     5FCA SLLB A
+     5FCB J label_7b45
+     5FCE CMPB r0, #000h
+     5FD1 JEQ label_5fda
+     5FD3 LCB A, tbl_60fd
+     5FD7 SLLB A
+     5FD8 SJ label_5fe7
+     5FDA J label_7b55
+     --
+== 60FD len 1 
+   00
+     5FC0 LB A, r2
+     5FC1 CMPB r0, #000h
+     5FC4 JEQ label_5fca
+     5FC6 LCB A, tbl_60fc
+     5FCA SLLB A
+     5FCB J label_7b45
+     5FCE CMPB r0, #000h
+     5FD1 JEQ label_5fda
+   > 5FD3 LCB A, tbl_60fd
+     5FD7 SLLB A
+     5FD8 SJ label_5fe7
+     5FDA J label_7b55
+     5FE1 LB A, r2
+     5FE2 SLLB A
+     5FE3 SLLB A
+     5FE4 XORB PSWH, #080h
+     5FE7 MB off(00216h).2, C
+     --
+== 60FE len 1 
+   ff
+     5FDA J label_7b55
+     5FE1 LB A, r2
+     5FE2 SLLB A
+     5FE3 SLLB A
+     5FE4 XORB PSWH, #080h
+     5FE7 MB off(00216h).2, C
+     5FEA CMPB r0, #000h
+     5FED JEQ label_5ff6
+   > 5FEF LCB A, tbl_60fe
+     5FF3 SLLB A
+     5FF4 SJ label_5ffc
+     5FF6 J label_7b70
+     5FF9 XORB PSWH, #080h
+     5FFC J label_7b80
+     5FFF CMPB r0, #000h
+     6002 JEQ label_600b
+     6004 LCB A, tbl_60ff
+     --
+== 60FF len 1 
+   ff
+     5FEF LCB A, tbl_60fe
+     5FF3 SLLB A
+     5FF4 SJ label_5ffc
+     5FF6 J label_7b70
+     5FF9 XORB PSWH, #080h
+     5FFC J label_7b80
+     5FFF CMPB r0, #000h
+     6002 JEQ label_600b
+   > 6004 LCB A, tbl_60ff
+     6008 SLLB A
+     6009 SJ label_6019
+     600B MB C, off(00216h).2
+     600E LCB A, tbl_60f2
+     6012 JEQ label_6019
+     6014 LB A, r1
+     6015 SLLB A
+     6016 XORB PSWH, #080h
+     --
+== 6100 len 1 
+   00
+     602F LB A, r1
+     6030 SLLB A
+     6031 XORB PSWH, #080h
+     6034 MB off(00227h).4, C
+     6037 MB C, PSWL.4
+     6039 MB off(00217h).6, C
+     603C CMPB r0, #000h
+     603F JEQ label_6048
+   > 6041 LCB A, tbl_6100
+     6045 SLLB A
+     6046 SJ label_6051
+     6048 RC
+     6049 LCB A, tbl_60f2
+     604D JNE label_6051
+     604F LB A, r1
+     6050 SLLB A
+     6051 MB off(00216h).5, C
+     --
+== 6101 len 1 
+   00
+     6048 RC
+     6049 LCB A, tbl_60f2
+     604D JNE label_6051
+     604F LB A, r1
+     6050 SLLB A
+     6051 MB off(00216h).5, C
+     6054 CMPB r0, #000h
+     6057 JEQ label_6060
+   > 6059 LCB A, tbl_6101
+     605D SLLB A
+     605E SJ label_6063
+     6060 LB A, r1
+     6061 SLLB A
+     6062 SLLB A
+     6063 MB PSWL.4, C
+     6065 CMPB r0, #000h
+     6068 JEQ label_6071
+     --
+== 6102 len 1 
+   00
+     605D SLLB A
+     605E SJ label_6063
+     6060 LB A, r1
+     6061 SLLB A
+     6062 SLLB A
+     6063 MB PSWL.4, C
+     6065 CMPB r0, #000h
+     6068 JEQ label_6071
+   > 606A LCB A, tbl_6102
+     606E SLLB A
+     606F SJ label_607b
+     6071 RC
+     6072 LCB A, tbl_60f3
+     6076 JEQ label_607b
+     6078 SC
+     6079 NOP
+     607A NOP
+     --
+== 6103 len 1 
+   00
+     6072 LCB A, tbl_60f3
+     6076 JEQ label_607b
+     6078 SC
+     6079 NOP
+     607A NOP
+     607B MB off(00227h).3, C
+     607E CMPB r0, #000h
+     6081 JEQ label_608a
+   > 6083 LCB A, tbl_6103
+     6087 SLLB A
+     6088 SJ label_608c
+     608A MB C, PSWL.4
+     608C J label_7b9a
+     608F CMPB r0, #000h
+     6092 JEQ label_609b
+     6094 LCB A, tbl_6104
+     6098 SLLB A
+     --
+== 6104 len 1 
+   00
+     6081 JEQ label_608a
+     6083 LCB A, tbl_6103
+     6087 SLLB A
+     6088 SJ label_608c
+     608A MB C, PSWL.4
+     608C J label_7b9a
+     608F CMPB r0, #000h
+     6092 JEQ label_609b
+   > 6094 LCB A, tbl_6104
+     6098 SLLB A
+     6099 SJ label_60ba
+     609B RC
+     609C JBS off(00217h).6, label_60ba
+     609F LCB A, tbl_6104
+     60A3 JEQ label_60ba
+     60A5 NOP
+     60A6 NOP
+     --
+     608C J label_7b9a
+     608F CMPB r0, #000h
+     6092 JEQ label_609b
+     6094 LCB A, tbl_6104
+     6098 SLLB A
+     6099 SJ label_60ba
+     609B RC
+     609C JBS off(00217h).6, label_60ba
+   > 609F LCB A, tbl_6104
+     60A3 JEQ label_60ba
+     60A5 NOP
+     60A6 NOP
+     60A7 NOP
+     60A8 NOP
+     60A9 NOP
+     60AA NOP
+     60AB NOP
+     --
+== 6105 len 1 
+   00
+     60B1 NOP
+     60B2 NOP
+     60B3 NOP
+     60B4 MOV DP, #003ceh
+     60B7 CMPB [DP], #09ah
+     60BA MB off(00219h).4, C
+     60BD CMPB r0, #000h
+     60C0 JEQ label_60c9
+   > 60C2 LCB A, tbl_6105
+     60C6 SLLB A
+     60C7 SJ label_60d2
+     60C9 MOV DP, #003cbh
+     60CC CMPB [DP], #080h
+     60CF XORB PSWH, #080h
+     60D2 MOV DP, #00356h
+     60D5 MB [DP].1, C
+     60D7 L A, #00700h
+     --
+== 6106 len 6 
+   06 06 06 0b 0b 0b
+     22FF JBS off(0012bh).0, label_2304
+     2302 LB A, #070h
+     2304 CMPB 0beh, A
+     2307 MB off(0012bh).0, C
+     230A JGE label_2311
+     230C INC DP
+     230D JBR off(0012bh).1, label_2311
+     2310 INC DP
+   > 2311 LCB A, tbl_6106[DP]
+     2315 STB A, r6
+     2316 SJ label_2327
+     2318 MB C, 0b7h.0
+     231B JGE label_231f
+     231D LB A, #005h
+     231F SUBB A, #001h
+     2321 STB A, off(0013dh)
+     2323 LB A, #00bh
+     --
+== 610C len 4 
+   04 20 04 20
+     097D MOVB r1, off(00237h)
+     0980 JBS off(0021ch).0, label_09ad
+     0983 JBR off(0021ah).1, label_09ad
+     0986 JBS off(00212h).2, label_09ad
+     0989 JBS off(00212h).4, label_09ad
+     098C MOVB r4, #0ffh
+     098E LB A, 0bdh
+     0990 MOV DP, #tbl_6110
+   > 0993 MOV X1, #tbl_610c
+     0996 CMPB A, #0b0h
+     0998 JGE label_09a2
+     099A INC DP
+     099B INC DP
+     099C CMPB A, #040h
+     099E JGE label_09a2
+     09A0 INC DP
+     09A1 INC DP
+     --
+== 6110 len 14 
+   40 30 40 30 40 30 00 00 00 00 00 00 00 00
+     097A MOVB r0, 0c0h
+     097D MOVB r1, off(00237h)
+     0980 JBS off(0021ch).0, label_09ad
+     0983 JBR off(0021ah).1, label_09ad
+     0986 JBS off(00212h).2, label_09ad
+     0989 JBS off(00212h).4, label_09ad
+     098C MOVB r4, #0ffh
+     098E LB A, 0bdh
+   > 0990 MOV DP, #tbl_6110
+     0993 MOV X1, #tbl_610c
+     0996 CMPB A, #0b0h
+     0998 JGE label_09a2
+     099A INC DP
+     099B INC DP
+     099C CMPB A, #040h
+     099E JGE label_09a2
+     09A0 INC DP
+     --
+== 611E len 14 pairs x7
+   ff 60 e6 53 cf 50 a1 4a 44 46 28 42 00 40
+     463C STB A, (0017fh-00180h)[USP]
+     463E LB A, 0d9h
+     4640 MOV X1, #tbl_63b9
+     4643 VCAL 0
+     4644 STB A, (00154h-00180h)[USP]
+     4646 VCAL 3
+     4647 LB A, 0d9h
+     4649 STB A, r2
+   > 464A MOV X1, #tbl_611e
+     464D CAL label_5839
+     4650 STB A, (0016ah-00180h)[USP]
+     4652 LB A, r2
+     4653 MOV X1, #tbl_612c
+     4656 CAL label_5839
+     4659 STB A, (0016bh-00180h)[USP]
+     465B LB A, r2
+     465C MOV X1, #tbl_613a
+     --
+== 612C len 14 pairs x7
+   ff 70 e6 60 cf 5e a1 5c 44 4c 28 42 00 40
+     4644 STB A, (00154h-00180h)[USP]
+     4646 VCAL 3
+     4647 LB A, 0d9h
+     4649 STB A, r2
+     464A MOV X1, #tbl_611e
+     464D CAL label_5839
+     4650 STB A, (0016ah-00180h)[USP]
+     4652 LB A, r2
+   > 4653 MOV X1, #tbl_612c
+     4656 CAL label_5839
+     4659 STB A, (0016bh-00180h)[USP]
+     465B LB A, r2
+     465C MOV X1, #tbl_613a
+     465F CAL label_5839
+     4662 STB A, (0016ch-00180h)[USP]
+     4664 VCAL 3
+     4665 LB A, 0d9h
+     --
+== 613A len 14 pairs x7
+   ff 40 e6 40 cf 40 a1 30 44 3a 2e 40 00 40
+     464A MOV X1, #tbl_611e
+     464D CAL label_5839
+     4650 STB A, (0016ah-00180h)[USP]
+     4652 LB A, r2
+     4653 MOV X1, #tbl_612c
+     4656 CAL label_5839
+     4659 STB A, (0016bh-00180h)[USP]
+     465B LB A, r2
+   > 465C MOV X1, #tbl_613a
+     465F CAL label_5839
+     4662 STB A, (0016ch-00180h)[USP]
+     4664 VCAL 3
+     4665 LB A, 0d9h
+     4667 STB A, r2
+     4668 MOV X1, #tbl_6148
+     466B CAL label_5839
+     466E STB A, (0016dh-00180h)[USP]
+     --
+== 6148 len 14 pairs x7
+   ff 70 e6 60 cf 5e a1 4d 44 46 2e 40 00 40
+     4659 STB A, (0016bh-00180h)[USP]
+     465B LB A, r2
+     465C MOV X1, #tbl_613a
+     465F CAL label_5839
+     4662 STB A, (0016ch-00180h)[USP]
+     4664 VCAL 3
+     4665 LB A, 0d9h
+     4667 STB A, r2
+   > 4668 MOV X1, #tbl_6148
+     466B CAL label_5839
+     466E STB A, (0016dh-00180h)[USP]
+     4670 LB A, r2
+     4671 MOV X1, #tbl_66ce
+     4674 CAL label_5839
+     4677 STB A, (0016eh-00180h)[USP]
+     4679 LB A, r2
+     467A MOV X1, #tbl_6156
+     --
+== 6156 len 14 pairs x7
+   ff a0 e6 9a cf 93 a1 80 44 60 2e 40 00 40
+     4668 MOV X1, #tbl_6148
+     466B CAL label_5839
+     466E STB A, (0016dh-00180h)[USP]
+     4670 LB A, r2
+     4671 MOV X1, #tbl_66ce
+     4674 CAL label_5839
+     4677 STB A, (0016eh-00180h)[USP]
+     4679 LB A, r2
+   > 467A MOV X1, #tbl_6156
+     467D CAL label_5839
+     4680 STB A, (00181h-00180h)[USP]
+     4682 VCAL 3
+     4683 J label_7884
+     4686 MOV X1, #tbl_63d6
+     4689 JBS off(00216h).3, label_468f
+     468C MOV X1, #tbl_63c8
+     468F CAL label_5839
+     --
+== 6164 len 14 pairs x7
+   ff 64 e6 56 cf 54 a1 52 44 4c 28 42 00 40
+     46B9 VCAL 0
+     46BA STB A, (00186h-00180h)[USP]
+     46BC VCAL 3
+     46BD LB A, 0d9h
+     46BF MOV X1, #tbl_6376
+     46C2 VCAL 0
+     46C3 STB A, (00188h-00180h)[USP]
+     46C5 LB A, 0d9h
+   > 46C7 MOV X1, #tbl_6164
+     46CA CAL label_5839
+     46CD STB A, (0016fh-00180h)[USP]
+     46CF VCAL 3
+     46D0 LB A, 0d9h
+     46D2 MOV X1, #tbl_67bc
+     46D5 VCAL 0
+     46D6 STB A, (0014eh-00180h)[USP]
+     46D8 VCAL 3
+     --
+== 6172 len 21 triplets x7
+   ff e1 9a f5 e1 9a da 3d 8a ba ae 87 87 00 80 34 52 78 00 52 78
+     492D CMPB 0cch, #038h
+     4931 JLT label_4936
+     4933 MOV X1, #tbl_61cb
+     4936 LB A, 0d8h
+     4938 VCAL 1
+     4939 CMPB 0d9h, A
+     493C MB off(00219h).1, C
+     493F LB A, 0d8h
+   > 4941 MOV X1, #tbl_6172
+     4944 VCAL 0
+     4945 STB A, (0015eh-00180h)[USP]
+     4947 VCAL 3
+     4948 CLR A
+     4949 LB A, #0aah
+     494B JBS off(00223h).4, label_4950
+     494E LB A, #0b0h
+     4950 CMPB A, off(00238h)
+     --
+== 6187 len 8 
+   d7 a3 00 0a 00 03 08 00
+     1615 JGE label_1618
+     1617 CLRB A
+     1618 STB A, off(00170h)
+     161A J label_22b1
+     161D RB 0b7h.0
+     1620 JEQ label_1625
+     1622 CLRB off(0013dh)
+     1625 JBR off(0012ch).4, label_168c
+   > 1628 MOV DP, #tbl_6187
+     162B JBR off(0011eh).3, label_1637
+     162E MOV DP, #tbl_618f
+     1631 JBS off(00119h).5, label_1637
+     1634 MOV DP, #tbl_6197
+     1637 CMPB off(00173h), #02ah
+     163B JLE label_1643
+     163D CMP off(00172h), off(00174h)
+     1641 JGT label_1655
+     --
+== 618F len 8 
+   d7 a3 00 0a 00 03 08 00
+     1618 STB A, off(00170h)
+     161A J label_22b1
+     161D RB 0b7h.0
+     1620 JEQ label_1625
+     1622 CLRB off(0013dh)
+     1625 JBR off(0012ch).4, label_168c
+     1628 MOV DP, #tbl_6187
+     162B JBR off(0011eh).3, label_1637
+   > 162E MOV DP, #tbl_618f
+     1631 JBS off(00119h).5, label_1637
+     1634 MOV DP, #tbl_6197
+     1637 CMPB off(00173h), #02ah
+     163B JLE label_1643
+     163D CMP off(00172h), off(00174h)
+     1641 JGT label_1655
+     1643 INC DP
+     1644 INC DP
+     --
+== 6197 len 8 
+   d7 a3 00 0c 00 02 40 00
+     161D RB 0b7h.0
+     1620 JEQ label_1625
+     1622 CLRB off(0013dh)
+     1625 JBR off(0012ch).4, label_168c
+     1628 MOV DP, #tbl_6187
+     162B JBR off(0011eh).3, label_1637
+     162E MOV DP, #tbl_618f
+     1631 JBS off(00119h).5, label_1637
+   > 1634 MOV DP, #tbl_6197
+     1637 CMPB off(00173h), #02ah
+     163B JLE label_1643
+     163D CMP off(00172h), off(00174h)
+     1641 JGT label_1655
+     1643 INC DP
+     1644 INC DP
+     1645 CMP off(00172h), off(00176h)
+     1649 JGT label_1655
+     --
+== 619F len 24 triplets x8
+   ff 99 89 f1 cd 7c e6 00 68 cf 00 50 a1 99 39 7a 66 36 40 5c 27 00 5c 27
+     159A LB A, off(0013ch)
+     159C ADDB A, #001h
+     159E ANDB A, #003h
+     15A0 STB A, off(0013ch)
+     15A2 SB off(0012ch).4
+     15A5 LB A, 0d9h
+     15A7 CMPB A, #0cfh
+     15A9 MB PSWL.5, C
+   > 15AB MOV X1, #tbl_619f
+     15AE VCAL 0
+     15AF STB A, r0
+     15B0 STB A, r1
+     15B1 JBS off(0011ah).5, label_15df
+     15B4 JBS off(0011bh).1, label_15df
+     15B7 CMPB 0d9h, #0a2h
+     15BB JLT label_15df
+     15BD MOV DP, #0031ah
+     --
+== 61B7 len 12 
+   01 00 00 01 01 00 00 02 01 00 00 04
+     1E2B JBS off(00120h).0, label_1e51
+     1E2E LB A, off(001dbh)
+     1E30 JEQ label_1e51
+     1E32 MOV X1, #00308h
+     1E35 LB A, #008h
+     1E37 CMPB 0d9h, #02eh
+     1E3B JGE label_1e3f
+     1E3D ADDB A, #002h
+   > 1E3F LC A, tbl_61b7[ACC]
+     1E44 L A, ACC
+     1E46 ST A, er0
+     1E47 L A, er1
+     1E48 ST A, er3
+     1E49 CAL label_5928
+     1E4C CAL label_5a7a
+     1E4F MOV er1, er3
+     1E51 L A, er1
+     --
+== 61C3 len 4 
+   dd 3c a9 5c
+     4912 MOV X1, #tbl_623f
+     4915 VCAL 1
+     4916 STB A, (00180h-00180h)[USP]
+     4918 LB A, 0bch
+     491A MOV X1, #tbl_6566
+     491D VCAL 1
+     491E STB A, (00199h-00180h)[USP]
+     4920 VCAL 3
+   > 4921 MOV X1, #tbl_61c3
+     4924 CMPB 0cch, #00fh
+     4928 JLT label_4936
+     492A MOV X1, #tbl_61c7
+     492D CMPB 0cch, #038h
+     4931 JLT label_4936
+     4933 MOV X1, #tbl_61cb
+     4936 LB A, 0d8h
+     4938 VCAL 1
+     --
+== 61C7 len 4 
+   dd 44 a9 a1
+     4918 LB A, 0bch
+     491A MOV X1, #tbl_6566
+     491D VCAL 1
+     491E STB A, (00199h-00180h)[USP]
+     4920 VCAL 3
+     4921 MOV X1, #tbl_61c3
+     4924 CMPB 0cch, #00fh
+     4928 JLT label_4936
+   > 492A MOV X1, #tbl_61c7
+     492D CMPB 0cch, #038h
+     4931 JLT label_4936
+     4933 MOV X1, #tbl_61cb
+     4936 LB A, 0d8h
+     4938 VCAL 1
+     4939 CMPB 0d9h, A
+     493C MB off(00219h).1, C
+     493F LB A, 0d8h
+     --
+== 61CB len 4 
+   dd 57 a9 94
+     491E STB A, (00199h-00180h)[USP]
+     4920 VCAL 3
+     4921 MOV X1, #tbl_61c3
+     4924 CMPB 0cch, #00fh
+     4928 JLT label_4936
+     492A MOV X1, #tbl_61c7
+     492D CMPB 0cch, #038h
+     4931 JLT label_4936
+   > 4933 MOV X1, #tbl_61cb
+     4936 LB A, 0d8h
+     4938 VCAL 1
+     4939 CMPB 0d9h, A
+     493C MB off(00219h).1, C
+     493F LB A, 0d8h
+     4941 MOV X1, #tbl_6172
+     4944 VCAL 0
+     4945 STB A, (0015eh-00180h)[USP]
+     --
+== 61CF len 24 
+   c0 00 c0 00 c0 00 c0 00 20 00 00 00 c0 00 c0 00 c0 00 c0 00 20 00 00 00
+     1D29 SJ label_1d3a
+     1D2B JBR off(00129h).4, label_1d37
+     1D2E MOV X1, #00004h
+     1D31 LB A, off(001edh)
+     1D33 JEQ label_1d3a
+     1D35 SJ label_1d17
+     1D37 J label_7dbf
+     1D3A SLL X1
+   > 1D3C MOV DP, #tbl_61cf
+     1D3F MB C, PSWL.5
+     1D41 JLT label_1d50
+     1D43 JBR off(0012dh).1, label_1d50
+     1D46 MOV DP, #tbl_61e7
+     1D49 JBS off(0012dh).2, label_1d50
+     1D4C LB A, off(001d4h)
+     1D4E JEQ label_1d66
+     1D50 L A, X1
+     --
+== 61E7 len 72 
+   c0 04 c0 04 c0 04 9c 02 80 00 00 00 7c 03 c0 04 c0 04 9c 02 80 00 00 00 c0 00 c0 00 c0 00 c0 00 20 00 00 00 c0 00 c0 00 c0 00 c0 00 20 00 00 00 ...
+     1D33 JEQ label_1d3a
+     1D35 SJ label_1d17
+     1D37 J label_7dbf
+     1D3A SLL X1
+     1D3C MOV DP, #tbl_61cf
+     1D3F MB C, PSWL.5
+     1D41 JLT label_1d50
+     1D43 JBR off(0012dh).1, label_1d50
+   > 1D46 MOV DP, #tbl_61e7
+     1D49 JBS off(0012dh).2, label_1d50
+     1D4C LB A, off(001d4h)
+     1D4E JEQ label_1d66
+     1D50 L A, X1
+     1D51 JBR off(0011eh).3, label_1d57
+     1D54 ADD A, #0000ch
+     1D57 JBS off(0011eh).0, label_1d5d
+     1D5A ADD A, #00030h
+     --
+== 622F len 16 pairs x8
+   ff 50 e0 50 d0 a0 c8 d0 ba ea 60 ea 40 db 00 d4
+     16BE LB A, off(00133h)
+     16C0 MOV X1, #tbl_625f
+     16C3 JBS off(0012fh).6, label_16c9
+     16C6 MOV X1, #tbl_626b
+     16C9 CAL label_5839
+     16CC CMPB A, 0d1h
+     16CF MB off(0012fh).6, C
+     16D2 LB A, off(00133h)
+   > 16D4 MOV X1, #tbl_622f
+     16D7 CMPCB A, 0000ch[X1]
+     16DB MB off(0012fh).3, C
+     16DE CAL label_5839
+     16E1 CLRB r0
+     16E3 RB PSWL.4
+     16E5 JBS off(0012fh).3, label_1704
+     16E8 MOVB r0, #020h
+     16EA JBS off(0012fh).1, label_1704
+     --
+== 623F len 4 
+   ee 00 a0 30
+     4900 MOV X1, #tbl_62cb
+     4903 CAL label_5839
+     4906 STB A, (00169h-00180h)[USP]
+     4908 LB A, 0bch
+     490A MOV X1, #tbl_63a0
+     490D VCAL 1
+     490E STB A, (00183h-00180h)[USP]
+     4910 LB A, 0bch
+   > 4912 MOV X1, #tbl_623f
+     4915 VCAL 1
+     4916 STB A, (00180h-00180h)[USP]
+     4918 LB A, 0bch
+     491A MOV X1, #tbl_6566
+     491D VCAL 1
+     491E STB A, (00199h-00180h)[USP]
+     4920 VCAL 3
+     4921 MOV X1, #tbl_61c3
+     --
+== 6243 len 16 pairs x8
+   ff 50 e0 50 d0 a0 c8 d0 ba ea 60 ea 40 db 00 d4
+     1702 JLT label_1707
+     1704 SUBB A, r0
+     1705 JGE label_1708
+     1707 CLRB A
+     1708 STB A, r4
+     1709 RB PSWL.4
+     170B JEQ label_171a
+     170D LB A, off(00133h)
+   > 170F MOV X1, #tbl_6243
+     1712 CAL label_5839
+     1715 SUBB A, off(00180h)
+     1717 JGE label_171a
+     1719 CLRB A
+     171A STB A, r0
+     171B SUBB A, #010h
+     171D JGE label_1720
+     171F CLRB A
+     --
+== 6253 len 12 
+   ff 80 1f 80 18 80 13 8b 00 8b 00 8b
+     461F MOV X1, X2
+     4621 LB A, 0d9h
+     4623 CAL label_5839
+     4626 STB A, ACCH
+     4628 LB A, r2
+     4629 MOV (001a8h-00180h)[USP], A
+     462C VCAL 3
+     462D LB A, 0d9h
+   > 462F MOV X1, #tbl_6253
+     4632 CMPCB A, 00002h[X1]
+     4636 MB off(00219h).5, C
+     4639 CAL label_5839
+     463C STB A, (0017fh-00180h)[USP]
+     463E LB A, 0d9h
+     4640 MOV X1, #tbl_63b9
+     4643 VCAL 0
+     4644 STB A, (00154h-00180h)[USP]
+     --
+== 625F len 12 pairs x6
+   ff 9a c0 9a a0 92 80 8a 40 68 00 58
+     16AB CMPB 0d9h, A
+     16AE MB off(0012fh).2, C
+     16B1 LB A, #014h
+     16B3 JBS off(0012fh).1, label_16b8
+     16B6 LB A, #011h
+     16B8 CMPB 0d9h, A
+     16BB MB off(0012fh).1, C
+     16BE LB A, off(00133h)
+   > 16C0 MOV X1, #tbl_625f
+     16C3 JBS off(0012fh).6, label_16c9
+     16C6 MOV X1, #tbl_626b
+     16C9 CAL label_5839
+     16CC CMPB A, 0d1h
+     16CF MB off(0012fh).6, C
+     16D2 LB A, off(00133h)
+     16D4 MOV X1, #tbl_622f
+     16D7 CMPCB A, 0000ch[X1]
+     --
+== 626B len 12 pairs x6
+   ff a0 c0 a0 a0 9b 80 90 40 70 00 60
+     16B1 LB A, #014h
+     16B3 JBS off(0012fh).1, label_16b8
+     16B6 LB A, #011h
+     16B8 CMPB 0d9h, A
+     16BB MB off(0012fh).1, C
+     16BE LB A, off(00133h)
+     16C0 MOV X1, #tbl_625f
+     16C3 JBS off(0012fh).6, label_16c9
+   > 16C6 MOV X1, #tbl_626b
+     16C9 CAL label_5839
+     16CC CMPB A, 0d1h
+     16CF MB off(0012fh).6, C
+     16D2 LB A, off(00133h)
+     16D4 MOV X1, #tbl_622f
+     16D7 CMPCB A, 0000ch[X1]
+     16DB MB off(0012fh).3, C
+     16DE CAL label_5839
+     --
+== 6277 len 12 
+   ff 80 00 80 00 80 00 80 00 80 00 80
+     1849 SB off(0012fh).4
+     184C SJ label_1858
+     184E CMPB A, #00ch
+     1850 JGE label_1858
+     1852 LB A, r2
+     1853 RB off(0012fh).4
+     1856 SJ label_1874
+     1858 LB A, off(00133h)
+   > 185A MOV X1, #tbl_6277
+     185D JBR off(00127h).1, label_1865
+     1860 LB A, 0c2h
+     1862 MOV X1, #tbl_6283
+     1865 CAL label_5839
+     1868 MOVB r0, r2
+     186A MULB
+     186C SLLB A
+     186D LB A, ACCH
+     --
+== 6283 len 12 
+   ff 80 00 80 00 80 00 80 00 80 00 80
+     1850 JGE label_1858
+     1852 LB A, r2
+     1853 RB off(0012fh).4
+     1856 SJ label_1874
+     1858 LB A, off(00133h)
+     185A MOV X1, #tbl_6277
+     185D JBR off(00127h).1, label_1865
+     1860 LB A, 0c2h
+   > 1862 MOV X1, #tbl_6283
+     1865 CAL label_5839
+     1868 MOVB r0, r2
+     186A MULB
+     186C SLLB A
+     186D LB A, ACCH
+     186F ROLB A
+     1870 JGE label_1874
+     1872 LB A, #0ffh
+     --
+== 628F len 14 pairs x7
+   ff a0 a1 a0 87 7a 6e 73 34 60 28 5b 00 5b
+     45FC MOV X1, X2
+     45FE LB A, 0d9h
+     4600 CAL label_5839
+     4603 STB A, ACCH
+     4605 LB A, r2
+     4606 MOV (001aah-00180h)[USP], A
+     4609 VCAL 3
+     460A MOV X1, #tbl_629d
+   > 460D MOV X2, #tbl_628f
+     4610 JBR off(00216h).3, label_4619
+     4613 MOV X1, #tbl_62b9
+     4616 MOV X2, #tbl_62ab
+     4619 LB A, 0d9h
+     461B CAL label_5839
+     461E STB A, r2
+     461F MOV X1, X2
+     4621 LB A, 0d9h
+     --
+== 629D len 14 pairs x7
+   ff 8e a1 8e 87 65 6e 5e 34 4b 28 3e 00 3e
+     45FB STB A, r2
+     45FC MOV X1, X2
+     45FE LB A, 0d9h
+     4600 CAL label_5839
+     4603 STB A, ACCH
+     4605 LB A, r2
+     4606 MOV (001aah-00180h)[USP], A
+     4609 VCAL 3
+   > 460A MOV X1, #tbl_629d
+     460D MOV X2, #tbl_628f
+     4610 JBR off(00216h).3, label_4619
+     4613 MOV X1, #tbl_62b9
+     4616 MOV X2, #tbl_62ab
+     4619 LB A, 0d9h
+     461B CAL label_5839
+     461E STB A, r2
+     461F MOV X1, X2
+     --
+== 62AB len 14 pairs x7
+   ff a0 a1 a0 87 83 6e 6d 34 60 28 59 00 59
+     4603 STB A, ACCH
+     4605 LB A, r2
+     4606 MOV (001aah-00180h)[USP], A
+     4609 VCAL 3
+     460A MOV X1, #tbl_629d
+     460D MOV X2, #tbl_628f
+     4610 JBR off(00216h).3, label_4619
+     4613 MOV X1, #tbl_62b9
+   > 4616 MOV X2, #tbl_62ab
+     4619 LB A, 0d9h
+     461B CAL label_5839
+     461E STB A, r2
+     461F MOV X1, X2
+     4621 LB A, 0d9h
+     4623 CAL label_5839
+     4626 STB A, ACCH
+     4628 LB A, r2
+     --
+== 62B9 len 14 pairs x7
+   ff 8e a1 8e 87 5e 6e 50 34 43 28 33 00 33
+     4600 CAL label_5839
+     4603 STB A, ACCH
+     4605 LB A, r2
+     4606 MOV (001aah-00180h)[USP], A
+     4609 VCAL 3
+     460A MOV X1, #tbl_629d
+     460D MOV X2, #tbl_628f
+     4610 JBR off(00216h).3, label_4619
+   > 4613 MOV X1, #tbl_62b9
+     4616 MOV X2, #tbl_62ab
+     4619 LB A, 0d9h
+     461B CAL label_5839
+     461E STB A, r2
+     461F MOV X1, X2
+     4621 LB A, 0d9h
+     4623 CAL label_5839
+     4626 STB A, ACCH
+     --
+== 62C7 len 4 
+   80 80 80 80
+     2261 MOV off(00194h), X1
+     2264 ST A, off(00190h)
+     2266 ST A, off(00192h)
+     2268 ORB PSWH, #001h
+     226B L A, 0f8h
+     226D ST A, IE
+     226F LCB A, tbl_60f8
+     2273 JEQ label_229f
+   > 2275 MOV X1, #tbl_62c7
+     2278 INC DP
+     2279 INC DP
+     227A L A, er2
+     227B JBR off(00125h).1, label_228d
+     227E ST A, er0
+     227F CLR A
+     2280 LCB A, [X1]
+     2282 SWAP
+     --
+== 62CB len 12 pairs x6
+   ff 00 f8 00 c9 11 b4 1e 90 32 00 32
+     48F1 L A, 0f8h
+     48F3 ST A, IE
+     48F5 LB A, 0bch
+     48F7 MOV X1, #tbl_648f
+     48FA VCAL 1
+     48FB STB A, (001ach-00180h)[USP]
+     48FD VCAL 3
+     48FE LB A, 0bch
+   > 4900 MOV X1, #tbl_62cb
+     4903 CAL label_5839
+     4906 STB A, (00169h-00180h)[USP]
+     4908 LB A, 0bch
+     490A MOV X1, #tbl_63a0
+     490D VCAL 1
+     490E STB A, (00183h-00180h)[USP]
+     4910 LB A, 0bch
+     4912 MOV X1, #tbl_623f
+     --
+== 62D7 len 12 pairs x6
+   ff 00 70 00 50 15 30 26 10 e0 00 ff
+     1EC6 MOVB r0, #0fah
+     1EC8 MULB
+     1ECA LB A, ACCH
+     1ECC STB A, off(00170h)
+     1ECE J label_7863
+     1ED1 J label_7879
+     1ED6 STB A, off(00165h)
+     1ED8 LB A, off(00132h)
+   > 1EDA MOV X1, #tbl_62d7
+     1EDD CAL label_5839
+     1EE0 CLRB ACCH
+     1EE3 L A, ACC
+     1EE5 ADD A, #00080h
+     1EE8 CLRB r0
+     1EEA MOVB r1, off(00169h)
+     1EED MUL
+     1EEF SLL A
+     --
+== 62E3 len 21 triplets x7
+   ff 64 00 a7 67 00 93 94 00 7e c3 00 69 54 01 54 80 02 00 80 02
+     4A3E SLL A
+     4A3F LB A, ACCH
+     4A41 EXTND
+     4A42 LCB A, tbl_6535[ACC]
+     4A47 MOV DP, #00392h
+     4A4A LB A, ACC
+     4A4C STB A, [DP]
+     4A4D LB A, 0dbh
+   > 4A4F MOV X1, #tbl_62e3
+     4A52 VCAL 0
+     4A53 STB A, (00144h-00180h)[USP]
+     4A55 VCAL 3
+     4A56 MOV DP, #003c6h
+     4A59 LB A, [DP]
+     4A5A STB A, 0dah
+     4A5C JBR off(00219h).3, label_4a75
+     4A5F MOV DP, #003abh
+     --
+== 62F8 len 54 
+   28 6b 03 00 19 00 30 6b 03 00 4b 00 30 6b 03 00 4b 00 40 e8 03 00 19 00 40 e8 03 00 32 00 30 e8 03 00 19 00 30 e8 03 00 4b 00 50 e8 03 00 4b 00 ...
+     13F8 JGE label_1404
+     13FA SUBB A, #00ch
+     13FC CMPB off(00133h), #066h
+     1400 JGE label_1404
+     1402 SUBB A, #00ch
+     1404 STB A, off(0018ah)
+     1406 CLRB ACCH
+     1409 MOV X1, A
+   > 140A ADD X1, #tbl_62f8
+     140E LB A, r0
+     140F VCAL 2
+     1410 MOV er0, off(00184h)
+     1413 MUL
+     1415 SRL er1
+     1417 RORB A
+     1418 SRL er1
+     141A RORB A
+     --
+== 632E len 54 
+   c2 01 5e 01 10 00 c2 01 5e 01 10 00 c2 01 5e 01 10 00 c2 01 2c 01 10 00 c2 01 2c 01 10 00 c2 01 5e 01 10 00 c2 01 5e 01 10 00 c2 01 5e 01 10 00 ...
+     145B JEQ label_1461
+     145D ADDB A, #003h
+     145F JGE label_14ba
+     1461 L A, off(00142h)
+     1463 JEQ label_14b9
+     1465 ST A, er3
+     1466 LB A, off(0018ah)
+     1468 EXTND
+   > 1469 MOV DP, #tbl_632e
+     146C ADD DP, A
+     146E LC A, [DP]
+     1470 ST A, er2
+     1471 CMP A, er3
+     1472 L A, #00064h
+     1475 JLT label_14ad
+     1477 LC A, 00002h[DP]
+     147B ST A, er2
+     --
+== 6364 len 18 triplets x6
+   ff 4d 00 d0 4d 00 a2 4d 00 40 a0 00 2a 00 01 00 00 01
+     46A4 LB A, 0d9h
+     46A6 STB A, r2
+     46A7 MOV X1, #tbl_6400
+     46AA JBS off(00216h).3, label_46b0
+     46AD MOV X1, #tbl_640e
+     46B0 CAL label_5839
+     46B3 STB A, (0018dh-00180h)[USP]
+     46B5 LB A, r2
+   > 46B6 MOV X1, #tbl_6364
+     46B9 VCAL 0
+     46BA STB A, (00186h-00180h)[USP]
+     46BC VCAL 3
+     46BD LB A, 0d9h
+     46BF MOV X1, #tbl_6376
+     46C2 VCAL 0
+     46C3 STB A, (00188h-00180h)[USP]
+     46C5 LB A, 0d9h
+     --
+== 6376 len 30 
+   ff 4d 00 d0 4d 00 a2 4d 00 40 a0 00 2a 00 01 00 00 01 30 f3 00 08 00 01 30 f3 00 10 00 01
+     46B0 CAL label_5839
+     46B3 STB A, (0018dh-00180h)[USP]
+     46B5 LB A, r2
+     46B6 MOV X1, #tbl_6364
+     46B9 VCAL 0
+     46BA STB A, (00186h-00180h)[USP]
+     46BC VCAL 3
+     46BD LB A, 0d9h
+   > 46BF MOV X1, #tbl_6376
+     46C2 VCAL 0
+     46C3 STB A, (00188h-00180h)[USP]
+     46C5 LB A, 0d9h
+     46C7 MOV X1, #tbl_6164
+     46CA CAL label_5839
+     46CD STB A, (0016fh-00180h)[USP]
+     46CF VCAL 3
+     46D0 LB A, 0d9h
+     --
+== 6394 len 12 
+   20 e6 00 04 00 01 30 e6 00 08 00 01
+     1424 L A, #0ffffh
+     1427 J label_14c2
+     142A JBR off(0012ch).2, label_1430
+     142D CLR off(00142h)
+     1430 CMPB off(00133h), #066h
+     1434 JLT label_1461
+     1436 JBR off(0012ch).1, label_1459
+     1439 JBR off(00123h).3, label_1459
+   > 143C MOV X1, #tbl_6394
+     143F CMPB (00251h-00280h)[USP], #003h
+     1443 JGE label_1449
+     1445 ADD X1, #00006h
+     1449 CMPB off(00133h), #08dh
+     144D JGE label_1453
+     144F SUB X1, #0000ch
+     1453 LB A, r0
+     1454 VCAL 2
+     --
+== 63A0 len 4 
+   e3 80 bd 40
+     48FA VCAL 1
+     48FB STB A, (001ach-00180h)[USP]
+     48FD VCAL 3
+     48FE LB A, 0bch
+     4900 MOV X1, #tbl_62cb
+     4903 CAL label_5839
+     4906 STB A, (00169h-00180h)[USP]
+     4908 LB A, 0bch
+   > 490A MOV X1, #tbl_63a0
+     490D VCAL 1
+     490E STB A, (00183h-00180h)[USP]
+     4910 LB A, 0bch
+     4912 MOV X1, #tbl_623f
+     4915 VCAL 1
+     4916 STB A, (00180h-00180h)[USP]
+     4918 LB A, 0bch
+     491A MOV X1, #tbl_6566
+     --
+== 63A4 len 21 triplets x7
+   ff 08 00 8b 08 00 80 18 00 60 50 00 40 70 00 20 a0 00 00 c0 00
+     211A JNE label_2172
+     211C L A, off(00152h)
+     211E JEQ label_2168
+     2120 SUB A, off(00154h)
+     2122 JGE label_2168
+     2124 CLR A
+     2125 SJ label_2168
+     2127 LB A, off(00133h)
+   > 2129 MOV X1, #tbl_63a4
+     212C VCAL 0
+     212D CMP A, 0c8h
+     2130 CLR A
+     2131 MOVB r0, off(00156h)
+     2134 DECB r0
+     2135 JBS off(00123h).7, label_216e
+     2138 JGE label_216e
+     213A L A, #000fah
+     --
+== 63B9 len 15 triplets x5
+   ff 4b 00 cf 4b 00 a2 7d 00 6e 7d 00 00 7d 00
+     462C VCAL 3
+     462D LB A, 0d9h
+     462F MOV X1, #tbl_6253
+     4632 CMPCB A, 00002h[X1]
+     4636 MB off(00219h).5, C
+     4639 CAL label_5839
+     463C STB A, (0017fh-00180h)[USP]
+     463E LB A, 0d9h
+   > 4640 MOV X1, #tbl_63b9
+     4643 VCAL 0
+     4644 STB A, (00154h-00180h)[USP]
+     4646 VCAL 3
+     4647 LB A, 0d9h
+     4649 STB A, r2
+     464A MOV X1, #tbl_611e
+     464D CAL label_5839
+     4650 STB A, (0016ah-00180h)[USP]
+     --
+== 63C8 len 14 pairs x7
+   ff 80 e6 80 cf 60 a1 60 6e 30 28 14 00 14
+     4679 LB A, r2
+     467A MOV X1, #tbl_6156
+     467D CAL label_5839
+     4680 STB A, (00181h-00180h)[USP]
+     4682 VCAL 3
+     4683 J label_7884
+     4686 MOV X1, #tbl_63d6
+     4689 JBS off(00216h).3, label_468f
+   > 468C MOV X1, #tbl_63c8
+     468F CAL label_5839
+     4692 STB A, (0018bh-00180h)[USP]
+     4694 LB A, r2
+     4695 MOV X1, #tbl_63f2
+     4698 JBS off(00216h).3, label_469e
+     469B MOV X1, #tbl_63e4
+     469E CAL label_5839
+     46A1 STB A, (0018ch-00180h)[USP]
+     --
+== 63D6 len 14 pairs x7
+   ff 80 e6 70 cf 40 a1 30 6e 18 28 08 00 08
+     4674 CAL label_5839
+     4677 STB A, (0016eh-00180h)[USP]
+     4679 LB A, r2
+     467A MOV X1, #tbl_6156
+     467D CAL label_5839
+     4680 STB A, (00181h-00180h)[USP]
+     4682 VCAL 3
+     4683 J label_7884
+   > 4686 MOV X1, #tbl_63d6
+     4689 JBS off(00216h).3, label_468f
+     468C MOV X1, #tbl_63c8
+     468F CAL label_5839
+     4692 STB A, (0018bh-00180h)[USP]
+     4694 LB A, r2
+     4695 MOV X1, #tbl_63f2
+     4698 JBS off(00216h).3, label_469e
+     469B MOV X1, #tbl_63e4
+     --
+== 63E4 len 14 pairs x7
+   ff 60 e6 60 cf 60 a1 50 6e 30 28 08 00 08
+     4686 MOV X1, #tbl_63d6
+     4689 JBS off(00216h).3, label_468f
+     468C MOV X1, #tbl_63c8
+     468F CAL label_5839
+     4692 STB A, (0018bh-00180h)[USP]
+     4694 LB A, r2
+     4695 MOV X1, #tbl_63f2
+     4698 JBS off(00216h).3, label_469e
+   > 469B MOV X1, #tbl_63e4
+     469E CAL label_5839
+     46A1 STB A, (0018ch-00180h)[USP]
+     46A3 VCAL 3
+     46A4 LB A, 0d9h
+     46A6 STB A, r2
+     46A7 MOV X1, #tbl_6400
+     46AA JBS off(00216h).3, label_46b0
+     46AD MOV X1, #tbl_640e
+     --
+== 63F2 len 14 pairs x7
+   ff 60 e6 60 cf 60 a1 50 6e 20 28 08 00 08
+     4682 VCAL 3
+     4683 J label_7884
+     4686 MOV X1, #tbl_63d6
+     4689 JBS off(00216h).3, label_468f
+     468C MOV X1, #tbl_63c8
+     468F CAL label_5839
+     4692 STB A, (0018bh-00180h)[USP]
+     4694 LB A, r2
+   > 4695 MOV X1, #tbl_63f2
+     4698 JBS off(00216h).3, label_469e
+     469B MOV X1, #tbl_63e4
+     469E CAL label_5839
+     46A1 STB A, (0018ch-00180h)[USP]
+     46A3 VCAL 3
+     46A4 LB A, 0d9h
+     46A6 STB A, r2
+     46A7 MOV X1, #tbl_6400
+     --
+== 6400 len 14 pairs x7
+   ff 80 e6 70 cf 40 a1 40 6e 20 28 10 00 10
+     4695 MOV X1, #tbl_63f2
+     4698 JBS off(00216h).3, label_469e
+     469B MOV X1, #tbl_63e4
+     469E CAL label_5839
+     46A1 STB A, (0018ch-00180h)[USP]
+     46A3 VCAL 3
+     46A4 LB A, 0d9h
+     46A6 STB A, r2
+   > 46A7 MOV X1, #tbl_6400
+     46AA JBS off(00216h).3, label_46b0
+     46AD MOV X1, #tbl_640e
+     46B0 CAL label_5839
+     46B3 STB A, (0018dh-00180h)[USP]
+     46B5 LB A, r2
+     46B6 MOV X1, #tbl_6364
+     46B9 VCAL 0
+     46BA STB A, (00186h-00180h)[USP]
+     --
+== 640E len 14 pairs x7
+   ff 80 e6 80 cf 60 a1 50 6e 30 28 08 00 08
+     469B MOV X1, #tbl_63e4
+     469E CAL label_5839
+     46A1 STB A, (0018ch-00180h)[USP]
+     46A3 VCAL 3
+     46A4 LB A, 0d9h
+     46A6 STB A, r2
+     46A7 MOV X1, #tbl_6400
+     46AA JBS off(00216h).3, label_46b0
+   > 46AD MOV X1, #tbl_640e
+     46B0 CAL label_5839
+     46B3 STB A, (0018dh-00180h)[USP]
+     46B5 LB A, r2
+     46B6 MOV X1, #tbl_6364
+     46B9 VCAL 0
+     46BA STB A, (00186h-00180h)[USP]
+     46BC VCAL 3
+     46BD LB A, 0d9h
+     --
+== 641C len 31 
+   ff a8 61 f1 a8 61 e6 3e 49 cf d4 30 a1 46 1e 87 6a 18 3c be 0a 28 66 08 00 66 08 ff ff ff ff
+     14BC RB off(0012ch).3
+     14BF CLR A
+     14C0 SJ label_14c8
+     14C2 CLRB off(00167h)
+     14C5 SB off(0012ch).3
+     14C8 ST A, off(00142h)
+     14CA JBS off(0011fh).5, label_14d0
+     14CD J label_161d
+   > 14D0 MOV X1, #tbl_641c
+     14D3 LB A, 0d9h
+     14D5 VCAL 0
+     14D6 STB A, off(00140h)
+     14D8 J label_7904
+     14DE STB A, off(00164h)
+     14E0 MOV X1, #tbl_643b
+     14E3 LB A, 0bch
+     14E5 VCAL 1
+     --
+== 643B len 4 
+   e3 80 a7 5a
+     14CA JBS off(0011fh).5, label_14d0
+     14CD J label_161d
+     14D0 MOV X1, #tbl_641c
+     14D3 LB A, 0d9h
+     14D5 VCAL 0
+     14D6 STB A, off(00140h)
+     14D8 J label_7904
+     14DE STB A, off(00164h)
+   > 14E0 MOV X1, #tbl_643b
+     14E3 LB A, 0bch
+     14E5 VCAL 1
+     14E6 STB A, off(00165h)
+     14E8 MOVB r0, off(00164h)
+     14EB MULB
+     14ED MOV er0, off(00140h)
+     14F0 MUL
+     14F2 L A, ACC
+     --
+== 643F len 14 pairs x7
+   ff a0 a1 a0 87 7a 6e 73 34 60 28 5b 00 5b
+     45D8 STB A, r2
+     45D9 MOV off(00254h), er1
+     45DC LB A, 0d9h
+     45DE MOV X1, #tbl_6cac
+     45E1 CAL label_5839
+     45E4 STB A, off(00256h)
+     45E6 VCAL 3
+     45E7 MOV X1, #tbl_644d
+   > 45EA MOV X2, #tbl_643f
+     45ED JBR off(00216h).3, label_45f6
+     45F0 MOV X1, #tbl_6469
+     45F3 MOV X2, #tbl_645b
+     45F6 LB A, 0d9h
+     45F8 CAL label_5839
+     45FB STB A, r2
+     45FC MOV X1, X2
+     45FE LB A, 0d9h
+     --
+== 644D len 14 pairs x7
+   ff 90 a1 90 87 67 6e 60 34 4d 28 40 00 40
+     45D5 CAL label_5839
+     45D8 STB A, r2
+     45D9 MOV off(00254h), er1
+     45DC LB A, 0d9h
+     45DE MOV X1, #tbl_6cac
+     45E1 CAL label_5839
+     45E4 STB A, off(00256h)
+     45E6 VCAL 3
+   > 45E7 MOV X1, #tbl_644d
+     45EA MOV X2, #tbl_643f
+     45ED JBR off(00216h).3, label_45f6
+     45F0 MOV X1, #tbl_6469
+     45F3 MOV X2, #tbl_645b
+     45F6 LB A, 0d9h
+     45F8 CAL label_5839
+     45FB STB A, r2
+     45FC MOV X1, X2
+     --
+== 645B len 14 pairs x7
+   ff a0 a1 a0 87 83 6e 80 34 60 28 5b 00 5b
+     45DE MOV X1, #tbl_6cac
+     45E1 CAL label_5839
+     45E4 STB A, off(00256h)
+     45E6 VCAL 3
+     45E7 MOV X1, #tbl_644d
+     45EA MOV X2, #tbl_643f
+     45ED JBR off(00216h).3, label_45f6
+     45F0 MOV X1, #tbl_6469
+   > 45F3 MOV X2, #tbl_645b
+     45F6 LB A, 0d9h
+     45F8 CAL label_5839
+     45FB STB A, r2
+     45FC MOV X1, X2
+     45FE LB A, 0d9h
+     4600 CAL label_5839
+     4603 STB A, ACCH
+     4605 LB A, r2
+     --
+== 6469 len 14 pairs x7
+   ff 90 a1 90 87 73 6e 66 34 4d 28 3f 00 3f
+     45DC LB A, 0d9h
+     45DE MOV X1, #tbl_6cac
+     45E1 CAL label_5839
+     45E4 STB A, off(00256h)
+     45E6 VCAL 3
+     45E7 MOV X1, #tbl_644d
+     45EA MOV X2, #tbl_643f
+     45ED JBR off(00216h).3, label_45f6
+   > 45F0 MOV X1, #tbl_6469
+     45F3 MOV X2, #tbl_645b
+     45F6 LB A, 0d9h
+     45F8 CAL label_5839
+     45FB STB A, r2
+     45FC MOV X1, X2
+     45FE LB A, 0d9h
+     4600 CAL label_5839
+     4603 STB A, ACCH
+     --
+== 6477 len 12 pairs x6
+   ff 20 e0 20 d0 1b c0 16 80 16 00 16
+     1898 CMPB 0d9h, #02eh
+     189C JGE label_18a0
+     189E LB A, #034h
+     18A0 STB A, off(001cdh)
+     18A2 MB C, off(00124h).4
+     18A5 MB off(0012eh).4, C
+     18A8 MOV X1, #tbl_6483
+     18AB JBR off(00124h).2, label_18b1
+   > 18AE MOV X1, #tbl_6477
+     18B1 LB A, off(00133h)
+     18B3 CAL label_5839
+     18B6 SUBB A, off(001ach)
+     18B8 JGE label_18bb
+     18BA CLRB A
+     18BB CMPB A, off(00132h)
+     18BD MB off(0012eh).0, C
+     18C0 LB A, off(001abh)
+     --
+     1AAD CAL label_5839
+     1AB0 SJ label_1adb
+     1AB2 CLRB A
+     1AB3 SJ label_1add
+     1AB5 LB A, #080h
+     1AB7 MOV X1, #tbl_6483
+     1ABA JBR off(0012bh).5, label_1ac2
+     1ABD LB A, #073h
+   > 1ABF MOV X1, #tbl_6477
+     1AC2 CMPB A, off(00133h)
+     1AC4 JGE label_1ab2
+     1AC6 LB A, off(00133h)
+     1AC8 CAL label_5839
+     1ACB ADDB A, #002h
+     1ACD JGE label_1ad1
+     1ACF LB A, #0ffh
+     1AD1 SUBB A, off(001ach)
+     --
+== 6483 len 12 pairs x6
+   ff 18 e0 18 d0 13 c0 0e 80 0e 00 0e
+     1894 JBS off(0012fh).5, label_18a2
+     1897 CLRB A
+     1898 CMPB 0d9h, #02eh
+     189C JGE label_18a0
+     189E LB A, #034h
+     18A0 STB A, off(001cdh)
+     18A2 MB C, off(00124h).4
+     18A5 MB off(0012eh).4, C
+   > 18A8 MOV X1, #tbl_6483
+     18AB JBR off(00124h).2, label_18b1
+     18AE MOV X1, #tbl_6477
+     18B1 LB A, off(00133h)
+     18B3 CAL label_5839
+     18B6 SUBB A, off(001ach)
+     18B8 JGE label_18bb
+     18BA CLRB A
+     18BB CMPB A, off(00132h)
+     --
+     1AA6 SJ label_1adb
+     1AA8 LB A, off(00132h)
+     1AAA MOV X1, #tbl_66dc
+     1AAD CAL label_5839
+     1AB0 SJ label_1adb
+     1AB2 CLRB A
+     1AB3 SJ label_1add
+     1AB5 LB A, #080h
+   > 1AB7 MOV X1, #tbl_6483
+     1ABA JBR off(0012bh).5, label_1ac2
+     1ABD LB A, #073h
+     1ABF MOV X1, #tbl_6477
+     1AC2 CMPB A, off(00133h)
+     1AC4 JGE label_1ab2
+     1AC6 LB A, off(00133h)
+     1AC8 CAL label_5839
+     1ACB ADDB A, #002h
+     --
+     451F AND A, #01808h
+     4522 JNE label_455a
+     4524 JBS off(00214h).5, label_455a
+     4527 JBS off(0021ch).5, label_455a
+     452A JBS off(0021dh).3, label_455a
+     452D JBS off(00218h).0, label_455a
+     4530 CMPB 0cch, #005h
+     4534 JLT label_4548
+   > 4536 MOV X1, #tbl_6483
+     4539 LB A, off(00238h)
+     453B CAL label_5839
+     453E ADDB A, #010h
+     4540 JGE label_4544
+     4542 LB A, #0ffh
+     4544 CMPB A, off(00237h)
+     4546 JGE label_455a
+     4548 L A, (0015ah-00180h)[USP]
+     --
+== 648F len 4 
+   f9 00 00 30
+     48E6 ANDB PSWH, #0feh
+     48E9 ST A, (001a4h-00180h)[USP]
+     48EB L A, DP
+     48EC ST A, (001a6h-00180h)[USP]
+     48EE ORB PSWH, #001h
+     48F1 L A, 0f8h
+     48F3 ST A, IE
+     48F5 LB A, 0bch
+   > 48F7 MOV X1, #tbl_648f
+     48FA VCAL 1
+     48FB STB A, (001ach-00180h)[USP]
+     48FD VCAL 3
+     48FE LB A, 0bch
+     4900 MOV X1, #tbl_62cb
+     4903 CAL label_5839
+     4906 STB A, (00169h-00180h)[USP]
+     4908 LB A, 0bch
+     --
+== 6493 len 6 
+   1e 2b 01 01 4e 01
+     486A SRLB r0
+     486C MB (0012dh-00180h)[USP].4, C
+     486F LB A, #0a0h
+     4871 JBS off(00223h).2, label_4876
+     4874 LB A, #0d8h
+     4876 CMPB A, off(00238h)
+     4878 MB off(00223h).2, C
+     487B CLR A
+   > 487C MOV X1, #tbl_6493
+     487F MOV X2, #tbl_6499
+     4882 JBR off(0021fh).1, label_488b
+     4885 MOV X1, #tbl_649f
+     4888 MOV X2, #tbl_64a5
+     488B LC A, 00002h[X1]
+     488F MOV DP, A
+     4890 LC A, 00002h[X2]
+     4894 JBR off(00217h).5, label_489d
+     --
+== 6499 len 6 
+   1e 2b fd 00 02 01
+     486C MB (0012dh-00180h)[USP].4, C
+     486F LB A, #0a0h
+     4871 JBS off(00223h).2, label_4876
+     4874 LB A, #0d8h
+     4876 CMPB A, off(00238h)
+     4878 MB off(00223h).2, C
+     487B CLR A
+     487C MOV X1, #tbl_6493
+   > 487F MOV X2, #tbl_6499
+     4882 JBR off(0021fh).1, label_488b
+     4885 MOV X1, #tbl_649f
+     4888 MOV X2, #tbl_64a5
+     488B LC A, 00002h[X1]
+     488F MOV DP, A
+     4890 LC A, 00002h[X2]
+     4894 JBR off(00217h).5, label_489d
+     4897 MOVB (001ceh-00180h)[USP], #00ch
+     --
+== 649F len 6 
+   1e 2b 01 01 4e 01
+     4871 JBS off(00223h).2, label_4876
+     4874 LB A, #0d8h
+     4876 CMPB A, off(00238h)
+     4878 MB off(00223h).2, C
+     487B CLR A
+     487C MOV X1, #tbl_6493
+     487F MOV X2, #tbl_6499
+     4882 JBR off(0021fh).1, label_488b
+   > 4885 MOV X1, #tbl_649f
+     4888 MOV X2, #tbl_64a5
+     488B LC A, 00002h[X1]
+     488F MOV DP, A
+     4890 LC A, 00002h[X2]
+     4894 JBR off(00217h).5, label_489d
+     4897 MOVB (001ceh-00180h)[USP], #00ch
+     489B SJ label_48e1
+     489D JBS off(00214h).0, label_48e1
+     --
+== 64A5 len 4 
+   1e 2b fd 00
+     4874 LB A, #0d8h
+     4876 CMPB A, off(00238h)
+     4878 MB off(00223h).2, C
+     487B CLR A
+     487C MOV X1, #tbl_6493
+     487F MOV X2, #tbl_6499
+     4882 JBR off(0021fh).1, label_488b
+     4885 MOV X1, #tbl_649f
+   > 4888 MOV X2, #tbl_64a5
+     488B LC A, 00002h[X1]
+     488F MOV DP, A
+     4890 LC A, 00002h[X2]
+     4894 JBR off(00217h).5, label_489d
+     4897 MOVB (001ceh-00180h)[USP], #00ch
+     489B SJ label_48e1
+     489D JBS off(00214h).0, label_48e1
+     48A0 LB A, (001d5h-00180h)[USP]
+     --
+== 64A9 len 12 
+   02 01 ff ff ff ff ff ff ff ff ff ff
+     4804 JBS off(00234h).2, label_4809
+     4807 LB A, #0ffh
+     4809 ADDB A, 00311h[X1]
+     480D CMPB A, 0d4h
+     4810 MB off(00234h).2, C
+     4813 LB A, off(00251h)
+     4815 SLLB A
+     4816 EXTND
+   > 4817 LC A, tbl_64a9[ACC]
+     481C CMPB ACC, off(00238h)
+     4820 JBS off(00234h).3, label_4827
+     4823 CMPB ACCH, off(00238h)
+     4827 MB off(00234h).3, C
+     482A LB A, 003c9h[X1]
+     482D SLLB A
+     482E JLT label_483a
+     4830 MOVB (001e6h-00180h)[USP], #0ffh
+     --
+== 64B5 len 24 
+   52 78 29 7c 00 80 d7 83 ae 87 ae 87 52 78 29 7c 00 80 d7 83 ae 87 ae 87
+     4972 JGE label_4977
+     4974 LB A, #02fh
+     4976 SUBB A, r1
+     4977 MOVB r0, #009h
+     4979 DIVB
+     497B ADDB A, #006h
+     497D SLLB A
+     497E EXTND
+   > 497F LC A, tbl_64b5[ACC]
+     4984 SJ label_498c
+     4986 ADDB A, #080h
+     4988 STB A, r2
+     4989 L A, #08000h
+     498C ST A, (00162h-00180h)[USP]
+     498E MOVB off(00244h), r2
+     4991 MOV DP, #003d4h
+     4994 LB A, [DP]
+     --
+== 64CD len 48 
+   40 04 a0 04 00 05 a0 05 40 06 40 06 40 05 a0 05 00 06 a0 06 40 07 40 07 20 04 80 04 e0 04 80 05 20 06 20 06 20 05 80 05 e0 05 80 06 20 07 20 07
+     49F4 JGE label_49f9
+     49F6 LB A, #02fh
+     49F8 SUBB A, r1
+     49F9 MOVB r0, #009h
+     49FB DIVB
+     49FD ADDB A, #006h
+     49FF SLLB A
+     4A00 EXTND
+   > 4A01 MOV X1, #tbl_64cd
+     4A04 JBR off(00216h).3, label_4a0a
+     4A07 MOV X1, #tbl_64fd
+     4A0A JBS off(00216h).0, label_4a11
+     4A0D ADD X1, #00018h
+     4A11 MOV X2, X1
+     4A13 ADD X1, A
+     4A15 LC A, [X1]
+     4A17 ST A, er0
+     --
+== 64FD len 48 
+   60 04 c0 04 20 05 c0 05 60 06 60 06 40 06 a0 06 00 07 a0 07 40 08 40 08 40 04 a0 04 00 05 a0 05 40 06 40 06 20 06 80 06 e0 06 80 07 20 08 20 08
+     49F8 SUBB A, r1
+     49F9 MOVB r0, #009h
+     49FB DIVB
+     49FD ADDB A, #006h
+     49FF SLLB A
+     4A00 EXTND
+     4A01 MOV X1, #tbl_64cd
+     4A04 JBR off(00216h).3, label_4a0a
+   > 4A07 MOV X1, #tbl_64fd
+     4A0A JBS off(00216h).0, label_4a11
+     4A0D ADD X1, #00018h
+     4A11 MOV X2, X1
+     4A13 ADD X1, A
+     4A15 LC A, [X1]
+     4A17 ST A, er0
+     4A18 LB A, r2
+     4A19 SLLB A
+     --
+== 652D len 8 
+   4a 00 7e 00 b7 00 ec 00
+     4792 LB A, off(002e1h)
+     4794 JNE label_47bc
+     4796 MOVB r1, 0cch
+     4799 CLRB r0
+     479B L A, 0c4h
+     479D MUL
+     479F L A, er1
+     47A0 MOV DP, #00004h
+   > 47A3 CMPC A, tbl_652d[X1]
+     47A7 JLT label_47ad
+     47A9 INC X1
+     47AA INC X1
+     47AB JRNZ DP, label_47a3
+     47AD SRL X1
+     47AF L A, X1
+     47B0 LB A, ACC
+     47B2 ADDB A, #001h
+     --
+== 6535 len 5 
+   ff ff ff ff 80
+     4A34 MOV DP, #003cch
+     4A37 LB A, [DP]
+     4A38 L A, ACC
+     4A3A ADD A, #0001fh
+     4A3D SLL A
+     4A3E SLL A
+     4A3F LB A, ACCH
+     4A41 EXTND
+   > 4A42 LCB A, tbl_6535[ACC]
+     4A47 MOV DP, #00392h
+     4A4A LB A, ACC
+     4A4C STB A, [DP]
+     4A4D LB A, 0dbh
+     4A4F MOV X1, #tbl_62e3
+     4A52 VCAL 0
+     4A53 STB A, (00144h-00180h)[USP]
+     4A55 VCAL 3
+     --
+== 653A len 4 pairs x2
+   ff ff 00 ff
+     0A93 LB A, off(0029ch)
+     0A95 JNE label_0a9c
+     0A97 CLR A
+     0A98 ST A, [DP]
+     0A99 RC
+     0A9A SJ label_0abd
+     0A9C SUBB A, #001h
+     0A9E STB A, off(0029ch)
+   > 0AA0 MOV X1, #tbl_653a
+     0AA3 JBS off(00223h).5, label_0aaa
+     0AA6 INC DP
+     0AA7 MOV X1, #tbl_653e
+     0AAA MB C, PSWL.4
+     0AAC JGE label_0ab2
+     0AAE LB A, off(00237h)
+     0AB0 VCAL 1
+     0AB1 STB A, [DP]
+     --
+== 653E len 4 pairs x2
+   ff ff 00 ff
+     0A98 ST A, [DP]
+     0A99 RC
+     0A9A SJ label_0abd
+     0A9C SUBB A, #001h
+     0A9E STB A, off(0029ch)
+     0AA0 MOV X1, #tbl_653a
+     0AA3 JBS off(00223h).5, label_0aaa
+     0AA6 INC DP
+   > 0AA7 MOV X1, #tbl_653e
+     0AAA MB C, PSWL.4
+     0AAC JGE label_0ab2
+     0AAE LB A, off(00237h)
+     0AB0 VCAL 1
+     0AB1 STB A, [DP]
+     0AB2 MB C, off(00223h).5
+     0AB5 LB A, [DP]
+     0AB6 JEQ label_0abd
+     --
+== 6542 len 4 
+   ca cd d5 d8
+     1231 MOVB r0, #014h
+     1233 JBS off(00131h).0, label_123a
+     1236 LB A, #00ah
+     1238 MOVB r0, #019h
+     123A JBS off(0011eh).3, label_123e
+     123D LB A, r0
+     123E CMPB A, 0cch
+     1241 MB off(00131h).0, C
+   > 1244 MOV DP, #tbl_6542
+     1247 MOV X1, #tbl_654a
+     124A JBS off(0011eh).3, label_1253
+     124D MOV DP, #tbl_6546
+     1250 MOV X1, #tbl_6558
+     1253 LC A, [DP]
+     1255 INC DP
+     1256 INC DP
+     1257 JBS off(00131h).1, label_125c
+     --
+== 6546 len 4 
+   ca cd d5 d8
+     1238 MOVB r0, #019h
+     123A JBS off(0011eh).3, label_123e
+     123D LB A, r0
+     123E CMPB A, 0cch
+     1241 MB off(00131h).0, C
+     1244 MOV DP, #tbl_6542
+     1247 MOV X1, #tbl_654a
+     124A JBS off(0011eh).3, label_1253
+   > 124D MOV DP, #tbl_6546
+     1250 MOV X1, #tbl_6558
+     1253 LC A, [DP]
+     1255 INC DP
+     1256 INC DP
+     1257 JBS off(00131h).1, label_125c
+     125A LB A, ACCH
+     125C CMPB A, off(00133h)
+     125E MB off(00131h).1, C
+     --
+== 654A len 14 pairs x7
+   ff 3f f8 3f f0 3f e8 3f d5 3f ca d0 00 d0
+     1233 JBS off(00131h).0, label_123a
+     1236 LB A, #00ah
+     1238 MOVB r0, #019h
+     123A JBS off(0011eh).3, label_123e
+     123D LB A, r0
+     123E CMPB A, 0cch
+     1241 MB off(00131h).0, C
+     1244 MOV DP, #tbl_6542
+   > 1247 MOV X1, #tbl_654a
+     124A JBS off(0011eh).3, label_1253
+     124D MOV DP, #tbl_6546
+     1250 MOV X1, #tbl_6558
+     1253 LC A, [DP]
+     1255 INC DP
+     1256 INC DP
+     1257 JBS off(00131h).1, label_125c
+     125A LB A, ACCH
+     --
+== 6558 len 14 pairs x7
+   ff 3f f8 3f f0 3f e8 3f d5 3f ca d0 00 d0
+     123A JBS off(0011eh).3, label_123e
+     123D LB A, r0
+     123E CMPB A, 0cch
+     1241 MB off(00131h).0, C
+     1244 MOV DP, #tbl_6542
+     1247 MOV X1, #tbl_654a
+     124A JBS off(0011eh).3, label_1253
+     124D MOV DP, #tbl_6546
+   > 1250 MOV X1, #tbl_6558
+     1253 LC A, [DP]
+     1255 INC DP
+     1256 INC DP
+     1257 JBS off(00131h).1, label_125c
+     125A LB A, ACCH
+     125C CMPB A, off(00133h)
+     125E MB off(00131h).1, C
+     1261 LC A, [DP]
+     --
+== 6566 len 4 
+   ee 00 88 65
+     490A MOV X1, #tbl_63a0
+     490D VCAL 1
+     490E STB A, (00183h-00180h)[USP]
+     4910 LB A, 0bch
+     4912 MOV X1, #tbl_623f
+     4915 VCAL 1
+     4916 STB A, (00180h-00180h)[USP]
+     4918 LB A, 0bch
+   > 491A MOV X1, #tbl_6566
+     491D VCAL 1
+     491E STB A, (00199h-00180h)[USP]
+     4920 VCAL 3
+     4921 MOV X1, #tbl_61c3
+     4924 CMPB 0cch, #00fh
+     4928 JLT label_4936
+     492A MOV X1, #tbl_61c7
+     492D CMPB 0cch, #038h
+     --
+== 656A len 14 pairs x7
+   ff 01 94 01 90 13 6e 13 5a 13 41 05 00 05
+     3783 LB A, off(00228h)
+     3785 ANDB A, #0f0h
+     3787 SWAPB
+     3788 STB A, off(00228h)
+     378A RB 0b6h.4
+     378D RT
+     378E MOVB r5, 0d1h
+     3791 LB A, 0cch
+   > 3793 MOV X1, #tbl_656a
+     3796 CAL label_5839
+     3799 STB A, r4
+     379A LB A, 0cch
+     379C MOV X1, #tbl_65f4
+     379F CAL label_5839
+     37A2 STB A, r3
+     37A3 LB A, 0cch
+     37A5 MOV X1, #tbl_660c
+     --
+== 6578 len 18 pairs x9
+   ff 89 d1 89 d0 86 9f 64 69 48 57 3e 33 21 27 1e 00 1e
+     38F3 MOV DP, #tbl_65e4
+     38F6 JBS off(00211h).5, label_38ff
+     38F9 JBS off(00211h).6, label_391a
+     38FC JBS off(00211h).7, label_3902
+     38FF J label_39b2
+     3902 MOV X1, #tbl_658a
+     3905 CMPB off(002b1h), #004h
+     3909 JLT label_390e
+   > 390B MOV X1, #tbl_6578
+     390E LB A, 0d1h
+     3910 CAL label_5839
+     3913 MOVB r6, #004h
+     3915 CMPB A, 0cch
+     3918 JLT label_3952
+     391A MOV X1, #tbl_65ae
+     391D CMPB off(002b1h), #003h
+     3921 JLT label_3926
+     --
+== 658A len 18 pairs x9
+   ff 9e d1 9e d0 9c a9 86 7b 64 4e 4e 34 3d 27 33 00 33
+     38EC MB off(0022eh).1, C
+     38EF MOVB r6, #001h
+     38F1 MOVB r7, #001h
+     38F3 MOV DP, #tbl_65e4
+     38F6 JBS off(00211h).5, label_38ff
+     38F9 JBS off(00211h).6, label_391a
+     38FC JBS off(00211h).7, label_3902
+     38FF J label_39b2
+   > 3902 MOV X1, #tbl_658a
+     3905 CMPB off(002b1h), #004h
+     3909 JLT label_390e
+     390B MOV X1, #tbl_6578
+     390E LB A, 0d1h
+     3910 CAL label_5839
+     3913 MOVB r6, #004h
+     3915 CMPB A, 0cch
+     3918 JLT label_3952
+     --
+== 659C len 18 pairs x9
+   ff 61 d1 61 d0 4b 9c 3e 68 2e 55 26 33 21 27 1e 00 1e
+     390E LB A, 0d1h
+     3910 CAL label_5839
+     3913 MOVB r6, #004h
+     3915 CMPB A, 0cch
+     3918 JLT label_3952
+     391A MOV X1, #tbl_65ae
+     391D CMPB off(002b1h), #003h
+     3921 JLT label_3926
+   > 3923 MOV X1, #tbl_659c
+     3926 LB A, 0d1h
+     3928 CAL label_5839
+     392B MOVB r6, #003h
+     392D INC DP
+     392E INC DP
+     392F CMPB A, 0cch
+     3932 JLT label_3952
+     3934 MOV X1, #tbl_65d2
+     --
+== 65AE len 18 pairs x9
+   ff 6d d1 6d d0 6c c0 64 75 4c 5b 42 41 36 27 26 00 26
+     3905 CMPB off(002b1h), #004h
+     3909 JLT label_390e
+     390B MOV X1, #tbl_6578
+     390E LB A, 0d1h
+     3910 CAL label_5839
+     3913 MOVB r6, #004h
+     3915 CMPB A, 0cch
+     3918 JLT label_3952
+   > 391A MOV X1, #tbl_65ae
+     391D CMPB off(002b1h), #003h
+     3921 JLT label_3926
+     3923 MOV X1, #tbl_659c
+     3926 LB A, 0d1h
+     3928 CAL label_5839
+     392B MOVB r6, #003h
+     392D INC DP
+     392E INC DP
+     --
+== 65C0 len 18 pairs x9
+   ff 29 d1 29 d0 28 c9 26 82 1d 68 1a 4e 15 27 0b 00 0b
+     392B MOVB r6, #003h
+     392D INC DP
+     392E INC DP
+     392F CMPB A, 0cch
+     3932 JLT label_3952
+     3934 MOV X1, #tbl_65d2
+     3937 CMPB off(002b1h), #002h
+     393B JLT label_3940
+   > 393D MOV X1, #tbl_65c0
+     3940 LB A, 0d1h
+     3942 CAL label_5839
+     3945 MOVB r6, #002h
+     3947 INC DP
+     3948 INC DP
+     3949 CMPB A, 0cch
+     394C JLT label_3952
+     394E MOVB r6, #001h
+     --
+== 65D2 len 18 pairs x9
+   ff 3a d1 3a d0 39 95 26 82 24 68 1f 41 17 27 11 00 11
+     3923 MOV X1, #tbl_659c
+     3926 LB A, 0d1h
+     3928 CAL label_5839
+     392B MOVB r6, #003h
+     392D INC DP
+     392E INC DP
+     392F CMPB A, 0cch
+     3932 JLT label_3952
+   > 3934 MOV X1, #tbl_65d2
+     3937 CMPB off(002b1h), #002h
+     393B JLT label_3940
+     393D MOV X1, #tbl_65c0
+     3940 LB A, 0d1h
+     3942 CAL label_5839
+     3945 MOVB r6, #002h
+     3947 INC DP
+     3948 INC DP
+     --
+== 65E4 len 16 
+   75 04 b0 06 43 0c de 3a 2e 03 53 04 66 06 51 0b
+     38E0 J label_7811
+     38E3 LB A, #03ah
+     38E5 JBS off(0022eh).1, label_38ea
+     38E8 LB A, #050h
+     38EA CMPB A, off(00238h)
+     38EC MB off(0022eh).1, C
+     38EF MOVB r6, #001h
+     38F1 MOVB r7, #001h
+   > 38F3 MOV DP, #tbl_65e4
+     38F6 JBS off(00211h).5, label_38ff
+     38F9 JBS off(00211h).6, label_391a
+     38FC JBS off(00211h).7, label_3902
+     38FF J label_39b2
+     3902 MOV X1, #tbl_658a
+     3905 CMPB off(002b1h), #004h
+     3909 JLT label_390e
+     390B MOV X1, #tbl_6578
+     --
+== 65F4 len 24 pairs x12
+   ff fa b0 fa 9b fa 82 fa 80 a1 78 92 64 76 5a 69 46 54 41 4e 1e 40 00 40
+     378A RB 0b6h.4
+     378D RT
+     378E MOVB r5, 0d1h
+     3791 LB A, 0cch
+     3793 MOV X1, #tbl_656a
+     3796 CAL label_5839
+     3799 STB A, r4
+     379A LB A, 0cch
+   > 379C MOV X1, #tbl_65f4
+     379F CAL label_5839
+     37A2 STB A, r3
+     37A3 LB A, 0cch
+     37A5 MOV X1, #tbl_660c
+     37A8 CAL label_5839
+     37AB STB A, r2
+     37AC JBS off(0022eh).5, label_37b0
+     37AF LB A, r3
+     --
+== 660C len 24 pairs x12
+   ff fa b0 fa 8c fa 87 fa 85 86 78 74 64 5b 5a 4d 46 3b 41 38 20 38 00 38
+     3793 MOV X1, #tbl_656a
+     3796 CAL label_5839
+     3799 STB A, r4
+     379A LB A, 0cch
+     379C MOV X1, #tbl_65f4
+     379F CAL label_5839
+     37A2 STB A, r3
+     37A3 LB A, 0cch
+   > 37A5 MOV X1, #tbl_660c
+     37A8 CAL label_5839
+     37AB STB A, r2
+     37AC JBS off(0022eh).5, label_37b0
+     37AF LB A, r3
+     37B0 CMPB A, r5
+     37B1 MB off(0022eh).5, C
+     37B4 LB A, r2
+     37B5 JBS off(0022eh).4, label_37b9
+     --
+== 6624 len 24 pairs x12
+   ff fa 91 fa 8f ad 8c ad 85 a4 78 92 64 76 5a 69 46 54 41 4e 1e 40 00 40
+     37B5 JBS off(0022eh).4, label_37b9
+     37B8 LB A, r3
+     37B9 SUBB A, r4
+     37BA JGE label_37bd
+     37BC CLRB A
+     37BD CMPB A, r5
+     37BE MB off(0022eh).4, C
+     37C1 LB A, 0cch
+   > 37C3 MOV X1, #tbl_6624
+     37C6 CAL label_5839
+     37C9 STB A, r3
+     37CA LB A, 0cch
+     37CC MOV X1, #tbl_663c
+     37CF CAL label_5839
+     37D2 STB A, r2
+     37D3 JBS off(0022eh).7, label_37d7
+     37D6 LB A, r3
+     --
+== 663C len 24 pairs x12
+   ff fa 96 fa 94 95 90 95 85 86 78 74 64 5b 5a 4d 46 3b 41 38 1e 38 00 38
+     37BC CLRB A
+     37BD CMPB A, r5
+     37BE MB off(0022eh).4, C
+     37C1 LB A, 0cch
+     37C3 MOV X1, #tbl_6624
+     37C6 CAL label_5839
+     37C9 STB A, r3
+     37CA LB A, 0cch
+   > 37CC MOV X1, #tbl_663c
+     37CF CAL label_5839
+     37D2 STB A, r2
+     37D3 JBS off(0022eh).7, label_37d7
+     37D6 LB A, r3
+     37D7 CMPB A, r5
+     37D8 MB off(0022eh).7, C
+     37DB LB A, r2
+     37DC JBS off(0022eh).6, label_37e0
+     --
+== 6654 len 10 pairs x5
+   ff 14 80 14 50 14 4e 03 00 03
+     3813 CAL label_5839
+     3816 STB A, off(002afh)
+     3818 CMPB r5, A
+     381A JGT label_381f
+     381C LB A, off(002aeh)
+     381E CMPB A, r5
+     381F MB off(0022fh).5, C
+     3822 LB A, 0cch
+   > 3824 MOV X1, #tbl_6654
+     3827 JBS off(0022eh).3, label_382d
+     382A MOV X1, #tbl_665e
+     382D CAL label_5839
+     3830 MOV DP, #00311h
+     3833 ADDB A, [DP]
+     3835 CMPB A, 0d4h
+     3838 MB off(0022eh).3, C
+     383B MOVB r0, 0cch
+     --
+== 665E len 10 pairs x5
+   ff 1b 80 1b 50 1b 4e 06 00 06
+     3818 CMPB r5, A
+     381A JGT label_381f
+     381C LB A, off(002aeh)
+     381E CMPB A, r5
+     381F MB off(0022fh).5, C
+     3822 LB A, 0cch
+     3824 MOV X1, #tbl_6654
+     3827 JBS off(0022eh).3, label_382d
+   > 382A MOV X1, #tbl_665e
+     382D CAL label_5839
+     3830 MOV DP, #00311h
+     3833 ADDB A, [DP]
+     3835 CMPB A, 0d4h
+     3838 MB off(0022eh).3, C
+     383B MOVB r0, 0cch
+     383E LB A, #028h
+     3840 JBS off(0022eh).2, label_3845
+     --
+== 6668 len 15 triplets x5
+   ff 00 02 10 70 00 08 50 00 04 80 00 00 00 00
+     3C36 CAL label_593a
+     3C39 CAL label_5a95
+     3C3C L A, X2
+     3C3D RB off(0022fh).2
+     3C40 SJ label_3cbb
+     3C42 LB A, off(002ach)
+     3C44 MOVB r0, off(002adh)
+     3C47 MOV er1, #00040h
+   > 3C4B MOV X1, #tbl_6668
+     3C4E MOV DP, #00316h
+     3C51 CMPB off(002b2h), #003h
+     3C55 JLE label_3c65
+     3C57 LB A, off(002aeh)
+     3C59 MOVB r0, off(002afh)
+     3C5C MOV er1, #00040h
+     3C60 MOV X1, #tbl_6677
+     3C63 INC DP
+     --
+== 6677 len 15 triplets x5
+   ff 00 02 20 08 00 10 10 00 04 80 00 00 00 00
+     3C47 MOV er1, #00040h
+     3C4B MOV X1, #tbl_6668
+     3C4E MOV DP, #00316h
+     3C51 CMPB off(002b2h), #003h
+     3C55 JLE label_3c65
+     3C57 LB A, off(002aeh)
+     3C59 MOVB r0, off(002afh)
+     3C5C MOV er1, #00040h
+   > 3C60 MOV X1, #tbl_6677
+     3C63 INC DP
+     3C64 INC DP
+     3C65 CMPB A, 0d1h
+     3C68 JGE label_3c78
+     3C6A MOV er1, [DP]
+     3C6C LB A, 0d1h
+     3C6E SUBB A, r0
+     3C6F JLT label_3c78
+     --
+== 6686 len 14 pairs x7
+   ff 27 40 24 35 22 30 20 28 1e 20 1d 00 1d
+     37DF LB A, r3
+     37E0 SUBB A, r4
+     37E1 JGE label_37e4
+     37E3 CLRB A
+     37E4 CMPB A, r5
+     37E5 MB off(0022eh).6, C
+     37E8 LB A, 0cch
+     37EA STB A, r4
+   > 37EB MOV X1, #tbl_6686
+     37EE CAL label_5839
+     37F1 STB A, off(002ach)
+     37F3 LB A, r4
+     37F4 MOV X1, #tbl_6694
+     37F7 CAL label_5839
+     37FA STB A, off(002adh)
+     37FC CMPB r5, A
+     37FE JGT label_3803
+     --
+== 6694 len 14 pairs x7
+   ff 32 40 32 35 32 30 30 28 2e 20 24 00 24
+     37E4 CMPB A, r5
+     37E5 MB off(0022eh).6, C
+     37E8 LB A, 0cch
+     37EA STB A, r4
+     37EB MOV X1, #tbl_6686
+     37EE CAL label_5839
+     37F1 STB A, off(002ach)
+     37F3 LB A, r4
+   > 37F4 MOV X1, #tbl_6694
+     37F7 CAL label_5839
+     37FA STB A, off(002adh)
+     37FC CMPB r5, A
+     37FE JGT label_3803
+     3800 LB A, off(002ach)
+     3802 CMPB A, r5
+     3803 MB off(0022fh).4, C
+     3806 LB A, r4
+     --
+== 66A2 len 14 pairs x7
+   ff 23 43 23 38 20 30 1e 28 1e 20 1d 00 1d
+     37F7 CAL label_5839
+     37FA STB A, off(002adh)
+     37FC CMPB r5, A
+     37FE JGT label_3803
+     3800 LB A, off(002ach)
+     3802 CMPB A, r5
+     3803 MB off(0022fh).4, C
+     3806 LB A, r4
+   > 3807 MOV X1, #tbl_66a2
+     380A CAL label_5839
+     380D STB A, off(002aeh)
+     380F LB A, r4
+     3810 MOV X1, #tbl_66b0
+     3813 CAL label_5839
+     3816 STB A, off(002afh)
+     3818 CMPB r5, A
+     381A JGT label_381f
+     --
+== 66B0 len 14 pairs x7
+   ff 2f 43 2f 38 2c 30 2a 28 2a 20 25 00 25
+     3800 LB A, off(002ach)
+     3802 CMPB A, r5
+     3803 MB off(0022fh).4, C
+     3806 LB A, r4
+     3807 MOV X1, #tbl_66a2
+     380A CAL label_5839
+     380D STB A, off(002aeh)
+     380F LB A, r4
+   > 3810 MOV X1, #tbl_66b0
+     3813 CAL label_5839
+     3816 STB A, off(002afh)
+     3818 CMPB r5, A
+     381A JGT label_381f
+     381C LB A, off(002aeh)
+     381E CMPB A, r5
+     381F MB off(0022fh).5, C
+     3822 LB A, 0cch
+     --
+== 66BE len 8 
+   ff ff 00 ff 00 ff 00 ff
+     2C45 STB A, r2
+     2C46 SJ label_2c7d
+     2C48 MOVB off(002cah), #0ffh
+     2C4C RB off(0022ch).4
+     2C4F SJ label_2c7d
+     2C51 JBS off(0022ch).0, label_2c6a
+     2C54 JBR off(0022ch).4, label_2c48
+     2C57 LB A, 0cch
+   > 2C59 MOV X1, #tbl_66be
+     2C5C CAL label_5839
+     2C5F STB A, r2
+     2C60 LB A, 0cch
+     2C62 MOV X1, #tbl_66c6
+     2C65 CAL label_5839
+     2C68 SJ label_2c79
+     2C6A LB A, off(00247h)
+     2C6C JEQ label_2c72
+     --
+== 66C6 len 8 
+   ff ff 00 ff 00 ff 00 ff
+     2C4F SJ label_2c7d
+     2C51 JBS off(0022ch).0, label_2c6a
+     2C54 JBR off(0022ch).4, label_2c48
+     2C57 LB A, 0cch
+     2C59 MOV X1, #tbl_66be
+     2C5C CAL label_5839
+     2C5F STB A, r2
+     2C60 LB A, 0cch
+   > 2C62 MOV X1, #tbl_66c6
+     2C65 CAL label_5839
+     2C68 SJ label_2c79
+     2C6A LB A, off(00247h)
+     2C6C JEQ label_2c72
+     2C6E CMPB A, #0ffh
+     2C70 JLT label_2c3d
+     2C72 MOVB r2, #0ffh
+     2C74 LB A, #0ffh
+     --
+== 66CE len 14 
+   ff ff ff ff ff ff ff ff ff ff ff ff 00 ff
+     4662 STB A, (0016ch-00180h)[USP]
+     4664 VCAL 3
+     4665 LB A, 0d9h
+     4667 STB A, r2
+     4668 MOV X1, #tbl_6148
+     466B CAL label_5839
+     466E STB A, (0016dh-00180h)[USP]
+     4670 LB A, r2
+   > 4671 MOV X1, #tbl_66ce
+     4674 CAL label_5839
+     4677 STB A, (0016eh-00180h)[USP]
+     4679 LB A, r2
+     467A MOV X1, #tbl_6156
+     467D CAL label_5839
+     4680 STB A, (00181h-00180h)[USP]
+     4682 VCAL 3
+     4683 J label_7884
+     --
+== 66DC len 14 
+   ff ff ff ff ff ff ff ff ff ff ff ff 00 ff
+     1A9A STB A, r2
+     1A9B JNE label_1ab2
+     1A9D LB A, #0dah
+     1A9F JBS off(0011eh).3, label_1aa4
+     1AA2 LB A, #0f3h
+     1AA4 SB PSWL.5
+     1AA6 SJ label_1adb
+     1AA8 LB A, off(00132h)
+   > 1AAA MOV X1, #tbl_66dc
+     1AAD CAL label_5839
+     1AB0 SJ label_1adb
+     1AB2 CLRB A
+     1AB3 SJ label_1add
+     1AB5 LB A, #080h
+     1AB7 MOV X1, #tbl_6483
+     1ABA JBR off(0012bh).5, label_1ac2
+     1ABD LB A, #073h
+     --
+== 66EA len 28 
+   ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+     1158 INCB r0
+     1159 JBR off(00131h).7, label_115d
+     115C INCB r0
+     115D CLRB r1
+     115F CMPB 0d7h, #0ffh
+     1163 JLE label_11a4
+     1165 LB A, r0
+     1166 EXTND
+   > 1167 ADD A, #tbl_66ea
+     116A MOV DP, A
+     116B INCB r1
+     116C LB A, 0d7h
+     116E RB 0b8h.6
+     1171 CMPCB A, [DP]
+     1173 JLE label_11a4
+     1175 SB 0b8h.6
+     1178 ADD DP, #00004h
+     --
+== 6706 len 88 
+   ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 00 ff ff ff ff ff ...
+     0D3A LB A, #07fh
+     0D3C JBS off(00221h).6, label_0d41
+     0D3F LB A, #07fh
+     0D41 CMPB A, off(00246h)
+     0D43 MB off(00221h).6, C
+     0D46 CLRB A
+     0D47 CMPB (0019ch-00180h)[USP], #001h
+     0D4B JNE label_0d66
+   > 0D4D MOV X1, #tbl_6706
+     0D50 MB C, 0b8h.6
+     0D53 JGE label_0d58
+     0D55 MOV X1, #tbl_675e
+     0D58 JBR off(00221h).6, label_0d5f
+     0D5B ADD X1, #0002ch
+     0D5F LB A, off(00238h)
+     0D61 CAL label_5839
+     0D64 SJ label_0d76
+     --
+== 675E len 88 
+   ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 00 ff ff ff ff ff ...
+     0D41 CMPB A, off(00246h)
+     0D43 MB off(00221h).6, C
+     0D46 CLRB A
+     0D47 CMPB (0019ch-00180h)[USP], #001h
+     0D4B JNE label_0d66
+     0D4D MOV X1, #tbl_6706
+     0D50 MB C, 0b8h.6
+     0D53 JGE label_0d58
+   > 0D55 MOV X1, #tbl_675e
+     0D58 JBR off(00221h).6, label_0d5f
+     0D5B ADD X1, #0002ch
+     0D5F LB A, off(00238h)
+     0D61 CAL label_5839
+     0D64 SJ label_0d76
+     0D66 CMPB (0019ch-00180h)[USP], #003h
+     0D6A JNE label_0d76
+     0D6C LB A, #000h
+     --
+== 67B6 len 6 
+   00 00 11 55 77 ff
+     11FE JNE label_1207
+     1200 MOVB off(0019eh), #00ch
+     1204 CLRB off(0019dh)
+     1207 CMPB off(0019eh), #008h
+     120B JGT label_121a
+     120D CLR A
+     120E LB A, r1
+     120F SUBB A, #002h
+   > 1211 MOV DP, #tbl_67b6
+     1214 ADD DP, A
+     1216 LCB A, [DP]
+     1218 STB A, off(0019dh)
+     121A SJ label_122c
+     121C CLRB r1
+     121E RB off(00125h).4
+     1221 CLRB A
+     1222 STB A, off(0019ah)
+     --
+== 67BC len 21 
+   ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 00 ff ff
+     46C2 VCAL 0
+     46C3 STB A, (00188h-00180h)[USP]
+     46C5 LB A, 0d9h
+     46C7 MOV X1, #tbl_6164
+     46CA CAL label_5839
+     46CD STB A, (0016fh-00180h)[USP]
+     46CF VCAL 3
+     46D0 LB A, 0d9h
+   > 46D2 MOV X1, #tbl_67bc
+     46D5 VCAL 0
+     46D6 STB A, (0014eh-00180h)[USP]
+     46D8 VCAL 3
+     46D9 LB A, 0d8h
+     46DB MOV X1, #tbl_6bb0
+     46DE J label_7e2c
+     46E1 LB A, 0bch
+     46E3 MOV X1, #tbl_6bc2
+     --
+== 67D1 len 44 
+   ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 00 ff
+     0BB4 MOVB r0, A
+     0BB6 LB A, off(00247h)
+     0BB8 JEQ label_0bbf
+     0BBA MULB
+     0BBC MOVB r0, ACCH
+     0BBF LB A, r0
+     0BC0 SJ label_0bd2
+     0BC2 LB A, 0c2h
+   > 0BC4 MOV X1, #tbl_67d1
+     0BC7 JBS off(0021fh).1, label_0bcf
+     0BCA LB A, off(00238h)
+     0BCC MOV X1, #tbl_67fd
+     0BCF CAL label_5839
+     0BD2 STB A, off(00248h)
+     0BD4 CLRB A
+     0BD5 CMPB 0d9h, #05ch
+     0BD9 JGE label_0bfa
+     --
+== 67FD len 44 
+   ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 00 ff
+     0BBA MULB
+     0BBC MOVB r0, ACCH
+     0BBF LB A, r0
+     0BC0 SJ label_0bd2
+     0BC2 LB A, 0c2h
+     0BC4 MOV X1, #tbl_67d1
+     0BC7 JBS off(0021fh).1, label_0bcf
+     0BCA LB A, off(00238h)
+   > 0BCC MOV X1, #tbl_67fd
+     0BCF CAL label_5839
+     0BD2 STB A, off(00248h)
+     0BD4 CLRB A
+     0BD5 CMPB 0d9h, #05ch
+     0BD9 JGE label_0bfa
+     0BDB JBR off(00218h).0, label_0bfa
+     0BDE JBS off(00210h).7, label_0bfa
+     0BE1 L A, 0cah
+     --
+== 6829 len 27 triplets x9
+   ff 00 16 f0 00 16 e0 00 0d ca 00 0d 80 00 12 60 00 0e 44 00 0a 28 00 00 00 00 00
+     455D SC
+     455E MB 0b5h.7, C
+     4561 VCAL 3
+     4562 JBS off(00234h).6, label_4568
+     4565 J label_46d9
+     4568 MOV X1, #tbl_6844
+     456B MOV X2, #tbl_68b0
+     456E JBS off(00216h).3, label_4577
+   > 4571 MOV X1, #tbl_6829
+     4574 MOV X2, #tbl_6895
+     4577 LB A, 0d9h
+     4579 VCAL 0
+     457A STB A, off(002f8h)
+     457C MOV X1, X2
+     457E LB A, 0d9h
+     4580 VCAL 0
+     4581 STB A, off(002fah)
+     --
+== 6844 len 27 triplets x9
+   ff 00 20 f0 00 20 e0 00 1a ca 00 1a 90 00 1f 70 00 1d 35 00 08 28 00 00 00 00 00
+     4558 JLE label_455d
+     455A RC
+     455B SJ label_455e
+     455D SC
+     455E MB 0b5h.7, C
+     4561 VCAL 3
+     4562 JBS off(00234h).6, label_4568
+     4565 J label_46d9
+   > 4568 MOV X1, #tbl_6844
+     456B MOV X2, #tbl_68b0
+     456E JBS off(00216h).3, label_4577
+     4571 MOV X1, #tbl_6829
+     4574 MOV X2, #tbl_6895
+     4577 LB A, 0d9h
+     4579 VCAL 0
+     457A STB A, off(002f8h)
+     457C MOV X1, X2
+     --
+== 685F len 27 triplets x9
+   ff 00 30 f0 00 30 e0 00 18 ca 00 16 80 00 16 60 00 12 44 00 0d 28 00 07 00 00 07
+     3391 JEQ label_3396
+     3393 L A, #03fffh
+     3396 L A, ACC
+     3398 J label_374f
+     339B JBR off(00217h).5, label_33b1
+     339E SB off(00228h).4
+     33A1 MOV X1, #tbl_687a
+     33A4 JBS off(00216h).3, label_33aa
+   > 33A7 MOV X1, #tbl_685f
+     33AA LB A, 0d9h
+     33AC VCAL 0
+     33AD STB A, off(00270h)
+     33AF SJ label_340a
+     33B1 JBR off(00218h).2, label_33bd
+     33B4 JBR off(0022ah).3, label_3420
+     33B7 L A, #011ebh
+     33BA J label_3778
+     --
+== 687A len 27 triplets x9
+   ff 00 30 f0 00 30 e0 00 25 ca 00 23 90 00 25 70 00 23 35 00 0e 28 00 09 00 00 09
+     338B L A, #02c00h
+     338E CMPB r0, #035h
+     3391 JEQ label_3396
+     3393 L A, #03fffh
+     3396 L A, ACC
+     3398 J label_374f
+     339B JBR off(00217h).5, label_33b1
+     339E SB off(00228h).4
+   > 33A1 MOV X1, #tbl_687a
+     33A4 JBS off(00216h).3, label_33aa
+     33A7 MOV X1, #tbl_685f
+     33AA LB A, 0d9h
+     33AC VCAL 0
+     33AD STB A, off(00270h)
+     33AF SJ label_340a
+     33B1 JBR off(00218h).2, label_33bd
+     33B4 JBR off(0022ah).3, label_3420
+     --
+== 6895 len 27 triplets x9
+   ff 00 1e f0 00 1e e0 00 13 ca 00 13 80 00 15 60 00 11 44 00 0c 28 00 06 00 00 06
+     455E MB 0b5h.7, C
+     4561 VCAL 3
+     4562 JBS off(00234h).6, label_4568
+     4565 J label_46d9
+     4568 MOV X1, #tbl_6844
+     456B MOV X2, #tbl_68b0
+     456E JBS off(00216h).3, label_4577
+     4571 MOV X1, #tbl_6829
+   > 4574 MOV X2, #tbl_6895
+     4577 LB A, 0d9h
+     4579 VCAL 0
+     457A STB A, off(002f8h)
+     457C MOV X1, X2
+     457E LB A, 0d9h
+     4580 VCAL 0
+     4581 STB A, off(002fah)
+     4583 VCAL 3
+     --
+== 68B0 len 27 triplets x9
+   ff 00 27 f0 00 27 e0 00 1f ca 00 1f 90 00 24 70 00 22 35 00 0d 28 00 08 00 00 08
+     455A RC
+     455B SJ label_455e
+     455D SC
+     455E MB 0b5h.7, C
+     4561 VCAL 3
+     4562 JBS off(00234h).6, label_4568
+     4565 J label_46d9
+     4568 MOV X1, #tbl_6844
+   > 456B MOV X2, #tbl_68b0
+     456E JBS off(00216h).3, label_4577
+     4571 MOV X1, #tbl_6829
+     4574 MOV X2, #tbl_6895
+     4577 LB A, 0d9h
+     4579 VCAL 0
+     457A STB A, off(002f8h)
+     457C MOV X1, X2
+     457E LB A, 0d9h
+     --
+== 68CB len 21 triplets x7
+   ff e2 04 a1 3b 05 87 a2 05 6e 1b 06 34 0b 09 28 d0 0b 00 d0 0b
+     2FC2 CMPB A, 0f3h
+     2FC5 JGE label_2fd1
+     2FC7 CMPB 0d9h, #03bh
+     2FCB JGE label_2fd1
+     2FCD SC
+     2FCE MB off(0021ah).0, C
+     2FD1 LB A, 0d9h
+     2FD3 STB A, r0
+   > 2FD4 MOV X1, #tbl_68cb
+     2FD7 J label_7d8a
+     2FDA MOVB r2, #034h
+     2FDC CMPB A, #016h
+     2FDE JGE label_2fec
+     2FE0 MOVB r1, r2
+     2FE2 L A, #0090bh
+     2FE5 MOV er3, #00500h
+     2FE9 J label_7d98
+     --
+     3067 MOV er3, #00200h
+     306B JBS off(00225h).1, label_3072
+     306E LB A, r0
+     306F VCAL 0
+     3070 CLR er3
+     3072 MOV DP, A
+     3073 L A, er3
+     3074 JEQ label_309a
+   > 3076 MOV X1, #tbl_68cb
+     3079 LCB A, 0000fh[X1]
+     307D MOVB r4, A
+     307F SUBB r0, A
+     3081 L A, er3
+     3082 JLE label_309a
+     3084 CLRB A
+     3085 STB A, r5
+     3086 XCHGB A, r1
+     --
+== 68E0 len 21 triplets x7
+   ff e2 04 a1 e2 04 87 3b 05 6e a2 05 34 23 08 28 0b 09 00 0b 09
+     3093 CLR A
+     3094 CAL label_58ba
+     3097 SJ label_309a
+     3099 CLR A
+     309A ST A, off(0027ah)
+     309C L A, DP
+     309D JBS off(0021ah).0, label_30a9
+     30A0 LB A, 0d9h
+   > 30A2 MOV X1, #tbl_68e0
+     30A5 VCAL 0
+     30A6 MOV X2, #tbl_6911
+     30A9 STB A, off(0025ch)
+     30AB MOV X1, X2
+     30AD LB A, 0d9h
+     30AF CAL label_5839
+     30B2 STB A, r2
+     30B3 MOV X1, X2
+     --
+== 68F5 len 28 pairs x7 pairs x7
+   ff 92 a1 92 87 70 6e 6a 34 53 28 42 00 42 ff 9a a1 9a 87 80 6e 7a 34 66 28 4d 00 4d
+     7D67 MB off(001fdh).7, C
+     7D6A J label_1b24
+     7D6D CMPB r0, off(00133h)
+     7D70 JLE label_7d75
+     7D72 J label_1da8
+     7D75 JBS off(001fdh).7, label_7d7a
+     7D78 L A, off(0017ah)
+     7D7A J label_1db9
+   > 7D8A MOV X2, #tbl_68f5
+     7D8D MOVB r2, #034h
+     7D8F JBS off(00216h).3, label_7d95
+     7D92 J label_2fda
+     7D95 J label_2fdc
+     7D98 JBS off(00216h).3, label_7da2
+     7D9B L A, #0090bh
+     7D9E MOV er3, #00500h
+     7DA2 J label_3072
+     --
+== 6911 len 28 pairs x7 pairs x7
+   ff 92 a1 92 87 7a 6e 73 34 5d 28 4d 00 4d ff 9a a1 9a 87 86 6e 83 34 70 28 5a 00 5a
+     3097 SJ label_309a
+     3099 CLR A
+     309A ST A, off(0027ah)
+     309C L A, DP
+     309D JBS off(0021ah).0, label_30a9
+     30A0 LB A, 0d9h
+     30A2 MOV X1, #tbl_68e0
+     30A5 VCAL 0
+   > 30A6 MOV X2, #tbl_6911
+     30A9 STB A, off(0025ch)
+     30AB MOV X1, X2
+     30AD LB A, 0d9h
+     30AF CAL label_5839
+     30B2 STB A, r2
+     30B3 MOV X1, X2
+     30B5 ADD X1, #0000eh
+     30B9 LB A, 0d9h
+     --
+== 692D len 28 
+   ff ff 4b 00 d0 0b 4b 00 c4 09 33 00 0b 09 22 00 53 07 1c 00 e2 04 0a 00 00 00 0a 00
+     34AA JBR off(0021ah).4, label_34ee
+     34AD MOV DP, #tbl_698d
+     34B0 SJ label_34ee
+     34B2 LB A, off(002e6h)
+     34B4 JEQ label_34bb
+     34B6 MOV DP, #tbl_699f
+     34B9 SJ label_34f1
+     34BB MOV DP, #tbl_6987
+   > 34BE MOV X1, #tbl_692d
+     34C1 JBR off(0021ah).4, label_34c7
+     34C4 MOV X1, #tbl_6949
+     34C7 L A, off(0025ch)
+     34C9 CAL label_58d3
+     34CC CMP A, 0cah
+     34CF JLT label_34d4
+     34D1 MOV DP, #tbl_6981
+     34D4 MOV X1, #tbl_6965
+     --
+== 6949 len 28 
+   ff ff 48 00 d0 0b 48 00 c4 09 32 00 0b 09 2b 00 53 07 1c 00 e2 04 0d 00 00 00 0d 00
+     34B0 SJ label_34ee
+     34B2 LB A, off(002e6h)
+     34B4 JEQ label_34bb
+     34B6 MOV DP, #tbl_699f
+     34B9 SJ label_34f1
+     34BB MOV DP, #tbl_6987
+     34BE MOV X1, #tbl_692d
+     34C1 JBR off(0021ah).4, label_34c7
+   > 34C4 MOV X1, #tbl_6949
+     34C7 L A, off(0025ch)
+     34C9 CAL label_58d3
+     34CC CMP A, 0cah
+     34CF JLT label_34d4
+     34D1 MOV DP, #tbl_6981
+     34D4 MOV X1, #tbl_6965
+     34D7 L A, off(0025ch)
+     34D9 CAL label_58d3
+     --
+== 6965 len 28 
+   ff ff ed 01 d0 0b ed 01 c4 09 59 01 0b 09 2b 01 53 07 c9 00 4e 04 48 00 00 00 48 00
+     34BE MOV X1, #tbl_692d
+     34C1 JBR off(0021ah).4, label_34c7
+     34C4 MOV X1, #tbl_6949
+     34C7 L A, off(0025ch)
+     34C9 CAL label_58d3
+     34CC CMP A, 0cah
+     34CF JLT label_34d4
+     34D1 MOV DP, #tbl_6981
+   > 34D4 MOV X1, #tbl_6965
+     34D7 L A, off(0025ch)
+     34D9 CAL label_58d3
+     34DC JBR off(0021ah).4, label_34f1
+     34DF CMP A, 0cah
+     34E2 JGE label_34f1
+     34E4 LB A, off(0029ah)
+     34E6 JEQ label_34f1
+     34E8 SUBB A, #001h
+     --
+== 6981 len 6 
+   00 f0 00 01 00 02
+     34BB MOV DP, #tbl_6987
+     34BE MOV X1, #tbl_692d
+     34C1 JBR off(0021ah).4, label_34c7
+     34C4 MOV X1, #tbl_6949
+     34C7 L A, off(0025ch)
+     34C9 CAL label_58d3
+     34CC CMP A, 0cah
+     34CF JLT label_34d4
+   > 34D1 MOV DP, #tbl_6981
+     34D4 MOV X1, #tbl_6965
+     34D7 L A, off(0025ch)
+     34D9 CAL label_58d3
+     34DC JBR off(0021ah).4, label_34f1
+     34DF CMP A, 0cah
+     34E2 JGE label_34f1
+     34E4 LB A, off(0029ah)
+     34E6 JEQ label_34f1
+     --
+== 6987 len 6 
+   00 f0 00 06 00 0e
+     34A8 JGE label_34b2
+     34AA JBR off(0021ah).4, label_34ee
+     34AD MOV DP, #tbl_698d
+     34B0 SJ label_34ee
+     34B2 LB A, off(002e6h)
+     34B4 JEQ label_34bb
+     34B6 MOV DP, #tbl_699f
+     34B9 SJ label_34f1
+   > 34BB MOV DP, #tbl_6987
+     34BE MOV X1, #tbl_692d
+     34C1 JBR off(0021ah).4, label_34c7
+     34C4 MOV X1, #tbl_6949
+     34C7 L A, off(0025ch)
+     34C9 CAL label_58d3
+     34CC CMP A, 0cah
+     34CF JLT label_34d4
+     34D1 MOV DP, #tbl_6981
+     --
+== 698D len 6 
+   00 40 00 06 00 06
+     3497 MOVB r0, #040h
+     3499 JBS off(0021ah).4, label_34eb
+     349C SJ label_34ee
+     349E JBS off(0021ah).2, label_34eb
+     34A1 JBS off(0021ah).0, label_34b2
+     34A4 CMPB 0f3h, #014h
+     34A8 JGE label_34b2
+     34AA JBR off(0021ah).4, label_34ee
+   > 34AD MOV DP, #tbl_698d
+     34B0 SJ label_34ee
+     34B2 LB A, off(002e6h)
+     34B4 JEQ label_34bb
+     34B6 MOV DP, #tbl_699f
+     34B9 SJ label_34f1
+     34BB MOV DP, #tbl_6987
+     34BE MOV X1, #tbl_692d
+     34C1 JBR off(0021ah).4, label_34c7
+     --
+== 6993 len 6 
+   00 40 a0 00 40 00
+     34D9 CAL label_58d3
+     34DC JBR off(0021ah).4, label_34f1
+     34DF CMP A, 0cah
+     34E2 JGE label_34f1
+     34E4 LB A, off(0029ah)
+     34E6 JEQ label_34f1
+     34E8 SUBB A, #001h
+     34EA STB A, r0
+   > 34EB MOV DP, #tbl_6993
+     34EE MOVB off(0029ah), r0
+     34F1 LB A, off(002e7h)
+     34F3 JNE label_34f8
+     34F5 RB off(00225h).5
+     34F8 MOV off(0028ah), off(00288h)
+     34FC MOVB off(0028dh), off(0028ch)
+     3500 SB off(0022bh).1
+     3503 RB PSWL.4
+     --
+== 6999 len 6 
+   00 00 00 80 01 00
+     3470 JLT label_347b
+     3472 ADD A, off(00268h)
+     3474 JLT label_347b
+     3476 ADD A, #01000h
+     3479 JGE label_347e
+     347B L A, #0ffffh
+     347E ST A, off(0028eh)
+     3480 MOVB r0, #020h
+   > 3482 MOV DP, #tbl_6999
+     3485 JBR off(00228h).5, label_3491
+     3488 JBS off(0021ah).3, label_349e
+     348B MOVB off(0029ah), #040h
+     348F SJ label_349e
+     3491 JBR off(00218h).2, label_349e
+     3494 CLRB off(002e6h)
+     3497 MOVB r0, #040h
+     3499 JBS off(0021ah).4, label_34eb
+     --
+== 699F len 6 
+   00 f0 00 f0 08 00
+     34A1 JBS off(0021ah).0, label_34b2
+     34A4 CMPB 0f3h, #014h
+     34A8 JGE label_34b2
+     34AA JBR off(0021ah).4, label_34ee
+     34AD MOV DP, #tbl_698d
+     34B0 SJ label_34ee
+     34B2 LB A, off(002e6h)
+     34B4 JEQ label_34bb
+   > 34B6 MOV DP, #tbl_699f
+     34B9 SJ label_34f1
+     34BB MOV DP, #tbl_6987
+     34BE MOV X1, #tbl_692d
+     34C1 JBR off(0021ah).4, label_34c7
+     34C4 MOV X1, #tbl_6949
+     34C7 L A, off(0025ch)
+     34C9 CAL label_58d3
+     34CC CMP A, 0cah
+     --
+== 69A5 len 18 triplets x6
+   ff 80 01 57 80 01 3c 80 01 2e 00 02 28 00 02 00 00 02
+     3554 MB C, PSWL.4
+     3556 JGE label_3578
+     3558 CMPB off(002e7h), #000h
+     355C JEQ label_3563
+     355E SB off(00225h).5
+     3561 JNE label_3578
+     3563 MOV X2, A
+     3564 LB A, #014h
+   > 3566 MOV X1, #tbl_69a5
+     3569 JBR off(0021bh).0, label_3571
+     356C LB A, #032h
+     356E MOV X1, #tbl_69b7
+     3571 STB A, off(002e7h)
+     3573 LB A, 0d8h
+     3575 VCAL 0
+     3576 L A, X2
+     3577 VCAL 5
+     --
+== 69B7 len 18 triplets x6
+   ff 80 01 57 80 01 3c 00 02 2e 00 03 28 00 06 00 00 09
+     355C JEQ label_3563
+     355E SB off(00225h).5
+     3561 JNE label_3578
+     3563 MOV X2, A
+     3564 LB A, #014h
+     3566 MOV X1, #tbl_69a5
+     3569 JBR off(0021bh).0, label_3571
+     356C LB A, #032h
+   > 356E MOV X1, #tbl_69b7
+     3571 STB A, off(002e7h)
+     3573 LB A, 0d8h
+     3575 VCAL 0
+     3576 L A, X2
+     3577 VCAL 5
+     3578 ST A, er3
+     3579 MOV DP, #0030ch
+     357C L A, [DP]
+     --
+== 69C9 len 4 
+   f5 00 98 16
+     3629 L A, #00040h
+     362C CMP A, 0cah
+     362F JLT label_3677
+     3631 CMPB 0d9h, #067h
+     3635 JGE label_3677
+     3637 LB A, off(002e7h)
+     3639 JNE label_3677
+     363B LB A, 0bch
+   > 363D MOV X1, #tbl_69c9
+     3640 VCAL 1
+     3641 LB A, #0a8h
+     3643 JBS off(00216h).3, label_3648
+     3646 LB A, #0b8h
+     3648 SUBB A, r6
+     3649 JGE label_364c
+     364B CLRB A
+     364C MOV er0, #00040h
+     --
+== 69CD len 14 pairs x7
+   ff 92 a1 92 87 70 6e 6a 34 53 28 42 00 42
+     457E LB A, 0d9h
+     4580 VCAL 0
+     4581 STB A, off(002fah)
+     4583 VCAL 3
+     4584 MOV X1, #tbl_69f0
+     4587 LB A, 0d9h
+     4589 CAL label_5839
+     458C STB A, off(00298h)
+   > 458E MOV X1, #tbl_69cd
+     4591 LB A, 0d9h
+     4593 CAL label_5839
+     4596 MOV DP, #0037bh
+     4599 STB A, [DP]
+     459A VCAL 3
+     459B CLR X2
+     459D MOV X1, #tbl_6ab0
+     45A0 LB A, 0d9h
+     --
+== 69DB len 21 triplets x7
+   ff 14 00 a1 14 00 87 14 00 6e 14 00 34 14 00 28 30 00 00 30 00
+     3320 JGE label_3324
+     3322 LB A, #053h
+     3324 CMPB A, off(00238h)
+     3326 MB off(0022bh).6, C
+     3329 JBR off(0021ah).0, label_333f
+     332C JLT label_333f
+     332E JBR off(0022bh).7, label_3345
+     3331 JBS off(0021bh).7, label_333f
+   > 3334 MOV X1, #tbl_69db
+     3337 LB A, 0d9h
+     3339 VCAL 0
+     333A CMP A, 0c8h
+     333D JLT label_334e
+     333F MOVB off(002c2h), off(00298h)
+     3343 SJ label_3370
+     3345 L A, off(0026eh)
+     3347 SUB A, #00040h
+     --
+== 69F0 len 14 
+   ff ff 00 ff 00 ff 00 ff 00 ff 00 ff 00 ff
+     4577 LB A, 0d9h
+     4579 VCAL 0
+     457A STB A, off(002f8h)
+     457C MOV X1, X2
+     457E LB A, 0d9h
+     4580 VCAL 0
+     4581 STB A, off(002fah)
+     4583 VCAL 3
+   > 4584 MOV X1, #tbl_69f0
+     4587 LB A, 0d9h
+     4589 CAL label_5839
+     458C STB A, off(00298h)
+     458E MOV X1, #tbl_69cd
+     4591 LB A, 0d9h
+     4593 CAL label_5839
+     4596 MOV DP, #0037bh
+     4599 STB A, [DP]
+     --
+== 69FE len 14 pairs x7
+   ff 0a a1 0a 87 08 6e 06 34 04 28 02 00 02
+     3304 CMP A, DP
+     3306 JLT label_3309
+     3308 L A, DP
+     3309 ST A, off(0026ch)
+     330B MB C, off(0022bh).6
+     330E MB off(0022bh).7, C
+     3311 MOV DP, #0037bh
+     3314 LB A, [DP]
+   > 3315 MOV X2, #tbl_69fe
+     3318 JBR off(0021bh).0, label_3324
+     331B MOV X2, #tbl_6a0c
+     331E CMPB A, #053h
+     3320 JGE label_3324
+     3322 LB A, #053h
+     3324 CMPB A, off(00238h)
+     3326 MB off(0022bh).6, C
+     3329 JBR off(0021ah).0, label_333f
+     --
+== 6A0C len 14 pairs x7
+   ff 0a a1 0a 87 08 6e 06 34 04 28 02 00 02
+     3308 L A, DP
+     3309 ST A, off(0026ch)
+     330B MB C, off(0022bh).6
+     330E MB off(0022bh).7, C
+     3311 MOV DP, #0037bh
+     3314 LB A, [DP]
+     3315 MOV X2, #tbl_69fe
+     3318 JBR off(0021bh).0, label_3324
+   > 331B MOV X2, #tbl_6a0c
+     331E CMPB A, #053h
+     3320 JGE label_3324
+     3322 LB A, #053h
+     3324 CMPB A, off(00238h)
+     3326 MB off(0022bh).6, C
+     3329 JBR off(0021ah).0, label_333f
+     332C JLT label_333f
+     332E JBR off(0022bh).7, label_3345
+     --
+== 6A1A len 12 pairs x6
+   ff c0 40 c0 28 9c 20 90 16 80 00 60
+     30C6 MOV X1, #tbl_6a32
+     30C9 MOV X2, #tbl_6a7a
+     30CC CMP A, #00964h
+     30CF JLT label_30e2
+     30D1 MOV X1, #tbl_6a26
+     30D4 MOV X2, #tbl_6a68
+     30D7 CMP A, #00a08h
+     30DA JLT label_30e2
+   > 30DC MOV X1, #tbl_6a1a
+     30DF MOV X2, #tbl_6a56
+     30E2 JBS off(00217h).6, label_30f6
+     30E5 MOV X1, #tbl_6a4a
+     30E8 MOV X2, #tbl_6a9e
+     30EB CMP A, #00964h
+     30EE JLT label_30f6
+     30F0 MOV X1, #tbl_6a3e
+     30F3 MOV X2, #tbl_6a8c
+     --
+== 6A26 len 12 pairs x6
+   ff a8 40 a8 28 8a 20 80 16 73 00 58
+     30BE STB A, ACCH
+     30C0 LB A, r2
+     30C1 MOV off(00296h), A
+     30C4 L A, off(0025ch)
+     30C6 MOV X1, #tbl_6a32
+     30C9 MOV X2, #tbl_6a7a
+     30CC CMP A, #00964h
+     30CF JLT label_30e2
+   > 30D1 MOV X1, #tbl_6a26
+     30D4 MOV X2, #tbl_6a68
+     30D7 CMP A, #00a08h
+     30DA JLT label_30e2
+     30DC MOV X1, #tbl_6a1a
+     30DF MOV X2, #tbl_6a56
+     30E2 JBS off(00217h).6, label_30f6
+     30E5 MOV X1, #tbl_6a4a
+     30E8 MOV X2, #tbl_6a9e
+     --
+== 6A32 len 12 pairs x6
+   ff 9d 40 9d 28 80 20 77 16 6b 00 51
+     30B3 MOV X1, X2
+     30B5 ADD X1, #0000eh
+     30B9 LB A, 0d9h
+     30BB CAL label_5839
+     30BE STB A, ACCH
+     30C0 LB A, r2
+     30C1 MOV off(00296h), A
+     30C4 L A, off(0025ch)
+   > 30C6 MOV X1, #tbl_6a32
+     30C9 MOV X2, #tbl_6a7a
+     30CC CMP A, #00964h
+     30CF JLT label_30e2
+     30D1 MOV X1, #tbl_6a26
+     30D4 MOV X2, #tbl_6a68
+     30D7 CMP A, #00a08h
+     30DA JLT label_30e2
+     30DC MOV X1, #tbl_6a1a
+     --
+== 6A3E len 12 pairs x6
+   ff a8 40 a8 28 8a 20 80 16 73 00 58
+     30DA JLT label_30e2
+     30DC MOV X1, #tbl_6a1a
+     30DF MOV X2, #tbl_6a56
+     30E2 JBS off(00217h).6, label_30f6
+     30E5 MOV X1, #tbl_6a4a
+     30E8 MOV X2, #tbl_6a9e
+     30EB CMP A, #00964h
+     30EE JLT label_30f6
+   > 30F0 MOV X1, #tbl_6a3e
+     30F3 MOV X2, #tbl_6a8c
+     30F6 LB A, off(00238h)
+     30F8 CAL label_5839
+     30FB MOVB r0, 0e1h
+     30FE MULB
+     3100 L A, ACC
+     3102 ROL A
+     3103 LB A, ACCH
+     --
+== 6A4A len 12 pairs x6
+   ff 9d 40 9d 28 80 20 77 16 6b 00 51
+     30CF JLT label_30e2
+     30D1 MOV X1, #tbl_6a26
+     30D4 MOV X2, #tbl_6a68
+     30D7 CMP A, #00a08h
+     30DA JLT label_30e2
+     30DC MOV X1, #tbl_6a1a
+     30DF MOV X2, #tbl_6a56
+     30E2 JBS off(00217h).6, label_30f6
+   > 30E5 MOV X1, #tbl_6a4a
+     30E8 MOV X2, #tbl_6a9e
+     30EB CMP A, #00964h
+     30EE JLT label_30f6
+     30F0 MOV X1, #tbl_6a3e
+     30F3 MOV X2, #tbl_6a8c
+     30F6 LB A, off(00238h)
+     30F8 CAL label_5839
+     30FB MOVB r0, 0e1h
+     --
+== 6A56 len 18 triplets x6
+   ff 00 06 e0 00 05 b0 00 04 90 80 02 78 00 00 00 00 00
+     30C9 MOV X2, #tbl_6a7a
+     30CC CMP A, #00964h
+     30CF JLT label_30e2
+     30D1 MOV X1, #tbl_6a26
+     30D4 MOV X2, #tbl_6a68
+     30D7 CMP A, #00a08h
+     30DA JLT label_30e2
+     30DC MOV X1, #tbl_6a1a
+   > 30DF MOV X2, #tbl_6a56
+     30E2 JBS off(00217h).6, label_30f6
+     30E5 MOV X1, #tbl_6a4a
+     30E8 MOV X2, #tbl_6a9e
+     30EB CMP A, #00964h
+     30EE JLT label_30f6
+     30F0 MOV X1, #tbl_6a3e
+     30F3 MOV X2, #tbl_6a8c
+     30F6 LB A, off(00238h)
+     --
+== 6A68 len 18 triplets x6
+   ff 00 07 c0 80 05 a8 00 04 90 00 03 70 00 00 00 00 00
+     30C0 LB A, r2
+     30C1 MOV off(00296h), A
+     30C4 L A, off(0025ch)
+     30C6 MOV X1, #tbl_6a32
+     30C9 MOV X2, #tbl_6a7a
+     30CC CMP A, #00964h
+     30CF JLT label_30e2
+     30D1 MOV X1, #tbl_6a26
+   > 30D4 MOV X2, #tbl_6a68
+     30D7 CMP A, #00a08h
+     30DA JLT label_30e2
+     30DC MOV X1, #tbl_6a1a
+     30DF MOV X2, #tbl_6a56
+     30E2 JBS off(00217h).6, label_30f6
+     30E5 MOV X1, #tbl_6a4a
+     30E8 MOV X2, #tbl_6a9e
+     30EB CMP A, #00964h
+     --
+== 6A7A len 18 triplets x6
+   ff 00 07 d0 00 06 a0 00 04 80 80 02 68 00 00 00 00 00
+     30B5 ADD X1, #0000eh
+     30B9 LB A, 0d9h
+     30BB CAL label_5839
+     30BE STB A, ACCH
+     30C0 LB A, r2
+     30C1 MOV off(00296h), A
+     30C4 L A, off(0025ch)
+     30C6 MOV X1, #tbl_6a32
+   > 30C9 MOV X2, #tbl_6a7a
+     30CC CMP A, #00964h
+     30CF JLT label_30e2
+     30D1 MOV X1, #tbl_6a26
+     30D4 MOV X2, #tbl_6a68
+     30D7 CMP A, #00a08h
+     30DA JLT label_30e2
+     30DC MOV X1, #tbl_6a1a
+     30DF MOV X2, #tbl_6a56
+     --
+== 6A8C len 18 triplets x6
+   ff 00 07 c0 80 05 a8 00 04 90 00 03 70 00 00 00 00 00
+     30DC MOV X1, #tbl_6a1a
+     30DF MOV X2, #tbl_6a56
+     30E2 JBS off(00217h).6, label_30f6
+     30E5 MOV X1, #tbl_6a4a
+     30E8 MOV X2, #tbl_6a9e
+     30EB CMP A, #00964h
+     30EE JLT label_30f6
+     30F0 MOV X1, #tbl_6a3e
+   > 30F3 MOV X2, #tbl_6a8c
+     30F6 LB A, off(00238h)
+     30F8 CAL label_5839
+     30FB MOVB r0, 0e1h
+     30FE MULB
+     3100 L A, ACC
+     3102 ROL A
+     3103 LB A, ACCH
+     3105 JGE label_3109
+     --
+== 6A9E len 18 triplets x6
+   ff 00 07 d0 00 06 a0 00 04 80 80 02 68 00 00 00 00 00
+     30D1 MOV X1, #tbl_6a26
+     30D4 MOV X2, #tbl_6a68
+     30D7 CMP A, #00a08h
+     30DA JLT label_30e2
+     30DC MOV X1, #tbl_6a1a
+     30DF MOV X2, #tbl_6a56
+     30E2 JBS off(00217h).6, label_30f6
+     30E5 MOV X1, #tbl_6a4a
+   > 30E8 MOV X2, #tbl_6a9e
+     30EB CMP A, #00964h
+     30EE JLT label_30f6
+     30F0 MOV X1, #tbl_6a3e
+     30F3 MOV X2, #tbl_6a8c
+     30F6 LB A, off(00238h)
+     30F8 CAL label_5839
+     30FB MOVB r0, 0e1h
+     30FE MULB
+     --
+== 6AB0 len 10 pairs x5
+   ff ff a1 c0 2e 8f 28 80 00 80
+     458C STB A, off(00298h)
+     458E MOV X1, #tbl_69cd
+     4591 LB A, 0d9h
+     4593 CAL label_5839
+     4596 MOV DP, #0037bh
+     4599 STB A, [DP]
+     459A VCAL 3
+     459B CLR X2
+   > 459D MOV X1, #tbl_6ab0
+     45A0 LB A, 0d9h
+     45A2 CAL label_5839
+     45A5 STB A, 0037ah[X2]
+     45A8 MOV X1, #tbl_6be1
+     45AB JBS off(00216h).3, label_45b1
+     45AE MOV X1, #tbl_6bc6
+     45B1 LB A, 0d9h
+     45B3 VCAL 0
+     --
+== 6ABA len 15 triplets x5
+   ff 00 07 60 00 08 30 80 0f 18 80 11 00 80 11
+     31C1 MOV off(00268h), er3
+     31C4 ST A, off(00278h)
+     31C6 MOVB off(00295h), r5
+     31C9 MB C, off(00225h).1
+     31CC MB off(00235h).0, C
+     31CF JBS off(00217h).5, label_321d
+     31D2 J label_7d39
+     31D5 JBS off(00211h).5, label_31db
+   > 31D8 MOV X1, #tbl_6aba
+     31DB LB A, 0d8h
+     31DD VCAL 0
+     31DE SLLB A
+     31DF MOV X2, A
+     31E0 MOV X1, #tbl_6ad8
+     31E3 LB A, off(00238h)
+     31E5 CAL label_5839
+     31E8 L A, er3
+     --
+== 6AC9 len 15 triplets x5
+   ff 00 07 60 00 08 30 80 0f 18 80 11 00 80 11
+     7D28 ADDB A, #0ffh
+     7D2A MB off(002feh).5, C
+     7D2D L A, off(00212h)
+     7D2F J label_545f
+     7D32 INCB r0
+     7D33 SB off(0021ah).5
+     7D36 J label_5dac
+     7D39 JBR off(00226h).4, label_7d42
+   > 7D3C MOV X1, #tbl_6ac9
+     7D3F J label_7dcc
+     7D42 J label_3211
+     7D45 JBR off(00211h).5, label_7d4e
+     7D48 JBS off(00217h).5, label_7d51
+     7D4B J label_322e
+     7D4E J label_3242
+     7D51 J label_323c
+     7D54 SB off(00235h).0
+     --
+== 6AD8 len 10 pairs x5
+   ff ff 80 ff 66 c0 53 80 00 80
+     31CF JBS off(00217h).5, label_321d
+     31D2 J label_7d39
+     31D5 JBS off(00211h).5, label_31db
+     31D8 MOV X1, #tbl_6aba
+     31DB LB A, 0d8h
+     31DD VCAL 0
+     31DE SLLB A
+     31DF MOV X2, A
+   > 31E0 MOV X1, #tbl_6ad8
+     31E3 LB A, off(00238h)
+     31E5 CAL label_5839
+     31E8 L A, er3
+     31E9 SWAP
+     31EA CLRB A
+     31EB MOV er0, X2
+     31ED MUL
+     31EF MOV DP, #0037eh
+     --
+== 6AE2 len 27 
+   ff 00 0e d0 00 0e ba 00 0e 94 00 0d 55 80 0a 42 80 06 28 00 03 00 00 03 00 00 03
+     324A JEQ label_325a
+     324C JBS off(0021bh).6, label_3256
+     324F CMP 0c6h, #00020h
+     3254 JGE label_325a
+     3256 L A, off(00276h)
+     3258 JEQ label_3277
+     325A INC DP
+     325B LB A, 0d9h
+   > 325D MOV X1, #tbl_6ae2
+     3260 VCAL 0
+     3261 MOV X2, A
+     3262 CMPB 0d9h, #034h
+     3266 JGE label_3274
+     3268 MOV X1, #tbl_6afd
+     326B L A, off(0025ch)
+     326D CAL label_58d3
+     3270 CMP A, X2
+     --
+== 6AFD len 20 
+   ff ff 00 03 d0 0b 00 03 c4 09 80 06 0b 09 00 07 00 00 00 07
+     3258 JEQ label_3277
+     325A INC DP
+     325B LB A, 0d9h
+     325D MOV X1, #tbl_6ae2
+     3260 VCAL 0
+     3261 MOV X2, A
+     3262 CMPB 0d9h, #034h
+     3266 JGE label_3274
+   > 3268 MOV X1, #tbl_6afd
+     326B L A, off(0025ch)
+     326D CAL label_58d3
+     3270 CMP A, X2
+     3272 JGE label_3275
+     3274 L A, X2
+     3275 ST A, off(00276h)
+     3277 SRL DP
+     3279 MB off(00225h).3, C
+     --
+== 6B11 len 6 
+   40 00 10 08 00 00
+     329F NOP
+     32A0 STB A, off(00299h)
+     32A2 CLR A
+     32A3 ST A, off(0027ch)
+     32A5 MOV X1, #tbl_6b1d
+     32A8 LB A, off(00238h)
+     32AA VCAL 0
+     32AB MOV DP, A
+   > 32AC MOV X1, #tbl_6b11
+     32AF JBS off(00216h).3, label_32b5
+     32B2 MOV X1, #tbl_6b17
+     32B5 J label_7946
+     32B8 LB A, off(002c3h)
+     32BA MOV A, off(0026ch)
+     32BD JNE label_32e9
+     32BF MOVB off(002c3h), #003h
+     32C3 JBR off(0021ah).2, label_32e8
+     --
+== 6B17 len 6 
+   40 ff 3f 08 00 00
+     32A2 CLR A
+     32A3 ST A, off(0027ch)
+     32A5 MOV X1, #tbl_6b1d
+     32A8 LB A, off(00238h)
+     32AA VCAL 0
+     32AB MOV DP, A
+     32AC MOV X1, #tbl_6b11
+     32AF JBS off(00216h).3, label_32b5
+   > 32B2 MOV X1, #tbl_6b17
+     32B5 J label_7946
+     32B8 LB A, off(002c3h)
+     32BA MOV A, off(0026ch)
+     32BD JNE label_32e9
+     32BF MOVB off(002c3h), #003h
+     32C3 JBR off(0021ah).2, label_32e8
+     32C6 JBS off(0021bh).1, label_32ce
+     32C9 ADD A, er3
+     --
+== 6B1D len 15 triplets x5
+   ff ff 3f c0 ff 3f 66 00 1c 4d 00 08 00 00 06
+     329A SC
+     329B LB A, #008h
+     329D NOP
+     329E NOP
+     329F NOP
+     32A0 STB A, off(00299h)
+     32A2 CLR A
+     32A3 ST A, off(0027ch)
+   > 32A5 MOV X1, #tbl_6b1d
+     32A8 LB A, off(00238h)
+     32AA VCAL 0
+     32AB MOV DP, A
+     32AC MOV X1, #tbl_6b11
+     32AF JBS off(00216h).3, label_32b5
+     32B2 MOV X1, #tbl_6b17
+     32B5 J label_7946
+     32B8 LB A, off(002c3h)
+     --
+== 6B2C len 15 triplets x5
+   ff 00 0a c0 00 0a 80 00 08 60 00 05 00 00 05
+     32E1 MOV X2, #00080h
+     32E4 SUB A, X2
+     32E6 JGE label_32e9
+     32E8 CLR A
+     32E9 JBS off(00216h).3, label_3304
+     32EC JBR off(0021ah).2, label_3304
+     32EF JBR off(00218h).2, label_3304
+     32F2 MOV X2, A
+   > 32F3 MOV X1, #tbl_6b2c
+     32F6 JBR off(00211h).2, label_32fc
+     32F9 MOV X1, #tbl_6b3b
+     32FC LB A, off(00238h)
+     32FE VCAL 0
+     32FF L A, X2
+     3300 CMP A, er3
+     3301 JGE label_3304
+     3303 L A, er3
+     --
+== 6B3B len 15 triplets x5
+   ff 00 0b c0 00 0b 80 00 09 60 00 06 00 00 06
+     32E6 JGE label_32e9
+     32E8 CLR A
+     32E9 JBS off(00216h).3, label_3304
+     32EC JBR off(0021ah).2, label_3304
+     32EF JBR off(00218h).2, label_3304
+     32F2 MOV X2, A
+     32F3 MOV X1, #tbl_6b2c
+     32F6 JBR off(00211h).2, label_32fc
+   > 32F9 MOV X1, #tbl_6b3b
+     32FC LB A, off(00238h)
+     32FE VCAL 0
+     32FF L A, X2
+     3300 CMP A, er3
+     3301 JGE label_3304
+     3303 L A, er3
+     3304 CMP A, DP
+     3306 JLT label_3309
+     --
+== 6B4A len 24 
+   ff ff 3f 8e ff 3f 72 ff 3f 55 ff 3f 39 00 0a 2d 00 00 00 00 00 00 00 00
+     33C0 L A, off(0026eh)
+     33C2 JNE label_33f5
+     33C4 JBR off(0021ch).4, label_3420
+     33C7 CMPB 0d9h, #02eh
+     33CB JGE label_3420
+     33CD CMPB 0cch, #005h
+     33D1 JLT label_3420
+     33D3 JBR off(0022ah).2, label_3420
+   > 33D6 MOV X1, #tbl_6b4a
+     33D9 LB A, 0c2h
+     33DB JBS off(0021fh).1, label_33e3
+     33DE MOV X1, #tbl_6b62
+     33E1 LB A, off(00238h)
+     33E3 VCAL 0
+     33E4 STB A, off(00272h)
+     33E6 JEQ label_3420
+     33E8 SB off(00228h).6
+     --
+== 6B62 len 24 
+   ff ff 3f d0 ff 3f c0 ff 3f a0 00 20 80 00 0b 64 00 00 00 00 00 00 00 00
+     33C7 CMPB 0d9h, #02eh
+     33CB JGE label_3420
+     33CD CMPB 0cch, #005h
+     33D1 JLT label_3420
+     33D3 JBR off(0022ah).2, label_3420
+     33D6 MOV X1, #tbl_6b4a
+     33D9 LB A, 0c2h
+     33DB JBS off(0021fh).1, label_33e3
+   > 33DE MOV X1, #tbl_6b62
+     33E1 LB A, off(00238h)
+     33E3 VCAL 0
+     33E4 STB A, off(00272h)
+     33E6 JEQ label_3420
+     33E8 SB off(00228h).6
+     33EB MOV DP, #0030ch
+     33EE L A, [DP]
+     33EF VCAL 5
+     --
+== 6B7A len 18 triplets x6
+   ff 00 10 d0 00 0e a0 00 0c 60 00 0a 28 00 05 00 00 05
+     366A JLT label_3670
+     366C SUB A, off(00268h)
+     366E JGE label_3671
+     3670 CLR A
+     3671 CAL label_5928
+     3674 CAL label_5a72
+     3677 JBR off(00217h).5, label_3682
+     367A LB A, 0d9h
+   > 367C MOV X1, #tbl_6b7a
+     367F VCAL 0
+     3680 SJ label_36a0
+     3682 CMPB 0f2h, #00ch
+     3686 JGE label_369f
+     3688 MOV X1, #tbl_6b8c
+     368B JBR off(00228h).5, label_3694
+     368E LB A, off(00238h)
+     3690 CMPB A, off(00296h)
+     --
+== 6B8C len 18 triplets x6
+   ff 60 00 d0 50 00 a0 30 00 60 20 00 28 0c 00 00 0c 00
+     3674 CAL label_5a72
+     3677 JBR off(00217h).5, label_3682
+     367A LB A, 0d9h
+     367C MOV X1, #tbl_6b7a
+     367F VCAL 0
+     3680 SJ label_36a0
+     3682 CMPB 0f2h, #00ch
+     3686 JGE label_369f
+   > 3688 MOV X1, #tbl_6b8c
+     368B JBR off(00228h).5, label_3694
+     368E LB A, off(00238h)
+     3690 CMPB A, off(00296h)
+     3692 JGE label_3697
+     3694 MOV X1, #tbl_6b9e
+     3697 LB A, 0d9h
+     3699 VCAL 0
+     369A L A, off(00280h)
+     --
+== 6B9E len 18 triplets x6
+   ff 04 00 d0 04 00 a0 03 00 60 02 00 28 02 00 00 01 00
+     3680 SJ label_36a0
+     3682 CMPB 0f2h, #00ch
+     3686 JGE label_369f
+     3688 MOV X1, #tbl_6b8c
+     368B JBR off(00228h).5, label_3694
+     368E LB A, off(00238h)
+     3690 CMPB A, off(00296h)
+     3692 JGE label_3697
+   > 3694 MOV X1, #tbl_6b9e
+     3697 LB A, 0d9h
+     3699 VCAL 0
+     369A L A, off(00280h)
+     369C SUB A, er3
+     369D JGE label_36a0
+     369F CLR A
+     36A0 ST A, off(00280h)
+     36A2 L A, off(00276h)
+     --
+== 6BB0 len 18 
+   ff 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+     46CD STB A, (0016fh-00180h)[USP]
+     46CF VCAL 3
+     46D0 LB A, 0d9h
+     46D2 MOV X1, #tbl_67bc
+     46D5 VCAL 0
+     46D6 STB A, (0014eh-00180h)[USP]
+     46D8 VCAL 3
+     46D9 LB A, 0d8h
+   > 46DB MOV X1, #tbl_6bb0
+     46DE J label_7e2c
+     46E1 LB A, 0bch
+     46E3 MOV X1, #tbl_6bc2
+     46E6 VCAL 1
+     46E7 STB A, off(00294h)
+     46E9 VCAL 3
+     46EA LB A, #070h
+     46EC JBS off(00221h).0, label_46f1
+     --
+== 6BC2 len 4 
+   f2 80 91 96
+     46D2 MOV X1, #tbl_67bc
+     46D5 VCAL 0
+     46D6 STB A, (0014eh-00180h)[USP]
+     46D8 VCAL 3
+     46D9 LB A, 0d8h
+     46DB MOV X1, #tbl_6bb0
+     46DE J label_7e2c
+     46E1 LB A, 0bch
+   > 46E3 MOV X1, #tbl_6bc2
+     46E6 VCAL 1
+     46E7 STB A, off(00294h)
+     46E9 VCAL 3
+     46EA LB A, #070h
+     46EC JBS off(00221h).0, label_46f1
+     46EF LB A, #074h
+     46F1 CMPB A, off(00238h)
+     46F3 MB off(00221h).0, C
+     --
+== 6BC6 len 27 
+   ff ff 7f f5 ff 7f ce 00 50 ba 00 40 6e 00 20 44 00 05 00 00 05 00 00 05 00 00 05
+     459A VCAL 3
+     459B CLR X2
+     459D MOV X1, #tbl_6ab0
+     45A0 LB A, 0d9h
+     45A2 CAL label_5839
+     45A5 STB A, 0037ah[X2]
+     45A8 MOV X1, #tbl_6be1
+     45AB JBS off(00216h).3, label_45b1
+   > 45AE MOV X1, #tbl_6bc6
+     45B1 LB A, 0d9h
+     45B3 VCAL 0
+     45B4 J label_7e03
+     45B7 VCAL 3
+     45B8 LB A, 0d9h
+     45BA MOV X1, #tbl_6ce6
+     45BD MOV X2, #tbl_6cda
+     45C0 CMPB A, #023h
+     --
+== 6BE1 len 27 
+   ff ff 7f f5 ff 7f ce 00 60 ba 00 50 6e 00 30 44 00 07 00 00 07 00 00 07 00 00 07
+     4596 MOV DP, #0037bh
+     4599 STB A, [DP]
+     459A VCAL 3
+     459B CLR X2
+     459D MOV X1, #tbl_6ab0
+     45A0 LB A, 0d9h
+     45A2 CAL label_5839
+     45A5 STB A, 0037ah[X2]
+   > 45A8 MOV X1, #tbl_6be1
+     45AB JBS off(00216h).3, label_45b1
+     45AE MOV X1, #tbl_6bc6
+     45B1 LB A, 0d9h
+     45B3 VCAL 0
+     45B4 J label_7e03
+     45B7 VCAL 3
+     45B8 LB A, 0d9h
+     45BA MOV X1, #tbl_6ce6
+     --
+== 6BFC len 32 
+   ff ff ff ff ff 3f 9a d9 20 37 33 b3 d0 31 66 a6 60 12 33 73 40 04 33 53 a0 00 66 46 00 00 33 33
+     375D MOV er3, #03fffh
+     3761 CMP A, er3
+     3762 JLT label_3770
+     3764 L A, er3
+     3765 JBS off(0021ah).4, label_3770
+     3768 MOV off(00288h), off(0028ah)
+     376C MOVB off(0028ch), off(0028dh)
+     3770 ST A, off(00260h)
+   > 3772 MOV X1, #tbl_6bfc
+     3775 CAL label_58d3
+     3778 ST A, off(0025eh)
+     377A RB off(0022bh).1
+     377D MB C, off(00228h).5
+     3780 MB off(0021ah).3, C
+     3783 LB A, off(00228h)
+     3785 ANDB A, #0f0h
+     3787 SWAPB
+     --
+== 6C1C len 32 
+   ff ff 00 80 00 0a 00 80 80 06 66 86 00 04 8f 82 00 03 70 7d 00 02 33 73 00 01 28 5c 00 00 28 5c
+     2CD1 SJ label_2cdf
+     2CD3 SB 0b2h.4
+     2CD6 RB 0b2h.5
+     2CD9 JBS off(0022ch).1, label_2cdf
+     2CDC SB 0b4h.5
+     2CDF JBR off(002b4h).0, label_2ce5
+     2CE2 J label_2de3
+     2CE5 L A, 098h
+   > 2CE7 MOV X1, #tbl_6c1c
+     2CEA CAL label_58d3
+     2CED MOV er0, 09ch
+     2CF0 MUL
+     2CF2 SLL A
+     2CF3 L A, er1
+     2CF4 ROL A
+     2CF5 JGE label_2cfa
+     2CF7 L A, #0ffffh
+     --
+== 6C3C len 22 
+   ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+     4EED XORB PSWH, #080h
+     4EF0 MB off(0022fh).3, C
+     4EF3 LB A, off(002d1h)
+     4EF5 JNE label_4efd
+     4EF7 JBR off(00218h).6, label_4f03
+     4EFA J label_50fe
+     4EFD J label_50f8
+     4F00 J label_5102
+   > 4F03 MOV X1, #tbl_6c3c
+     4F06 MOV DP, #0022dh
+     4F09 SB PSWL.4
+     4F0B MOV er0, #00400h
+     4F0F MOVB r2, 0beh
+     4F12 CAL label_5c40
+     4F15 RB PSWL.4
+     4F17 MOVB r1, #001h
+     4F19 MOVB r2, off(00237h)
+     --
+== 6C52 len 40 
+   ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+     506A JLT label_5079
+     506C JNE label_5073
+     506E JBR off(0022fh).1, label_5079
+     5071 SJ label_5076
+     5073 JBR off(0022fh).2, label_5079
+     5076 ADD A, #00002h
+     5079 MOV DP, #0038eh
+     507C MOVB [DP], A
+   > 507E ADD A, #tbl_6c52
+     5081 MOV DP, A
+     5082 CLRB A
+     5083 LCB A, [DP]
+     5085 MOV DP, #0038fh
+     5088 STB A, [DP]
+     5089 SJ label_508f
+     508B MOVB off(002dch), #0ffh
+     508F MOVB r1, #0ffh
+     --
+== 6C7A len 16 pairs x8
+   ff b8 ab 9a 55 5c 47 55 39 4d 2b 3c 0b 10 00 10
+     0F27 SUBB A, r3
+     0F28 JGE label_0f2b
+     0F2A CLRB A
+     0F2B STB A, off(00240h)
+     0F2D J label_7c14
+     0F32 CAL label_5839
+     0F35 STB A, off(00249h)
+     0F37 LB A, 0c2h
+   > 0F39 MOV X1, #tbl_6c7a
+     0F3C CAL label_5839
+     0F3F MOV DP, #0035ah
+     0F42 STB A, [DP]
+     0F43 STB A, r0
+     0F44 LB A, off(0024dh)
+     0F46 MULB
+     0F48 L A, ACC
+     0F4A ST A, er1
+     --
+== 6C8A len 20 
+   ff 1c bc 2e a7 34 92 40 7d 50 68 68 54 a0 3f d9 00 d9 00 d9
+     47AD SRL X1
+     47AF L A, X1
+     47B0 LB A, ACC
+     47B2 ADDB A, #001h
+     47B4 STB A, off(00251h)
+     47B6 LCB A, tbl_6dcf[X1]
+     47BA STB A, off(00252h)
+     47BC LB A, 0dbh
+   > 47BE MOV X1, #tbl_6c8a
+     47C1 CAL label_5839
+     47C4 STB A, off(0024dh)
+     47C6 VCAL 3
+     47C7 JBS off(00217h).4, label_47da
+     47CA LB A, 0beh
+     47CC CMPB A, #04bh
+     47CE JLT label_47d3
+     47D0 SB (00129h-00180h)[USP].3
+     --
+== 6C9E len 14 pairs x7
+   ff 3b aa 25 71 17 38 09 1c 02 13 00 00 00
+     7C7E LB A, off(002c0h)
+     7C80 RC
+     7C81 JEQ label_7c46
+     7C83 LB A, r0
+     7C84 MOV X1, #tbl_7cb9
+     7C87 CAL label_5839
+     7C8A STB A, off(002ffh)
+     7C8C LB A, 0c2h
+   > 7C8E MOV X1, #tbl_6c9e
+     7C91 J label_0f32
+     7C94 LB A, off(002ffh)
+     7C96 ADD er3, A
+     7C98 CLR A
+     7C99 LB A, off(00241h)
+     7C9B J label_0fd6
+     7C9E RB off(00232h).7
+     7CA1 RB off(00236h).0
+     --
+== 6CAC len 12 pairs x6
+   ff 00 ae 00 a1 2a 57 19 34 00 00 00
+     45CD CAL label_5839
+     45D0 STB A, r3
+     45D1 MOV X1, X2
+     45D3 LB A, 0d9h
+     45D5 CAL label_5839
+     45D8 STB A, r2
+     45D9 MOV off(00254h), er1
+     45DC LB A, 0d9h
+   > 45DE MOV X1, #tbl_6cac
+     45E1 CAL label_5839
+     45E4 STB A, off(00256h)
+     45E6 VCAL 3
+     45E7 MOV X1, #tbl_644d
+     45EA MOV X2, #tbl_643f
+     45ED JBR off(00216h).3, label_45f6
+     45F0 MOV X1, #tbl_6469
+     45F3 MOV X2, #tbl_645b
+     --
+== 6CB8 len 2 
+   c1 ae
+     0C4A JGE label_0c6c
+     0C4C JBS off(0021dh).5, label_0c6c
+     0C4F JBS off(0021ah).3, label_0c6c
+     0C52 JBR off(0021ah).2, label_0c6c
+     0C55 CLR A
+     0C56 LB A, off(00256h)
+     0C58 MOV er3, A
+     0C5A LB A, off(00237h)
+   > 0C5C MOV X1, #tbl_6cb8
+     0C5F CAL label_5821
+     0C62 LB A, off(0023ah)
+     0C64 ADDB A, #004h
+     0C66 JLT label_0c6b
+     0C68 CMPB A, r6
+     0C69 JLT label_0c6c
+     0C6B LB A, r6
+     0C6C STB A, off(0023ah)
+     --
+== 6CBA len 14 pairs x7
+   ff 6f e6 67 bf 49 94 2a 2c 08 28 00 00 00
+     45B4 J label_7e03
+     45B7 VCAL 3
+     45B8 LB A, 0d9h
+     45BA MOV X1, #tbl_6ce6
+     45BD MOV X2, #tbl_6cda
+     45C0 CMPB A, #023h
+     45C2 JLT label_45ca
+     45C4 MOV X1, #tbl_6cc8
+   > 45C7 MOV X2, #tbl_6cba
+     45CA MB off(00221h).2, C
+     45CD CAL label_5839
+     45D0 STB A, r3
+     45D1 MOV X1, X2
+     45D3 LB A, 0d9h
+     45D5 CAL label_5839
+     45D8 STB A, r2
+     45D9 MOV off(00254h), er1
+     --
+== 6CC8 len 14 pairs x7
+   ff 5a e6 51 bf 33 94 22 2c 08 28 00 00 00
+     45B3 VCAL 0
+     45B4 J label_7e03
+     45B7 VCAL 3
+     45B8 LB A, 0d9h
+     45BA MOV X1, #tbl_6ce6
+     45BD MOV X2, #tbl_6cda
+     45C0 CMPB A, #023h
+     45C2 JLT label_45ca
+   > 45C4 MOV X1, #tbl_6cc8
+     45C7 MOV X2, #tbl_6cba
+     45CA MB off(00221h).2, C
+     45CD CAL label_5839
+     45D0 STB A, r3
+     45D1 MOV X1, X2
+     45D3 LB A, 0d9h
+     45D5 CAL label_5839
+     45D8 STB A, r2
+     --
+== 6CD6 len 4 
+   77 64 c1 64
+     0C03 CMPB 0c5h, A
+     0C06 MB off(00221h).3, C
+     0C09 LB A, #000h
+     0C0B JBS off(00221h).4, label_0c10
+     0C0E LB A, #001h
+     0C10 CMPB A, off(00238h)
+     0C12 MB off(00221h).4, C
+     0C15 CLRB A
+   > 0C16 MOV X1, #tbl_6cd6
+     0C19 JBS off(00221h).2, label_0c21
+     0C1C INC X1
+     0C1D INC X1
+     0C1E MB C, off(00221h).3
+     0C21 JGE label_0c2f
+     0C23 L A, off(00254h)
+     0C25 ST A, er3
+     0C26 LB A, off(00237h)
+     --
+== 6CDA len 12 pairs x6
+   ff 00 23 00 1c 00 18 00 0f 00 00 00
+     45AB JBS off(00216h).3, label_45b1
+     45AE MOV X1, #tbl_6bc6
+     45B1 LB A, 0d9h
+     45B3 VCAL 0
+     45B4 J label_7e03
+     45B7 VCAL 3
+     45B8 LB A, 0d9h
+     45BA MOV X1, #tbl_6ce6
+   > 45BD MOV X2, #tbl_6cda
+     45C0 CMPB A, #023h
+     45C2 JLT label_45ca
+     45C4 MOV X1, #tbl_6cc8
+     45C7 MOV X2, #tbl_6cba
+     45CA MB off(00221h).2, C
+     45CD CAL label_5839
+     45D0 STB A, r3
+     45D1 MOV X1, X2
+     --
+== 6CE6 len 12 pairs x6
+   ff 00 23 00 1c 00 18 0d 0f 15 00 15
+     45A8 MOV X1, #tbl_6be1
+     45AB JBS off(00216h).3, label_45b1
+     45AE MOV X1, #tbl_6bc6
+     45B1 LB A, 0d9h
+     45B3 VCAL 0
+     45B4 J label_7e03
+     45B7 VCAL 3
+     45B8 LB A, 0d9h
+   > 45BA MOV X1, #tbl_6ce6
+     45BD MOV X2, #tbl_6cda
+     45C0 CMPB A, #023h
+     45C2 JLT label_45ca
+     45C4 MOV X1, #tbl_6cc8
+     45C7 MOV X2, #tbl_6cba
+     45CA MB off(00221h).2, C
+     45CD CAL label_5839
+     45D0 STB A, r3
+     --
+== 6CF2 len 10 pairs x5
+   ff 00 6c 00 44 0c 2e 15 00 15
+     46FB LB A, #09ch
+     46FD CMPB A, off(00237h)
+     46FF MB off(00221h).1, C
+     4702 CLRB A
+     4703 JGE label_4713
+     4705 JBR off(00221h).0, label_4713
+     4708 JBS off(00213h).1, label_4713
+     470B LB A, 0d8h
+   > 470D MOV X1, #tbl_6cf2
+     4710 CAL label_5839
+     4713 STB A, off(0023ch)
+     4715 MOV DP, #003d5h
+     4718 LB A, [DP]
+     4719 SLLB A
+     471A MB off(00220h).4, C
+     471D LB A, #066h
+     471F JBS off(00220h).5, label_4724
+     --
+== 6CFC len 16 
+   ff ff 00 00 00 02 00 00 36 01 0c 00 00 00 00 00
+     0BD4 CLRB A
+     0BD5 CMPB 0d9h, #05ch
+     0BD9 JGE label_0bfa
+     0BDB JBR off(00218h).0, label_0bfa
+     0BDE JBS off(00210h).7, label_0bfa
+     0BE1 L A, 0cah
+     0BE3 MOV X1, #tbl_6d0c
+     0BE6 JBS off(0021ah).4, label_0bec
+   > 0BE9 MOV X1, #tbl_6cfc
+     0BEC CAL label_58d3
+     0BEF MOVB r0, #008h
+     0BF1 LB A, r6
+     0BF2 CMPB A, r0
+     0BF3 JLT label_0bf6
+     0BF5 LB A, r0
+     0BF6 JBR off(0021ah).4, label_0bfa
+     0BF9 VCAL 6
+     --
+== 6D0C len 16 
+   ff ff 00 00 00 02 00 00 00 01 0c 00 00 00 00 00
+     0BCF CAL label_5839
+     0BD2 STB A, off(00248h)
+     0BD4 CLRB A
+     0BD5 CMPB 0d9h, #05ch
+     0BD9 JGE label_0bfa
+     0BDB JBR off(00218h).0, label_0bfa
+     0BDE JBS off(00210h).7, label_0bfa
+     0BE1 L A, 0cah
+   > 0BE3 MOV X1, #tbl_6d0c
+     0BE6 JBS off(0021ah).4, label_0bec
+     0BE9 MOV X1, #tbl_6cfc
+     0BEC CAL label_58d3
+     0BEF MOVB r0, #008h
+     0BF1 LB A, r6
+     0BF2 CMPB A, r0
+     0BF3 JLT label_0bf6
+     0BF5 LB A, r0
+     --
+== 6D1C len 40 
+   00 00 00 00 00 00 00 00 00 15 1d 25 2b 30 30 39 40 1e 1e 1e 00 00 00 00 00 00 00 00 00 15 1d 25 2b 30 30 39 40 1e 1e 1e
+     0F57 CMPB A, off(00238h)
+     0F59 MB off(00221h).5, C
+     0F5C L A, er1
+     0F5D JLT label_0f60
+     0F5F SRL A
+     0F60 SRL A
+     0F61 CAL label_5cfa
+     0F64 ST A, off(0024fh)
+   > 0F66 MOV DP, #tbl_6d1c
+     0F69 MOV er0, (001c4h-00180h)[USP]
+     0F6C LB A, (001c7h-00180h)[USP]
+     0F6E JBS off(0021fh).1, label_0f79
+     0F71 MOV DP, #tbl_6d44
+     0F74 MOV er0, (001c2h-00180h)[USP]
+     0F77 LB A, (001c6h-00180h)[USP]
+     0F79 JBR off(0021dh).4, label_0f80
+     0F7C ADD DP, #00014h
+     --
+== 6D44 len 39 
+   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 15 25 32 40 1e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 15 25 32 40
+     0F5F SRL A
+     0F60 SRL A
+     0F61 CAL label_5cfa
+     0F64 ST A, off(0024fh)
+     0F66 MOV DP, #tbl_6d1c
+     0F69 MOV er0, (001c4h-00180h)[USP]
+     0F6C LB A, (001c7h-00180h)[USP]
+     0F6E JBS off(0021fh).1, label_0f79
+   > 0F71 MOV DP, #tbl_6d44
+     0F74 MOV er0, (001c2h-00180h)[USP]
+     0F77 LB A, (001c6h-00180h)[USP]
+     0F79 JBR off(0021dh).4, label_0f80
+     0F7C ADD DP, #00014h
+     0F80 CAL label_5a46
+     0F83 STB A, off(0024ch)
+     0F85 CLR A
+     0F86 ST A, er3
+     --
+== 6D6B len 1 
+   1e
+     27FD MOV 0e6h, #0ffffh
+     2802 MOVB off(002a0h), #0ffh
+     2806 MOVB off(002b1h), #001h
+     280A LB A, 003d0h[X1]
+     280D STB A, 00375h[X1]
+     2810 CAL label_5bf5
+     2813 CLRB A
+     2814 MOV DP, #001adh
+   > 2817 LCB A, tbl_6d6b[DP]
+     281B STB A, [DP]
+     281C INC DP
+     281D CMP DP, #001bah
+     2821 JNE label_2817
+     2823 MOVB 00393h[X1], #0ffh
+     2828 MOVB off(002c6h), #0f9h
+     282C MOVB off(002bbh), #002h
+     2830 MOVB off(002bch), #002h
+     --
+     2929 ST A, 0b2h
+     292B ST A, 0b4h
+     292D CLRB A
+     292E STB A, 0f4h
+     2930 STB A, off(002b3h)
+     2932 MOV DP, #00399h
+     2935 STB A, [DP]
+     2936 MOV DP, #001adh
+   > 2939 LCB A, tbl_6d6b[DP]
+     293D STB A, [DP]
+     293E INC DP
+     293F CMP DP, #001bah
+     2943 JNE label_2939
+     2945 RB off(00218h).6
+     2948 RB off(00218h).7
+     294B RB off(0022bh).4
+     294E RB off(00225h).7
+     --
+== 6D6C len 12 pairs x6
+   ff 0c 90 0c 80 04 60 00 40 00 00 00
+     0D84 MOVB r0, #097h
+     0D86 JBS off(00222h).0, label_0d8a
+     0D89 LB A, r0
+     0D8A CMPB A, off(00238h)
+     0D8C MB off(00222h).0, C
+     0D8F CLRB A
+     0D90 JBR off(0021dh).5, label_0da3
+     0D93 JGE label_0da3
+   > 0D95 MOV X1, #tbl_6d6c
+     0D98 JBR off(0021eh).3, label_0d9e
+     0D9B MOV X1, #tbl_6d78
+     0D9E LB A, off(00238h)
+     0DA0 CAL label_5839
+     0DA3 STB A, off(00241h)
+     0DA5 LB A, #05ah
+     0DA7 JBS off(00222h).1, label_0dac
+     0DAA LB A, #060h
+     --
+== 6D78 len 12 pairs x6
+   ff 0c 90 0c 80 04 60 00 40 00 00 00
+     0D89 LB A, r0
+     0D8A CMPB A, off(00238h)
+     0D8C MB off(00222h).0, C
+     0D8F CLRB A
+     0D90 JBR off(0021dh).5, label_0da3
+     0D93 JGE label_0da3
+     0D95 MOV X1, #tbl_6d6c
+     0D98 JBR off(0021eh).3, label_0d9e
+   > 0D9B MOV X1, #tbl_6d78
+     0D9E LB A, off(00238h)
+     0DA0 CAL label_5839
+     0DA3 STB A, off(00241h)
+     0DA5 LB A, #05ah
+     0DA7 JBS off(00222h).1, label_0dac
+     0DAA LB A, #060h
+     0DAC CMPB A, off(00238h)
+     0DAE MB off(00222h).1, C
+     --
+== 6D84 len 14 pairs x7
+   ff 5a d0 5a c0 5a a0 5a 80 4d 40 40 00 40
+     0DFD JLT label_0e10
+     0DFF CMPB 0d9h, #02eh
+     0E03 JGE label_0e10
+     0E05 JBS off(0021dh).5, label_0e10
+     0E08 LB A, off(00238h)
+     0E0A MOV X1, #tbl_6db1
+     0E0D CAL label_5839
+     0E10 STB A, off(0023fh)
+   > 0E12 MOV X1, #tbl_6d84
+     0E15 LB A, off(00238h)
+     0E17 CAL label_5839
+     0E1A CMPB A, 0d3h
+     0E1D MB off(00231h).6, C
+     0E20 L A, off(00212h)
+     0E22 AND A, #08074h
+     0E25 JNE label_0e54
+     0E27 JBS off(00214h).0, label_0e54
+     --
+== 6D92 len 13 
+   ff 2a c0 2a 90 40 80 2a 66 2a 40 15 00
+     0E65 SB off(00220h).0
+     0E68 JBS off(0021bh).6, label_0e72
+     0E6B CMP 0c6h, #0ffffh
+     0E70 JGE label_0ed1
+     0E72 LB A, off(00251h)
+     0E74 EXTND
+     0E75 LCB A, tbl_6d9f[ACC]
+     0E7A MOVB off(00250h), A
+   > 0E7D MOV X1, #tbl_6d92
+     0E80 LB A, off(00238h)
+     0E82 CAL label_5839
+     0E85 MOVB r0, off(00252h)
+     0E88 MULB
+     0E8A L A, ACC
+     0E8C SLL A
+     0E8D JGE label_0e92
+     0E8F L A, #0ffffh
+     --
+== 6D9F len 6 
+   15 01 06 04 01 01
+     0E5F CMPB 0d5h, #010h
+     0E63 JLT label_0ed1
+     0E65 SB off(00220h).0
+     0E68 JBS off(0021bh).6, label_0e72
+     0E6B CMP 0c6h, #0ffffh
+     0E70 JGE label_0ed1
+     0E72 LB A, off(00251h)
+     0E74 EXTND
+   > 0E75 LCB A, tbl_6d9f[ACC]
+     0E7A MOVB off(00250h), A
+     0E7D MOV X1, #tbl_6d92
+     0E80 LB A, off(00238h)
+     0E82 CAL label_5839
+     0E85 MOVB r0, off(00252h)
+     0E88 MULB
+     0E8A L A, ACC
+     0E8C SLL A
+     --
+== 6DA5 len 12 pairs x6
+   ff 80 a0 80 67 60 4d 40 40 00 00 00
+     0F7C ADD DP, #00014h
+     0F80 CAL label_5a46
+     0F83 STB A, off(0024ch)
+     0F85 CLR A
+     0F86 ST A, er3
+     0F87 JBS off(00212h).5, label_0fe9
+     0F8A JBR off(00220h).1, label_0fa3
+     0F8D LB A, 0d1h
+   > 0F8F MOV X1, #tbl_6da5
+     0F92 CAL label_5839
+     0F95 MOVB r0, off(00239h)
+     0F98 MULB
+     0F9A L A, ACC
+     0F9C SLL A
+     0F9D MOVB r6, ACCH
+     0FA0 CLRB r7
+     0FA2 CLR A
+     --
+== 6DB1 len 18 pairs x9
+   ff 00 d8 00 b7 00 ad 11 a0 11 9d 0d 98 0d 90 00 00 00
+     0DF6 CMPB 0beh, A
+     0DF9 MB off(00222h).3, C
+     0DFC CLRB A
+     0DFD JLT label_0e10
+     0DFF CMPB 0d9h, #02eh
+     0E03 JGE label_0e10
+     0E05 JBS off(0021dh).5, label_0e10
+     0E08 LB A, off(00238h)
+   > 0E0A MOV X1, #tbl_6db1
+     0E0D CAL label_5839
+     0E10 STB A, off(0023fh)
+     0E12 MOV X1, #tbl_6d84
+     0E15 LB A, off(00238h)
+     0E17 CAL label_5839
+     0E1A CMPB A, 0d3h
+     0E1D MB off(00231h).6, C
+     0E20 L A, off(00212h)
+     --
+== 6DC3 len 12 pairs x6
+   ff 00 9a 0c 4d 40 33 2a 26 15 00 00
+     0DD0 JBS off(0021dh).4, label_0ded
+     0DD3 JBR off(00211h).4, label_0ded
+     0DD6 CMPB 0d9h, #02eh
+     0DDA JGE label_0ded
+     0DDC JBS off(0021ah).2, label_0ded
+     0DDF JBR off(00222h).1, label_0ded
+     0DE2 JBR off(00222h).2, label_0ded
+     0DE5 LB A, 0d1h
+   > 0DE7 MOV X1, #tbl_6dc3
+     0DEA CAL label_5839
+     0DED STB A, off(0023eh)
+     0DEF LB A, #051h
+     0DF1 JBS off(00222h).3, label_0df6
+     0DF4 LB A, #049h
+     0DF6 CMPB 0beh, A
+     0DF9 MB off(00222h).3, C
+     0DFC CLRB A
+     --
+== 6DCF len 8 
+   00 80 66 40 20 ff ff ff
+     47A9 INC X1
+     47AA INC X1
+     47AB JRNZ DP, label_47a3
+     47AD SRL X1
+     47AF L A, X1
+     47B0 LB A, ACC
+     47B2 ADDB A, #001h
+     47B4 STB A, off(00251h)
+   > 47B6 LCB A, tbl_6dcf[X1]
+     47BA STB A, off(00252h)
+     47BC LB A, 0dbh
+     47BE MOV X1, #tbl_6c8a
+     47C1 CAL label_5839
+     47C4 STB A, off(0024dh)
+     47C6 VCAL 3
+     47C7 JBS off(00217h).4, label_47da
+     47CA LB A, 0beh
+     --
+== 6DD7 len 4 
+   60 f0 20 70
+     085A SB 0b0h.0
+     085D LB A, off(00237h)
+     085F SJ label_086a
+     0861 CAL label_58f8
+     0864 RB 0b0h.0
+     0867 JBS off(00212h).2, label_086d
+     086A JBR off(00212h).4, label_0873
+     086D LB A, 0d1h
+   > 086F MOV X1, #tbl_6dd7
+     0872 VCAL 1
+     0873 STB A, r0
+     0874 LB A, off(00237h)
+     0876 SUBB A, r0
+     0877 MB off(0021bh).4, C
+     087A JGE label_087d
+     087C VCAL 6
+     087D STB A, 0c0h
+     --
+     4E9F CMPB A, #0ffh
+     4EA1 JGT label_4ea9
+     4EA3 MOVB off(002ech), #0ffh
+     4EA7 SJ label_4eb0
+     4EA9 LB A, off(002ech)
+     4EAB JNE label_4eb0
+     4EAD SB off(0021ah).7
+     4EB0 MOVB r0, #004h
+   > 4EB2 MOV DP, #tbl_6dd7
+     4EB5 LB A, 0d9h
+     4EB7 DEC DP
+     4EB8 DECB r0
+     4EB9 JEQ label_4ebf
+     4EBB CMPCB A, [DP]
+     4EBD JGE label_4eb7
+     4EBF L A, 0fah
+     4EC1 ST A, IE
+     --
+== 6DDB len 5 
+   df cf a1 57 28
+     42D8 CMPB A, 00376h[X1]
+     42DC JGT label_431a
+     42DE SJ label_42ff
+     42E0 JBR off(00217h).5, label_42f7
+     42E3 CLR A
+     42E4 LB A, (001e7h-00180h)[USP]
+     42E6 MOVB r0, #014h
+     42E8 DIVB
+   > 42EA MOV DP, #tbl_6ddb
+     42ED ADD DP, A
+     42EF LCB A, [DP]
+     42F1 STB A, 0d9h
+     42F3 SB PSWL.4
+     42F5 SJ label_431a
+     42F7 MOVB 0d9h, #03bh
+     42FB SB PSWL.4
+     42FD SJ label_431a
+     --
+== 6DE0 len 6 
+   c2 00 fa 3e 00 47
+     439A MOV DP, #000bch
+     439D CAL label_5c11
+     43A0 RC
+     43A1 MB 0b1h.2, C
+     43A4 VCAL 3
+     43A5 JBS off(00217h).5, label_43c3
+     43A8 JBS off(00213h).5, label_43c3
+     43AB LB A, 0dbh
+   > 43AD MOV X1, #tbl_6de0
+     43B0 VCAL 2
+     43B1 CMPB A, off(0025eh)
+     43B3 JLT label_43c3
+     43B5 LB A, 0dbh
+     43B7 MOV X1, #tbl_6de6
+     43BA VCAL 2
+     43BB CMPB A, off(0025eh)
+     43BD JGE label_43c3
+     --
+== 6DE6 len 6 
+   e5 00 51 3e 00 19
+     43A5 JBS off(00217h).5, label_43c3
+     43A8 JBS off(00213h).5, label_43c3
+     43AB LB A, 0dbh
+     43AD MOV X1, #tbl_6de0
+     43B0 VCAL 2
+     43B1 CMPB A, off(0025eh)
+     43B3 JLT label_43c3
+     43B5 LB A, 0dbh
+   > 43B7 MOV X1, #tbl_6de6
+     43BA VCAL 2
+     43BB CMPB A, off(0025eh)
+     43BD JGE label_43c3
+     43BF LB A, (001eah-00180h)[USP]
+     43C1 JEQ label_43c4
+     43C3 RC
+     43C4 MB 0b1h.3, C
+     43C7 LB A, #044h
+     --
+== 6DEC len 4 
+   6b a9 2b 62
+     1942 LB A, 09dh
+     1944 CMPB A, #010h
+     1946 JGE label_1966
+     1948 JBS off(0011ah).6, label_195e
+     194B MB C, 0b0h.2
+     194E JLT label_195e
+     1950 CMPB 0d1h, #02bh
+     1954 JGE label_1966
+   > 1956 MOV X1, #tbl_6dec
+     1959 LB A, 0d1h
+     195B VCAL 1
+     195C SJ label_1960
+     195E LB A, #080h
+     1960 CMPB A, off(00133h)
+     1962 JGE label_19bc
+     1964 SJ label_19ac
+     1966 MOV DP, #00228h
+     --
+== 6DF0 len 20 
+   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+     0D14 JEQ label_0d22
+     0D16 JBS off(00214h).7, label_0d22
+     0D19 JBS off(00233h).6, label_0d3a
+     0D1C JBS off(00233h).7, label_0d3a
+     0D1F LB A, r5
+     0D20 SJ label_0d38
+     0D22 LB A, (001c7h-00180h)[USP]
+     0D24 MOV er0, (001c4h-00180h)[USP]
+   > 0D27 MOV DP, #tbl_6df0
+     0D2A JBS off(0021fh).1, label_0d35
+     0D2D LB A, (001c6h-00180h)[USP]
+     0D2F MOV er0, (001c2h-00180h)[USP]
+     0D32 MOV DP, #tbl_6e04
+     0D35 CAL label_5a46
+     0D38 STB A, off(00246h)
+     0D3A LB A, #07fh
+     0D3C JBS off(00221h).6, label_0d41
+     --
+== 6E04 len 14 
+   00 00 00 00 00 00 00 00 00 00 00 00 00 00
+     0D1F LB A, r5
+     0D20 SJ label_0d38
+     0D22 LB A, (001c7h-00180h)[USP]
+     0D24 MOV er0, (001c4h-00180h)[USP]
+     0D27 MOV DP, #tbl_6df0
+     0D2A JBS off(0021fh).1, label_0d35
+     0D2D LB A, (001c6h-00180h)[USP]
+     0D2F MOV er0, (001c2h-00180h)[USP]
+   > 0D32 MOV DP, #tbl_6e04
+     0D35 CAL label_5a46
+     0D38 STB A, off(00246h)
+     0D3A LB A, #07fh
+     0D3C JBS off(00221h).6, label_0d41
+     0D3F LB A, #07fh
+     0D41 CMPB A, off(00246h)
+     0D43 MB off(00221h).6, C
+     0D46 CLRB A
+     --
+== 6E12 len 274 
+   00 00 00 00 00 00 9d 03 9c 03 9b 03 00 04 00 04 00 04 00 04 00 04 ac 03 ad 03 ae 03 af 03 b0 03 b1 03 b2 03 b3 03 d0 03 c8 03 bb 00 c9 03 a0 03 ...
+     0228 LB A, r5
+     0229 CMPB A, #002h
+     022B JEQ label_024c
+     022D CMPB A, r2
+     022E JGE label_024f
+     0230 ADDB A, r3
+     0231 L A, ACC
+     0233 SLL A
+   > 0234 ADD A, #tbl_6e12
+     0237 MOV DP, A
+     0238 LC A, [DP]
+     023A MOV DP, A
+     023B LB A, [DP]
+     023C ADDB r6, A
+     023E STB A, STBUF
+     0240 INCB r5
+     0241 SB off(00356h).6
+     --
+== 6F24 len 49 
+   0b 0f 0f 0f 2d 2d 4b 0f ff ff ff 0f 2d 2d ff 2d 2d 06 2d ff ff ff ff ff ff ff ff 14 ff ff ff ff ff 2d 2d 07 06 ff ff 19 78 19 19 19 ff ff ff ff ...
+     5342 CMPB A, r7
+     5343 JNE label_5336
+     5345 LB A, [DP]
+     5346 JNE label_5354
+     5348 SJ label_53b1
+     534A CLR A
+     534B LB A, r7
+     534C STB A, off(002b3h)
+   > 534E LCB A, tbl_6f24[ACC]
+     5353 STB A, [DP]
+     5354 VCAL 3
+     5355 MOVB r7, #021h
+     5357 CLR A
+     5358 XCHG A, 0b4h
+     535B JBS off(0021ch).6, label_5361
+     535E AND A, #081ffh
+     5361 ST A, er0
+     --
+     5370 LB A, [DP]
+     5371 JEQ label_53b1
+     5373 DECB [DP]
+     5375 SJ label_5389
+     5377 CLR A
+     5378 LB A, r7
+     5379 CMPB A, 0f4h
+     537C JNE label_5389
+   > 537E LCB A, tbl_6f24[ACC]
+     5383 SUBB A, [DP]
+     5385 JNE label_5389
+     5387 STB A, 0f4h
+     5389 INC DP
+     538A INCB r7
+     538B CMPB r7, #02ch
+     538E JNE label_536c
+     5390 MOVB r7, #030h
+     --
+== 6F55 len 49 
+   0b 03 06 07 05 01 08 0a 0b 0c 0c 0d 0e 11 00 13 14 15 16 17 18 1e 1f 00 00 19 1a 1b 00 00 00 00 00 04 08 09 0f 1e 1f 10 13 04 08 09 00 00 00 00 ...
+     26AF CAL label_5d1d
+     26B2 CAL label_5e89
+     26B5 CAL label_5f2d
+     26B8 INC DP
+     26B9 L A, er0
+     26BA ST A, [DP]
+     26BB CLR A
+     26BC LB A, r7
+   > 26BD LCB A, tbl_6f55[ACC]
+     26C2 CMPB A, r6
+     26C3 JEQ label_26ca
+     26C5 MOVB 0f5h, #043h
+     26C9 BRK
+     26CA ANDB off(00232h), #0cfh
+     26CE MOV DP, #00320h
+     26D1 RB [DP].7
+     26D3 CAL label_5b92
+     --
+     53F6 CAL label_5f2d
+     53F9 INC DP
+     53FA L A, er0
+     53FB ST A, [DP]
+     53FC RB off(00232h).4
+     53FF RB off(00232h).5
+     5402 CLR A
+     5403 LB A, r7
+   > 5404 LCB A, tbl_6f55[ACC]
+     5409 CMPB A, r6
+     540A JNE label_5457
+     540C L A, 0f8h
+     540E ST A, IE
+     5410 J label_7a1b
+     5413 MOV X1, #0011eh
+     5416 NOP
+     5417 NOP
+     --
+     79F7 JBS off(00210h).7, label_7a07
+     79FA SBR off(002feh)
+     79FD MOV DP, #0031dh
+     7A00 TBR [DP]
+     7A02 JEQ label_7a18
+     7A04 JBR off(002feh).6, label_7a18
+     7A07 CLR A
+     7A08 LB A, r7
+   > 7A09 LCB A, tbl_6f55[ACC]
+     7A0E JEQ label_7a18
+     7A10 AND IE, #00080h
+     7A15 J label_53e1
+     7A18 J label_5410
+     7A1B MOV DP, #0031dh
+     7A1E JBS off(00227h).1, label_7a26
+     7A21 J label_7cf0
+     7A24 CLRB [DP]
+     --
+== 6F86 len 3 
+   40 94 05
+     7B26 J label_5ee2
+     7B29 RC
+     7B2A J label_7ca7
+     7B2E JEQ label_7b36
+     7B30 MOV DP, #003cfh
+     7B33 LB A, [DP]
+     7B34 SLLB A
+     7B35 SLLB A
+   > 7B36 MOV X1, #tbl_6f86
+     7B39 LCB A, [X1]
+     7B3B JGE label_7b3f
+     7B3D ADDB A, #006h
+     7B3F MOV DP, #003a4h
+     7B42 J label_5206
+     7B45 MB off(00216h).3, C
+     7B48 JGE label_7b4f
+     7B4A LCB A, tbl_7ba6
+     --
+== 6F89 len 12 
+   ff ff 00 ff 00 ff 00 ff 00 ff 00 ff
+     23FA JBS off(00124h).7, label_23ff
+     23FD LB A, #001h
+     23FF CMPB A, off(00133h)
+     2401 MB off(00124h).7, C
+     2404 MOV DP, #003abh
+     2407 LB A, [DP]
+     2408 CMPB A, #032h
+     240A JNE label_2416
+   > 240C MOV X1, #tbl_6f89
+     240F LB A, off(00133h)
+     2411 CAL label_5839
+     2414 SJ label_2449
+     2416 JBS off(00124h).7, label_2448
+     2419 JBS off(0011fh).5, label_2448
+     241C L A, off(0011ah)
+     241E AND A, #0907ch
+     2421 JNE label_2448
+     --
+     5203 J label_7b29
+     5206 STB A, [DP]
+     5207 INC X1
+     5208 INC DP
+     5209 LCB A, [X1]
+     520B MOVB [DP], A
+     520D INC X1
+     520E INC DP
+   > 520F CMP X1, #tbl_6f89
+     5213 JNE label_5209
+     5215 MOVB r0, #040h
+     5217 JBR off(00219h).3, label_5253
+     521A MOVB r0, #020h
+     521C LCB A, tbl_60f4
+     5220 JNE label_5253
+     5222 NOP
+     5223 NOP
+     --
+== 6F95 len 5 
+   19 78 19 19 19
+     3E1C JLE label_3e21
+     3E1E INCB (001cah-00180h)[USP]
+     3E21 CMPB A, (001c9h-00180h)[USP]
+     3E24 JLE label_3e29
+     3E26 INCB (001c9h-00180h)[USP]
+     3E29 LB A, off(002bbh)
+     3E2B JNE label_3e56
+     3E2D MOVB off(002bbh), #002h
+   > 3E31 MOV X1, #tbl_6f95
+     3E34 MOV DP, #001b3h
+     3E37 MOVB r6, #027h
+     3E39 LB A, [DP]
+     3E3A ADDB A, #001h
+     3E3C JLT label_3e42
+     3E3E CMPCB A, [X1]
+     3E40 JLT label_3e44
+     3E42 LCB A, [X1]
+     --
+== 6F9A len 24 
+   ff ff ff ff ff fe ff ff ff ff ff fd ff ff ff ff ff fe ff ff ff ff ff fd
+     050F JBS off(0011ah).7, label_0515
+     0512 JBR off(00128h).6, label_04e6
+     0515 SC
+     0516 SB off(00124h).2
+     0519 MB off(0012ah).1, C
+     051C LB A, off(00134h)
+     051E EXTND
+     051F MOV X1, A
+   > 0520 LCB A, tbl_6f9a[X1]
+     0524 ANDB off(00128h), A
+     0527 LB A, off(00134h)
+     0529 JNE label_0553
+     052B JBR off(00128h).2, label_0539
+     052E JBS off(0011fh).7, label_0553
+     0531 JBS off(00128h).0, label_054a
+     0534 RB off(00128h).1
+     0537 SJ label_0551
+     --
+== 6FB2 len 30 
+   07 08 09 0a 0b 00 01 02 03 04 05 06 07 08 09 0a 0b 00 01 02 03 04 05 06 07 08 09 0a 0b 00
+     0569 ANDB A, #001h
+     056B TBR off(00128h)
+     056E JNE label_0581
+     0570 CLR A
+     0571 LB A, off(00134h)
+     0573 JBR off(0013ch).0, label_0578
+     0576 ADDB A, #006h
+     0578 MOV X1, A
+   > 0579 LCB A, tbl_6fb2[X1]
+     057D CMPB A, off(0013bh)
+     057F JGE label_0584
+     0581 J label_065f
+     0584 LB A, off(0013ch)
+     0586 SLLB A
+     0587 EXTND
+     0588 MOV X1, A
+     0589 JBS off(00125h).4, label_05af
+     --
+== 6FD0 len 48 
+   00 00 77 22 ee 44 77 44 dd 88 ff ff ee 88 77 88 bb 11 bb 22 ff ff bb 44 dd 11 dd 22 ee 11 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+     421A ST A, IE
+     421C LB A, r3
+     421D CAL label_56b0
+     4220 CMPB A, r0
+     4221 JNE label_4230
+     4223 LB A, r2
+     4224 EXTND
+     4225 SLL A
+   > 4226 LC A, tbl_6fd0[ACC]
+     422B JEQ label_4265
+     422D CMP A, er0
+     422E JEQ label_4265
+     4230 L A, 0fah
+     4232 ST A, IE
+     4234 ANDB PSWH, #0feh
+     4237 RB TCON0.4
+     423A RB TCON0.2
+     --
+== 7000 len 10 
+   00 30 50 70 90 b0 d0 e0 f0 00
+     0A40 STB A, (001c4h-00180h)[USP]
+     0A42 LB A, r6
+     0A43 STB A, (001c7h-00180h)[USP]
+     0A45 LB A, 0bch
+     0A47 JBS off(00212h).2, label_0a4f
+     0A4A JBS off(00212h).4, label_0a4f
+     0A4D LB A, 0bfh
+     0A4F STB A, r2
+   > 0A50 MOV X1, #tbl_7000
+     0A53 MOVB r3, (001bbh-00180h)[USP]
+     0A56 MOVB r6, #008h
+     0A58 RB PSWL.4
+     0A5A CAL label_59b2
+     0A5D STB A, (001beh-00180h)[USP]
+     0A5F LB A, r6
+     0A60 STB A, (001bbh-00180h)[USP]
+     0A62 LB A, 0bfh
+     --
+     0A56 MOVB r6, #008h
+     0A58 RB PSWL.4
+     0A5A CAL label_59b2
+     0A5D STB A, (001beh-00180h)[USP]
+     0A5F LB A, r6
+     0A60 STB A, (001bbh-00180h)[USP]
+     0A62 LB A, 0bfh
+     0A64 STB A, r2
+   > 0A65 MOV X1, #tbl_7000
+     0A68 MOVB r3, (001bch-00180h)[USP]
+     0A6B MOVB r6, #008h
+     0A6D RB PSWL.4
+     0A6F CAL label_59b2
+     0A72 STB A, (001c0h-00180h)[USP]
+     0A74 LB A, r6
+     0A75 STB A, (001bch-00180h)[USP]
+     0A77 JBR off(00216h).7, label_0a99
+     --
+== 700A len 10 
+   00 30 50 70 90 b0 d0 e0 f0 00
+     2460 MB C, 0b8h.4
+     2463 MB PSWL.4, C
+     2465 MOV X1, #tbl_703c
+     2468 CAL label_59b2
+     246B MOV X2, A
+     246C LB A, r6
+     246D STB A, off(001c8h)
+     246F MOVB r2, 0bfh
+   > 2472 MOV X1, #tbl_700a
+     2475 MOVB r3, off(001bdh)
+     2478 MOVB r6, #008h
+     247A RB PSWL.4
+     247C CAL label_59b2
+     247F MOVB off(001bdh), r6
+     2482 MOVB r0, #00ah
+     2484 MOVB r1, #014h
+     2486 MOVB r3, off(001c8h)
+     --
+== 7014 len 20 
+   00 0d 1a 26 40 53 60 6d 80 86 93 9d a0 ad c0 c7 d0 e0 f0 00
+     09F9 LB A, #0d0h
+     09FB CMPB A, off(00238h)
+     09FD MB off(00218h).5, C
+     0A00 LB A, #03ah
+     0A02 JBS off(00217h).0, label_0a07
+     0A05 LB A, #040h
+     0A07 CMPB A, off(00238h)
+     0A09 MB off(00217h).0, C
+   > 0A0C MOV X1, #tbl_7014
+     0A0F MOVB r3, (001c6h-00180h)[USP]
+     0A12 MOVB r2, off(00238h)
+     0A15 MOVB r6, #012h
+     0A17 MB C, 0b8h.4
+     0A1A MB PSWL.4, C
+     0A1C CAL label_59b2
+     0A1F STB A, (001c2h-00180h)[USP]
+     0A21 LB A, r6
+     --
+== 7028 len 20 
+   00 11 1c 2b 39 47 55 64 72 80 87 8e 95 9c ab b9 c7 d5 e4 00
+     0A12 MOVB r2, off(00238h)
+     0A15 MOVB r6, #012h
+     0A17 MB C, 0b8h.4
+     0A1A MB PSWL.4, C
+     0A1C CAL label_59b2
+     0A1F STB A, (001c2h-00180h)[USP]
+     0A21 LB A, r6
+     0A22 STB A, (001c6h-00180h)[USP]
+   > 0A24 MOV X1, #tbl_7028
+     0A27 MOVB r3, (001c7h-00180h)[USP]
+     0A2A MOVB r2, 0c2h
+     0A2D MOVB r6, #012h
+     0A2F MB C, 0b8h.3
+     0A32 JBR off(00227h).5, label_0a3b
+     0A35 MOVB r2, off(00238h)
+     0A38 MB C, 0b8h.4
+     0A3B MB PSWL.4, C
+     --
+== 703C len 20 
+   00 0d 1a 26 40 53 60 6d 80 86 93 9d a0 ad c0 c7 d0 e0 f0 00
+     244F JBR off(00131h).3, label_2448
+     2452 JBR off(00131h).4, label_2448
+     2455 JBS off(00131h).5, label_2448
+     2458 MOVB r3, off(001c8h)
+     245B MOVB r2, off(00133h)
+     245E MOVB r6, #012h
+     2460 MB C, 0b8h.4
+     2463 MB PSWL.4, C
+   > 2465 MOV X1, #tbl_703c
+     2468 CAL label_59b2
+     246B MOV X2, A
+     246C LB A, r6
+     246D STB A, off(001c8h)
+     246F MOVB r2, 0bfh
+     2472 MOV X1, #tbl_700a
+     2475 MOVB r3, off(001bdh)
+     2478 MOVB r6, #008h
+     --
+== 7050 len 210 
+   10 77 91 ac a8 af b3 b0 c1 bf 10 77 9a af af b4 b8 b4 c5 c2 10 77 9b b3 af ba be b7 c8 c5 10 80 a1 b7 b2 b9 be b7 c8 c6 10 83 a6 af b3 b9 c0 b8 ...
+     130C MOV X1, #tbl_7122
+     130F JBR off(0011ch).5, label_1315
+     1312 JBS off(00120h).5, label_133e
+     1315 MOV DP, #tbl_726c
+     1318 MOVB r4, #000h
+     131A JBS off(00127h).1, label_132b
+     131D MOVB r3, off(001c6h)
+     1320 MOV er3, off(001c2h)
+   > 1323 MOV X1, #tbl_7050
+     1326 MOV DP, #tbl_71f4
+     1329 MOVB r4, #000h
+     132B JBR off(00121h).6, label_133e
+     132E LB A, r4
+     132F CMPB A, r3
+     1330 JGT label_133e
+     1332 ADDB A, #00ah
+     1334 CMPB A, r3
+     --
+== 7122 len 17 
+   40 88 a2 8e 9b a3 ac bc b4 c0 40 88 a2 8e 9b a3 ac
+     12F5 MOVB off(001d9h), #00ah
+     12F9 SB off(00127h).1
+     12FC MOVB r0, #00ah
+     12FE MOVB r1, #014h
+     1300 MOVB r2, off(001bch)
+     1303 MOV X2, off(001c0h)
+     1306 MOVB r3, off(001c7h)
+     1309 MOV er3, off(001c4h)
+   > 130C MOV X1, #tbl_7122
+     130F JBR off(0011ch).5, label_1315
+     1312 JBS off(00120h).5, label_133e
+     1315 MOV DP, #tbl_726c
+     1318 MOVB r4, #000h
+     131A JBS off(00127h).1, label_132b
+     131D MOVB r3, off(001c6h)
+     1320 MOV er3, off(001c2h)
+     1323 MOV X1, #tbl_7050
+     --
+== 7133 len 193 
+   bc b4 c0 40 88 a2 8e 9b a3 ac bc b4 c0 40 88 ab 9e ad b8 c2 bf ce c4 40 88 a2 8e 9b a3 ac bc b4 c0 60 95 a8 93 9f ab b4 c2 bc c8 80 a2 ae 99 a9 ...
+     41D2 L A, 00382h[X1]
+     41D5 ST A, 0030ch[X1]
+     41D8 MOV DP, #00300h
+     41DB JBR off(00216h).2, label_41e3
+     41DE MB C, 0b8h.5
+     41E1 JLT label_41ef
+     41E3 CMP [DP], #09862h
+     41E7 JGT label_41ef
+   > 41E9 CMP [DP], #tbl_7133
+     41ED JGE label_41f3
+     41EF MOV [DP], #08000h
+     41F3 ADD DP, #00004h
+     41F7 CMP DP, #0030ch
+     41FB JLT label_41db
+     41FD MB C, (00128h-00180h)[USP].2
+     4200 JGE label_4265
+     4202 L A, 0fah
+     --
+     5A68 ROR A
+     5A69 CMPB r3, #000h
+     5A6C JEQ label_5a71
+     5A6E L A, #0ffffh
+     5A71 RT
+     5A72 MOV X2, #00010h
+     5A75 MOV DP, #01000h
+     5A78 SJ label_5a80
+   > 5A7A MOV X2, #tbl_7133
+     5A7D MOV DP, #09862h
+     5A80 CMP A, X2
+     5A82 JLE label_5a8a
+     5A84 CMP A, DP
+     5A86 JLT label_5a8d
+     5A88 MOV X2, DP
+     5A8A L A, X2
+     5A8B CLR er0
+     --
+== 71F4 len 120 
+   2d 7a 97 a2 ab b1 bb b5 c7 bc 2d 7a 97 a2 ab b1 bb b5 c7 bc 2d 7a 97 a2 ab b1 bb b5 c7 bc 30 80 98 a2 ac b4 be b6 c6 bb 30 8b a0 ab b1 b9 c0 b9 ...
+     130F JBR off(0011ch).5, label_1315
+     1312 JBS off(00120h).5, label_133e
+     1315 MOV DP, #tbl_726c
+     1318 MOVB r4, #000h
+     131A JBS off(00127h).1, label_132b
+     131D MOVB r3, off(001c6h)
+     1320 MOV er3, off(001c2h)
+     1323 MOV X1, #tbl_7050
+   > 1326 MOV DP, #tbl_71f4
+     1329 MOVB r4, #000h
+     132B JBR off(00121h).6, label_133e
+     132E LB A, r4
+     132F CMPB A, r3
+     1330 JGT label_133e
+     1332 ADDB A, #00ah
+     1334 CMPB A, r3
+     1335 JLE label_133e
+     --
+== 726C len 120 
+   2d 7a 97 a2 ab b1 bb b5 c7 bc 2d 7a 97 a2 ab b1 bb b5 c7 bc 2d 7a 97 a2 ab b1 bb b5 c7 bc 30 80 98 a2 ac b4 be b6 c6 bb 30 8b a0 ab b1 b9 c0 b9 ...
+     12FE MOVB r1, #014h
+     1300 MOVB r2, off(001bch)
+     1303 MOV X2, off(001c0h)
+     1306 MOVB r3, off(001c7h)
+     1309 MOV er3, off(001c4h)
+     130C MOV X1, #tbl_7122
+     130F JBR off(0011ch).5, label_1315
+     1312 JBS off(00120h).5, label_133e
+   > 1315 MOV DP, #tbl_726c
+     1318 MOVB r4, #000h
+     131A JBS off(00127h).1, label_132b
+     131D MOVB r3, off(001c6h)
+     1320 MOV er3, off(001c2h)
+     1323 MOV X1, #tbl_7050
+     1326 MOV DP, #tbl_71f4
+     1329 MOVB r4, #000h
+     132B JBR off(00121h).6, label_133e
+     --
+== 72E4 len 22 
+   5a 5a 5a 5a 44 30 1d 10 08 04 5a 5a 5a 5a 44 30 1d 10 08 04 5a 5a
+     0B64 JBS off(0021dh).4, label_0bc2
+     0B67 MOVB r0, #00ah
+     0B69 MOVB r1, #014h
+     0B6B MOVB r2, (001bbh-00180h)[USP]
+     0B6E MOV X2, (001beh-00180h)[USP]
+     0B71 JBS off(00227h).5, label_0b8b
+     0B74 MOVB r3, (001c6h-00180h)[USP]
+     0B77 MOV er3, (001c2h-00180h)[USP]
+   > 0B7A MOV X1, #tbl_72e4
+     0B7D JBR off(00214h).5, label_0b83
+     0B80 JBS off(00218h).5, label_0baf
+     0B83 MOV DP, #tbl_7474
+     0B86 MOVB r4, #000h
+     0B88 JBR off(0021fh).1, label_0b99
+     0B8B MOVB r3, (001c7h-00180h)[USP]
+     0B8E MOV er3, (001c4h-00180h)[USP]
+     0B91 MOV X1, #tbl_73ac
+     --
+== 72FA len 178 
+   5a 5a 44 30 1d 10 08 04 5a 5a 5a 5a 44 30 1d 10 08 04 6f 6f 6f 65 52 40 28 1c 10 0c 80 80 80 75 66 51 3d 30 26 22 89 89 89 80 72 5c 42 36 2e 2c ...
+     2AF1 JEQ label_2af5
+     2AF3 MOVB r2, #0ffh
+     2AF5 LB A, r2
+     2AF6 STB A, r2
+     2AF7 MOVB r3, 0cch
+     2AFA L A, er1
+     2AFB ST A, 0cch
+     2AFD SJ label_2b1d
+   > 2AFF L A, #tbl_72fa
+     2B02 RB off(00231h).3
+     2B05 SJ label_2ae1
+     2B07 LB A, #003h
+     2B09 CMPB 0abh, A
+     2B0C JLT label_2b1d
+     2B0E STB A, 0abh
+     2B10 RB off(00231h).4
+     2B13 SB off(00231h).3
+     --
+== 73AC len 200 
+   5a 5a 5a 5a 44 30 1d 10 08 04 5a 5a 5a 5a 44 30 1d 10 08 04 6f 6f 6f 65 52 40 28 1c 10 0c 89 89 89 80 72 5c 48 3c 34 30 9a 9a 9a 91 85 7a 64 51 ...
+     0B7A MOV X1, #tbl_72e4
+     0B7D JBR off(00214h).5, label_0b83
+     0B80 JBS off(00218h).5, label_0baf
+     0B83 MOV DP, #tbl_7474
+     0B86 MOVB r4, #000h
+     0B88 JBR off(0021fh).1, label_0b99
+     0B8B MOVB r3, (001c7h-00180h)[USP]
+     0B8E MOV er3, (001c4h-00180h)[USP]
+   > 0B91 MOV X1, #tbl_73ac
+     0B94 MOV DP, #tbl_74e2
+     0B97 MOVB r4, #000h
+     0B99 NOP
+     0B9A NOP
+     0B9B NOP
+     0B9C JBR off(00219h).6, label_0baf
+     0B9F LB A, r4
+     0BA0 CMPB A, r3
+     --
+== 7474 len 110 
+   5a 5a 5a 5a 47 3b 2c 1d 15 11 5a 5a 5a 5a 49 3f 34 24 1c 18 5a 5a 5a 5a 4b 43 3b 2c 23 1f 5a 5a 5a 5a 4f 47 41 33 2a 26 6f 6f 6f 6f 61 56 4d 41 ...
+     0B6B MOVB r2, (001bbh-00180h)[USP]
+     0B6E MOV X2, (001beh-00180h)[USP]
+     0B71 JBS off(00227h).5, label_0b8b
+     0B74 MOVB r3, (001c6h-00180h)[USP]
+     0B77 MOV er3, (001c2h-00180h)[USP]
+     0B7A MOV X1, #tbl_72e4
+     0B7D JBR off(00214h).5, label_0b83
+     0B80 JBS off(00218h).5, label_0baf
+   > 0B83 MOV DP, #tbl_7474
+     0B86 MOVB r4, #000h
+     0B88 JBR off(0021fh).1, label_0b99
+     0B8B MOVB r3, (001c7h-00180h)[USP]
+     0B8E MOV er3, (001c4h-00180h)[USP]
+     0B91 MOV X1, #tbl_73ac
+     0B94 MOV DP, #tbl_74e2
+     0B97 MOVB r4, #000h
+     0B99 NOP
+     --
+== 74E2 len 19 
+   5a 5a 5a 5a 47 3b 2c 1d 15 11 5a 5a 5a 5a 49 3f 34 24 1c
+     0B7D JBR off(00214h).5, label_0b83
+     0B80 JBS off(00218h).5, label_0baf
+     0B83 MOV DP, #tbl_7474
+     0B86 MOVB r4, #000h
+     0B88 JBR off(0021fh).1, label_0b99
+     0B8B MOVB r3, (001c7h-00180h)[USP]
+     0B8E MOV er3, (001c4h-00180h)[USP]
+     0B91 MOV X1, #tbl_73ac
+   > 0B94 MOV DP, #tbl_74e2
+     0B97 MOVB r4, #000h
+     0B99 NOP
+     0B9A NOP
+     0B9B NOP
+     0B9C JBR off(00219h).6, label_0baf
+     0B9F LB A, r4
+     0BA0 CMPB A, r3
+     0BA1 JGT label_0baf
+     --
+== 74F5 len 91 
+   18 5a 5a 5a 5a 4b 43 3b 2c 23 1f 5a 5a 5a 5a 4f 47 41 33 2a 26 6f 6f 6f 6f 61 56 4d 41 39 35 8c 8c 8c 7b 69 60 59 4d 46 42 97 97 97 81 6f 68 62 ...
+     54A1 L A, off(00214h)
+     54A3 AND A, #014fdh
+     54A6 JNE label_54a9
+     54A8 RC
+     54A9 MB off(00225h).7, C
+     54AC J label_7a55
+     54AF JNE label_54b9
+     54B1 L A, off(00214h)
+   > 54B3 AND A, #tbl_74f5
+     54B6 JNE label_54b9
+     54B8 RC
+     54B9 MB off(00234h).7, C
+     54BC SB off(00230h).3
+     54BF JNE label_54f2
+     54C1 CAL label_5be4
+     54C4 L A, TM1
+     54C6 ADD A, #00a00h
+     --
+== 7550 len 200 
+   80 80 80 a4 a4 a4 a4 a4 a4 a4 80 80 80 a4 a4 a4 a4 a4 a4 a4 80 80 80 a4 a4 a4 a4 a4 a4 a4 80 80 80 a4 a4 a4 a4 a4 a4 a4 80 80 80 97 97 97 97 97 ...
+     17A0 MOV er3, off(001c4h)
+     17A3 MOV X1, #tbl_7618
+     17A6 RB PSWL.5
+     17A8 JBR off(0011ch).5, label_17ae
+     17AB JBS off(00120h).5, label_17ba
+     17AE JBS off(00127h).1, label_17ba
+     17B1 MOVB r3, off(001c6h)
+     17B4 MOV er3, off(001c2h)
+   > 17B7 MOV X1, #tbl_7550
+     17BA CAL label_59e4
+     17BD LB A, r4
+     17BE SRLB A
+     17BF STB A, r0
+     17C0 JBS off(00125h).4, label_1816
+     17C3 JBS off(0011ah).6, label_17c9
+     17C6 JBS off(0012fh).6, label_17e6
+     17C9 JBS off(0012fh).3, label_17f8
+     --
+== 7618 len 200 
+   80 80 80 a4 a4 a4 a4 a4 a4 a4 80 80 80 a4 a4 a4 a4 a4 a4 a4 80 80 80 97 97 97 97 97 97 97 80 80 80 97 97 97 97 97 97 97 80 80 80 97 97 97 97 97 ...
+     178D XORB PSWH, #080h
+     1790 MB off(00126h).3, C
+     1793 MOVB r0, #00ah
+     1795 MOVB r1, #014h
+     1797 MOVB r2, off(001bch)
+     179A MOV X2, off(001c0h)
+     179D MOVB r3, off(001c7h)
+     17A0 MOV er3, off(001c4h)
+   > 17A3 MOV X1, #tbl_7618
+     17A6 RB PSWL.5
+     17A8 JBR off(0011ch).5, label_17ae
+     17AB JBS off(00120h).5, label_17ba
+     17AE JBS off(00127h).1, label_17ba
+     17B1 MOVB r3, off(001c6h)
+     17B4 MOV er3, off(001c2h)
+     17B7 MOV X1, #tbl_7550
+     17BA CAL label_59e4
+     --
+== 76E0 len 110 
+   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ...
+     247C CAL label_59b2
+     247F MOVB off(001bdh), r6
+     2482 MOVB r0, #00ah
+     2484 MOVB r1, #014h
+     2486 MOVB r3, off(001c8h)
+     2489 MOVB r2, r6
+     248B MOV er3, X2
+     248D MOV X2, A
+   > 248E MOV X1, #tbl_76e0
+     2491 RB PSWL.5
+     2493 CAL label_59e4
+     2496 LCB A, tbl_60e5
+     249A MOVB A, r4
+     249C JEQ label_24b0
+     249E LB A, (0029dh-00280h)[USP]
+     24A0 MB C, ACC.7
+     24A3 JGE label_24ab
+     --

@@ -1,0 +1,27 @@
+6424	Data 6424 (14 bytes)	first read at 436E
+65CC	Data 65CC (21 bytes)	first read at 4592
+69A8	Data 69A8 (22 bytes)	first read at 45EC
+69BE	Data 69BE (40 bytes)	first read at 4768
+6CCA	Data 6CCA (3 bytes)	first read at 48CD
+600D	Byte 600D	first read at 48E6
+600E	Byte 600E	first read at 48F2
+6C68	Data 6C68 (49 bytes)	first read at 49D3
+6007	Byte 6007	first read at 5591
+6008	Byte 6008	first read at 5599
+600A	Byte 600A	first read at 55AE
+6014	Byte 6014	first read at 55F4
+6015	Byte 6015	first read at 5609
+6016	Byte 6016	first read at 5624
+6017	Byte 6017	first read at 563C
+6018	Byte 6018	first read at 564D
+600C	Byte 600C	first read at 5655
+6019	Byte 6019	first read at 5666
+601A	Byte 601A	first read at 5677
+601B	Byte 601B	first read at 56A2
+6297	Curve 6297	first read at 5765
+672B	Curve 672B part 1 by coolant temperature	first read at 59C5
+6739	Curve 672B part 2 by coolant temperature	first read at 59C5
+6AD9	Curve 6AD9 by engine speed	first read at 5AC5
+6AE7	Curve 6AE7	first read at 5AE4
+6257	Curve 6257	first read at 5B7A
+600F	Byte 600F	first read at 76BD

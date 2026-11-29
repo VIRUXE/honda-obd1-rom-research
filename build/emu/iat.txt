@@ -1,0 +1,4 @@
+key on;  3;   rpm=0 map=100 iat=-10
+crank;   1.5; rpm=300 map=90 iat=-10 starter
+idle;    60;  rpm=800 map=35 iat=-10
+hot;     40;  rpm=800 map=35 iat=80

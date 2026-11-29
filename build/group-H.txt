@@ -1,0 +1,41 @@
+6668	Curve 6668	
+6677	Curve 6677	
+66BE	Data 66BE (8 bytes)	
+66C6	Data 66C6 (8 bytes)	
+66CE	Data 66CE (14 bytes)	
+66DC	Data 66DC (14 bytes)	
+66EA	Data 66EA (28 bytes)	
+6706	Data 6706 (88 bytes)	
+675E	Data 675E (88 bytes)	possibly the P30 type's 656E (Torque Reduction Ignition Retard vs RPM) by order
+692D	Data 692D (28 bytes)	
+6949	Data 6949 (28 bytes)	
+6965	Data 6965 (28 bytes)	
+69A5	Curve 69A5 by intake air temperature	
+69B7	Curve 69B7 by intake air temperature	
+69F0	Data 69F0 (14 bytes)	
+69FE	Curve 69FE	possibly the P30 type's 6792 (Idle Speed Drop Catch Window vs Coolant Temperature) by order
+6A0C	Curve 6A0C	possibly the P30 type's 67A0 (Idle Speed Drop Catch Gain vs Coolant Temperature) by order
+6AB0	Curve 6AB0 by coolant temperature	
+6ABA	Curve 6ABA by intake air temperature	possibly the P30 type's 6844 (Idle Valve A/C Addition vs Intake Air Temp (Automatic)) by order
+6AC9	Curve 6AC9	possibly the P30 type's 6853 (Idle Valve A/C Addition vs Intake Air Temp (Manual)) by order
+6AD8	Curve 6AD8 by engine speed	possibly the P30 type's 6862 (Idle Valve A/C Addition Speed Factor) by order
+6B2C	Curve 6B2C by engine speed	
+6B3B	Curve 6B3B by engine speed	
+6B4A	Data 6B4A (24 bytes)	possibly the P30 type's 68B6 (Idle Valve Opening on Deceleration vs Speed (High Cam)) by code 4
+6BB0	Data 6BB0 (18 bytes)	
+6D44	Data 6D44 (39 bytes)	
+6D6B	Byte 6D6B	possibly the P30 type's 6AB3 (Index Base for RAM Start-Up Values (Not a Table)) by code 6
+6D92	Data 6D92 (13 bytes)	possibly the P30 type's 6AE7 (Tip-In Ignition Retard vs Engine Speed) by code 4
+6D9F	Data 6D9F (6 bytes)	
+6DA5	Curve 6DA5	
+6F86	Data 6F86 (3 bytes)	possibly the P30 type's 6CCA (Data Link Identification Bytes) by order
+700A	Data 700A (10 bytes)	
+703C	Data 703C (20 bytes)	
+71F4	Data 71F4 (120 bytes)	possibly the P30 type's 71D6 (named item or map) by order
+726C	Data 726C (120 bytes)	
+7474	Data 7474 (110 bytes)	
+74E2	Data 74E2 (19 bytes)	
+74F5	Data 74F5 (91 bytes)	
+7550	Data 7550 (200 bytes)	
+7618	Data 7618 (200 bytes)	
+76E0	Data 76E0 (110 bytes)	

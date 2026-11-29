@@ -1,0 +1,856 @@
+# What obd1-p28.xdf holds besides the main maps of the maps file. Addresses are those of the P28 type
+# (checked on the P28 with ROM number 304); every table below is loaded by an instruction of
+# that ROM. Sources and what is not checked: README.md.
+#
+# value and x are kinds of make_xdf.py (VALUES and BREAKPOINTS there say what each stands for).
+
+# RAM bytes that feed curve lookups, for survey_tables.py: those of the P30 type, found again in the
+# 304 listing as the bytes loaded before the same tables (most are 0x18 higher).
+[inputs]
+"0D9" = ["temp", "coolant temperature"]
+"0D8" = ["temp", "intake air temperature"]
+"238" = ["rpm-code", "engine speed"]
+"0C2" = ["rpm-linear", "engine speed"]
+"0BF" = ["map-code", "manifold pressure"]
+"237" = ["map-code", "manifold pressure"]
+"0CC" = ["kmh", "road speed"]
+"0BC" = ["baro", "barometric pressure"]
+"0DB" = ["volts", "battery voltage"]
+"0D1" = ["tps-volts", "throttle position"]
+
+[[scalar]]
+category = "Limits"
+name = "Rev Limit Cut (Low Cam)"
+doc = "Fuel is cut above this engine speed while VTEC is off."
+address = 0x649B
+value = "rpm-period"
+
+[[scalar]]
+category = "Limits"
+name = "Rev Limit Resume (Low Cam)"
+doc = "Fuel comes back below this engine speed while VTEC is off. Keep it below the cut."
+address = 0x6495
+value = "rpm-period"
+
+[[scalar]]
+category = "Limits"
+name = "Rev Limit Cut (High Cam)"
+doc = "Fuel is cut above this engine speed while VTEC is on. The engine is on the high cam at the limiter, so this is the one that matters at full power."
+address = 0x64A7
+value = "rpm-period"
+
+[[scalar]]
+category = "Limits"
+name = "Rev Limit Resume (High Cam)"
+doc = "Fuel comes back below this engine speed while VTEC is on. Keep it below the cut."
+address = 0x64A1
+value = "rpm-period"
+
+[[grid]]
+category = "VTEC"
+name = "VTEC Switch Points"
+doc = "Engine speeds at which VTEC switches. Under load: VTEC comes on above On when the manifold pressure is over the VTEC Load Threshold. At any load: VTEC comes on above On whatever the load. It always goes off below the lowest Off. The ROM keeps two copies and a strap on the board chooses one, so change both rows."
+address = 0x6542
+rows = ["Copy 1", "Copy 2"]
+cols = ["Off (load)", "On (load)", "Off (any load)", "On (any load)"]
+value = "rpm-code"
+unit = "RPM"
+
+[[curve]]
+category = "VTEC"
+name = "VTEC Load Threshold (Copy 1)"
+doc = "The manifold pressure VTEC needs between the two On speeds, by engine speed. Goes with Copy 1 of VTEC Switch Points."
+address = 0x654A
+count = 7
+x = "rpm-code"
+value = "map-code"
+unit = "kPa"
+
+[[curve]]
+category = "VTEC"
+name = "VTEC Load Threshold (Copy 2)"
+doc = "The manifold pressure VTEC needs between the two On speeds, by engine speed. Goes with Copy 2 of VTEC Switch Points."
+address = 0x6558
+count = 7
+x = "rpm-code"
+value = "map-code"
+unit = "kPa"
+
+[[curve]]
+category = "Idle"
+name = "Idle Speed vs Coolant Temperature"
+doc = "The idle speed the engine computer aims for at each coolant temperature in normal running (0x2FD1 to 0x2FD7, 0x3076). From the code, it is used only while the engine is cold; warm, the target is one of the numbers inside the instructions from 0x2FDA (the first is 090Bh, 810 rpm), as in the P30 type."
+address = 0x68CB
+count = 7
+x = "temp"
+value = "rpm-period"
+unit = "RPM"
+
+[[curve]]
+category = "Idle"
+name = "Idle Speed vs Coolant Temperature (After Start)"
+doc = "The idle speed the engine computer aims for at each coolant temperature in the phase after starting, before flag 21Ah.0 is set (0x309D to 0x30A9, the flag set at 0x2F94 to 0x2FCE); road speed is one of the things that sets it. CROME calls this table idle speed while moving, which the code does not bear out."
+address = 0x68E0
+count = 7
+x = "temp"
+value = "rpm-period"
+unit = "RPM"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Intake Air Temperature Fuel Correction"
+doc = "Fuel multiplier by intake air temperature. 1.00 changes nothing; more is richer."
+address = 0x6172
+count = 7
+x = "temp"
+value = "ratio32768"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Coolant Fuel Correction (Open Loop, Light Load)"
+doc = "Fuel multiplier by coolant temperature. 1.00 changes nothing; more is richer. This ROM blends three curves by manifold pressure, in open loop and again in closed loop: a light-load, a mid-load and a high-load one, between the three pressures of Coolant Fuel Correction MAP Blend Points (0x1E6C to 0x1ED6, 0x7843 to 0x7882). This is the light-load curve of open loop (kept in 16Ah)."
+address = 0x611E
+count = 7
+x = "temp"
+value = "ratio64"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Coolant Fuel Correction (Open Loop, High Load)"
+doc = "Fuel multiplier by coolant temperature at high manifold pressure in open loop (kept in 16Bh). It also decides whether the Open Loop Enrichment Map is used: at 0x7BF1 the map's enrichment is dropped whenever it is smaller than this correction, so the engine gets the larger of the two, not both. After the start this value fades towards the Coolant Fuel Correction (Open Loop, High Load, Settled) curve (0x1EB9 to 0x1ECC)."
+address = 0x612C
+count = 7
+x = "temp"
+value = "ratio64"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Coolant Fuel Correction (Closed Loop, Light Load)"
+doc = "Fuel multiplier by coolant temperature at light load in closed loop (kept in 16Ch)."
+address = 0x613A
+count = 7
+x = "temp"
+value = "ratio64"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Coolant Fuel Correction (Closed Loop, High Load)"
+doc = "Fuel multiplier by coolant temperature at high manifold pressure in closed loop (kept in 16Dh)."
+address = 0x6148
+count = 7
+x = "temp"
+value = "ratio64"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Transient Fuel Coolant Multiplier"
+doc = "Multiplier by coolant temperature on the extra fuel given when the throttle opens (kept in 181h, used at 0x1377). 1.00 changes nothing. It is not part of the coolant fuel correction itself."
+address = 0x6156
+count = 7
+x = "temp"
+value = "ratio64"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Coolant Fuel Correction (Open Loop, High Load, Settled)"
+doc = "The level the high-load open-loop coolant correction fades to: the difference between that curve and this one is cut by a fortieth on each pass once the conditions at 0x1E94 to 0x1EB7 hold (kept in 16Fh; 0x1EB9 to 0x1ECC, 0x7863)."
+address = 0x6164
+count = 7
+x = "temp"
+value = "ratio64"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "After-Start Fuel vs Coolant Temperature"
+doc = "Extra fuel just after the engine starts, by coolant temperature. A bigger number is more fuel; the scale is CROME's (stored value / 1024)."
+address = 0x619F
+count = 8
+x = "temp"
+value = "ratio1024"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Cranking Fuel vs Coolant Temperature"
+doc = "Injector time while the starter turns the engine, by coolant temperature."
+address = 0x641C
+count = 9
+x = "temp"
+value = "ms"
+unit = "ms"
+
+[[grid]]
+category = "Fuel Corrections"
+name = "Individual Cylinder Fuel Trim"
+doc = "Fuel multiplier for each injector: the injector time is multiplied by byte / 128 (0x2280), so 1.000 changes nothing and more is richer. Used only while the switch Individual Cylinder Fuel Trim Enable (60F8) is on; the factory ROM has it off. CROME shows these bytes the other way round (2 - byte / 128), which the code does not bear out."
+address = 0x62C7
+rows = ["Multiplier"]
+cols = ["1", "2", "3", "4"]
+value = "ratio128"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Hot Engine Ignition Retard (High Load)"
+doc = "Degrees of ignition taken out while the engine is hot (coolant byte under 23h, about 86 °C), by coolant temperature, at high load; blended with the Light Load curve by manifold pressure between the hot pair of Ignition Temperature Correction MAP Blend Points, then negated (0x45BA to 0x45D9, 0x0C16 to 0x0C2F, kept in 242h). All zero in the factory ROM. CROME calls the matching P30 curve retard 1."
+address = 0x6CE6
+count = 6
+x = "temp"
+value = "degrees"
+unit = "°"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Hot Engine Ignition Retard (Light Load)"
+doc = "Degrees of ignition taken out while the engine is hot (coolant byte under 23h), by coolant temperature, at light load; blended with the High Load curve by manifold pressure (0x45BD, kept in 254h). CROME calls the matching P30 curve retard 2."
+address = 0x6CDA
+count = 6
+x = "temp"
+value = "degrees"
+unit = "°"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Cold Engine Ignition Advance (High Load)"
+doc = "Degrees of ignition advance added while the engine is not hot (coolant byte 23h or more), by coolant temperature, at high load; blended with the Light Load curve by manifold pressure between the cold pair of Ignition Temperature Correction MAP Blend Points (0x45C4, 0x0C16 to 0x0C2F, kept in 242h). It is added only while flag 221h.3 is set. CROME calls the matching P30 curve advance 1."
+address = 0x6CC8
+count = 7
+x = "temp"
+value = "degrees"
+unit = "°"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Cold Engine Ignition Advance (Light Load)"
+doc = "Degrees of ignition advance added while the engine is not hot, by coolant temperature, at light load; blended with the High Load curve by manifold pressure (0x45C7). CROME calls the matching P30 curve advance 2."
+address = 0x6CBA
+count = 7
+x = "temp"
+value = "degrees"
+unit = "°"
+
+[[grid]]
+category = "Ignition Corrections"
+name = "Ignition Temperature Correction MAP Blend Points"
+doc = "The manifold pressures between which the Light Load and High Load curves of the hot retard and of the cold advance are blended: at the high point and above the High Load curve is used alone, at the low point and below the Light Load one (0x0C16 to 0x0C28 with the blend at 0x5821, which reads the two bytes of a row together). The first row is used while the engine is hot (221h.2 set), the second otherwise."
+address = 0x6CD6
+rows = ["Hot engine", "Not hot"]
+cols = ["High point", "Low point"]
+value = "map-code"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Part Load Ignition Retard vs Coolant Temperature"
+doc = "Degrees of ignition taken out by coolant temperature at part load (0x45DE, kept in 256h). It applies only with option flag 227h.7 on, above low-cam rpm code 70h (78h to start), with the intake air byte under B5h, flag 21Ah.2 set and 21Ah.3, 21Dh.5 and 213h.1 clear; it comes in a degree at a time (0x0C62 to 0x0C6C, kept in 23Ah) and fades out between the two manifold pressures of Part Load Ignition Retard MAP Fade Points. CROME calls the matching P30 curve retard when the intake air is cold."
+address = 0x6CAC
+count = 6
+x = "temp"
+value = "degrees"
+unit = "°"
+
+[[grid]]
+category = "Ignition Corrections"
+name = "Part Load Ignition Retard MAP Fade Points"
+doc = "The Part Load Ignition Retard is whole at the lower manifold pressure and below, and gone at the upper one and above (0x0C5C, blend at 0x5821). Unlike the P30 type, the two bytes are next to each other."
+address = 0x6CB8
+rows = ["Manifold pressure"]
+cols = ["Gone at", "Whole at"]
+value = "map-code"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Hot Intake Air Ignition Retard"
+doc = "Degrees of ignition taken out by intake air temperature (0x470B to 0x4713, kept in 23Ch). It applies only with flags 221h.0 and 221h.1 set (manifold pressure code 237h over a limit near 9Ch) and 213h.1 clear. CROME calls the matching P30 curve retard by intake air temperature."
+address = 0x6CF2
+count = 5
+x = "temp"
+value = "degrees"
+unit = "°"
+
+# Switches: bytes the start-up code turns into flags (0x5F45 onwards, 0x6026, 0x7B83). Each was
+# matched to the switch of the P30 type that sets the same flag in this ROM's code; the names are
+# those of the pgmfi.org wiki's P30 map.
+
+[[flag]]
+category = "Switches"
+name = "VTEC Enabled"
+doc = "Ticked: the engine computer uses VTEC."
+address = 0x60E6
+
+[[flag]]
+category = "Switches"
+name = "Knock Sensor Enabled"
+doc = "Ticked: the engine computer uses a knock sensor. Off in ROMs for engines without one."
+address = 0x60E7
+
+[[flag]]
+category = "Switches"
+name = "Oxygen Sensor Heater Enabled"
+doc = "Ticked: the engine computer drives and checks the oxygen sensor heater (flag 216h.6, set at 0x7B83 to 0x7B94 as in the P30 type). While the byte at 60F3 is not zero, the flag follows the inverse of the strap flag 216h.0 instead and this switch does nothing."
+address = 0x60E8
+
+[[flag]]
+category = "Switches"
+name = "Barometric Sensor Enabled"
+doc = "Ticked: the engine computer uses its barometric pressure sensor (flag 227h.4, set at 0x6026 to 0x6034 as in the P30 type). With the byte at 60EA not zero and debug mode off, a strap input decides instead."
+address = 0x60E9
+
+[[flag]]
+category = "Switches"
+name = "Injector Test Disabled"
+doc = "Ticked: the injector circuit test is off (wiki, for the P30 type)."
+address = 0x60EC
+
+[[flag]]
+category = "Switches"
+name = "EGR Enabled"
+doc = "Ticked: the engine computer runs exhaust gas recirculation (wiki, for the P30 type). Off in ROMs for engines without it."
+address = 0x60F0
+
+# More maps, in the form the maps files use. Rows, columns, axes and what selects each were read from
+# the 304 listing (0x0B67 to 0x0BB1 ignition, 0x1306 to 0x133E fuel, 0x1793 to 0x17BF secondary,
+# 0x2458 to 0x2493 EGR lift).
+
+[[param]]
+category = "Fuel"
+name = "Fuel Map (Low Cam, EGR On)"
+doc = "Eleven rows the ROM uses in place of the first rows of the low-cam fuel map while exhaust gas recirculation is flowing. In the factory ROM EGR is switched off."
+address = 0x71F4
+kind = "table"
+rows = 11
+cols = 10
+scale = 0.25
+vtec = false
+row_axis = { label = "RPM", address = 0x7014, encoding = "log-bytes", scale = 500 }
+col_axis = { label = "MAP kPa", address = 0x7000, encoding = "bytes", scale = 0.36105, bias = 11.43 }
+multiplier = { kind = "linear" }
+
+[[param]]
+category = "Fuel"
+name = "Fuel Map (High Cam, EGR On)"
+doc = "Eleven rows the ROM uses in place of the first rows of the high-cam fuel map while exhaust gas recirculation is flowing. In the factory ROM EGR is switched off."
+address = 0x726C
+kind = "table"
+rows = 11
+cols = 10
+scale = 0.25
+vtec = true
+row_axis = { label = "RPM", address = 0x7028, encoding = "bytes", scale = 35.2126 }
+col_axis = { label = "MAP kPa", address = 0x7000, encoding = "bytes", scale = 0.36105, bias = 11.43 }
+multiplier = { kind = "linear" }
+
+[[param]]
+category = "Ignition"
+name = "Ignition Map (Low Cam, EGR On)"
+doc = "Eleven rows the ROM uses in place of the first rows of the low-cam ignition map while exhaust gas recirculation is flowing. In the factory ROM EGR is switched off."
+address = 0x7474
+kind = "table"
+rows = 11
+cols = 10
+unit = "° BTDC"
+scale = 0.25
+bias = -6.0
+vtec = false
+row_axis = { label = "RPM", address = 0x7014, encoding = "log-bytes", scale = 500 }
+col_axis = { label = "MAP kPa", address = 0x7000, encoding = "bytes", scale = 0.36105, bias = 11.43 }
+
+[[param]]
+category = "Ignition"
+name = "Ignition Map (High Cam, EGR On)"
+doc = "Eleven rows the ROM uses in place of the first rows of the high-cam ignition map while exhaust gas recirculation is flowing. In the factory ROM EGR is switched off."
+address = 0x74E2
+kind = "table"
+rows = 11
+cols = 10
+unit = "° BTDC"
+scale = 0.25
+bias = -6.0
+vtec = true
+row_axis = { label = "RPM", address = 0x7028, encoding = "bytes", scale = 35.2126 }
+col_axis = { label = "MAP kPa", address = 0x7000, encoding = "bytes", scale = 0.36105, bias = 11.43 }
+
+[[param]]
+category = "Fuel"
+name = "Open Loop Enrichment Map (Low Cam)"
+doc = "Fuel multiplier for full load, with the rows and columns of the low-cam fuel map (read at 0x17B7, used from 0x17BD to 0x1892). When the engine computer enriches under load it takes the place of the coolant fuel correction: the fuel is multiplied by one or the other, never both. 1.00 changes nothing. Before it is used it is multiplied by the Open Loop Enrichment Coolant Multiplier and limited to 1.34, and it is dropped when the Coolant Fuel Correction (Open Loop, High Load) is the larger of the two (0x7BF1). Above 6000 rpm a countdown of 52 ticks starts, and once it has run out, or at once while the coolant is under 75 °C, the multiplier is 1.34 whatever the map says (0x187A to 0x1888)."
+address = 0x7550
+kind = "table"
+rows = 20
+cols = 10
+vtec = false
+scale = 0.0078125
+row_axis = { label = "RPM", address = 0x7014, encoding = "log-bytes", scale = 500 }
+col_axis = { label = "MAP kPa", address = 0x7000, encoding = "bytes", scale = 0.36105, bias = 11.43 }
+
+[[param]]
+category = "Fuel"
+name = "Open Loop Enrichment Map (High Cam)"
+doc = "The high-cam partner of the Open Loop Enrichment Map (Low Cam), read at 0x17A3 while VTEC is on. 1.00 changes nothing."
+address = 0x7618
+kind = "table"
+rows = 20
+cols = 10
+vtec = true
+scale = 0.0078125
+row_axis = { label = "RPM", address = 0x7028, encoding = "bytes", scale = 35.2126 }
+col_axis = { label = "MAP kPa", address = 0x7000, encoding = "bytes", scale = 0.36105, bias = 11.43 }
+
+[[param]]
+category = "Outputs"
+name = "EGR Valve Lift Target Map"
+doc = "How far the EGR valve is asked to open at each engine speed and load, with axes of its own. All zero in the factory ROM, which has EGR switched off. Shown as stored."
+address = 0x76E0
+kind = "table"
+rows = 20
+cols = 10
+row_axis = { label = "RPM", address = 0x703C, encoding = "log-bytes", scale = 500 }
+col_axis = { label = "MAP kPa", address = 0x700A, encoding = "bytes", scale = 0.36105, bias = 11.43 }
+
+[[param]]
+category = "Ignition Corrections"
+name = "Minimum Ignition Advance (High Cam)"
+doc = "The lowest ignition angle the engine computer will give after all corrections, for each row of the high-cam maps (read at 0x0F66 with row index 1C7h and fraction 1C4h, interpolated at 0x5A46, kept in 24Ch). -6.00 is the bottom of the scale, so it limits nothing."
+address = 0x6D1C
+kind = "table"
+rows = 1
+cols = 20
+unit = "° BTDC"
+scale = 0.25
+bias = -6.0
+vtec = true
+row_axis = { label = "", values = ["Minimum"] }
+col_axis = { label = "RPM", address = 0x7028, encoding = "bytes", scale = 35.2126 }
+
+[[param]]
+category = "Ignition Corrections"
+name = "Minimum Ignition Advance (High Cam, Torque Reduction)"
+doc = "Used in place of Minimum Ignition Advance (High Cam) while flag 21Dh.4 is set (0x0F79 adds 14h to the table address). The same numbers in the factory ROM."
+address = 0x6D30
+kind = "table"
+rows = 1
+cols = 20
+unit = "° BTDC"
+scale = 0.25
+bias = -6.0
+vtec = true
+row_axis = { label = "", values = ["Minimum"] }
+col_axis = { label = "RPM", address = 0x7028, encoding = "bytes", scale = 35.2126 }
+
+[[param]]
+category = "Ignition Corrections"
+name = "Minimum Ignition Advance (Low Cam)"
+doc = "The lowest ignition angle the engine computer will give after all corrections, for each row of the low-cam maps (read at 0x0F71 with row index 1C6h and fraction 1C2h, kept in 24Ch). In the P30 type this table lies among the instructions."
+address = 0x6D44
+kind = "table"
+rows = 1
+cols = 20
+unit = "° BTDC"
+scale = 0.25
+bias = -6.0
+vtec = false
+row_axis = { label = "", values = ["Minimum"] }
+col_axis = { label = "RPM", address = 0x7014, encoding = "log-bytes", scale = 500 }
+
+[[param]]
+category = "Ignition Corrections"
+name = "Minimum Ignition Advance (Low Cam, Torque Reduction)"
+doc = "Used in place of Minimum Ignition Advance (Low Cam) while flag 21Dh.4 is set (0x0F79). Its last byte, 0x6D6B, is also the address the start-up code adds a RAM address to (0x2817, 0x2939), which is why the listing puts a label there."
+address = 0x6D58
+kind = "table"
+rows = 1
+cols = 20
+unit = "° BTDC"
+scale = 0.25
+bias = -6.0
+vtec = false
+row_axis = { label = "", values = ["Minimum"] }
+col_axis = { label = "RPM", address = 0x7014, encoding = "log-bytes", scale = 500 }
+
+[[param]]
+category = "Ignition Corrections"
+name = "Knock Control Failsafe Retard (High Cam)"
+doc = "Degrees of ignition taken out for each row of the high-cam maps when knock control falls back on a fixed retard (0x0D22 to 0x0D38, kept in 246h): only with knock control switched on (flag 227h.6) and the knock input faulty (0EAh low nibble 0Fh, or 214h.7 set)."
+address = 0x6DF0
+kind = "table"
+rows = 1
+cols = 20
+unit = "°"
+scale = 0.25
+vtec = true
+row_axis = { label = "", values = ["Retard"] }
+col_axis = { label = "RPM", address = 0x7028, encoding = "bytes", scale = 35.2126 }
+
+[[param]]
+category = "Ignition Corrections"
+name = "Knock Control Failsafe Retard (Low Cam)"
+doc = "Degrees of ignition taken out for each row of the low-cam maps when knock control falls back on a fixed retard (0x0D32). Its last 6 bytes lie past the label the listing puts at 0x6E12."
+address = 0x6E04
+kind = "table"
+rows = 1
+cols = 20
+unit = "°"
+scale = 0.25
+vtec = false
+row_axis = { label = "", values = ["Retard"] }
+col_axis = { label = "RPM", address = 0x7014, encoding = "log-bytes", scale = 500 }
+
+# Layouts of the tables that are not plain curves, for survey_tables.py, read from the 304 ROM's
+# own code. The layouts carried from the P30 type are in build/shapes-carried-304.toml.
+
+[[shape]]
+address = 0x6110
+layout = "bytes"
+count = 6
+rows = ["Above 75 kPa", "35 to 75 kPa", "Below 35 kPa"]
+cols = ["Rising", "Falling"]
+doc = "Read at 0x0990: two bytes per band of the MAP code 0BDh (B0h and up, 40h and up, below), the second while the pressure falls."
+
+[[shape]]
+address = 0x61C3
+layout = "pairs"
+count = 2
+
+[[shape]]
+address = 0x61C7
+layout = "pairs"
+count = 2
+
+[[shape]]
+address = 0x61CB
+layout = "pairs"
+count = 2
+
+[[shape]]
+address = 0x61E7
+layout = "words"
+count = 12
+rows = ["Manual", "Automatic"]
+cols = ["Above 3900 rpm", "From 2200 rpm", "From 1000 rpm", "Below 1000 rpm", "Idle", "At the limit"]
+value = "percent32768"
+doc = "This ROM keeps two sets of the closed-loop steps: this one is used while flag 216h.0 is set (the strap or debug switch that the P30 type calls the calibration set select); 30h bytes further on is the second set (0x1D3C to 0x1D5F)."
+
+[[shape]]
+address = 0x61FF
+layout = "words"
+count = 12
+name = "Closed Loop Integral Step (Second Set)"
+category = "Closed Loop"
+doc = "Used in place of Closed Loop Integral Step while flag 216h.0 is clear (0x1D57 adds 30h to the table address). Flag 216h.0 comes from a strap input, or from a switch byte in debug mode (0x5FE7 to 0x5FFC, 0x7B80). The same numbers as the first set in the factory ROM."
+rows = ["Manual", "Automatic"]
+cols = ["Above 3900 rpm", "From 2200 rpm", "From 1000 rpm", "Below 1000 rpm", "Idle", "At the limit"]
+value = "percent32768"
+
+[[shape]]
+address = 0x6217
+layout = "words"
+count = 12
+name = "Closed Loop Proportional Step (Second Set)"
+category = "Closed Loop"
+doc = "Used in place of Closed Loop Proportional Step while flag 216h.0 is clear (0x1D57). The same numbers as the first set in the factory ROM."
+rows = ["Manual", "Automatic"]
+cols = ["Above 3900 rpm", "From 2200 rpm", "From 1000 rpm", "Below 1000 rpm", "Idle", "At the limit"]
+value = "percent32768"
+
+[[shape]]
+address = 0x6253
+layout = "pairs"
+count = 6
+x = "temp"
+
+[[shape]]
+address = 0x6277
+layout = "pairs"
+count = 6
+x = "rpm-code"
+doc = "Read at 0x185A by low-cam rpm code 133h while flag 127h.1 is clear."
+
+[[shape]]
+address = 0x6283
+layout = "pairs"
+count = 6
+x = "rpm-linear"
+doc = "Read at 0x1862 by the linear rpm code 0C2h while flag 127h.1 is set."
+
+[[shape]]
+address = 0x6376
+layout = "triplets"
+count = 6
+x = "temp"
+
+[[shape]]
+address = 0x6388
+layout = "triplets"
+count = 2
+of = 0x6394
+part = "Gear 3 and Up, Below 2400 rpm"
+doc = "The entry for low-cam rpm code under 8Dh in gear 3 and up (0x143C to 0x1454: the table address less 0Ch, plus 6 below gear 3)."
+
+[[shape]]
+address = 0x638E
+layout = "triplets"
+count = 2
+of = 0x6394
+part = "Gear 1-2, Below 2400 rpm"
+
+[[shape]]
+address = 0x6394
+layout = "triplets"
+count = 2
+part = "Gear 3 and Up, From 2400 rpm"
+
+[[shape]]
+address = 0x639A
+layout = "triplets"
+count = 2
+part = "Gear 1-2, From 2400 rpm"
+
+[[shape]]
+address = 0x64A9
+layout = "bytes"
+count = 12
+rows = ["Gear index 0", "Gear index 1", "Gear index 2", "Gear index 3", "Gear index 4", "Gear index 5"]
+cols = ["While 234h.3 is set", "While 234h.3 is clear"]
+value = "rpm-code"
+
+[[shape]]
+address = 0x65E4
+layout = "words"
+count = 8
+rows = ["Lower the estimate below", "Raise the estimate from"]
+cols = ["Gear 4", "Gear 3", "Gear 2", "Gear 1"]
+
+[[shape]]
+address = 0x66BE
+layout = "pairs"
+count = 4
+
+[[shape]]
+address = 0x66C6
+layout = "pairs"
+count = 4
+
+[[shape]]
+address = 0x66CE
+layout = "pairs"
+count = 7
+
+[[shape]]
+address = 0x66DC
+layout = "pairs"
+count = 7
+
+[[shape]]
+address = 0x66EA
+layout = "bytes"
+count = 28
+rows = ["Level 2 from", "Level 3 from", "Level 4 from", "Level 5 from", "Level 6 from", "Level 7 from", "Level 8 from"]
+cols = ["Base", "MAP high (131h.7)", "RPM high (131h.6)", "Both"]
+
+[[shape]]
+address = 0x6706
+layout = "pairs"
+count = 22
+part = "Knock Retard up to 7Fh"
+doc = "Used while flag 221h.6 is clear, that is while the knock retard 246h is 7Fh or less (0x0D3A to 0x0D5B)."
+
+[[shape]]
+address = 0x6732
+layout = "pairs"
+count = 22
+of = 0x6706
+part = "Knock Retard Above 7Fh"
+doc = "Used while flag 221h.6 is set (0x0D5B adds 2Ch to the table address)."
+
+[[shape]]
+address = 0x675E
+layout = "pairs"
+count = 22
+part = "Knock Retard up to 7Fh"
+
+[[shape]]
+address = 0x678A
+layout = "pairs"
+count = 22
+of = 0x675E
+part = "Knock Retard Above 7Fh"
+
+[[shape]]
+address = 0x692D
+layout = "words"
+count = 14
+rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7"]
+cols = ["Idle target (crank period)", "Error limit"]
+doc = "Seven points of two words (read at 0x34C9 with the word-pair lookup at 0x58D3): the idle target as a crank period (rpm = 1875000 / word), falling from FFFFh, and the limit at that target."
+
+[[shape]]
+address = 0x6949
+layout = "words"
+count = 14
+rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7"]
+cols = ["Idle target (crank period)", "Error limit"]
+
+[[shape]]
+address = 0x6965
+layout = "words"
+count = 14
+rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7"]
+cols = ["Idle target (crank period)", "Error threshold"]
+
+[[shape]]
+address = 0x69F0
+layout = "pairs"
+count = 7
+
+[[shape]]
+address = 0x6B4A
+layout = "triplets"
+count = 8
+x = "rpm-linear"
+
+[[shape]]
+address = 0x6BB0
+layout = "triplets"
+count = 6
+
+[[shape]]
+address = 0x6C8A
+layout = "pairs"
+count = 9
+
+[[shape]]
+address = 0x6D92
+layout = "pairs"
+count = 7
+crosses = true
+doc = "Its last byte, 0x6D9F, is also the hold count for gear index 0 of Tip-In Ignition Retard Hold Count by Gear."
+
+[[shape]]
+address = 0x6DA0
+layout = "bytes"
+count = 5
+of = 0x6D9F
+part = "Gear Index 1 to 5"
+cols = ["Gear index 1", "Gear index 2", "Gear index 3", "Gear index 4", "Gear index 5"]
+doc = "The count for gear index 0 is the byte at 0x6D9F, the last value of Tip-In Ignition Retard vs Engine Speed (0x0E72 to 0x0E7A reads 0x6D9F plus the gear index 251h)."
+
+[[shape]]
+address = 0x6E18
+layout = "words"
+count = 128
+name = "Serial Link RAM Address List"
+category = "Firmware and Options"
+doc = "128 words, each the RAM address of one byte the diagnostic serial link can send (0400h: not available); entry n is at 0x6E18 + 2n (read at 0x0234 as tbl_6e12 plus an offset)."
+cols = ["+0", "+1", "+2", "+3", "+4", "+5", "+6", "+7"]
+
+[[shape]]
+address = 0x6F18
+layout = "bytes"
+count = 12
+name = "RAM Start-Up Values (1ADh to 1B8h)"
+category = "Firmware and Options"
+doc = "Timer reload bytes copied to RAM 1ADh to 1B8h at start-up and when faults are cleared (0x2817, 0x2939, read as tbl_6d6b plus the RAM address). The thirteenth byte copied, for 1B9h, is the first byte of the fault confirmation delays that follow."
+cols = ["1ADh", "1AEh", "1AFh", "1B0h", "1B1h", "1B2h", "1B3h", "1B4h", "1B5h", "1B6h", "1B7h", "1B8h"]
+
+[[shape]]
+address = 0x6FD0
+layout = "words"
+count = 16
+cols = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F"]
+
+# Tables among the instructions (outside the calibration area) of the ROM with number 304, next to
+# patched code. Other P28-type ROMs may hold different code at these addresses: check before using
+# these items on another ROM. Not tables, although the listing labels them: 5555 (a test pattern
+# the start-up code writes to the stack pointer and the interrupt enable register, 0x252E to
+# 0x253F), 57D6 (a number the road-speed code multiplies by, 0x3BF1), 5E20, 5E59 and 6000 (numbers
+# the code compares with or divides by, 0x1DD1, 0x4B35, 0x2AE7, 0x2E16, 0x4555).
+
+[[grid]]
+category = "Fuel Corrections"
+name = "Coolant Fuel Correction MAP Blend Points"
+doc = "The three manifold pressures (MAP code 132h) between which the light-load, mid-load and high-load coolant fuel curves are blended (0x1E79 to 0x1E8E, 0x7843 to 0x7882): at the high point and above the High Load curve is used alone, between the high and mid points it is blended with the Mid Load curve, between the mid and low points the Mid Load curve with the Light Load one. While the high-load correction is still fading to its settled level, only the high and low points are used (0x7863). Among the instructions (0x78B1) in the ROM with number 304."
+address = 0x78B1
+rows = ["Open loop, automatic", "Open loop, manual", "Closed loop, automatic", "Closed loop, manual"]
+cols = ["High point", "Mid point", "Low point"]
+value = "map-code"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Coolant Fuel Correction (Open Loop, Mid Load)"
+doc = "Fuel multiplier by coolant temperature at mid load in open loop, blended with the light-load and high-load curves by manifold pressure (0x7884 to 0x788D, kept in 1FEh). 1.00 changes nothing. Among the instructions (0x78BD) in the ROM with number 304."
+address = 0x78BD
+count = 7
+x = "temp"
+value = "ratio64"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Coolant Fuel Correction (Closed Loop, Mid Load)"
+doc = "Fuel multiplier by coolant temperature at mid load in closed loop (0x788F to 0x7896, kept in 1FFh). 1.00 changes nothing. Among the instructions (0x78CB) in the ROM with number 304."
+address = 0x78CB
+count = 7
+x = "temp"
+value = "ratio64"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Cranking Fuel Fast-Cranking Factor vs Coolant"
+doc = "Multiplier on the cranking fuel when the engine cranks fast, by coolant temperature (two points, 0x790B to 0x7910). The multiplier runs from this value, with the crank period's high byte (0C5h) at or below Cranking Fuel Fast-Cranking Point vs Coolant, up to 1.00 at 30h (about 150 rpm) and slower (0x7911 to 0x791C, kept in 164h and applied to the cranking fuel at 0x14E8). Among the instructions (0x791F) in the ROM with number 304."
+address = 0x791F
+count = 2
+x = "temp"
+value = "ratio128"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Cranking Fuel Fast-Cranking Point vs Coolant"
+doc = "The crank period high byte (0C5h; rpm = 1875000 / (value x 256), so 12h is about 400 rpm) at and below which Cranking Fuel Fast-Cranking Factor applies in full, by coolant temperature (two points, 0x7904 to 0x790A). Shown as stored. Among the instructions (0x7923) in the ROM with number 304."
+address = 0x7923
+count = 2
+x = "temp"
+value = "raw8"
+
+[[grid]]
+category = "Idle"
+name = "Dashpot Step Gear Factor (Manual)"
+doc = "Multiplier on the dashpot step by gear index 251h with the manual gearbox (0x7927 to 0x7943; the automatic uses 1.00): 1.00 changes nothing. Among the instructions (0x794D) in the ROM with number 304; the first byte, for gear index 0, is FFh in the factory ROM."
+address = 0x794D
+rows = ["Factor"]
+cols = ["Gear index 0", "Gear index 1", "Gear index 2", "Gear index 3", "Gear index 4", "Gear index 5"]
+value = "ratio128"
+
+[[flag]]
+category = "Ignition Corrections"
+name = "A/T Throttle Ignition Advance Enable"
+doc = "Ticked: with the automatic gearbox, the advance of A/T Throttle Ignition Advance vs Throttle Position can be added (0x7C14 to 0x7C8A). Its other conditions (engine speed and throttle above FEh, coolant byte under 01h) can hardly be met with the factory numbers in the code. Off in the factory ROM. Among the instructions (0x7CB8) in the ROM with number 304."
+address = 0x7CB8
+
+[[curve]]
+category = "Ignition Corrections"
+name = "A/T Throttle Ignition Advance vs Throttle Position"
+doc = "Ignition advance by throttle position added to the ignition sum (0x7C83 to 0x7C8A, kept in 2FFh, added at 0x7C94) while A/T Throttle Ignition Advance Enable is on and its conditions hold. All zero in the factory ROM. Among the instructions (0x7CB9) in the ROM with number 304."
+address = 0x7CB9
+count = 6
+x = "tps-volts"
+value = "degrees"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Cranking Coolant Fuel Correction Multiplier"
+doc = "While the engine is cranking or stalled (flag 217h.5), the fuel factor 182h is the high-load open-loop coolant correction (16Bh) multiplied by this value / 128, and never less than 1.00 (0x1352, 0x7DD5 to 0x7DE0, 0x135F to 0x1370). Among the instructions (0x7DE3) in the ROM with number 304."
+address = 0x7DE3
+count = 7
+x = "temp"
+value = "ratio128"
+
+[[flag]]
+category = "Firmware and Options"
+name = "Debug Mode: High-Cam Ignition Map Always (Flag 227h.5)"
+doc = "Used only in test mode (60FB not zero): its bit 7 becomes flag 227h.5 (0x7DF4 to 0x7DFF), which otherwise comes from a strap input. With the flag set the high-cam ignition map is used at all engine speeds and the low-cam rows are taken from the low-cam rpm code (0x0A32, 0x0B71). Off in the factory ROM. Among the instructions (0x7E02) in the ROM with number 304."
+address = 0x7E02
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Base Opening Addition vs Coolant"
+doc = "Idle valve opening added to both base openings (264h and 266h) by coolant temperature while flag 22Bh.2 is set (0x7E06 to 0x7E0C, kept in 2FCh, added at 0x7E34 and 0x7E42). All zero in the factory ROM. Among the instructions (0x7E11) in the ROM with number 304."
+address = 0x7E11
+count = 9
+x = "temp"
+value = "valve"

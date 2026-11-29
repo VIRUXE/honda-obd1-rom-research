@@ -1,0 +1,49 @@
+{
+  "rom": "P28-230.bin",
+  "rom_note": null,
+  "preset": "stock-p28-manual",
+  "car_file": null,
+  "setup": {
+    "ecu": "p28",
+    "board_gearbox": "manual",
+    "gearbox": "manual",
+    "vtec": "yes",
+    "knock_sensor": "no",
+    "o2_sensor": "heated",
+    "iacv": "stock",
+    "egr": "no",
+    "eld": "yes",
+    "speed_sensor": "yes",
+    "ac": "yes",
+    "power_steering_switch": "yes"
+  },
+  "defaulted": ["ecu", "board_gearbox", "gearbox", "vtec", "knock_sensor", "o2_sensor", "iacv", "egr", "eld", "speed_sensor", "power_steering_switch"],
+  "verdict": "worth_burning",
+  "reason": null,
+  "sections": [
+    {
+      "title": "VALID FOR THIS ECU",
+      "state": "ok",
+      "lines": [
+        {"label": "executes", "state": "ok", "text": "ran without hitting an invalid instruction"},
+        {"label": "settles after power-on", "state": "ok", "text": "settled, no resets"},
+        {"label": "talks only to this board", "state": "ok", "text": "no access outside the board"}
+      ]
+    },
+    {
+      "title": "RUNS A BASIC SETUP",
+      "state": "ok",
+      "lines": [
+        {"label": "fuel pump prime", "state": "ok", "text": "on for 2.1 s, then off"},
+        {"label": "cranking", "state": "ok", "text": "all four injectors fired (4, 4, 4, 4 openings)"},
+        {"label": "warm idle", "state": "ok", "text": "injectors opened 53, 54, 53, 53 times and 214 sparks in 53.3 engine cycles"},
+        {"label": "idle, A/C on", "state": "ok", "text": "the A/C clutch was engaged"},
+        {"label": "full throttle sweep", "state": "ok", "text": "fuel stops at 7420 rpm, VTEC switches on at 4875 rpm"},
+        {"label": "check-engine light", "state": "ok", "text": "never lit after the bulb check"},
+        {"label": "codes", "state": "ok", "text": "none blinked (lamp steady with the connector grounded)"}
+      ]
+    }
+  ],
+  "codes": [],
+  "not_judged": ["fuelling", "ignition timing", "anything that needs a responding engine"]
+}

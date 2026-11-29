@@ -1,0 +1,402 @@
+# Made by carry_names.py --shapes from the layouts of the P30 type. Do not edit; run the script again.
+
+[[shape]]
+address = 0x6106
+layout = "bytes"
+count = 6
+rows = ["Coolant under 15 °C", "Warmer"]
+cols = ["High vacuum", "Medium vacuum", "Low vacuum"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x610C
+layout = "bytes"
+count = 4
+rows = ["Rising MAP", "Falling MAP"]
+cols = ["Smallest change predicted", "Largest change used"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6187
+layout = "words"
+count = 4
+cols = ["Above the first level", "Above the second level", "Below, cool intake air", "Below, hot intake air"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x618F
+layout = "words"
+count = 4
+cols = ["Above the first level", "Above the second level", "Below, cool intake air", "Below, hot intake air"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6197
+layout = "words"
+count = 4
+cols = ["Above the first level", "Above the second level", "Below, cool intake air", "Below, hot intake air"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x61B7
+layout = "words"
+count = 6
+rows = ["Idle cell", "Off-idle cell", "Just-after-idle cell"]
+cols = ["Cold", "Warm"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x61CF
+layout = "words"
+count = 12
+rows = ["Manual", "Automatic"]
+cols = ["Above 3900 rpm", "From 2200 rpm", "From 1000 rpm", "Below 1000 rpm", "Idle", "At the limit"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x623F
+layout = "pairs"
+count = 2
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x62F8
+layout = "triplets"
+count = 2
+part = "Pulling Away"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x62FE
+layout = "triplets"
+count = 2
+part = "Below 1600 rpm"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6304
+layout = "triplets"
+count = 2
+part = "Below 1600 rpm, After Fuel Cut"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x630A
+layout = "triplets"
+count = 2
+part = "1600 to 2400 rpm"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6310
+layout = "triplets"
+count = 2
+part = "1600 to 2400 rpm, After Fuel Cut"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6316
+layout = "triplets"
+count = 2
+part = "2400 to 3600 rpm"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x631C
+layout = "triplets"
+count = 2
+part = "2400 to 3600 rpm, After Fuel Cut"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6322
+layout = "triplets"
+count = 2
+part = "Above 3600 rpm"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6328
+layout = "triplets"
+count = 2
+part = "Above 3600 rpm, After Fuel Cut"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x632E
+layout = "words"
+count = 27
+rows = ["Pulling away", "Below 1600 rpm", "Below 1600 rpm, after fuel cut", "1600 to 2400 rpm", "1600 to 2400 rpm, after fuel cut", "2400 to 3600 rpm", "2400 to 3600 rpm, after fuel cut", "Above 3600 rpm", "Above 3600 rpm, after fuel cut"]
+cols = ["Fast decay above", "Medium decay above", "Final decay rate"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x63A0
+layout = "pairs"
+count = 2
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x643B
+layout = "pairs"
+count = 2
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x648F
+layout = "pairs"
+count = 2
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x64B5
+layout = "words"
+count = 12
+rows = ["Above the rpm gate", "Below the rpm gate"]
+cols = ["1", "2", "3", "4", "5", "6"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x64CD
+layout = "words"
+count = 24
+rows = ["Set 1, by step", "Set 1, by remainder", "Set 2, by step", "Set 2, by remainder"]
+cols = ["1", "2", "3", "4", "5", "6"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x64FD
+layout = "words"
+count = 24
+rows = ["Set 1, by step", "Set 1, by remainder", "Set 2, by step", "Set 2, by remainder"]
+cols = ["1", "2", "3", "4", "5", "6"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x652D
+layout = "words"
+count = 4
+cols = ["1st to 2nd", "2nd to 3rd", "3rd to 4th", "4th to 5th"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6F89
+layout = "pairs"
+count = 6
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6535
+layout = "bytes"
+count = 5
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6566
+layout = "pairs"
+count = 2
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x67B6
+layout = "bytes"
+count = 6
+cols = ["Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Level 7"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x67BC
+layout = "triplets"
+count = 7
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x67D1
+layout = "pairs"
+count = 22
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x67FD
+layout = "pairs"
+count = 22
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6981
+layout = "words"
+count = 3
+cols = ["Derivative", "Proportional", "Integral"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6987
+layout = "words"
+count = 3
+cols = ["Derivative", "Proportional", "Integral"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x698D
+layout = "words"
+count = 3
+cols = ["Derivative", "Proportional", "Integral"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6993
+layout = "words"
+count = 3
+cols = ["Derivative", "Proportional", "Integral"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6999
+layout = "words"
+count = 3
+cols = ["Derivative", "Proportional", "Integral"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x699F
+layout = "words"
+count = 3
+cols = ["Derivative", "Proportional", "Integral"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x69C9
+layout = "pairs"
+count = 2
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6AE2
+layout = "triplets"
+count = 9
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6AFD
+layout = "words"
+count = 10
+cols = ["Idle target period", "Opening word"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6B11
+layout = "triplets"
+count = 2
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6B17
+layout = "triplets"
+count = 2
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6B62
+layout = "triplets"
+count = 8
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6BC2
+layout = "pairs"
+count = 2
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6BC6
+layout = "triplets"
+count = 9
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6BE1
+layout = "triplets"
+count = 9
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6BFC
+layout = "words"
+count = 16
+cols = ["Valve command", "Target current"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6C1C
+layout = "words"
+count = 16
+cols = ["On-time", "Factor (32768 = 1.0)"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6C3C
+layout = "bytes"
+count = 22
+rows = ["Vacuum 1", "Vacuum 2", "Vacuum 3", "Vacuum 4", "Manifold pressure", "Throttle", "Engine speed 1", "Engine speed 2", "Road speed 1", "Road speed 2", "Road speed 3"]
+cols = ["Release", "Set"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6C52
+layout = "bytes"
+count = 40
+cols = ["+0", "+1", "+2", "+3"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6CFC
+layout = "words"
+count = 8
+cols = ["Speed error (period counts)", "Correction (quarter degrees)"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6D0C
+layout = "words"
+count = 8
+cols = ["Speed error (period counts)", "Correction (quarter degrees)"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6DCF
+layout = "bytes"
+count = 5
+cols = ["1st", "2nd", "3rd", "4th", "5th"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6DD7
+layout = "pairs"
+count = 2
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6DDB
+layout = "bytes"
+count = 5
+cols = ["Index 0", "Index 1", "Index 2", "Index 3", "Index 4"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6DE0
+layout = "triplets"
+count = 2
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6DE6
+layout = "triplets"
+count = 2
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6DEC
+layout = "pairs"
+count = 2
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+

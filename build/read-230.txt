@@ -1,0 +1,1310 @@
+-- Fuel Map (Low Cam)
+   MAP kPa: 11 29 40 52 63 75 87 92 98 104
+   RPM: 500 602 703 797 1000 1297 1500 1703 2000 2188 2594 2906 3000 3406 4000 4438 5000 6000 7000 8000
+   multipliers: 1 3 4 5 6 7 8 9 9 10
+       4.00    89.25   137.00   205.00   252.00   306.25   358.00   396.00   434.25   477.50
+       4.00    95.25   152.00   208.75   262.50   315.00   368.00   405.00   443.25   485.00
+       4.00    95.25   155.00   213.75   262.50   325.50   380.00   411.75   450.00   492.50
+       4.00   101.25   156.00   218.75   267.00   323.75   380.00   411.75   450.00   495.00
+       4.00   101.25   161.00   208.75   268.50   323.75   384.00   414.00   454.50   497.50
+       8.00   103.50   166.00   222.50   274.50   336.00   390.00   416.25   461.25   505.00
+       4.00    99.00   159.00   212.50   274.50   325.50   390.00   416.25   461.25   505.00
+      14.25   110.25   172.00   226.25   279.00   337.75   398.00   423.00   470.25   510.00
+      16.00   103.50   163.00   220.00   274.50   337.75   398.00   429.75   477.00   517.50
+      17.25   105.75   159.00   218.75   279.00   339.50   392.00   429.75   474.75   510.00
+      17.75   113.25   172.00   233.75   286.50   346.50   408.00   445.50   486.00   522.50
+      20.00   107.25   169.00   230.00   288.00   343.00   414.00   447.75   492.75   527.50
+      20.00   105.00   165.00   230.00   289.50   350.00   410.00   450.00   497.25   530.00
+      20.00   101.25   161.00   225.00   286.50   351.75   414.00   454.50   506.25   540.00
+      20.00   110.25   186.00   246.25   310.50   365.75   436.00   470.25   517.50   555.00
+      32.00   129.75   200.00   265.00   333.00   397.25   472.00   506.25   544.50   582.50
+      50.25   147.75   226.00   295.00   364.50   435.75   504.00   542.25   569.25   600.00
+      48.50   145.50   216.00   287.50   352.50   420.00   494.00   522.00   558.00   585.00
+      47.00   144.00   215.00   287.50   351.00   418.25   492.00   519.75   558.00   585.00
+      48.25   144.00   217.00   288.75   351.00   418.25   494.00   522.00   558.00   585.00
+-- Fuel Map (High Cam)
+   MAP kPa: 11 29 40 52 63 75 87 92 98 104
+   RPM: 0 599 986 1514 2007 2500 2993 3521 4014 4507 4754 5000 5247 5493 6021 6514 7007 7500 8028 9014
+   multipliers: 1 3 4 6 7 8 9 9 10 10
+      16.00   102.00   162.00   213.00   271.25   326.00   387.00   423.00   450.00   480.00
+      16.00   102.00   162.00   213.00   271.25   326.00   387.00   423.00   450.00   480.00
+      16.00   102.00   162.00   213.00   271.25   326.00   387.00   423.00   450.00   480.00
+      16.00   102.00   162.00   213.00   271.25   326.00   387.00   423.00   450.00   480.00
+      16.00   102.00   162.00   213.00   271.25   326.00   387.00   423.00   450.00   480.00
+      24.00   111.75   168.00   220.50   278.25   342.00   405.00   436.50   470.00   500.00
+      32.00   121.50   174.00   229.50   295.75   362.00   423.00   450.00   480.00   510.00
+       8.00   102.00   160.00   219.00   283.50   348.00   411.75   447.75   477.50   507.50
+      16.00   111.75   172.00   234.00   294.00   366.00   427.50   470.25   502.50   535.00
+      24.00   127.50   192.00   267.00   336.00   404.00   468.00   504.00   537.50   572.50
+      36.00   120.00   190.00   259.50   325.50   396.00   477.00   517.50   550.00   587.50
+      36.00   132.00   214.00   286.50   350.00   434.00   499.50   535.50   570.00   607.50
+      40.00   147.75   225.00   294.00   381.50   460.00   528.75   553.50   585.00   622.50
+      44.00   151.50   224.00   294.00   385.00   462.00   531.00   555.75   592.50   627.50
+      40.00   149.25   225.00   315.00   393.75   450.00   513.00   546.75   585.00   622.50
+      24.00   153.75   244.00   324.00   390.25   438.00   497.25   533.25   570.00   607.50
+      24.00   148.50   232.00   309.00   386.75   438.00   497.25   533.25   570.00   607.50
+      24.00   147.75   232.00   310.50   376.25   438.00   497.25   533.25   570.00   607.50
+      24.00   149.25   233.00   310.50   376.25   438.00   497.25   533.25   570.00   607.50
+      24.00   147.75   230.00   309.00   374.50   438.00   497.25   533.25   570.00   607.50
+-- Ignition Map (Low Cam)
+   MAP kPa: 11 29 40 52 63 75 87 92 98 104
+   RPM: 500 602 703 797 1000 1297 1500 1703 2000 2188 2594 2906 3000 3406 4000 4438 5000 6000 7000 8000
+      16.50    16.50    16.50    16.50    11.00     6.00     1.25    -2.00    -4.00    -5.00
+      16.50    16.50    16.50    16.50    11.00     6.00     1.25    -2.00    -4.00    -5.00
+      16.50    16.50    16.50    16.50    11.00     6.00     1.25    -2.00    -4.00    -5.00
+      16.50    16.50    16.50    16.50    11.00     6.00     1.25    -2.00    -4.00    -5.00
+      21.75    21.75    21.75    19.25    14.50    10.00     4.00     1.00    -2.00    -3.00
+      26.00    26.00    26.00    23.25    19.50    14.25     9.25     6.00     3.50     2.50
+      28.25    28.25    28.25    26.00    22.50    17.00    12.00     9.00     7.00     6.00
+      30.75    30.75    30.75    28.50    25.25    20.50    15.25    11.25     8.50     7.50
+      32.50    32.50    32.50    30.25    27.25    24.50    19.00    14.25    10.25     9.25
+      34.75    34.75    34.75    31.75    28.75    26.00    21.00    16.00    11.50    10.25
+      38.50    38.50    38.50    35.25    32.50    29.50    24.75    19.75    14.75    13.75
+      41.25    41.25    41.25    38.75    35.50    32.50    27.25    22.50    17.75    16.75
+      42.00    42.00    42.00    39.75    36.50    33.50    27.75    23.25    19.25    18.25
+      42.00    42.00    42.00    40.00    38.00    36.00    30.50    27.50    24.00    24.00
+      42.00    42.00    42.00    40.00    38.00    36.00    32.00    29.50    26.25    26.25
+      42.00    42.00    42.00    40.00    38.00    36.00    32.00    29.50    26.25    26.25
+      42.75    42.75    42.75    40.75    38.75    36.75    33.00    30.75    27.25    27.25
+      42.75    42.75    42.75    40.75    38.75    36.75    34.00    31.50    28.25    28.25
+      42.75    42.75    42.75    40.75    38.75    36.75    34.00    31.50    28.25    28.25
+      42.75    42.75    42.75    40.75    38.75    36.75    34.00    31.50    28.25    28.25
+-- Ignition Map (High Cam)
+   MAP kPa: 11 29 40 52 63 75 87 92 98 104
+   RPM: 0 599 986 1514 2007 2500 2993 3521 4014 4507 4754 5000 5247 5493 6021 6514 7007 7500 8028 9014
+      16.50    16.50    16.50    16.50    11.00     6.00     1.25    -2.00    -4.00    -5.00
+      16.50    16.50    16.50    16.50    11.00     6.00     1.25    -2.00    -4.00    -5.00
+      21.75    21.75    21.75    19.25    14.50    10.00     4.00     1.00    -2.00    -3.00
+      28.25    28.25    28.25    26.00    22.50    17.00    12.00     9.00     7.00     6.00
+      32.50    32.50    32.50    30.25    27.25    24.50    19.00    14.25    11.00    10.00
+      38.00    38.00    38.00    34.75    32.00    29.00    24.25    19.25    15.00    14.00
+      42.00    42.00    42.00    39.75    36.50    33.50    27.75    23.25    18.75    17.75
+      42.00    42.00    42.00    40.00    38.00    36.00    30.75    27.75    24.00    24.00
+      42.00    42.00    42.00    40.00    38.00    36.00    32.00    29.50    26.25    26.25
+      42.00    42.00    42.00    40.00    38.00    36.00    32.00    29.50    26.25    26.25
+      42.50    42.50    42.50    40.50    38.50    36.50    32.50    30.25    26.75    26.75
+      42.75    42.75    42.75    40.75    38.75    36.75    33.00    30.75    27.25    27.25
+      42.75    42.75    42.75    40.75    38.75    36.75    33.00    30.75    27.25    27.25
+      42.75    42.75    42.75    40.75    38.75    36.75    33.00    30.75    27.25    27.25
+      42.75    42.75    42.75    40.75    38.75    36.75    34.00    31.50    28.25    28.25
+      42.75    42.75    42.75    40.75    38.75    36.75    34.00    31.50    28.25    28.25
+      42.75    42.75    42.75    40.75    38.75    36.75    34.00    31.50    28.25    28.25
+      42.75    42.75    42.75    40.75    38.75    36.75    34.00    31.50    28.25    28.25
+      42.75    42.75    42.75    40.75    38.75    36.75    34.00    31.50    28.25    28.25
+      42.75    42.75    42.75    40.75    38.75    36.75    34.00    31.50    28.25    28.25
+-- Fuel Map (Low Cam, EGR On)
+   MAP kPa: 11 29 40 52 63 75 87 92 98 104
+   RPM: 500 602 703 797 1000 1297 1500 1703 2000 2188 2594
+   multipliers: 0 0 0 0 0 0 0 0 0 0
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+-- Ignition Map (Low Cam, EGR On)
+   MAP kPa: 11 29 40 52 63 75 87 92 98 104
+   RPM: 500 602 703 797 1000 1297 1500 1703 2000 2188 2594
+      -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00
+      -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00
+      -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00
+      -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00
+      -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00
+      -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00
+      -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00
+      -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00
+      -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00
+      -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00
+      -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00
+-- Open Loop Enrichment Map (Low Cam)
+   MAP kPa: 11 29 40 52 63 75 87 92 98 104
+   RPM: 500 602 703 797 1000 1297 1500 1703 2000 2188 2594 2906 3000 3406 4000 4438 5000 6000 7000 8000
+       1.00     1.00     1.00     1.28     1.28     1.28     1.28     1.28     1.28     1.28
+       1.00     1.00     1.00     1.28     1.28     1.28     1.28     1.28     1.28     1.28
+       1.00     1.00     1.00     1.28     1.28     1.28     1.28     1.28     1.28     1.28
+       1.00     1.00     1.00     1.28     1.28     1.28     1.28     1.28     1.28     1.28
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.05     1.05     1.05     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.09     1.09     1.09     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.09     1.09     1.09     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.09     1.09     1.09     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.09     1.09     1.09     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+-- Open Loop Enrichment Map (High Cam)
+   MAP kPa: 11 29 40 52 63 75 87 92 98 104
+   RPM: 0 599 986 1514 2007 2500 2993 3521 4014 4507 4754 5000 5247 5493 6021 6514 7007 7500 8028 9014
+       1.00     1.00     1.00     1.28     1.28     1.28     1.28     1.28     1.28     1.28
+       1.00     1.00     1.00     1.28     1.28     1.28     1.28     1.28     1.28     1.28
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.00     1.00     1.00     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.05     1.05     1.05     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.09     1.09     1.09     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.09     1.09     1.09     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.09     1.09     1.09     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.09     1.09     1.09     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.09     1.09     1.09     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.09     1.09     1.09     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.09     1.09     1.09     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.09     1.09     1.09     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.09     1.09     1.09     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+       1.09     1.09     1.18     1.18     1.18     1.18     1.18     1.18     1.18     1.18
+-- EGR Valve Lift Target Map
+   MAP kPa: 11 29 40 52 63 75 87 92 98 104
+   RPM: 500 602 703 797 1000 1297 1500 1703 2000 2188 2594
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+       0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+-- Minimum Ignition Advance (High Cam)
+   RPM: 0 599 986 1514 2007 2500 2993 3521 4014 4507 4754 5000 5247 5493 6021 6514 7007 7500 8028 9014
+      -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -0.75     1.25     3.25     4.75     6.00     6.00     8.25    10.00     1.50     1.50     1.50
+-- Minimum Ignition Advance (High Cam, Torque Reduction)
+   RPM: 0 599 986 1514 2007 2500 2993 3521 4014 4507 4754 5000 5247 5493 6021 6514 7007 7500 8028 9014
+      -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -0.75     1.25     3.25     4.75     6.00     6.00     8.25    10.00     1.50     1.50     1.50
+-- Minimum Ignition Advance (Low Cam)
+   RPM: 500 602 703 797 1000 1297 1500 1703 2000 2188 2594 2906 3000 3406 4000 4438 5000 6000 7000 8000
+      -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -0.75     3.25     6.50    10.00     1.50
+-- Minimum Ignition Advance (Low Cam, Torque Reduction)
+   RPM: 500 602 703 797 1000 1297 1500 1703 2000 2188 2594 2906 3000 3406 4000 4438 5000 6000 7000 8000
+      -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -6.00    -0.75     3.25     6.50    10.00     1.50
+-- Knock Control Failsafe Retard (High Cam)
+   RPM: 0 599 986 1514 2007 2500 2993 3521 4014 4507 4754 5000 5247 5493 6021 6514 7007 7500 8028 9014
+      15.75    15.75    15.75    14.25    13.25    11.75    10.25     6.25     2.00     2.25     2.50     2.75     2.75     3.00     3.00     3.25     3.25     2.75     2.00     0.00
+-- Knock Control Failsafe Retard (Low Cam)
+   RPM: 500 602 703 797 1000 1297 1500 1703 2000 2188 2594 2906 3000 3406 4000 4438 5000 6000 7000 8000
+      15.75    15.75    15.75    15.75    15.75    14.50    14.00    13.00    12.00    11.00    10.75    10.50    10.25     6.00     2.00     2.50     2.75     3.00     3.25     0.00
+-- VTEC Enabled
+   on (FF)
+-- Knock Sensor Enabled
+   off (00)
+-- Oxygen Sensor Heater Enabled
+   on (FF)
+-- Barometric Sensor Enabled
+   on (FF)
+-- Oxygen Sensor Enabled (Option 6005)
+   on (FF)
+-- Injector Test Disabled
+   off (00)
+-- EGR Enabled
+   off (00)
+-- Speed Limiter Disabled
+   on (FF)
+-- VTEC Speed Check Disabled
+   off (00)
+-- Test Mode (Option 6011)
+   off (00)
+-- Load Ignition Retard Enable (Moving, Above 1750 rpm)
+   on (FF)
+-- Part-Load Fuel Map Extended Region Enable
+   on (FF)
+-- Brake-Switch Alternator Control and P1.6 Output Enable
+   off (00)
+-- Shift-Up Indicator by Variant Strap Enable
+   off (00)
+-- O2 Feedback Inhibit Strap Enable
+   off (00)
+-- O2 Feedback Inhibit Strap Enable (Variant Strap Set)
+   off (00)
+-- Ignore Gearbox Variant Strap (Use Alternate Strap Bit)
+   off (00)
+-- Debug Mode: Automatic Gearbox
+   off (00)
+-- Debug Mode: Speed Limiter Variant
+   off (00)
+-- Debug Mode: Calibration Set Select (O2/Idle Tables)
+   on (FF)
+-- Debug Mode: Electrical Load Detector Fitted
+   on (FF)
+-- Debug Mode: Torque Reduction Input Fitted (A/D Channel 5)
+   off (00)
+-- Debug Mode: Unused Strap Substitute (No Effect)
+   off (00)
+-- Debug Mode: Shift-Up Indicator Enable
+   off (00)
+-- Debug Mode: No A/T Lock-Up Control
+   off (00)
+-- Debug Mode: O2 Feedback Inhibit
+   off (00)
+-- Debug Mode: Serial Data Link Enable
+   on (FF)
+-- Rev Limit Cut (Low Cam)
+   7411
+-- Rev Limit Resume (Low Cam)
+   7296
+-- Rev Limit Cut (High Cam)
+   7411
+-- Rev Limit Resume (High Cam)
+   7296
+-- Speed Limit
+   255
+-- VTEC Minimum Coolant Temperature
+   60
+-- VTEC Switch Points
+   Copy 1: 4625 4812 5312 5500
+   Copy 2: 4625 4812 5312 5500
+-- Individual Cylinder Fuel Trim
+   Multiplier: 1.000 1.000 1.000 1.000
+-- Ignition Temperature Correction MAP Blend Points
+   Manifold pressure: 54 81 48 48
+-- Part Load Ignition Retard MAP Fade Points
+   Manifold pressure: 81 11 74
+-- Injection Timing Position by Coolant and Vacuum
+   Coolant under 15 °C: 10 11 11
+   Warmer: 6 6 6
+-- MAP Prediction Delta Dead Band and Limit
+   Rising MAP: 4 32
+   Falling MAP: 4 32
+-- MAP Prediction Gain (Rising, Falling) by MAP Band
+   Above 75 kPa: 4.00 3.00
+   35 to 75 kPa: 4.00 3.00
+   Below 35 kPa: 4.00 3.00
+-- Coolant Fuel Correction MAP Blend Points
+   Open loop: 87 87 48 41
+   Closed loop: 87 87 48 41
+-- After-Start Enrichment Decay Rates (Manual)
+   Value: 41943 2560 768 8
+-- After-Start Enrichment Decay Rates (Auto, Park/Neutral)
+   Value: 41943 2560 768 8
+-- After-Start Enrichment Decay Rates (Auto, In Gear)
+   Value: 41943 3072 512 64
+-- Long Term Fuel Trim Learning Rates
+   Idle cell: 1 256
+   Off-idle cell: 1 512
+   Just-after-idle cell: 1 1024
+-- Closed Loop Integral Update Interval (Lean, Rich)
+   Value: 4 4
+-- Closed Loop Integral Step
+   Manual: 0.59 0.59 0.59 0.59 0.10 0.00
+   Automatic: 0.59 0.59 0.59 0.59 0.10 0.00
+-- Closed Loop Proportional Step
+   Manual: 3.71 3.71 3.71 2.04 0.39 2.04
+   Automatic: 2.72 3.71 3.71 2.04 0.39 2.04
+-- Acceleration Enrichment Decay Thresholds and Rate
+   Pulling away: 450 350 16
+   Below 1600 rpm: 450 350 16
+   Below 1600 rpm, after fuel cut: 450 350 16
+   1600 to 2400 rpm: 450 300 16
+   1600 to 2400 rpm, after fuel cut: 450 300 16
+   2400 to 3600 rpm: 450 350 16
+   2400 to 3600 rpm, after fuel cut: 450 350 16
+   Above 3600 rpm: 450 350 16
+   Above 3600 rpm, after fuel cut: 450 350 16
+-- Fuel Trim by Adjustment Input
+   Above the rpm gate: 0.94 0.97 1.00 1.03 1.06 1.06
+   Below the rpm gate: 0.94 0.97 1.00 1.03 1.06 1.06
+-- Closed Loop Step by Adjustment Input
+   Set 1, by step: 3.12 3.42 3.71 4.20 4.69 4.69
+   Set 1, by remainder: 3.56 3.86 4.15 4.64 5.13 5.13
+   Set 2, by step: 3.12 3.42 3.71 4.20 4.69 4.69
+   Set 2, by remainder: 3.76 4.05 4.35 4.83 5.32 5.32
+-- Closed Loop Step by Adjustment Input (Automatic)
+   Set 1, by step: 3.12 3.42 3.71 4.20 4.69 4.69
+   Set 1, by remainder: 3.56 3.86 4.15 4.64 5.13 5.13
+   Set 2, by step: 3.12 3.42 3.71 4.20 4.69 4.69
+   Set 2, by remainder: 3.76 4.05 4.35 4.83 5.32 5.32
+-- Gear Detection Thresholds
+   Value: 74 126 183 236
+-- EGR Command Scaling by Analog Input
+   Value: 1.992 1.992 1.992 1.992 1.000
+-- Fan and Alternator Control Thresholds
+   Engine speed (rpm code): 152 168
+   Road speed A (km/h): 10 30
+   Road speed B (km/h): 60 64
+   Road speed C (km/h): 60 64
+   Electrical load A: 136 128
+   Electrical load B: 112 96
+   Coolant (sensor byte): 41 38
+-- Lock-Up Speed, RPM and Throttle Switch Points
+   Road speed 1: 60 65
+   Road speed 2: 31 54
+   Road speed 3: 130 135
+   Road speed 4: 95 100
+   Road speed 5: 150 155
+   Road speed 6: 24 26
+   Road speed 7: 31 34
+   Road speed 8: 68 73
+   Road speed 9: 43 48
+   Road speed 10: 63 67
+   Road speed 11: 34 38
+   Road speed 12: 40 42
+   Road speed 13: 95 100
+   Road speed 14: 125 130
+   Road speed 15: 32 36
+   Road speed 16: 36 40
+   Road speed 17: 78 80
+   Engine speed (rpm code): 58 80
+   Throttle (sensor byte): 69 77
+-- Torque Reduction Fuel Cut Cylinder Pattern
+   Value: 0 0 17 85 119 255
+-- Idle Control Switch Thresholds
+   Alternator FR signal: 224 240
+   Engine speed A (rpm code): 102 115
+   Engine speed B (rpm code): 221 224
+   Electrical load A: 56 48
+   Electrical load B: 120 112
+-- Idle Feedback Gains (Small RPM Error)
+   Value: 61440 256 512
+-- Idle Feedback Gains (Large RPM Error)
+   Value: 61440 1536 3584
+-- Idle Feedback Gains (After Start, RPM Above Target)
+   Value: 16384 1536 1536
+-- Idle Feedback Gains (Vehicle Moving or RPM High)
+   Value: 16384 160 64
+-- Idle Feedback Gains (Default)
+   Value: 0 32768 1
+-- Idle Feedback Gains (After Brake Release)
+   Value: 61440 61440 8
+-- Idle Valve In-Gear Addition vs Idle Target (Automatic)
+   6887: 65535 768
+   688B: 3024 768
+   688F: 2500 1664
+   6893: 2315 1792
+   6897: 0 1792
+-- Idle Valve Target Current vs Valve Command
+   6968: 65535 65535
+   696C: 16383 55706
+   6970: 14112 45875
+   6974: 12752 42598
+   6978: 4704 29491
+   697C: 1088 21299
+   6980: 160 18022
+   6984: 0 13107
+-- Idle Valve Current Sense Scale vs PWM On-Time
+   6988: 65535 32768
+   698C: 2560 32768
+   6990: 1664 34406
+   6994: 1024 33423
+   6998: 768 32112
+   699C: 512 29491
+   69A0: 256 23592
+   69A4: 0 23592
+-- Shift-Up Indicator Condition Thresholds
+   Vacuum 1: 255 255
+   Vacuum 2: 255 255
+   Vacuum 3: 255 255
+   Vacuum 4: 255 255
+   Manifold pressure: 255 255
+   Throttle: 255 255
+   Engine speed 1: 255 255
+   Engine speed 2: 255 255
+   Road speed 1: 255 255
+   Road speed 2: 255 255
+   Road speed 3: 255 255
+-- Shift-Up Indicator Road Speed by Gear and Condition
+   69BE: 255 255 255 255
+   69C2: 255 255 255 255
+   69C6: 255 255 255 255
+   69CA: 255 255 255 255
+   69CE: 255 255 255 255
+   69D2: 255 255 255 255
+   69D6: 255 255 255 255
+   69DA: 255 255 255 255
+   69DE: 255 255 255 255
+   69E2: 255 255 255 255
+-- Idle Ignition Correction vs Speed Error (Below Target)
+   6A79: 65535 0
+   6A7D: 512 0
+   6A81: 310 12
+   6A85: 0 0
+-- Idle Ignition Correction vs Speed Error (Above Target)
+   6A89: 65535 0
+   6A8D: 512 0
+   6A91: 256 12
+   6A95: 0 0
+-- Tip-In Ignition Retard Gear Factor
+   Value: 0.000 1.000 0.797 0.500 0.250
+-- Substitute Coolant Temperature While Cranking
+   Value: -9 -1 20 50 81
+-- Serial Link RAM Address List
+   6B5C: 911 910 982 1024 1024 1024 1024 1024
+   6B6C: 924 925 926 927 928 929 930 931
+   6B7C: 968 960 163 961 914 194 1024 195
+   6B8C: 915 966 191 757 966 1024 1024 1024
+   6B9C: 329 1024 773 1024 913 912 860 579
+   6BAC: 921 205 922 755 754 1024 1024 1024
+   6BBC: 1024 1024 1024 1024 1024 426 427 425
+   6BCC: 434 435 433 923 1024 1024 1024 1024
+   6BDC: 800 801 802 803 804 805 806 807
+   6BEC: 808 809 810 811 812 813 814 815
+   6BFC: 816 817 818 819 820 821 822 823
+   6C0C: 824 825 826 827 828 829 830 831
+   6C1C: 832 833 834 835 836 837 838 839
+   6C2C: 840 841 842 843 844 845 846 847
+   6C3C: 1024 1024 1024 1024 1024 1024 1024 1024
+   6C4C: 916 917 918 919 920 1024 1024 1024
+-- RAM Start-Up Values (1A9h to 1B4h)
+   Value: 45 45 7 6 255 255 25 120 25 25 25 179
+-- RPM Code Octave Crank Period Thresholds
+   Value: 1875 937 468 234 0
+-- Injector Output Sequence Check Table
+   Value: 0 8823 17646 17527 35037 65535 35054 34935 4539 8891 65535 17595 4573 8925 4590 0
+-- VTEC Load Threshold (Copy 1)
+   RPM: 7938 7500 7000 6500 5313 4625 500
+   34 34 34 34 34 87 87
+-- VTEC Load Threshold (Copy 2)
+   RPM: 7938 7500 7000 6500 5313 4625 500
+   34 34 34 34 34 87 87
+-- Idle Speed vs Coolant Temperature
+   °C: -26 20 30 40 70 81 141
+   1500 1400 1300 1200 810 620 620
+-- Idle Speed vs Coolant Temperature (After Start)
+   °C: -26 20 30 40 70 81 141
+   1500 1500 1400 1300 900 810 810
+-- Intake Air Temperature Fuel Correction
+   °C: -26 -21 -10 9 30 70 141
+   1.21 1.21 1.13 1.06 1.00 0.94 0.94
+-- Coolant Fuel Correction (Open Loop, Light Load)
+   °C: -26 -13 -1 20 60 81 141
+   1.50 1.31 1.30 1.25 1.09 1.03 1.00
+-- Coolant Fuel Correction (Open Loop, High Load)
+   °C: -26 -13 -1 20 60 81 141
+   1.75 1.50 1.47 1.44 1.19 1.03 1.00
+-- Coolant Fuel Correction (Closed Loop, Light Load)
+   °C: -26 -13 -1 20 60 75 141
+   1.00 1.00 1.00 1.00 1.00 1.00 1.00
+-- Coolant Fuel Correction (Closed Loop, High Load)
+   °C: -26 -13 -1 20 60 75 141
+   1.75 1.50 1.47 1.09 1.05 1.00 1.00
+-- Transient Fuel Coolant Multiplier
+   °C: -26 -13 -1 20 60 75 141
+   2.50 2.41 2.30 2.00 1.50 1.00 1.00
+-- After-Start Fuel vs Coolant Temperature
+   °C: -26 -13 -1 20 35 62 141
+   34.40 27.20 22.80 15.20 14.40 9.84 9.84
+-- Cranking Fuel vs Coolant Temperature
+   °C: -26 -19 -13 -1 20 30 81 141
+   80.00 80.00 64.00 32.00 22.00 14.80 7.28 7.28
+-- Cold Engine Ignition Advance (Light Load)
+   °C: -26 -13 7 25 77 81 141
+   27.75 25.75 18.25 10.50 2.00 0.00 0.00
+-- Cold Engine Ignition Advance (High Load)
+   °C: -26 -13 7 25 77 81 141
+   22.50 20.25 12.75 8.50 2.00 0.00 0.00
+-- Hot Engine Ignition Retard (Light Load)
+   °C: -26 86 93 99 112 141
+   0.00 0.00 0.00 0.00 0.00 0.00
+-- Hot Engine Ignition Retard (High Load)
+   °C: -26 86 93 99 112 141
+   0.00 0.00 0.00 3.25 5.25 5.25
+-- Part Load Ignition Retard vs Coolant Temperature
+   °C: -26 15 20 50 70 141
+   0.00 0.00 8.50 4.25 0.00 0.00
+-- Hot Intake Air Ignition Retard
+   °C: -26 41 60 75 141
+   0.00 0.00 3.00 5.25 5.25
+-- Closed Loop Min Coolant Temp vs Intake Temp (Stopped)
+   °C: 15 20
+   81 48
+-- Closed Loop Min Coolant Temp vs Intake Temp (Moving)
+   °C: 12 17
+   75 30
+-- Open Loop MAP Threshold vs RPM
+   RPM: 7938 6000 5000 4500 3813 1500 1000 500
+   40 40 69 87 96 96 90 88
+-- Open Loop MAP Threshold Altitude Offset
+   kPa: 97 69
+   0.0 17.3
+-- Open Loop MAP Threshold vs RPM (High RPM, Delayed)
+   RPM: 7938 6000 5000 4500 3813 1500 1000 500
+   40 40 69 87 96 96 90 88
+-- Open Loop Enrichment Coolant Multiplier
+   °C: -26 90 99 106 112 141
+   1.000 1.000 1.000 1.086 1.086 1.086
+-- Full Throttle TPS Threshold vs RPM (Exit)
+   RPM: 7938 4000 3000 2000 1000 500
+   3.01 3.01 2.85 2.70 2.03 1.72
+-- Full Throttle TPS Threshold vs RPM (Enter)
+   RPM: 7938 4000 3000 2000 1000 500
+   3.12 3.12 3.03 2.81 2.19 1.88
+-- Open Loop Enrichment Knock Multiplier vs RPM (Low Cam)
+   RPM: 7938 4000 2000 1000 750 500
+   1.000 1.000 1.000 1.000 1.000 1.000
+-- Open Loop Enrichment Knock Multiplier vs RPM (High Cam)
+   RPM: 8979 6761 4507 2254 1127 0
+   1.000 1.000 1.000 1.000 1.000 1.000
+-- Decel Lean-Out Entry RPM vs Coolant Temp
+   °C: -26 20 30 40 70 81 141
+   3000 3000 2094 2000 1500 1422 1422
+-- Decel Lean-Out Exit RPM vs Coolant Temp
+   °C: -26 20 30 40 70 81 141
+   2438 2438 1672 1469 1172 984 984
+-- Decel Lean-Out Entry RPM vs Coolant Temp (Automatic)
+   °C: -26 20 30 40 70 81 141
+   3000 3000 2094 1703 1500 1391 1391
+-- Decel Lean-Out Exit RPM vs Coolant Temp (Automatic)
+   °C: -26 20 30 40 70 81 141
+   2438 2438 1469 1250 1047 898 898
+-- Barometric Fuel Correction Gain
+   kPa: 103 101 84 80 63 11
+   0 0 17 30 50 50
+-- Barometric Fuel Correction Gain vs MAP
+   kPa: 103 52 40 29 17 11
+   0 0 87 152 218 218
+-- Injector Dead Time vs Battery Voltage
+   V: 25 16 14 12 10 8 0
+   0.32 0.33 0.47 0.62 1.09 2.05 2.05
+-- Acceleration Enrichment vs Throttle Opening Rate (Pulling Away)
+   stored: 80 0
+   0.85 0.00
+-- Acceleration Enrichment vs Throttle Opening Rate (Below 1600 rpm)
+   stored: 48 0
+   0.85 0.07
+-- Acceleration Enrichment vs Throttle Opening Rate (Below 1600 rpm, After Fuel Cut)
+   stored: 48 0
+   0.85 0.07
+-- Acceleration Enrichment vs Throttle Opening Rate (1600 to 2400 rpm)
+   stored: 48 0
+   0.98 0.02
+-- Acceleration Enrichment vs Throttle Opening Rate (1600 to 2400 rpm, After Fuel Cut)
+   stored: 64 0
+   0.98 0.05
+-- Acceleration Enrichment vs Throttle Opening Rate (2400 to 3600 rpm)
+   stored: 48 0
+   0.98 0.02
+-- Acceleration Enrichment vs Throttle Opening Rate (2400 to 3600 rpm, After Fuel Cut)
+   stored: 48 0
+   0.98 0.07
+-- Acceleration Enrichment vs Throttle Opening Rate (Above 3600 rpm)
+   stored: 80 0
+   0.98 0.07
+-- Acceleration Enrichment vs Throttle Opening Rate (Above 3600 rpm, After Fuel Cut)
+   stored: 80 0
+   0.98 0.12
+-- Tip-In Fuel Decay Rate vs Coolant Temperature
+   °C: -26 -1 20 62 79 141
+   77 77 77 160 256 256
+-- Tip-In Fuel Decay Rate vs Coolant Temp (Mid Band)
+   °C: -26 -1 20 62 79 141
+   77 77 77 160 256 256
+-- Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, Below 2400 rpm)
+   stored: 48 8
+   243 256
+-- Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, Below 2400 rpm)
+   stored: 48 16
+   243 256
+-- Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, From 2400 rpm)
+   stored: 32 4
+   230 256
+-- Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, From 2400 rpm)
+   stored: 48 8
+   230 256
+-- Tip-In Fuel Barometric Factor
+   kPa: 93 80
+   1.000 0.500
+-- Tip-In Fuel Multiplier vs Coolant Temperature
+   °C: -26 7 46 62 89 141
+   1.078 1.078 0.500 0.297 0.250 0.250
+-- Fuel Resume Enrichment RPM Drop Threshold vs RPM
+   RPM: 7938 2344 2000 1500 1000 750 500
+   8 8 24 80 112 160 192
+-- Fuel Cut Recovery Fuel Decay Step vs Coolant
+   °C: -26 -1 20 40 141
+   75 75 125 125 125
+-- MAP Rise Fuel Gain vs Coolant Temp
+   °C: -26 -13 -1 20 40 81 141
+   128 128 96 96 48 20 20
+-- MAP Rise Fuel Gain vs Coolant Temp (Automatic)
+   °C: -26 -13 -1 20 40 81 141
+   128 112 64 48 24 8 8
+-- MAP Fall Fuel Gain vs Coolant Temp
+   °C: -26 -13 -1 20 40 81 141
+   96 96 96 80 48 8 8
+-- MAP Fall Fuel Gain vs Coolant Temp (Automatic)
+   °C: -26 -13 -1 20 40 81 141
+   96 96 96 80 32 8 8
+-- Cranking Fuel Factor vs Cranking Speed
+   RPM: 875 641
+   1.000 0.703
+-- Cranking Fuel Factor vs Barometric Pressure
+   kPa: 93 72
+   1.000 0.703
+-- Decel Fuel Cut Entry RPM vs Coolant Temp
+   °C: -26 20 30 40 70 81 141
+   3000 3000 2094 2000 1500 1422 1422
+-- Decel Fuel Cut Resume RPM vs Coolant Temp
+   °C: -26 20 30 40 70 81 141
+   2500 2500 1703 1500 1203 1000 1000
+-- Decel Fuel Cut Entry RPM vs Coolant Temp (Automatic)
+   °C: -26 20 30 40 70 81 141
+   3000 3000 2094 2000 1500 1422 1422
+-- Decel Fuel Cut Resume RPM vs Coolant Temp (Automatic)
+   °C: -26 20 30 40 70 81 141
+   2500 2500 1797 1594 1203 992 992
+-- Decel Fuel Cut MAP Threshold vs RPM (Cut Active)
+   RPM: 7938 6000 5000 4000 2000 500
+   23 23 21 19 19 19
+-- Decel Fuel Cut MAP Threshold vs RPM
+   RPM: 7938 6000 5000 4000 2000 500
+   20 20 18 16 16 16
+-- Decel Fuel Cut MAP Threshold Altitude Offset
+   kPa: 101 11
+   0.0 17.3
+-- EGR Valve Command vs RPM (Test Mode)
+   RPM: 7938 7938 7938 7938 7938 500
+   255 255 255 255 255 255
+-- EGR Map Switch-On Delay vs MAP
+   kPa: 103 11
+   255 255
+-- EGR Map Switch-Off Delay vs MAP
+   kPa: 103 11
+   255 255
+-- VTEC MAP Threshold Altitude Offset
+   kPa: 97 61
+   0.0 36.5
+-- Lock-Up Throttle Line Margin vs Road Speed
+   km/h: 255 153 145 110 90 65 0
+   0.02 0.02 0.37 0.37 0.37 0.10 0.10
+-- Lock-Up Release Throttle vs Road Speed (D3)
+   km/h: 255 176 155 130 128 120 100 90 70 65 30 0
+   4.88 4.88 4.88 4.88 3.14 2.85 2.30 2.05 1.64 1.52 1.25 1.25
+-- Lock-Up Re-Engage Throttle vs Road Speed (D3)
+   km/h: 255 176 140 135 133 120 100 90 70 65 32 0
+   4.88 4.88 4.88 4.88 2.62 2.27 1.78 1.50 1.15 1.09 1.09 1.09
+-- Lock-Up Release Throttle vs Road Speed (D4)
+   km/h: 255 150 148 145 133 120 100 90 70 65 30 0
+   4.88 4.88 3.50 3.50 3.20 2.85 2.30 2.05 1.64 1.52 1.25 1.25
+-- Lock-Up Re-Engage Throttle vs Road Speed (D4)
+   km/h: 255 155 153 145 133 120 100 90 70 65 30 0
+   4.88 4.88 3.01 3.01 2.62 2.27 1.78 1.50 1.15 1.09 1.09 1.09
+-- Lock-Up Throttle Open Threshold vs Road Speed (Clear)
+   km/h: 255 128 80 78 0
+   20 20 20 3 3
+-- Lock-Up Throttle Open Threshold vs Road Speed (Set)
+   km/h: 255 128 80 78 0
+   27 27 27 6 6
+-- Lock-Up Slip Control Throttle Low Limit (3rd Gear)
+   km/h: 255 64 53 48 40 32 0
+   0.76 0.70 0.66 0.62 0.59 0.57 0.57
+-- Lock-Up Slip Control Throttle High Limit (3rd Gear)
+   km/h: 255 64 53 48 40 32 0
+   0.98 0.98 0.98 0.94 0.90 0.70 0.70
+-- Lock-Up Slip Control Throttle Low Limit (4th Gear)
+   km/h: 255 67 56 48 40 32 0
+   0.68 0.68 0.62 0.59 0.59 0.57 0.57
+-- Lock-Up Slip Control Throttle High Limit (4th Gear)
+   km/h: 255 67 56 48 40 32 0
+   0.92 0.92 0.86 0.82 0.82 0.72 0.72
+-- Coolant Fuel Correction (Cylinder Cut Mode)
+   °C: -26 -26 -26 -26 -26 -26 141
+   3.98 3.98 3.98 3.98 3.98 3.98 3.98
+-- Torque Reduction Fuel Factor vs MAP
+   kPa: 103 103 103 103 103 103 11
+   0.996 0.996 0.996 0.996 0.996 0.996 0.996
+-- Torque Reduction Ignition Retard vs RPM (Flag 223h.4 Clear)
+   RPM: 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 500
+   63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75
+-- Torque Reduction Ignition Retard vs RPM (Flag 223h.4 Set)
+   RPM: 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 500
+   63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75 63.75
+-- Cylinder Cut Recovery Fuel vs Coolant Temperature
+   °C: -26 -26 -26 -26 -26 -26 141
+   65535 65535 65535 65535 65535 65535 65535
+-- Torque Reduction Base Ignition vs RPM (High Cam)
+   RPM: 8979 8979 8979 8979 8979 8979 8979 8979 8979 8979 8979 8979 8979 8979 8979 8979 8979 8979 8979 8979 8979 0
+   57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75
+-- Torque Reduction Base Ignition vs RPM (Low Cam)
+   RPM: 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 7938 500
+   57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75 57.75
+-- Idle Valve Base Opening vs Coolant Temp (Manual)
+   °C: -26 -18 -9 2 33 46 60 81 141
+   34.4 34.4 20.3 20.3 28.1 21.9 15.6 0.0 0.0
+-- Idle Valve Base Opening vs Coolant Temp (Automatic)
+   °C: -26 -18 -9 3 27 39 60 81 141
+   54.7 54.7 39.1 42.2 53.1 40.6 17.2 0.0 0.0
+-- Idle Valve Opening While Cranking vs Coolant (Manual)
+   °C: -26 -18 -9 2 33 46 60 81 141
+   75.0 75.0 37.5 34.4 34.4 28.1 20.3 10.9 10.9
+-- Idle Valve Opening While Cranking vs Coolant (Automatic)
+   °C: -26 -18 -9 3 27 39 60 81 141
+   75.0 75.0 57.8 57.8 59.4 51.6 26.6 14.1 14.1
+-- After-Start Idle Valve Base Opening vs Coolant (Manual)
+   °C: -26 -18 -9 2 33 46 60 81 141
+   46.9 46.9 29.7 29.7 32.8 26.6 18.8 9.4 9.4
+-- After-Start Idle Valve Base Opening vs Coolant (Automatic)
+   °C: -26 -18 -9 3 27 39 60 81 141
+   67.2 67.2 50.0 53.1 57.8 50.0 25.0 12.5 12.5
+-- High Engine Speed Flag Clear Speed vs Coolant Temperature
+   °C: -26 20 30 40 70 81 141
+   2562 2562 1750 1656 1297 1031 1031
+-- High Engine Speed Flag Set Speed vs Coolant Temperature
+   °C: -26 20 30 40 70 81 141
+   2812 2812 2000 1906 1594 1203 1203
+-- Off-Idle Engine Speed vs Coolant, Lower (After Start)
+   °C: -26 20 30 40 70 81 141
+   2562 2562 1906 1797 1453 1203 1203
+-- Off-Idle Engine Speed vs Coolant, Upper (After Start)
+   °C: -26 20 30 40 70 81 141
+   2812 2812 2188 2094 1750 1406 1406
+-- Idle Learning Vacuum Threshold Offset vs Barometer
+   kPa: 100 66
+   0 22
+-- Idle Speed Drop Catch Speed vs Coolant Temperature
+   °C: -26 20 30 40 70 81 141
+   2562 2562 1750 1656 1297 1031 1031
+-- Idle Speed Drop Catch Minimum Drop Rate vs Coolant Temp
+   °C: -26 20 30 40 70 81 141
+   20 20 20 20 20 48 48
+-- Idle Speed Drop Catch Window vs Coolant Temperature
+   °C: -26 20 30 40 70 81 141
+   255 255 240 240 240 240 240
+-- Idle Speed Drop Catch Gain vs Coolant Temperature
+   °C: -26 20 30 40 70 81 141
+   10 10 8 6 4 2 2
+-- Alternator Load Speed Factor (ELD, Idle Target Low)
+   RPM: 7938 1000 813 750 672 500
+   1.500 1.500 1.219 1.125 1.000 0.750
+-- Alternator Load Speed Factor (ELD, Idle Target Mid)
+   RPM: 7938 1000 813 750 672 500
+   1.312 1.312 1.078 1.000 0.898 0.688
+-- Alternator Load Speed Factor (ELD, Idle Target High)
+   RPM: 7938 1000 813 750 672 500
+   1.227 1.227 1.000 0.930 0.836 0.633
+-- Alternator Load Speed Factor (No ELD, Idle Target Low)
+   RPM: 7938 1000 813 750 672 500
+   1.312 1.312 1.078 1.000 0.898 0.688
+-- Alternator Load Speed Factor (No ELD, Idle Target High)
+   RPM: 7938 1000 813 750 672 500
+   1.227 1.227 1.000 0.930 0.836 0.633
+-- Idle Valve Alternator Load Addition (ELD, Target Low)
+   stored: 255 224 176 144 120 0
+   9.4 7.8 6.3 3.9 0.0 0.0
+-- Idle Valve Alternator Load Addition (ELD, Target Mid)
+   stored: 255 192 168 144 112 0
+   10.9 8.6 6.3 4.7 0.0 0.0
+-- Idle Valve Alternator Load Addition (ELD, Target High)
+   stored: 255 208 160 128 104 0
+   10.9 9.4 6.3 3.9 0.0 0.0
+-- Idle Valve Alternator Load Addition (No ELD, Target Low)
+   stored: 255 192 168 144 112 0
+   10.9 8.6 6.3 4.7 0.0 0.0
+-- Idle Valve Alternator Load Addition (No ELD, Target High)
+   stored: 255 208 160 128 104 0
+   10.9 9.4 6.3 3.9 0.0 0.0
+-- Idle Valve A/C Addition vs Intake Air Temp (Automatic)
+   °C: -26 7 46 73 141
+   10.9 12.5 13.3 23.4 25.8
+-- Idle Valve A/C Addition vs Intake Air Temp (Manual)
+   °C: -26 7 46 73 141
+   10.9 12.5 13.3 23.4 25.8
+-- Idle Valve A/C Addition Speed Factor
+   RPM: 7938 3500 2000 1297 500
+   1.500 1.500 1.203 1.000 1.000
+-- Idle Valve In-Gear Addition vs Coolant Temp (Automatic)
+   °C: -26 -1 9 25 51 61 81 81 141
+   21.9 21.9 21.9 20.3 16.4 10.2 4.7 4.7 4.7
+-- Dashpot Step vs Throttle Closing Rate (Automatic)
+   stored: 64 8
+   25.0 0.0
+-- Dashpot Step vs Throttle Closing Rate (Manual)
+   stored: 64 8
+   100.0 0.0
+-- Dashpot Maximum Opening vs Engine Speed
+   RPM: 7938 4000 1594 1000 500
+   100.0 100.0 43.8 12.5 9.4
+-- Idle Valve Opening on Deceleration vs Speed (High Cam)
+   RPM: 8979 5000 4014 2993 2007 1585 493 0
+   100.0 100.0 100.0 100.0 15.6 0.0 0.0 0.0
+-- Idle Valve Opening on Deceleration vs Speed (Low Cam)
+   RPM: 7938 5000 4000 3000 2000 1563 500 500
+   100.0 100.0 100.0 50.0 15.6 0.0 0.0 0.0
+-- Idle Valve After-Start Air vs Coolant Temperature
+   °C: -26 -1 20 46 81 141
+   25.0 21.9 18.8 15.6 7.8 7.8
+-- Idle Valve After-Start Air Decay Step (Fast)
+   °C: -26 -1 20 46 81 141
+   96 80 48 32 12 12
+-- Idle Valve After-Start Air Decay Step (Slow)
+   °C: -26 -1 20 46 81 141
+   4 4 3 2 2 1
+-- Idle Valve Air Addition vs Intake Air Temperature
+   °C: -26 -1 20 60 81 141
+   0.0 0.0 0.0 0.0 0.0 0.0
+-- Idle Valve Barometric Correction Factor
+   kPa: 99 64
+   1.000 1.172
+-- Idle Valve Altitude Air Reference vs Coolant (Manual)
+   °C: -26 -21 0 9 40 60 141 141 141
+   200.0 200.0 125.0 100.0 50.0 7.8 7.8 7.8 7.8
+-- Idle Valve Altitude Air Reference vs Coolant (Automatic)
+   °C: -26 -21 0 9 40 60 141 141 141
+   200.0 200.0 150.0 125.0 75.0 10.9 10.9 10.9 10.9
+-- Ignition Dwell vs RPM
+   RPM: 8979 6021 2993 2500 2007 1514 387 0
+   184 154 92 85 77 60 16 16
+-- Ignition Dwell Battery Voltage Factor
+   V: 25 18 16 14 12 10 8 6 0
+   0.44 0.72 0.81 1.00 1.25 1.62 2.50 3.39 3.39
+-- Ignition Delay Compensation Advance vs RPM
+   RPM: 8979 5986 3979 1972 986 669 0
+   14.75 9.25 5.75 2.25 0.50 0.00 0.00
+-- Open-Loop Ignition Advance vs RPM
+   RPM: 7938 2500 2000 1500 1000 500
+   3.00 3.00 1.00 0.00 0.00 0.00
+-- Open-Loop Ignition Advance vs RPM (Sustained Load)
+   RPM: 7938 2500 2000 1500 1000 500
+   3.00 3.00 1.00 0.00 0.00 0.00
+-- Tip-In Ignition Retard Throttle Limit vs Engine Speed
+   RPM: 7938 5000 4000 3000 2000 1000 500
+   1.76 1.76 1.76 1.76 1.50 1.25 1.25
+-- Tip-In Ignition Retard vs Engine Speed
+   RPM: 7938 4000 2500 2000 1594 1000 500
+   10.50 10.50 16.00 10.50 10.50 5.25 5.25
+-- High Vacuum Ignition Retard vs RPM
+   RPM: 7938 5500 3719 3406 3000 2906 2750 2500 500
+   0.00 0.00 0.00 4.25 4.25 3.25 3.25 0.00 0.00
+-- A/T Brake Stall Ignition Retard vs Throttle
+   V: 5 3 2 1 1 0
+   0.00 3.00 16.00 10.50 5.25 0.00
+-- MAP Sensor Failure Substitute MAP vs Throttle
+   V: 2 1
+   98 52
+-- Idle Valve Fault Check Upper Current vs Battery
+   V: 19 6
+   64000 18176
+-- Idle Valve Fault Check Lower Current vs Battery
+   V: 22 6
+   20736 6400
+-- Idle Valve Fault Fuel Cut RPM vs Throttle
+   V: 2 1
+   3281 1531
+-- Adjuster Input Option Bits
+   6000: 00
+-- Unused Bytes 6102 to 6121
+   6102: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+   6112: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+-- Rev Limit Resume (Low Cam) (Whole Entry)
+   6373: 1e 2b 01
+   6376: 01 4e 01
+-- Rev Limit Cut (Low Cam) (Whole Entry)
+   6379: 1e 2b fd
+   637C: 00 02 01
+-- Rev Limit Resume (High Cam) (Whole Entry)
+   637F: 1e 2b 01
+   6382: 01 4e 01
+-- Rev Limit Cut (High Cam) (Whole Entry)
+   6385: 1e 2b fd
+   6388: 00 02 01
+-- Unused Bytes 6556 to 656D
+   6556: 00 00 00 00 00 00 00 00
+   655E: 00 00 00 00 00 00 00 00
+   6566: 00 00 00 00 00 00 00 00
+-- Ignition Dwell Battery Voltage Factor: Bytes 6A08 to 6A19
+   6A08: 00 d9 00 d9 00 d9
+   6A0E: 00 d9 00 d9 00 d9
+   6A14: 00 d9 00 d9 00 d9
+-- Unused Bytes 6B18 to 6B1A
+   6B18: ff ff ff
+-- Fault Confirmation Delay per Fault Index
+   6C68: 0b 0f 0f 0f 2d 2d 4b
+   6C6F: 0f ff ff ff 0f 2d 2d
+   6C76: ff 2d 2d 06 06 ff ff
+   6C7D: ff ff ff ff ff ff 14
+   6C84: ff ff ff ff ff 2d 2d
+   6C8B: 07 06 ff ff 19 78 19
+   6C92: 19 19 ff ff ff ff b3
+-- Fault Code Numbers by Fault Index
+   6C99: 0b 03 06 07 05 01 08
+   6CA0: 0a 0b 0c 0c 0d 0e 11
+   6CA7: 00 13 14 15 16 17 18
+   6CAE: 00 00 00 00 19 1a 1b
+   6CB5: 00 00 00 00 00 04 08
+   6CBC: 09 0f 00 00 10 13 04
+   6CC3: 08 09 00 00 00 00 1d
+-- Data Link Identification Bytes
+   6CCA: 20 92 05
+-- Fault Recovery Counter Limits (Fault Bits 39-43)
+   6CCD: 19 78 19 19 19
+-- Injection Done Flag Reset Mask by Crank Position
+   6CD2: ff ff ff ff ff fe ff ff
+   6CDA: ff ff ff fd ff ff ff ff
+   6CE2: ff fe ff ff ff ff ff fd
+-- Injection Phase by Crank Position Counter
+   6CEA: 07 08 09 0a 0b 00 01 02 03 04
+   6CF4: 05 06 07 08 09 0a 0b 00 01 02
+   6CFE: 03 04 05 06 07 08 09 0a 0b 00
+-- Unused Bytes 6D32 to 6FFF
+   6D32: ff ff
+   6D34: ff ff
+   6D36: ff ff
+   6D38: ff ff
+   6D3A: ff ff
+   6D3C: ff ff
+   6D3E: ff ff
+   6D40: ff ff
+   6D42: ff ff
+   6D44: ff ff
+   6D46: ff ff
+   6D48: ff ff
+   6D4A: ff ff
+   6D4C: ff ff
+   6D4E: ff ff
+   6D50: ff ff
+   6D52: ff ff
+   6D54: ff ff
+   6D56: ff ff
+   6D58: ff ff
+   6D5A: ff ff
+   6D5C: ff ff
+   6D5E: ff ff
+   6D60: ff ff
+   6D62: ff ff
+   6D64: ff ff
+   6D66: ff ff
+   6D68: ff ff
+   6D6A: ff ff
+   6D6C: ff ff
+   6D6E: ff ff
+   6D70: ff ff
+   6D72: ff ff
+   6D74: ff ff
+   6D76: ff ff
+   6D78: ff ff
+   6D7A: ff ff
+   6D7C: ff ff
+   6D7E: ff ff
+   6D80: ff ff
+   6D82: ff ff
+   6D84: ff ff
+   6D86: ff ff
+   6D88: ff ff
+   6D8A: ff ff
+   6D8C: ff ff
+   6D8E: ff ff
+   6D90: ff ff
+   6D92: ff ff
+   6D94: ff ff
+   6D96: ff ff
+   6D98: ff ff
+   6D9A: ff ff
+   6D9C: ff ff
+   6D9E: ff ff
+   6DA0: ff ff
+   6DA2: ff ff
+   6DA4: ff ff
+   6DA6: ff ff
+   6DA8: ff ff
+   6DAA: ff ff
+   6DAC: ff ff
+   6DAE: ff ff
+   6DB0: ff ff
+   6DB2: ff ff
+   6DB4: ff ff
+   6DB6: ff ff
+   6DB8: ff ff
+   6DBA: ff ff
+   6DBC: ff ff
+   6DBE: ff ff
+   6DC0: ff ff
+   6DC2: ff ff
+   6DC4: ff ff
+   6DC6: ff ff
+   6DC8: ff ff
+   6DCA: ff ff
+   6DCC: ff ff
+   6DCE: ff ff
+   6DD0: ff ff
+   6DD2: ff ff
+   6DD4: ff ff
+   6DD6: ff ff
+   6DD8: ff ff
+   6DDA: ff ff
+   6DDC: ff ff
+   6DDE: ff ff
+   6DE0: ff ff
+   6DE2: ff ff
+   6DE4: ff ff
+   6DE6: ff ff
+   6DE8: ff ff
+   6DEA: ff ff
+   6DEC: ff ff
+   6DEE: ff ff
+   6DF0: ff ff
+   6DF2: ff ff
+   6DF4: ff ff
+   6DF6: ff ff
+   6DF8: ff ff
+   6DFA: ff ff
+   6DFC: ff ff
+   6DFE: ff ff
+   6E00: ff ff
+   6E02: ff ff
+   6E04: ff ff
+   6E06: ff ff
+   6E08: ff ff
+   6E0A: ff ff
+   6E0C: ff ff
+   6E0E: ff ff
+   6E10: ff ff
+   6E12: ff ff
+   6E14: ff ff
+   6E16: ff ff
+   6E18: ff ff
+   6E1A: ff ff
+   6E1C: ff ff
+   6E1E: ff ff
+   6E20: ff ff
+   6E22: ff ff
+   6E24: ff ff
+   6E26: ff ff
+   6E28: ff ff
+   6E2A: ff ff
+   6E2C: ff ff
+   6E2E: ff ff
+   6E30: ff ff
+   6E32: ff ff
+   6E34: ff ff
+   6E36: ff ff
+   6E38: ff ff
+   6E3A: ff ff
+   6E3C: ff ff
+   6E3E: ff ff
+   6E40: ff ff
+   6E42: ff ff
+   6E44: ff ff
+   6E46: ff ff
+   6E48: ff ff
+   6E4A: ff ff
+   6E4C: ff ff
+   6E4E: ff ff
+   6E50: ff ff
+   6E52: ff ff
+   6E54: ff ff
+   6E56: ff ff
+   6E58: ff ff
+   6E5A: ff ff
+   6E5C: ff ff
+   6E5E: ff ff
+   6E60: ff ff
+   6E62: ff ff
+   6E64: ff ff
+   6E66: ff ff
+   6E68: ff ff
+   6E6A: ff ff
+   6E6C: ff ff
+   6E6E: ff ff
+   6E70: ff ff
+   6E72: ff ff
+   6E74: ff ff
+   6E76: ff ff
+   6E78: ff ff
+   6E7A: ff ff
+   6E7C: ff ff
+   6E7E: ff ff
+   6E80: ff ff
+   6E82: ff ff
+   6E84: ff ff
+   6E86: ff ff
+   6E88: ff ff
+   6E8A: ff ff
+   6E8C: ff ff
+   6E8E: ff ff
+   6E90: ff ff
+   6E92: ff ff
+   6E94: ff ff
+   6E96: ff ff
+   6E98: ff ff
+   6E9A: ff ff
+   6E9C: ff ff
+   6E9E: ff ff
+   6EA0: ff ff
+   6EA2: ff ff
+   6EA4: ff ff
+   6EA6: ff ff
+   6EA8: ff ff
+   6EAA: ff ff
+   6EAC: ff ff
+   6EAE: ff ff
+   6EB0: ff ff
+   6EB2: ff ff
+   6EB4: ff ff
+   6EB6: ff ff
+   6EB8: ff ff
+   6EBA: ff ff
+   6EBC: ff ff
+   6EBE: ff ff
+   6EC0: ff ff
+   6EC2: ff ff
+   6EC4: ff ff
+   6EC6: ff ff
+   6EC8: ff ff
+   6ECA: ff ff
+   6ECC: ff ff
+   6ECE: ff ff
+   6ED0: ff ff
+   6ED2: ff ff
+   6ED4: ff ff
+   6ED6: ff ff
+   6ED8: ff ff
+   6EDA: ff ff
+   6EDC: ff ff
+   6EDE: ff ff
+   6EE0: ff ff
+   6EE2: ff ff
+   6EE4: ff ff
+   6EE6: ff ff
+   6EE8: ff ff
+   6EEA: ff ff
+   6EEC: ff ff
+   6EEE: ff ff
+   6EF0: ff ff
+   6EF2: ff ff
+   6EF4: ff ff
+   6EF6: ff ff
+   6EF8: ff ff
+   6EFA: ff ff
+   6EFC: ff ff
+   6EFE: ff ff
+   6F00: ff ff
+   6F02: ff ff
+   6F04: ff ff
+   6F06: ff ff
+   6F08: ff ff
+   6F0A: ff ff
+   6F0C: ff ff
+   6F0E: ff ff
+   6F10: ff ff
+   6F12: ff ff
+   6F14: ff ff
+   6F16: ff ff
+   6F18: ff ff
+   6F1A: ff ff
+   6F1C: ff ff
+   6F1E: ff ff
+   6F20: ff ff
+   6F22: ff ff
+   6F24: ff ff
+   6F26: ff ff
+   6F28: ff ff
+   6F2A: ff ff
+   6F2C: ff ff
+   6F2E: ff ff
+   6F30: ff ff
+   6F32: ff ff
+   6F34: ff ff
+   6F36: ff ff
+   6F38: ff ff
+   6F3A: ff ff
+   6F3C: ff ff
+   6F3E: ff ff
+   6F40: ff ff
+   6F42: ff ff
+   6F44: ff ff
+   6F46: ff ff
+   6F48: ff ff
+   6F4A: ff ff
+   6F4C: ff ff
+   6F4E: ff ff
+   6F50: ff ff
+   6F52: ff ff
+   6F54: ff ff
+   6F56: ff ff
+   6F58: ff ff
+   6F5A: ff ff
+   6F5C: ff ff
+   6F5E: ff ff
+   6F60: ff ff
+   6F62: ff ff
+   6F64: ff ff
+   6F66: ff ff
+   6F68: ff ff
+   6F6A: ff ff
+   6F6C: ff ff
+   6F6E: ff ff
+   6F70: ff ff
+   6F72: ff ff
+   6F74: ff ff
+   6F76: ff ff
+   6F78: ff ff
+   6F7A: ff ff
+   6F7C: ff ff
+   6F7E: ff ff
+   6F80: ff ff
+   6F82: ff ff
+   6F84: ff ff
+   6F86: ff ff
+   6F88: ff ff
+   6F8A: ff ff
+   6F8C: ff ff
+   6F8E: ff ff
+   6F90: ff ff
+   6F92: ff ff
+   6F94: ff ff
+   6F96: ff ff
+   6F98: ff ff
+   6F9A: ff ff
+   6F9C: ff ff
+   6F9E: ff ff
+   6FA0: ff ff
+   6FA2: ff ff
+   6FA4: ff ff
+   6FA6: ff ff
+   6FA8: ff ff
+   6FAA: ff ff
+   6FAC: ff ff
+   6FAE: ff ff
+   6FB0: ff ff
+   6FB2: ff ff
+   6FB4: ff ff
+   6FB6: ff ff
+   6FB8: ff ff
+   6FBA: ff ff
+   6FBC: ff ff
+   6FBE: ff ff
+   6FC0: ff ff
+   6FC2: ff ff
+   6FC4: ff ff
+   6FC6: ff ff
+   6FC8: ff ff
+   6FCA: ff ff
+   6FCC: ff ff
+   6FCE: ff ff
+   6FD0: ff ff
+   6FD2: ff ff
+   6FD4: ff ff
+   6FD6: ff ff
+   6FD8: ff ff
+   6FDA: ff ff
+   6FDC: ff ff
+   6FDE: ff ff
+   6FE0: ff ff
+   6FE2: ff ff
+   6FE4: ff ff
+   6FE6: ff ff
+   6FE8: ff ff
+   6FEA: ff ff
+   6FEC: ff ff
+   6FEE: ff ff
+   6FF0: ff ff
+   6FF2: ff ff
+   6FF4: ff ff
+   6FF6: ff ff
+   6FF8: ff ff
+   6FFA: ff ff
+   6FFC: ff ff
+   6FFE: ff ff

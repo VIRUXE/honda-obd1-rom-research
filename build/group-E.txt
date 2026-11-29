@@ -1,0 +1,34 @@
+6403	Data 6403 (8 bytes)	first read at 3EC3
+6B13	Data 6B13 (8 bytes)	first read at 3ED6
+69F6	Data 69F6 (36 bytes)	first read at 3EDE
+636F	Data 636F (4 bytes)	first read at 3EE5
+632D	Curve 632D by coolant temperature	first read at 3EED
+631F	Curve 631F by coolant temperature	first read at 3EF0
+6349	Curve 6349 by coolant temperature	first read at 3EF6
+633B	Curve 633B by coolant temperature	first read at 3EF9
+6190	Curve 6190 by coolant temperature	first read at 3F0B
+6182	Curve 6182 by coolant temperature	first read at 3F0E
+61AC	Curve 61AC by coolant temperature	first read at 3F14
+619E	Curve 619E by coolant temperature	first read at 3F17
+6373	Data 6373 (6 bytes)	first read at 3F36
+6379	Data 6379 (6 bytes)	first read at 3F39
+637F	Data 637F (6 bytes)	first read at 3F3F
+6385	Data 6385 (6 bytes)	first read at 3F42
+6146	Curve 6146 by coolant temperature	first read at 3FAC
+62B8	Curve 62B8 by coolant temperature	first read at 3FBB
+61BE	Curve 61BE by barometric sensor reading	first read at 3FC4
+6293	Data 6293 (4 bytes)	first read at 3FCC
+6132	Data 6132 (4 bytes)	first read at 3FD4
+6456	Data 6456 (4 bytes)	first read at 3FDA
+653A	Data 653A (14 bytes)	first read at 4004
+62D5	Curve 62D5 by coolant temperature	first read at 401B
+62C7	Curve 62C7 by coolant temperature	first read at 4021
+62F1	Curve 62F1	first read at 4028
+62E3	Curve 62E3	first read at 402E
+6269	Curve 6269 by coolant temperature	first read at 403F
+60C8	Data 60C8 (4 bytes)	first read at 4046
+60CC	Data 60CC (4 bytes)	first read at 404F
+638B	Data 638B (24 bytes)	first read at 409B
+63A3	Data 63A3 (48 bytes)	first read at 411C
+63D3	Data 63D3 (48 bytes)	first read at 4122
+61D6	Curve 61D6 by battery voltage reading	first read at 414E

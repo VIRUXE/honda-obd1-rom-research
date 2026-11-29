@@ -1,0 +1,40 @@
+60EA	Byte 60EA	possibly the P30 type's 600F (Ignore Gearbox Variant Strap (Use Alternate Strap Bit)) by code 4
+60EB	Byte 60EB	
+60EF	Byte 60EF	
+60F2	Byte 60F2	possibly the P30 type's 600D (O2 Feedback Inhibit Strap Enable) by order
+60F4	Byte 60F4	
+60F5	Byte 60F5	possibly the P30 type's 600E (O2 Feedback Inhibit Strap Enable (Variant Strap Set)) by code 5
+60F6	Data 60F6 (2 bytes)	
+60F8	Byte 60F8	
+60F9	Byte 60F9	
+60FA	Byte 60FA	
+60FB	Byte 60FB	
+60FC	Byte 60FC	possibly the P30 type's 6012 (named item or map) by order
+60FD	Byte 60FD	
+60FF	Byte 60FF	possibly the P30 type's 6015 (Debug Mode: Electrical Load Detector Fitted) by order
+6104	Byte 6104	
+61C3	Data 61C3 (4 bytes)	possibly the P30 type's 60C8 (Closed Loop Min Coolant Temp vs Intake Temp (Stopped)) by order
+61C7	Data 61C7 (4 bytes)	possibly the P30 type's 60CC (Closed Loop Min Coolant Temp vs Intake Temp (Moving)) by order
+61CB	Data 61CB (4 bytes)	
+6253	Data 6253 (12 bytes)	
+6277	Data 6277 (12 bytes)	possibly the P30 type's 616A (Open Loop Enrichment Trim vs RPM (Low Cam)) by code 4
+6283	Data 6283 (12 bytes)	possibly the P30 type's 6176 (Open Loop Enrichment Trim vs RPM (High Cam)) by code 5
+628F	Curve 628F by coolant temperature	
+62D7	Curve 62D7	
+6364	Curve 6364 by coolant temperature	possibly the P30 type's 6050 (named item or map) by code 4; possibly the P30 type's 653A (Coolant Fuel Correction (Cylinder Cut Mode)) by code 4
+6376	Data 6376 (30 bytes)	
+6400	Curve 6400 by coolant temperature	
+640E	Curve 640E by coolant temperature	
+641C	Data 641C (31 bytes)	
+643F	Curve 643F by coolant temperature	
+645B	Curve 645B by coolant temperature	
+64A9	Data 64A9 (12 bytes)	
+6578	Curve 6578	
+658A	Curve 658A	
+659C	Curve 659C	
+65AE	Curve 65AE	
+65C0	Curve 65C0	
+65D2	Curve 65D2	
+65E4	Data 65E4 (16 bytes)	
+6624	Curve 6624 by road speed	possibly the P30 type's 64BE (Lock-Up Release Throttle vs Road Speed (D4)) by order
+663C	Curve 663C by road speed	possibly the P30 type's 64D6 (Lock-Up Re-Engage Throttle vs Road Speed (D4)) by order

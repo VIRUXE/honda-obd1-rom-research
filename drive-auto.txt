@@ -1,0 +1,15 @@
+# A warm car with an automatic gearbox: idle in neutral and in gear, cruising where the
+# lock-up clutch works, a kick-down, a coast to a stop and a stall test.
+key on;         3;    rpm=0 map=140
+cranking;       1.5;  rpm=300 map=130 starter
+after start;    5;    rpm=1000 map=45
+idle neutral;   5;    rpm=800 map=38
+idle in gear;   5;    rpm=750 map=42 in_gear brake
+pull away;      4;    rpm=1500..2500 map=100 tps=30 speed=0..30 in_gear
+cruise 60;      8;    rpm=2200 map=60 tps=12 speed=60 in_gear
+cruise 100;     8;    rpm=3000 map=70 tps=18 speed=100 in_gear
+kick down;      3;    rpm=3500 map=140 tps=90 speed=100 in_gear
+lift off;       10;   rpm=3500..800 map=30 tps=0 speed=100..10 in_gear
+stop in gear;   5;    rpm=750 map=42 in_gear brake
+stall test;     3;    rpm=2200 map=140 tps=100 speed=0 in_gear brake
+idle neutral 2; 4;    rpm=800 map=38

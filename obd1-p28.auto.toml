@@ -1,0 +1,1992 @@
+# Made by survey_tables.py: every table of the data area that the maps file and the named extra
+# files do not show in full. Do not edit; run the script again.
+
+[[block]]
+category = "Firmware and Options"
+name = "Adjuster Input Option Bits"
+doc = "Values: one byte of flag bits (stock 00): bit 1 = use analog input 3C2h directly as trim 241h instead of the resistor-coded lookup in 638Bh; bit 0 = with option 6011h, take adjuster 137h from input 3CCh; bit 2 = trim 2F1h from input 3CBh; bit 3 = idle valve offset 282h from input 3CBh. Probable: part of this reading is inferred. Carried from the table at 0x6000 of the P30 type, whose code this was read from (the tables were paired by code 10, order); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x60E5
+length = 1
+width = 1
+
+[[flag]]
+category = "Firmware and Options"
+name = "Ignore Gearbox Variant Strap (Use Alternate Strap Bit)"
+doc = "Values: option byte, 00 = off (stock); non-zero (with test mode 60FBh = 0) replaces the strap bytes read from 3C7h/3CFh by fixed values. Probable: part of this reading is inferred."
+address = 0x60EA
+
+[[flag]]
+category = "Closed Loop"
+name = "Oxygen Sensor Enabled"
+doc = "Values: option byte, FF = on (stock), 00 = off; sets flag 219h.3 (copy 121h.3). Probable: part of this reading is inferred."
+address = 0x60EB
+
+[[flag]]
+category = "Firmware and Options"
+name = "Load Ignition Retard Enable (Moving, Above 1750 rpm)"
+doc = "Values: option byte, FF = on (stock), 00 = off; sets flag 227h.7. Probable: part of this reading is inferred. Carried from the table at 0x6007 of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's."
+address = 0x60ED
+
+[[flag]]
+category = "Firmware and Options"
+name = "Part-Load Fuel Map Extended Region Enable"
+doc = "Values: option byte, FF = on (stock), 00 = off; sets flag 216h.1 (copied to 116h.1). Uncertain: the evidence is weak. Carried from the table at 0x6008 of the P30 type, whose code this was read from (the tables were paired by code 12); the RAM addresses named are that ROM's."
+address = 0x60EE
+
+[[flag]]
+category = "Limits"
+name = "Speed Limiter Always On"
+doc = "Values: option byte, 00 = off (stock); non-zero runs the road speed limiter even when the speed limiter flag is clear. Probable: part of this reading is inferred."
+address = 0x60EF
+
+[[flag]]
+category = "Firmware and Options"
+name = "Brake-Switch Alternator Control and P1.6 Output Enable"
+doc = "Values: option byte, 00 = off (stock), non-zero = on; sets flag 227h.1. Probable: part of this reading is inferred. Carried from the table at 0x600A of the P30 type, whose code this was read from (the tables were paired by code 10); the RAM addresses named are that ROM's."
+address = 0x60F1
+
+[[flag]]
+category = "Limits"
+name = "Speed Limiter Disabled"
+doc = "Values: option byte, FF = disabled (stock), 00 = speed limiter allowed. Probable: part of this reading is inferred."
+address = 0x60F2
+
+[[flag]]
+category = "Firmware and Options"
+name = "Shift-Up Indicator by Variant Strap Enable"
+doc = "Values: option byte, 00 = off (stock); non-zero makes 227h.3 follow variant flag 216h.0 and halves the scale of two data-block bytes. Probable: part of this reading is inferred. Carried from the table at 0x600C of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's."
+address = 0x60F3
+
+[[flag]]
+category = "Firmware and Options"
+name = "Specification Code 20h Select"
+doc = "Values: option byte, 00 = off (stock); non-zero makes the reported specification code 3A7h = 20h (when the oxygen sensor option 219h.3 is set). Probable: part of this reading is inferred."
+address = 0x60F4
+
+[[flag]]
+category = "Firmware and Options"
+name = "Specification Code 02h Select"
+doc = "Values: option byte, 00 = off (stock); with 60F2h non-zero: non-zero gives specification code 02h, zero lets the code be 08h, 10h or 04h by 216h.0 and 217h.6. Probable: part of this reading is inferred."
+address = 0x60F5
+
+[[block]]
+category = "Firmware and Options"
+name = "Serial Data Idle Valve Byte Half Scale"
+doc = "Values: 2 bytes: byte 0 = option, 00 (stock) = the idle valve command 260h and the stored idle value [30Ch] are reported as word x 4 / 256 (FFh on overflow), non-zero = word x 2 / 256; byte 1 (60F7h) is not read by any instruction. Probable: part of this reading is inferred. Values shown as stored."
+address = 0x60F6
+length = 2
+width = 2
+
+[[flag]]
+category = "Firmware and Options"
+name = "Individual Cylinder Fuel Trim Enable"
+doc = "Values: option byte, 00 = off (stock): all injectors get the same pulse; non-zero = each pulse is multiplied by its byte of the Individual Cylinder Fuel Trim table 62C7h (80h = 1.0). Identified from the code."
+address = 0x60F8
+
+[[flag]]
+category = "Outputs"
+name = "Fan Output Coolant Temperature Control Disable"
+doc = "Values: option byte, FF = disabled (stock); 00 = output P0.3 is also driven low on a stored coolant sensor fault or when the raw coolant sample 3D0h is below the inline threshold at 4CF0/4CFA (FFh in stock). Uncertain: the evidence is weak."
+address = 0x60F9
+
+[[flag]]
+category = "VTEC"
+name = "VTEC Speed Check Disabled"
+doc = "Values: option byte, 00 = off (stock): VTEC waits for the road speed flag; non-zero = no road speed condition. Identified from the code."
+address = 0x60FA
+
+[[flag]]
+category = "Firmware and Options"
+name = "Test Mode"
+doc = "Values: option byte, 00 = off (stock); non-zero = the option flags come from the debug bytes 60FCh-6105h instead of the strap inputs. Probable: part of this reading is inferred."
+address = 0x60FB
+
+[[flag]]
+category = "Automatic Gearbox"
+name = "Automatic Gearbox"
+doc = "Values: option byte used only when test mode 60FBh is non-zero; FF (stock) sets the automatic flag 216h.3; with 60FBh = 0 the flag is bit 7 of strap input 3CFh. Identified from the code."
+address = 0x60FC
+
+[[flag]]
+category = "Limits"
+name = "Speed Limiter in Test Mode"
+doc = "Values: option byte used only when test mode 60FBh is non-zero; 00 (stock) clears the speed limiter flag 216h.2, FF sets it; with 60FBh = 0 the flag comes from 7BA4h, 60F2h, 7BA5h and the inverted bit 6 of strap 3CFh. Probable: part of this reading is inferred."
+address = 0x60FD
+
+[[flag]]
+category = "Firmware and Options"
+name = "Debug Mode: Calibration Set Select (O2/Idle Tables)"
+doc = "Values: option byte used only when 6011 is non-zero; FF (stock) sets flag 216h.0, 00 clears it; with 6011 = 0 the flag is the inverted bit 6 of strap input 3C7h. Probable: part of this reading is inferred. Carried from the table at 0x6014 of the P30 type, whose code this was read from (the tables were paired by code 6, order); the RAM addresses named are that ROM's."
+address = 0x60FE
+
+[[flag]]
+category = "Firmware and Options"
+name = "Debug Mode: Electrical Load Detector Fitted"
+doc = "Values: option byte used only when test mode 60FBh is non-zero; FF (stock) sets flag 217h.6; with 60FBh = 0 the flag is 216h.2 if 60F2h = 0, else the inverted bit 7 of strap input 3C7h, and 0 when 60EAh is non-zero. Identified from the code."
+address = 0x60FF
+
+[[flag]]
+category = "Firmware and Options"
+name = "Debug Mode: Torque Reduction Input Fitted (A/D Channel 5)"
+doc = "Values: option byte used only when 6011 is non-zero; 00 (stock) clears flag 216h.5; with 6011 = 0 the flag is bit 7 of strap input 3BFh if 600B = 0, else 0. Uncertain: the evidence is weak. Carried from the table at 0x6016 of the P30 type, whose code this was read from (the tables were paired by code 8, order); the RAM addresses named are that ROM's."
+address = 0x6100
+
+[[flag]]
+category = "Firmware and Options"
+name = "Debug Mode: Unused Strap Substitute (No Effect)"
+doc = "Values: option byte used only when 6011 is non-zero; copied to the scratch flag PSWL.4 and never used. Probable: part of this reading is inferred. Carried from the table at 0x6017 of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's."
+address = 0x6101
+
+[[flag]]
+category = "Firmware and Options"
+name = "Debug Mode: Shift-Up Indicator Enable"
+doc = "Values: option byte used only when 6011 is non-zero; 00 (stock) clears flag 227h.3; with 6011 = 0 the flag is 216h.0 if 600C is non-zero, else 0. Probable: part of this reading is inferred. Carried from the table at 0x6018 of the P30 type, whose code this was read from (the tables were paired by code 10, order); the RAM addresses named are that ROM's."
+address = 0x6102
+
+[[flag]]
+category = "Firmware and Options"
+name = "Debug Mode: No A/T Lock-Up Control"
+doc = "Values: option byte used only when 6011 is non-zero; 00 (stock) clears flag 227h.2; with 6011 = 0 the flag is bit 6 of strap input 3BFh. Probable: part of this reading is inferred. Carried from the table at 0x6019 of the P30 type, whose code this was read from (the tables were paired by code 6, order); the RAM addresses named are that ROM's."
+address = 0x6103
+
+[[flag]]
+category = "Firmware and Options"
+name = "O2 Feedback Inhibit (Debug Mode) or Strap Enable"
+doc = "Values: option byte, 00 = off (stock). Test mode (60FBh non-zero): bit 7 goes straight to the O2 feedback inhibit flag 219h.4. Normal mode: non-zero enables the strap, 219h.4 = (input 3CEh below 9Ah), unless the ELD flag 217h.6 is set. Probable: part of this reading is inferred."
+address = 0x6104
+
+[[flag]]
+category = "Firmware and Options"
+name = "Debug Mode: Serial Data Link Enable"
+doc = "Values: option byte used only when 6011 is non-zero; FF (stock) sets flag 354h.1; with 6011 = 0 the flag is set when strap input 3C3h is 80h or more. Probable: part of this reading is inferred. Carried from the table at 0x601B of the P30 type, whose code this was read from (the tables were paired by code 10, order); the RAM addresses named are that ROM's."
+address = 0x6105
+
+[[grid]]
+category = "Fuel Corrections"
+name = "Injection Timing Position by Coolant and Vacuum"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 6 bytes: crank position count (0..11, the units of position table 6CEA) at which injection is timed to end. Bytes 0-2 for cold coolant (0C1h >= AEh), 3-5 warmer; within each: high manifold vacuum, medium, low (0A6h against 70h/77h and 30h/38h). Probable: part of this reading is inferred. Carried from the table at 0x601C of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6106
+rows = ["Coolant under 15 °C", "Warmer"]
+cols = ["High vacuum", "Medium vacuum", "Low vacuum"]
+value = "raw8"
+
+[[grid]]
+category = "Fuel Corrections"
+name = "MAP Prediction Delta Dead Band and Limit"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 2 words: word 0 for rising MAP, word 1 for falling MAP. Low byte = smallest MAP delta (0A8h, MAP code steps per sample) that is predicted at all, high byte = largest delta used. Stock 04h and 20h for both. Identified from the code. Carried from the table at 0x6022 of the P30 type, whose code this was read from (the tables were paired by code 10, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x610C
+rows = ["Rising MAP", "Falling MAP"]
+cols = ["Smallest change predicted", "Largest change used"]
+value = "raw8"
+
+[[grid]]
+category = "Fuel Corrections"
+name = "MAP Prediction Gain (Rising, Falling) by MAP Band"
+doc = "Read at 0x0990: two bytes per band of the MAP code 0BDh (B0h and up, 40h and up, below), the second while the pressure falls. Values: 3 pairs of gain bytes (rising, falling), gain = byte / 16: pair 0 for previous MAP 0A5h >= B0h, pair 1 for 40h..AFh, pair 2 below 40h. Stock 40h (x4) rising, 30h (x3) falling in all bands. Identified from the code. Carried from the table at 0x6026 of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's."
+address = 0x6110
+rows = ["Above 75 kPa", "35 to 75 kPa", "Below 35 kPa"]
+cols = ["Rising", "Falling"]
+value = "ratio16"
+
+[[block]]
+category = "Unused Bytes"
+name = "Unused Bytes 6116 to 611D"
+doc = "Filler, all 00h: the layout found for the table at 0x6110 does not read these bytes."
+address = 0x6116
+length = 8
+width = 4
+
+[[grid]]
+category = "Fuel Corrections"
+name = "After-Start Enrichment Decay Rates (Manual)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 4 little-endian words, each an 8.8 fixed-point amount subtracted per pass from the after-start factor 160h (2000h = 1.0): word 0 while above the first level 162h, word 1 while above the second level 164h, word 2 below that when intake air is cool (0C0h >= 48h), word 3 below that when intake air is hot. Identified from the code. Carried from the table at 0x608F of the P30 type, whose code this was read from (the tables were paired by code 4, order); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6187
+rows = ["Value"]
+cols = ["Above the first level", "Above the second level", "Below, cool intake air", "Below, hot intake air"]
+value = "raw16"
+
+[[grid]]
+category = "Fuel Corrections"
+name = "After-Start Enrichment Decay Rates (Auto, Park/Neutral)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 4 little-endian 8.8 fixed-point words, same layout as the manual table. Probable: part of this reading is inferred. Carried from the table at 0x6097 of the P30 type, whose code this was read from (the tables were paired by code 4, order); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x618F
+rows = ["Value"]
+cols = ["Above the first level", "Above the second level", "Below, cool intake air", "Below, hot intake air"]
+value = "raw16"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "After-Start Enrichment Decay Rates (Auto, In Gear)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 4 little-endian 8.8 fixed-point words, same layout as the manual table. Probable: part of this reading is inferred. Carried from the table at 0x609F of the P30 type, whose code this was read from (the tables were paired by code 4, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6197
+rows = ["Value"]
+cols = ["Above the first level", "Above the second level", "Below, cool intake air", "Below, hot intake air"]
+value = "raw16"
+
+[[grid]]
+category = "Closed Loop"
+name = "Long Term Fuel Trim Learning Rates"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 6 little-endian words: gain applied to (short-term correction - stored trim) when updating a long-term trim cell. Pairs for the cells at RAM 300h (idle), 304h (off idle) and 308h (just after idle); first word of each pair for cold coolant, second for coolant code below 2Eh (hot). Stock 0001h cold, 0100h/0200h/0400h hot. Probable: part of this reading is inferred. Carried from the table at 0x60BC of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x61B7
+rows = ["Idle cell", "Off-idle cell", "Just-after-idle cell"]
+cols = ["Cold", "Warm"]
+value = "raw16"
+
+[[curve]]
+category = "Closed Loop"
+name = "Closed Loop Min Coolant Temp vs Intake Temp (Stopped)"
+doc = "Values: coolant sensor byte the coolant must be below, i.e. warmer than (3Ch at DDh, 5Ch at A9h); layout x high, y, x low, y. Breakpoints: intake air temperature (0D8h), 2 points, clamped. Probable: part of this reading is inferred."
+address = 0x61C3
+count = 2
+x = "temp"
+value = "temp"
+
+[[curve]]
+category = "Closed Loop"
+name = "Closed Loop Min Coolant Temp vs Intake Temp (Moving)"
+doc = "Values: coolant sensor byte the coolant must be below (44h at DDh, A1h at A9h). Breakpoints: intake air temperature (0D8h), 2 points, clamped. Probable: part of this reading is inferred."
+address = 0x61C7
+count = 2
+x = "temp"
+value = "temp"
+
+[[curve]]
+category = "Closed Loop"
+name = "Closed Loop Min Coolant Temp vs Intake Temp (Above 56 km/h)"
+doc = "Values: coolant sensor byte the coolant must be below (57h at DDh, 94h at A9h). Breakpoints: intake air temperature (0D8h), 2 points, clamped. Probable: part of this reading is inferred."
+address = 0x61CB
+count = 2
+x = "temp"
+value = "temp"
+
+[[grid]]
+category = "Closed Loop"
+name = "Closed Loop Integral Step"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 12 little-endian words, 6 for manual then 6 for automatic: step added to (lean) or subtracted from (rich) the short-term correction 148h (8000h = 1.0) per update. Index 0: above about 3900 rpm; 1: from about 2200 rpm; 2: from about 1000 rpm; 3: below; 4: idle; 5: correction at its limit. This set is used while flag 216h.0 is set; a second set of the same layout lies 30h bytes on (0x61FF), read while it is clear (0x1D3C to 0x1D5F: +0Ch for automatic with 11Eh.3, +30h with 11Eh.0 clear; 11Eh is a copy of 216h made at 0x0406). Identified from the code. Name carried from the P30 type's table at 0x60D2 or 0x60EA; the layout and the two sets were read from this ROM's code."
+address = 0x61CF
+rows = ["Manual", "Automatic"]
+cols = ["Above 3900 rpm", "From 2200 rpm", "From 1000 rpm", "Below 1000 rpm", "Idle", "At the limit"]
+value = "percent32768"
+
+[[grid]]
+category = "Closed Loop"
+name = "Closed Loop Proportional Step"
+doc = "This ROM keeps two sets of the closed-loop steps: this one is used while flag 216h.0 is set (the strap or debug switch that the P30 type calls the calibration set select); 30h bytes further on is the second set (0x1D3C to 0x1D5F). Values: 12 little-endian words, 6 for manual then 6 for automatic, same index as the integral step table: jump applied to the short-term correction 148h (8000h = 1.0) when the oxygen sensor switches (0x1D46, selected when the sensor state has just changed). Used while flag 216h.0 is set; the second set at 0x6217 while it is clear. The 72 bytes from 0x61E7 hold this table, the second integral step set (0x61FF) and the second proportional step set (0x6217). Identified from the code. Name carried from the P30 type's table at 0x60D2 or 0x60EA; the layout and the two sets were read from this ROM's code."
+address = 0x61E7
+rows = ["Manual", "Automatic"]
+cols = ["Above 3900 rpm", "From 2200 rpm", "From 1000 rpm", "Below 1000 rpm", "Idle", "At the limit"]
+value = "percent32768"
+
+[[grid]]
+category = "Closed Loop"
+name = "Closed Loop Integral Step (Second Set)"
+doc = "Used in place of Closed Loop Integral Step while flag 216h.0 is clear (0x1D57 adds 30h to the table address). Flag 216h.0 comes from a strap input, or from a switch byte in debug mode (0x5FE7 to 0x5FFC, 0x7B80). The same numbers as the first set in the factory ROM. Values: 12 little-endian words, 6 for manual then 6 for automatic, same index as the integral step table: jump applied to the short-term correction 148h (8000h = 1.0) when the oxygen sensor switches (0x1D46, selected when the sensor state has just changed). Used while flag 216h.0 is set; the second set at 0x6217 while it is clear. The 72 bytes from 0x61E7 hold this table, the second integral step set (0x61FF) and the second proportional step set (0x6217). Identified from the code. Name carried from the P30 type's table at 0x60D2 or 0x60EA; the layout and the two sets were read from this ROM's code."
+address = 0x61FF
+emulator = 0x61E7
+rows = ["Manual", "Automatic"]
+cols = ["Above 3900 rpm", "From 2200 rpm", "From 1000 rpm", "Below 1000 rpm", "Idle", "At the limit"]
+value = "percent32768"
+
+[[grid]]
+category = "Closed Loop"
+name = "Closed Loop Proportional Step (Second Set)"
+doc = "Used in place of Closed Loop Proportional Step while flag 216h.0 is clear (0x1D57). The same numbers as the first set in the factory ROM. Values: 12 little-endian words, 6 for manual then 6 for automatic, same index as the integral step table: jump applied to the short-term correction 148h (8000h = 1.0) when the oxygen sensor switches (0x1D46, selected when the sensor state has just changed). Used while flag 216h.0 is set; the second set at 0x6217 while it is clear. The 72 bytes from 0x61E7 hold this table, the second integral step set (0x61FF) and the second proportional step set (0x6217). Identified from the code. Name carried from the P30 type's table at 0x60D2 or 0x60EA; the layout and the two sets were read from this ROM's code."
+address = 0x6217
+emulator = 0x61E7
+rows = ["Manual", "Automatic"]
+cols = ["Above 3900 rpm", "From 2200 rpm", "From 1000 rpm", "Below 1000 rpm", "Idle", "At the limit"]
+value = "percent32768"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Open Loop MAP Threshold vs RPM"
+doc = "Values: MAP code threshold (kPa = code x 0.36105 + 11.43); the code lowers it by the barometric offset 16Eh, or by 20h when the coolant is very hot. Breakpoints: engine speed (low-cam rpm code 12Dh). Identified from the code. Carried from the table at 0x6122 of the P30 type, whose code this was read from (the tables were paired by code 4, order); the RAM addresses named are that ROM's."
+address = 0x622F
+count = 8
+x = "rpm-code"
+value = "map-code"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Open Loop MAP Threshold Altitude Offset"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: MAP code subtracted from the threshold (0 at EEh, 30h at A0h). Breakpoints: barometric sample (0A4h), 2 points, clamped. Probable: part of this reading is inferred. Carried from the table at 0x6132 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x623F
+count = 2
+x = "baro"
+value = "kpa-delta"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Open Loop MAP Threshold vs RPM (High RPM, Delayed)"
+doc = "Values: MAP code threshold (kPa = code x 0.36105 + 11.43), lowered by the barometric offset 16Eh. Breakpoints: engine speed (low-cam rpm code 12Dh). Probable: part of this reading is inferred. Carried from the table at 0x6136 of the P30 type, whose code this was read from (the tables were paired by code 8, order); the RAM addresses named are that ROM's."
+address = 0x6243
+count = 8
+x = "rpm-code"
+value = "map-code"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Open Loop Enrichment Coolant Multiplier"
+doc = "Values: factor byte / 128 (80h = 1.0 cold, 8Bh = 1.086 hot), multiplied into the Open Loop Enrichment Map value (17Fh, used at 0x1832). Breakpoints: coolant temperature (0D9h), 6 points. Probable: part of this reading is inferred."
+address = 0x6253
+count = 6
+x = "temp"
+value = "ratio128"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Full Throttle TPS Threshold vs RPM (Exit)"
+doc = "Values: throttle position threshold, same units as throttle byte 0B9h. Breakpoints: engine speed (low-cam rpm code 12Dh). Identified from the code. Carried from the table at 0x6152 of the P30 type, whose code this was read from (the tables were paired by code 8, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x625F
+count = 6
+x = "rpm-code"
+value = "tps-volts"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Full Throttle TPS Threshold vs RPM (Enter)"
+doc = "Values: throttle position threshold, same units as throttle byte 0B9h. Breakpoints: engine speed (low-cam rpm code 12Dh). Identified from the code. Carried from the table at 0x615E of the P30 type, whose code this was read from (the tables were paired by code 8, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x626B
+count = 6
+x = "rpm-code"
+value = "tps-volts"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Open Loop Enrichment Knock Multiplier vs RPM (Low Cam)"
+doc = "Read at 0x185A by low-cam rpm code 133h while flag 127h.1 is clear. Values: fuel factor, byte / 128 (stock all 80h = 1.0), multiplied into the open-loop enrichment only while the knock retard 246h is 0Ch (3 degrees) or more (0x1840 to 0x186A). Breakpoints: engine speed (low-cam rpm code 133h), 6 points. Identified from the code."
+address = 0x6277
+count = 6
+x = "rpm-code"
+value = "ratio128"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Open Loop Enrichment Knock Multiplier vs RPM (High Cam)"
+doc = "Read at 0x1862 by the linear rpm code 0C2h while flag 127h.1 is set. Values: fuel factor, byte / 128 (stock all 80h = 1.0), multiplied into the open-loop enrichment only while the knock retard 246h is 0Ch (3 degrees) or more (0x1840 to 0x186A). Breakpoints: engine speed (linear rpm code 0C2h, 35.21 rpm per step), 6 points. Identified from the code."
+address = 0x6283
+count = 6
+x = "rpm-linear"
+value = "ratio128"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Decel Lean-Out Entry RPM vs Coolant Temp"
+doc = "Values: low-cam rpm code (A0h cold, 5Bh hot). Breakpoints: coolant temperature (0D9h). Probable: part of this reading is inferred."
+address = 0x628F
+count = 7
+x = "temp"
+value = "rpm-code"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Decel Lean-Out Exit RPM vs Coolant Temp"
+doc = "Values: low-cam rpm code (8Eh cold, 3Eh hot). Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x6190 of the P30 type, whose code this was read from (the tables were paired by order, bytes 93%); the RAM addresses named are that ROM's."
+address = 0x629D
+count = 7
+x = "temp"
+value = "rpm-code"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Decel Lean-Out Entry RPM vs Coolant Temp (Automatic)"
+doc = "Values: low-cam rpm code. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x619E of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x62AB
+count = 7
+x = "temp"
+value = "rpm-code"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Decel Lean-Out Exit RPM vs Coolant Temp (Automatic)"
+doc = "Values: low-cam rpm code. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x61AC of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x62B9
+count = 7
+x = "temp"
+value = "rpm-code"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Barometric Fuel Correction Gain"
+doc = "Values: gain byte (0 at F8h and above, 32h at 90h and below). Breakpoints: barometric sample (0A4h). Identified from the code. Carried from the table at 0x61BE of the P30 type, whose code this was read from (the tables were paired by order, bytes 92%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x62CB
+count = 6
+x = "baro"
+value = "raw8"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Barometric Fuel Correction Gain vs MAP"
+doc = "Values: gain on the barometric correction, gain = (128 + byte) / 128 (stock 00h from code 70h up, 15h at 50h, 26h at 30h, E0h at 10h, FFh at 00h). Breakpoints: MAP code 132h, 6 points. Identified from the code. Values shown as stored."
+address = 0x62D7
+count = 6
+x = "map-code"
+value = "raw8"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Injector Dead Time vs Battery Voltage"
+doc = "Values: word added to the injector pulse width, timer ticks (64h at FFh, 280h at 54h and below). Breakpoints: battery voltage (0C3h). Identified from the code. Carried from the table at 0x61D6 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x62E3
+count = 7
+x = "volts"
+value = "ms"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Acceleration Enrichment vs Throttle Opening Rate (Pulling Away)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 9 entries of 6 bytes, each a two-point curve for VCAL 3: rate high, amount word at high, rate low, amount word at low. Amount x base pulse 1E4h / 1024 = added fuel. Entry 0: pulling away from idle below 5 km/h; entries 1/2: below rpm code 66h; 3/4: 66h..8Ch; 5/6: 8Dh..B3h; 7/8: B4h and above; the second of each pair applies just after a decel fuel cut (126h.4). Breakpoints: throttle opening rate (TPS change 0BDh, or long-term change 0BEh). Identified from the code. Carried from the table at 0x61EB of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 94%); the RAM addresses named are that ROM's."
+address = 0x62F8
+count = 2
+x = "raw"
+value = "ratio1024"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Acceleration Enrichment vs Throttle Opening Rate (Below 1600 rpm)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 9 entries of 6 bytes, each a two-point curve for VCAL 3: rate high, amount word at high, rate low, amount word at low. Amount x base pulse 1E4h / 1024 = added fuel. Entry 0: pulling away from idle below 5 km/h; entries 1/2: below rpm code 66h; 3/4: 66h..8Ch; 5/6: 8Dh..B3h; 7/8: B4h and above; the second of each pair applies just after a decel fuel cut (126h.4). Breakpoints: throttle opening rate (TPS change 0BDh, or long-term change 0BEh). Identified from the code. Carried from the table at 0x61EB of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 94%); the RAM addresses named are that ROM's."
+address = 0x62FE
+emulator = 0x62F8
+count = 2
+x = "raw"
+value = "ratio1024"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Acceleration Enrichment vs Throttle Opening Rate (Below 1600 rpm, After Fuel Cut)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 9 entries of 6 bytes, each a two-point curve for VCAL 3: rate high, amount word at high, rate low, amount word at low. Amount x base pulse 1E4h / 1024 = added fuel. Entry 0: pulling away from idle below 5 km/h; entries 1/2: below rpm code 66h; 3/4: 66h..8Ch; 5/6: 8Dh..B3h; 7/8: B4h and above; the second of each pair applies just after a decel fuel cut (126h.4). Breakpoints: throttle opening rate (TPS change 0BDh, or long-term change 0BEh). Identified from the code. Carried from the table at 0x61EB of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 94%); the RAM addresses named are that ROM's."
+address = 0x6304
+emulator = 0x62F8
+count = 2
+x = "raw"
+value = "ratio1024"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Acceleration Enrichment vs Throttle Opening Rate (1600 to 2400 rpm)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 9 entries of 6 bytes, each a two-point curve for VCAL 3: rate high, amount word at high, rate low, amount word at low. Amount x base pulse 1E4h / 1024 = added fuel. Entry 0: pulling away from idle below 5 km/h; entries 1/2: below rpm code 66h; 3/4: 66h..8Ch; 5/6: 8Dh..B3h; 7/8: B4h and above; the second of each pair applies just after a decel fuel cut (126h.4). Breakpoints: throttle opening rate (TPS change 0BDh, or long-term change 0BEh). Identified from the code. Carried from the table at 0x61EB of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 94%); the RAM addresses named are that ROM's."
+address = 0x630A
+emulator = 0x62F8
+count = 2
+x = "raw"
+value = "ratio1024"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Acceleration Enrichment vs Throttle Opening Rate (1600 to 2400 rpm, After Fuel Cut)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 9 entries of 6 bytes, each a two-point curve for VCAL 3: rate high, amount word at high, rate low, amount word at low. Amount x base pulse 1E4h / 1024 = added fuel. Entry 0: pulling away from idle below 5 km/h; entries 1/2: below rpm code 66h; 3/4: 66h..8Ch; 5/6: 8Dh..B3h; 7/8: B4h and above; the second of each pair applies just after a decel fuel cut (126h.4). Breakpoints: throttle opening rate (TPS change 0BDh, or long-term change 0BEh). Identified from the code. Carried from the table at 0x61EB of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 94%); the RAM addresses named are that ROM's."
+address = 0x6310
+emulator = 0x62F8
+count = 2
+x = "raw"
+value = "ratio1024"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Acceleration Enrichment vs Throttle Opening Rate (2400 to 3600 rpm)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 9 entries of 6 bytes, each a two-point curve for VCAL 3: rate high, amount word at high, rate low, amount word at low. Amount x base pulse 1E4h / 1024 = added fuel. Entry 0: pulling away from idle below 5 km/h; entries 1/2: below rpm code 66h; 3/4: 66h..8Ch; 5/6: 8Dh..B3h; 7/8: B4h and above; the second of each pair applies just after a decel fuel cut (126h.4). Breakpoints: throttle opening rate (TPS change 0BDh, or long-term change 0BEh). Identified from the code. Carried from the table at 0x61EB of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 94%); the RAM addresses named are that ROM's."
+address = 0x6316
+emulator = 0x62F8
+count = 2
+x = "raw"
+value = "ratio1024"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Acceleration Enrichment vs Throttle Opening Rate (2400 to 3600 rpm, After Fuel Cut)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 9 entries of 6 bytes, each a two-point curve for VCAL 3: rate high, amount word at high, rate low, amount word at low. Amount x base pulse 1E4h / 1024 = added fuel. Entry 0: pulling away from idle below 5 km/h; entries 1/2: below rpm code 66h; 3/4: 66h..8Ch; 5/6: 8Dh..B3h; 7/8: B4h and above; the second of each pair applies just after a decel fuel cut (126h.4). Breakpoints: throttle opening rate (TPS change 0BDh, or long-term change 0BEh). Identified from the code. Carried from the table at 0x61EB of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 94%); the RAM addresses named are that ROM's."
+address = 0x631C
+emulator = 0x62F8
+count = 2
+x = "raw"
+value = "ratio1024"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Acceleration Enrichment vs Throttle Opening Rate (Above 3600 rpm)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 9 entries of 6 bytes, each a two-point curve for VCAL 3: rate high, amount word at high, rate low, amount word at low. Amount x base pulse 1E4h / 1024 = added fuel. Entry 0: pulling away from idle below 5 km/h; entries 1/2: below rpm code 66h; 3/4: 66h..8Ch; 5/6: 8Dh..B3h; 7/8: B4h and above; the second of each pair applies just after a decel fuel cut (126h.4). Breakpoints: throttle opening rate (TPS change 0BDh, or long-term change 0BEh). Identified from the code. Carried from the table at 0x61EB of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 94%); the RAM addresses named are that ROM's."
+address = 0x6322
+emulator = 0x62F8
+count = 2
+x = "raw"
+value = "ratio1024"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Acceleration Enrichment vs Throttle Opening Rate (Above 3600 rpm, After Fuel Cut)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 9 entries of 6 bytes, each a two-point curve for VCAL 3: rate high, amount word at high, rate low, amount word at low. Amount x base pulse 1E4h / 1024 = added fuel. Entry 0: pulling away from idle below 5 km/h; entries 1/2: below rpm code 66h; 3/4: 66h..8Ch; 5/6: 8Dh..B3h; 7/8: B4h and above; the second of each pair applies just after a decel fuel cut (126h.4). Breakpoints: throttle opening rate (TPS change 0BDh, or long-term change 0BEh). Identified from the code. Carried from the table at 0x61EB of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 94%); the RAM addresses named are that ROM's."
+address = 0x6328
+emulator = 0x62F8
+count = 2
+x = "raw"
+value = "ratio1024"
+
+[[grid]]
+category = "Fuel Corrections"
+name = "Acceleration Enrichment Decay Thresholds and Rate"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 9 entries of 3 little-endian words, same entry selection as the acceleration enrichment table: word 0 = level above which the enrichment drops 100 per pass, word 1 = level above which it drops 75 x coolant factor 1E6h, word 2 = final decay rate, multiplied by coolant factor 1E8h. Units are those of the enrichment word 13Ah. Identified from the code. Carried from the table at 0x6221 of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x632E
+rows = ["Pulling away", "Below 1600 rpm", "Below 1600 rpm, after fuel cut", "1600 to 2400 rpm", "1600 to 2400 rpm, after fuel cut", "2400 to 3600 rpm", "2400 to 3600 rpm, after fuel cut", "Above 3600 rpm", "Above 3600 rpm, after fuel cut"]
+cols = ["Fast decay above", "Medium decay above", "Final decay rate"]
+value = "raw16"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Tip-In Fuel Decay Rate vs Coolant Temperature"
+doc = "Values: 6 triplets (coolant byte, word): decay step factor, 004Dh cold to 0100h hot. Breakpoints: coolant temperature (0D9h). Probable: part of this reading is inferred. Values shown as stored."
+address = 0x6364
+count = 6
+x = "temp"
+value = "raw16"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Tip-In Fuel Decay Rate vs Coolant Temp (Mid Band)"
+doc = "Values: bytes 0-17: 6 triplets (coolant byte, word), word multiplier of the decay step (4Dh cold, 100h hot). Bytes 18-29 (6388h-6393h) are not part of it: they are the first two 6-byte entries (rpm code below 8Dh; gear 3 and up, then gear 1-2) of the Throttle Closing Fuel Reduction table named at 6394h. Breakpoints: coolant temperature (0D9h). Probable: part of this reading is inferred. Values shown as stored."
+address = 0x6376
+count = 6
+x = "temp"
+value = "raw16"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, Below 2400 rpm)"
+doc = "The entry for low-cam rpm code under 8Dh in gear 3 and up (0x143C to 0x1454: the table address less 0Ch, plus 6 below gear 3). Values: 4 entries of 6 bytes (VCAL 3 two-point: rate high, word at high, rate low, word at low). Low byte of the result = fuel factor / 256, 00 (from word 0100h) = no reduction. Entry 0: gear 3 and up, rpm code below 8Dh; 1: gear 1-2, below 8Dh; 2: gear 3 and up, 8Dh and above; 3: gear 1-2, 8Dh and above. Breakpoints: throttle closing rate (TPS change 0BDh/0BEh). Identified from the code. Carried from the table at 0x627B of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6388
+emulator = 0x6394
+count = 2
+x = "raw"
+value = "raw16"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, Below 2400 rpm)"
+doc = "Values: 4 entries of 6 bytes (VCAL 3 two-point: rate high, word at high, rate low, word at low). Low byte of the result = fuel factor / 256, 00 (from word 0100h) = no reduction. Entry 0: gear 3 and up, rpm code below 8Dh; 1: gear 1-2, below 8Dh; 2: gear 3 and up, 8Dh and above; 3: gear 1-2, 8Dh and above. Breakpoints: throttle closing rate (TPS change 0BDh/0BEh). Identified from the code. Carried from the table at 0x627B of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x638E
+emulator = 0x6394
+count = 2
+x = "raw"
+value = "raw16"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, From 2400 rpm)"
+doc = "Values: 4 entries of 6 bytes (VCAL 3 two-point: rate high, word at high, rate low, word at low). Low byte of the result = fuel factor / 256, 00 (from word 0100h) = no reduction. Entry 0: gear 3 and up, rpm code below 8Dh; 1: gear 1-2, below 8Dh; 2: gear 3 and up, 8Dh and above; 3: gear 1-2, 8Dh and above. Breakpoints: throttle closing rate (TPS change 0BDh/0BEh). Identified from the code. Carried from the table at 0x627B of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6394
+count = 2
+x = "raw"
+value = "raw16"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, From 2400 rpm)"
+doc = "Values: 4 entries of 6 bytes (VCAL 3 two-point: rate high, word at high, rate low, word at low). Low byte of the result = fuel factor / 256, 00 (from word 0100h) = no reduction. Entry 0: gear 3 and up, rpm code below 8Dh; 1: gear 1-2, below 8Dh; 2: gear 3 and up, 8Dh and above; 3: gear 1-2, 8Dh and above. Breakpoints: throttle closing rate (TPS change 0BDh/0BEh). Identified from the code. Carried from the table at 0x627B of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x639A
+emulator = 0x6394
+count = 2
+x = "raw"
+value = "raw16"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Tip-In Fuel Barometric Factor"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: factor byte (80h at E3h and above, 40h at BDh and below). Breakpoints: barometric sample (0A4h), 2 points, clamped. Probable: part of this reading is inferred. Carried from the table at 0x6293 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x63A0
+count = 2
+x = "baro"
+value = "ratio128"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Fuel Resume Enrichment RPM Drop Threshold vs RPM"
+doc = "Values: word: change of crank period over three samples (0B0h, timer counts) above which extra fuel is added after a decel fuel cut. Breakpoints: engine speed (low-cam rpm code 12Dh). Identified from the code. Carried from the table at 0x62A3 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x63A4
+count = 7
+x = "rpm-code"
+value = "raw16"
+
+[[curve]]
+category = "Limits"
+name = "Fuel Cut Recovery Fuel Decay Step vs Coolant"
+doc = "Values: word, amount subtracted per step from the added fuel 1DEh (4Bh cold, 7Dh warm). Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x62B8 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x63B9
+count = 5
+x = "temp"
+value = "raw16"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "MAP Rise Fuel Gain vs Coolant Temp"
+doc = "Values: gain byte multiplying the MAP change 0A9h. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x62C7 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x63C8
+count = 7
+x = "temp"
+value = "raw8"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "MAP Rise Fuel Gain vs Coolant Temp (Automatic)"
+doc = "Values: gain byte multiplying the MAP change 0A9h. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x62D5 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x63D6
+count = 7
+x = "temp"
+value = "raw8"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "MAP Fall Fuel Gain vs Coolant Temp"
+doc = "Values: gain byte multiplying the MAP change 0A9h. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x62E3 of the P30 type, whose code this was read from (the tables were paired by code 4, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x63E4
+count = 7
+x = "temp"
+value = "raw8"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "MAP Fall Fuel Gain vs Coolant Temp (Automatic)"
+doc = "Values: gain byte multiplying the MAP change 0A9h. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x62F1 of the P30 type, whose code this was read from (the tables were paired by code 4, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x63F2
+count = 7
+x = "temp"
+value = "raw8"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "MAP Rise Fuel Gain vs Coolant (Above 2000 rpm, Automatic)"
+doc = "Values: gain byte multiplying the MAP change 0C1h (limited to 18h): 80h cold to 10h hot. Breakpoints: coolant temperature (0D9h), 7 points. Probable: part of this reading is inferred. Values shown as stored."
+address = 0x6400
+count = 7
+x = "temp"
+value = "raw8"
+
+[[curve]]
+category = "Fuel Corrections"
+name = "MAP Rise Fuel Gain vs Coolant (Above 2000 rpm)"
+doc = "Values: gain byte multiplying the MAP change 0C1h (limited to 18h): 80h cold to 08h hot. Breakpoints: coolant temperature (0D9h), 7 points. Probable: part of this reading is inferred. Values shown as stored."
+address = 0x640E
+count = 7
+x = "temp"
+value = "raw8"
+
+[[block]]
+category = "Unused Bytes"
+name = "Unused Bytes 6437 to 643A"
+doc = "Filler, all FFh, after what the named item at 0x641C shows."
+address = 0x6437
+length = 4
+width = 2
+
+[[curve]]
+category = "Fuel Corrections"
+name = "Cranking Fuel Factor vs Barometric Pressure"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: two-point curve (VCAL 2: baro high, factor, baro low, factor), factor = byte / 128. Stock: 80h at E3h and above, 5Ah at A7h and below. Breakpoints: barometric sample 0A4h. Identified from the code. Carried from the table at 0x631B of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x643B
+count = 2
+x = "baro"
+value = "ratio128"
+
+[[curve]]
+category = "Limits"
+name = "Decel Fuel Cut Entry RPM vs Coolant Temp"
+doc = "Values: low-cam rpm code (A0h = 3000 rpm cold, 5Bh = 1422 rpm hot). Breakpoints: coolant temperature (0D9h). Identified from the code."
+address = 0x643F
+count = 7
+x = "temp"
+value = "rpm-code"
+
+[[curve]]
+category = "Limits"
+name = "Decel Fuel Cut Resume RPM vs Coolant Temp"
+doc = "Values: low-cam rpm code (90h = 2500 rpm cold, 40h = 1000 rpm hot). Breakpoints: coolant temperature (0C1h). Identified from the code. Carried from the table at 0x632D of the P30 type, whose code this was read from (the tables were paired by order, bytes 93%); the RAM addresses named are that ROM's."
+address = 0x644D
+count = 7
+x = "temp"
+value = "rpm-code"
+
+[[curve]]
+category = "Limits"
+name = "Decel Fuel Cut Entry RPM vs Coolant Temp (Automatic)"
+doc = "Values: low-cam rpm code (A0h cold, 83h/80h mid, 5Bh hot). Breakpoints: coolant temperature (0D9h). Identified from the code."
+address = 0x645B
+count = 7
+x = "temp"
+value = "rpm-code"
+
+[[curve]]
+category = "Limits"
+name = "Decel Fuel Cut Resume RPM vs Coolant Temp (Automatic)"
+doc = "Values: low-cam rpm code. Breakpoints: coolant temperature (0C1h). Identified from the code. Carried from the table at 0x6349 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6469
+count = 7
+x = "temp"
+value = "rpm-code"
+
+[[curve]]
+category = "Limits"
+name = "Decel Fuel Cut MAP Threshold vs RPM (Cut Active)"
+doc = "Values: MAP code threshold (kPa = code x 0.36105 + 11.43), lowered by the barometric offset 17Ch. Breakpoints: engine speed (low-cam rpm code 12Dh). Identified from the code. Carried from the table at 0x6357 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6477
+count = 6
+x = "rpm-code"
+value = "map-code"
+
+[[curve]]
+category = "Limits"
+name = "Decel Fuel Cut MAP Threshold vs RPM"
+doc = "Values: MAP code threshold (kPa = code x 0.36105 + 11.43), lowered by the barometric offset 17Ch. Breakpoints: engine speed (low-cam rpm code 12Dh). Identified from the code. Carried from the table at 0x6363 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6483
+count = 6
+x = "rpm-code"
+value = "map-code"
+
+[[curve]]
+category = "Limits"
+name = "Decel Fuel Cut MAP Threshold Altitude Offset"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: MAP code subtracted from the cut threshold (0 at F9h, 30h at 00h). Breakpoints: barometric sample (0A4h), 2 points, clamped. Identified from the code. Carried from the table at 0x636F of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x648F
+count = 2
+x = "baro"
+value = "kpa-delta"
+
+[[block]]
+category = "Limits"
+name = "Rev Limit Resume (Low Cam) (Whole Entry)"
+doc = "Values: 3 little-endian words: [0] threshold on word 0B6h (2B1Eh), [2] crank period, rpm = 1875000 / value (0101h = 7296), [4] slope raising the period per unit of 0B6h above [0]. Identified from the code. Carried from the table at 0x6373 of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6493
+length = 6
+width = 3
+
+[[block]]
+category = "Limits"
+name = "Rev Limit Cut (Low Cam) (Whole Entry)"
+doc = "Values: 3 little-endian words: [0] threshold on 0B6h, [2] crank period, rpm = 1875000 / value (00FDh = 7411), [4] slope. Identified from the code. Carried from the table at 0x6379 of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6499
+length = 6
+width = 3
+
+[[block]]
+category = "Limits"
+name = "Rev Limit Resume (High Cam) (Whole Entry)"
+doc = "Values: 3 little-endian words as the low-cam entry: threshold on 0B6h, crank period (0101h = 7296 rpm), slope. Identified from the code. Carried from the table at 0x637F of the P30 type, whose code this was read from (the tables were paired by code 8, order); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x649F
+length = 6
+width = 3
+
+[[block]]
+category = "Limits"
+name = "Rev Limit Cut (High Cam) (Whole Entry)"
+doc = "Values: 3 little-endian words as the low-cam entry: threshold on 0B6h, crank period (00FDh = 7411 rpm), slope. Identified from the code. Carried from the table at 0x6385 of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x64A5
+length = 4
+width = 2
+
+[[grid]]
+category = "Limits"
+name = "Speed Limiter RPM Thresholds by Gear"
+doc = "Values: 6 byte pairs indexed by the detected gear 251h (0..5): byte 0 = low-cam rpm code used while flag 234h.3 is set, byte 1 = code used while it is clear; the flag is set when the code is below the engine speed 238h. Stock 02h/01h for gear 0, FFh/FFh (never) for the rest. Probable: part of this reading is inferred."
+address = 0x64A9
+rows = ["Gear index 0", "Gear index 1", "Gear index 2", "Gear index 3", "Gear index 4", "Gear index 5"]
+cols = ["While 234h.3 is set", "While 234h.3 is clear"]
+value = "rpm-code"
+
+[[grid]]
+category = "Fuel Corrections"
+name = "Fuel Trim by Adjustment Input"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 12 words, factor / 32768 (7852h = 0.94 .. 87AEh = 1.06): words 0..5 indexed by input / 48 above the rpm gate, words 6..11 by the folded remainder (input mod 48, mirrored on odd steps, / 9) below it. Probable: part of this reading is inferred. Carried from the table at 0x638B of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x64B5
+rows = ["Above the rpm gate", "Below the rpm gate"]
+cols = ["1", "2", "3", "4", "5", "6"]
+value = "ratio32768"
+
+[[grid]]
+category = "Closed Loop"
+name = "Closed Loop Step by Adjustment Input"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: two 12-word sets (the first when 216h.0 is set, the second, at +18h, when clear); in each, words 0..5 indexed by input / 48 and words 6..11 by the folded remainder; step added to the feedback word, / 32768 (0400h = 3.1 %). Probable: part of this reading is inferred. Carried from the table at 0x63A3 of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's."
+address = 0x64CD
+rows = ["Set 1, by step", "Set 1, by remainder", "Set 2, by step", "Set 2, by remainder"]
+cols = ["1", "2", "3", "4", "5", "6"]
+value = "percent32768"
+
+[[grid]]
+category = "Closed Loop"
+name = "Closed Loop Step by Adjustment Input (Automatic)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: same layout as the manual table: two 12-word sets by 216h.0, each 6 words by input / 48 and 6 by folded remainder; step / 32768. Probable: part of this reading is inferred. Carried from the table at 0x63D3 of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's."
+address = 0x64FD
+rows = ["Set 1, by step", "Set 1, by remainder", "Set 2, by step", "Set 2, by remainder"]
+cols = ["1", "2", "3", "4", "5", "6"]
+value = "percent32768"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Gear Detection Thresholds"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 4 words, ascending: road speed km/h x crank period / 256 (about 7324 x km/h per rpm); upper limits of gears 1 to 4, above the last = gear 5. Identified from the code. Carried from the table at 0x6403 of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x652D
+rows = ["Value"]
+cols = ["1st to 2nd", "2nd to 3rd", "3rd to 4th", "4th to 5th"]
+value = "raw16"
+
+[[grid]]
+category = "Outputs"
+name = "EGR Command Scaling by Analog Input"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 5 bytes, factor = byte / 128, indexed by (analog sample 3C4h + 1Fh) / 64, with index 4 when that sum overflows. Stock FFh x4, 80h. Uncertain: the evidence is weak. Carried from the table at 0x6417 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6535
+rows = ["Value"]
+cols = ["1", "2", "3", "4", "5"]
+value = "ratio128"
+
+[[curve]]
+category = "Outputs"
+name = "EGR Map Switch-On Delay vs MAP"
+doc = "Values: delay in passes of the engine calculation (counted down once per pass at 0A8A), loaded into 386h; stock FFh at both points (VCAL 2 layout: x high, y, x low, y). Breakpoints: MAP code 235h, two points (FFh and 00h). Probable: part of this reading is inferred. Carried from the table at 0x641C of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x653A
+count = 2
+x = "map-code"
+value = "raw8"
+
+[[curve]]
+category = "Outputs"
+name = "EGR Map Switch-Off Delay vs MAP"
+doc = "Values: delay in passes of the engine calculation, loaded into 387h; stock FFh at both points (VCAL 2 layout). Breakpoints: MAP code 235h, two points (FFh and 00h). Probable: part of this reading is inferred. Carried from the table at 0x6420 of the P30 type, whose code this was read from (the tables were paired by code 8, order); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x653E
+count = 2
+x = "map-code"
+value = "raw8"
+
+[[curve]]
+category = "VTEC"
+name = "VTEC MAP Threshold Altitude Offset"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: MAP code subtracted from the threshold (0 at EEh, 65h at 88h). Breakpoints: barometric sample (0A4h), 2 points, clamped. Identified from the code. Carried from the table at 0x6456 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6566
+count = 2
+x = "baro"
+value = "kpa-delta"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "Lock-Up Throttle Line Margin vs Road Speed"
+doc = "Values: throttle sensor counts (0B9h) subtracted from the lock-up throttle lines. Breakpoints: road speed km/h. Probable: part of this reading is inferred. Carried from the table at 0x6480 of the P30 type, whose code this was read from (the tables were paired by order, bytes 86%); the RAM addresses named are that ROM's."
+address = 0x656A
+count = 7
+x = "kmh"
+value = "tps-volts"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "A/T Gear Estimate 4-3 Downshift Speed vs Throttle"
+doc = "Values: road speed km/h; while the estimate is 4th gear, 4th is kept as long as road speed 0CCh is above this (89h at full throttle to 1Eh closed). Breakpoints: throttle position (0D1h), 9 points. Identified from the code."
+address = 0x6578
+count = 9
+x = "tps-volts"
+value = "kmh"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "A/T Gear Estimate 3-4 Upshift Speed vs Throttle"
+doc = "Values: road speed km/h above which the estimate goes to 4th gear (9Eh at full throttle to 33h closed). Breakpoints: throttle position (0D1h), 9 points. Identified from the code."
+address = 0x658A
+count = 9
+x = "tps-volts"
+value = "kmh"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "A/T Gear Estimate 3-2 Downshift Speed vs Throttle"
+doc = "Values: road speed km/h; while the estimate is 3rd or higher, 3rd is kept as long as road speed 0CCh is above this (61h to 1Eh). Breakpoints: throttle position (0D1h), 9 points. Identified from the code."
+address = 0x659C
+count = 9
+x = "tps-volts"
+value = "kmh"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "A/T Gear Estimate 2-3 Upshift Speed vs Throttle"
+doc = "Values: road speed km/h above which the estimate goes to 3rd gear (6Dh at full throttle to 26h closed). Breakpoints: throttle position (0D1h), 9 points. Identified from the code."
+address = 0x65AE
+count = 9
+x = "tps-volts"
+value = "kmh"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "A/T Gear Estimate 2-1 Downshift Speed vs Throttle"
+doc = "Values: road speed km/h; while the estimate is 2nd or higher, 2nd is kept as long as road speed 0CCh is above this (29h to 0Bh). Breakpoints: throttle position (0D1h), 9 points. Identified from the code."
+address = 0x65C0
+count = 9
+x = "tps-volts"
+value = "kmh"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "A/T Gear Estimate 1-2 Upshift Speed vs Throttle"
+doc = "Values: road speed km/h above which the estimate goes to 2nd gear (3Ah at full throttle to 11h closed). Breakpoints: throttle position (0D1h), 9 points. Identified from the code."
+address = 0x65D2
+count = 9
+x = "tps-volts"
+value = "kmh"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "A/T Gear Estimate Ratio Limits by Gear"
+doc = "Values: 8 little-endian words. Words 0-3 for estimated gear 4, 3, 2, 1: the estimate is lowered by one when crank period 0C4h is below speed word 0CEh x 256 / value (engine too fast for the gear). Words 4-7 for gear 4, 3, 2, 1: raised by one (up to 4, or 3 in D3) when 0C4h is at or above 0CEh x 256 / value. Stock 0475h 06B0h 0C43h 3ADEh, 032Eh 0453h 0666h 0B51h. Probable: part of this reading is inferred. Values shown as stored."
+address = 0x65E4
+rows = ["Lower the estimate below", "Raise the estimate from"]
+cols = ["Gear 4", "Gear 3", "Gear 2", "Gear 1"]
+value = "raw16"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "Lock-Up Release Throttle vs Road Speed (D3)"
+doc = "Values: throttle sensor byte 0B9h above which lock-up is released (FAh = never). Breakpoints: road speed km/h. Identified from the code. Carried from the table at 0x648E of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x65F4
+count = 12
+x = "kmh"
+value = "tps-volts"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "Lock-Up Re-Engage Throttle vs Road Speed (D3)"
+doc = "Values: throttle sensor byte 0B9h below which lock-up is allowed again. Breakpoints: road speed km/h. Identified from the code. Carried from the table at 0x64A6 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x660C
+count = 12
+x = "kmh"
+value = "tps-volts"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "Lock-Up Release Throttle vs Road Speed (D4)"
+doc = "Values: throttle sensor byte 0D1h above which lock-up is released (FAh = never). Breakpoints: road speed km/h (0CCh), 12 points. Identified from the code."
+address = 0x6624
+count = 12
+x = "kmh"
+value = "tps-volts"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "Lock-Up Re-Engage Throttle vs Road Speed (D4)"
+doc = "Values: throttle sensor byte 0D1h below which lock-up is allowed again. Breakpoints: road speed km/h (0CCh), 12 points. Identified from the code."
+address = 0x663C
+count = 12
+x = "kmh"
+value = "tps-volts"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "Lock-Up Throttle Open Threshold vs Road Speed (Clear)"
+doc = "Values: scaled throttle counts (0BCh) above the learned closed position [311h]. Breakpoints: road speed km/h. Identified from the code. Carried from the table at 0x64EE of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6654
+count = 5
+x = "kmh"
+value = "raw8"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "Lock-Up Throttle Open Threshold vs Road Speed (Set)"
+doc = "Values: scaled throttle counts (0BCh) above the learned closed position [311h]. Breakpoints: road speed km/h. Identified from the code. Carried from the table at 0x64F8 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x665E
+count = 5
+x = "kmh"
+value = "raw8"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "Lock-Up Slip Duty Addition vs Throttle (3rd Gear)"
+doc = "Values: 5 triplets (byte, little-endian word): word added to the learned lock-up duty [316h]; the sum is limited to 0300h and becomes the lock-up solenoid duty command 2A8h/2A6h. Stock 0200h at FFh, 0070h at 10h, 0050h at 08h, 0080h at 04h, 0 at 0. Breakpoints: throttle position 0D1h minus the slip-control high limit 2ADh (from 6694h). Probable: part of this reading is inferred. Values shown as stored."
+address = 0x6668
+count = 5
+x = "raw"
+value = "raw16"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "Lock-Up Slip Duty Addition vs Throttle (4th Gear)"
+doc = "Values: 5 triplets (byte, little-endian word): word added to the learned lock-up duty [318h], sum limited to 0300h, lock-up solenoid duty command 2A8h/2A6h. Stock 0200h at FFh, 0008h at 20h, 0010h at 10h, 0080h at 04h, 0 at 0. Breakpoints: throttle position 0D1h minus the slip-control high limit 2AFh (from 66B0h). Probable: part of this reading is inferred. Values shown as stored."
+address = 0x6677
+count = 5
+x = "raw"
+value = "raw16"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "Lock-Up Slip Control Throttle Low Limit (3rd Gear)"
+doc = "Values: throttle sensor byte 0B9h, lower edge of the slip-control window. Breakpoints: road speed km/h. Probable: part of this reading is inferred. Carried from the table at 0x6502 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6686
+count = 7
+x = "kmh"
+value = "tps-volts"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "Lock-Up Slip Control Throttle High Limit (3rd Gear)"
+doc = "Values: throttle sensor byte 0B9h, upper edge of the slip-control window. Breakpoints: road speed km/h. Probable: part of this reading is inferred. Carried from the table at 0x6510 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6694
+count = 7
+x = "kmh"
+value = "tps-volts"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "Lock-Up Slip Control Throttle Low Limit (4th Gear)"
+doc = "Values: throttle sensor byte 0B9h, lower edge of the slip-control window. Breakpoints: road speed km/h. Probable: part of this reading is inferred. Carried from the table at 0x651E of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x66A2
+count = 7
+x = "kmh"
+value = "tps-volts"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "Lock-Up Slip Control Throttle High Limit (4th Gear)"
+doc = "Values: throttle sensor byte 0B9h, upper edge of the slip-control window. Breakpoints: road speed km/h. Probable: part of this reading is inferred. Carried from the table at 0x652C of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x66B0
+count = 7
+x = "kmh"
+value = "tps-volts"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "A/T Torque Reduction Ignition Factor vs Road Speed"
+doc = "Values: 4 pairs (speed, factor byte): the ignition map value is multiplied by factor / 256 while the request is active; stock all FFh (no reduction). Breakpoints: road speed km/h (0CCh). Probable: part of this reading is inferred."
+address = 0x66BE
+count = 4
+x = "kmh"
+value = "ratio256"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "A/T Torque Reduction Ignition Recovery Step vs Speed"
+doc = "Values: 4 pairs (speed, step byte): amount added to the ignition factor 247h on each pass after the request ends, until it overflows and the reduction stops; stock all FFh (ends at once). Breakpoints: road speed km/h (0CCh). Probable: part of this reading is inferred. Values shown as stored."
+address = 0x66C6
+count = 4
+x = "kmh"
+value = "raw8"
+
+[[curve]]
+category = "Limits"
+name = "Coolant Fuel Correction (Cylinder Cut Mode)"
+doc = "Values: fuel factor byte on the scale of the other coolant corrections (40h = 1.0); 7 pairs; stock all FFh. Breakpoints: coolant temperature (0D9h). Probable: part of this reading is inferred."
+address = 0x66CE
+count = 7
+x = "temp"
+value = "ratio64"
+
+[[curve]]
+category = "Limits"
+name = "Torque Reduction Fuel Factor vs MAP"
+doc = "Values: fuel factor, byte / 256 (FFh = no reduction); 7 pairs; stock all FFh. Breakpoints: MAP code 132h. Probable: part of this reading is inferred."
+address = 0x66DC
+count = 7
+x = "map-code"
+value = "ratio256"
+
+[[grid]]
+category = "Limits"
+name = "Torque Reduction Request Level Thresholds"
+doc = "Values: 7 rows of 4 bytes: thresholds for the analog request 0D7h (ADCR5H); the request level is 1 plus the number of rows whose threshold it exceeds. Column = 0, +2 when 131h.6 is set (rpm code 133h above an inline limit), +1 when 131h.7 is set (MAP 132h above an inline limit). Stock all FFh. Probable: part of this reading is inferred. Values shown as stored."
+address = 0x66EA
+rows = ["Level 2 from", "Level 3 from", "Level 4 from", "Level 5 from", "Level 6 from", "Level 7 from", "Level 8 from"]
+cols = ["Base", "MAP high (131h.7)", "RPM high (131h.6)", "Both"]
+value = "raw8"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Torque Reduction Ignition Retard vs RPM (Knock Retard up to 7Fh)"
+doc = "Used while flag 221h.6 is clear, that is while the knock retard 246h is 7Fh or less (0x0D3A to 0x0D5B). Values: ignition retard, byte / 4 deg, stored in 23Dh; stock all FFh (unused). The second curve (6732h) is taken when 221h.6 is set (knock retard 246h above 7Fh). Breakpoints: engine speed, low-cam rpm code 238h; two 22-point curves of 44 bytes each. Probable: part of this reading is inferred."
+address = 0x6706
+count = 22
+x = "rpm-code"
+value = "degrees"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Torque Reduction Ignition Retard vs RPM (Knock Retard Above 7Fh)"
+doc = "Used while flag 221h.6 is set (0x0D5B adds 2Ch to the table address). Values: ignition retard, byte / 4 deg, stored in 23Dh; stock all FFh (unused). The second curve (6732h) is taken when 221h.6 is set (knock retard 246h above 7Fh). Breakpoints: engine speed, low-cam rpm code 238h; two 22-point curves of 44 bytes each. Probable: part of this reading is inferred."
+address = 0x6732
+emulator = 0x6706
+count = 22
+x = "rpm-code"
+value = "degrees"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Torque Reduction Ignition Retard vs RPM (Stage 2) (Knock Retard up to 7Fh)"
+doc = "Values: ignition retard, byte / 4 deg, stored in 23Dh; stock all FFh (unused). The second curve (678Ah) is taken when 221h.6 is set. Breakpoints: engine speed, low-cam rpm code 238h; two 22-point curves of 44 bytes each. Probable: part of this reading is inferred."
+address = 0x675E
+count = 22
+x = "rpm-code"
+value = "degrees"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Torque Reduction Ignition Retard vs RPM (Stage 2) (Knock Retard Above 7Fh)"
+doc = "Values: ignition retard, byte / 4 deg, stored in 23Dh; stock all FFh (unused). The second curve (678Ah) is taken when 221h.6 is set. Breakpoints: engine speed, low-cam rpm code 238h; two 22-point curves of 44 bytes each. Probable: part of this reading is inferred."
+address = 0x678A
+emulator = 0x675E
+count = 22
+x = "rpm-code"
+value = "degrees"
+
+[[grid]]
+category = "Limits"
+name = "Torque Reduction Fuel Cut Cylinder Pattern"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 6 bytes, one per request level 2..7 (index = level - 2). Each byte is a mask over 8 consecutive injection events, bit set = that injection is skipped: 00h, 00h, 11h (1 in 4), 55h (1 in 2), 77h (3 in 4), FFh (all). Probable: part of this reading is inferred. Carried from the table at 0x65C6 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x67B6
+rows = ["Value"]
+cols = ["Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Level 7"]
+value = "raw8"
+
+[[curve]]
+category = "Limits"
+name = "Cylinder Cut Recovery Fuel vs Coolant Temperature"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 7 triplets (coolant byte, word); extra injection amount for a cylinder's first injection after it was cut, injector time units; all FFFFh in stock. Breakpoints: coolant temperature. Probable: part of this reading is inferred. Carried from the table at 0x65CC of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x67BC
+count = 7
+x = "temp"
+value = "raw16"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Torque Reduction Base Ignition vs RPM (High Cam)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: base ignition byte that replaces the map value in 244h (map scale, byte x 0.25 - 6 deg); stock all FFh (unused). Breakpoints: engine speed, linear rpm code 0AAh (35.21 rpm per step), 22 points. Probable: part of this reading is inferred. Carried from the table at 0x65E1 of the P30 type, whose code this was read from (the tables were paired by code 4, order); the RAM addresses named are that ROM's."
+address = 0x67D1
+count = 22
+x = "rpm-linear"
+value = "ign-map"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Torque Reduction Base Ignition vs RPM (Low Cam)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: base ignition byte that replaces the map value in 244h (map scale, byte x 0.25 - 6 deg); stock all FFh (unused). Breakpoints: engine speed, low-cam rpm code 236h, 22 points. Probable: part of this reading is inferred. Carried from the table at 0x660D of the P30 type, whose code this was read from (the tables were paired by code 5, order); the RAM addresses named are that ROM's."
+address = 0x67FD
+count = 22
+x = "rpm-code"
+value = "ign-map"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Base Opening vs Coolant Temp (Manual)"
+doc = "Values: triplets (temperature byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: coolant temperature. Identified from the code. Carried from the table at 0x6643 of the P30 type, whose code this was read from (the tables were paired by code 4, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6829
+count = 9
+x = "temp"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Base Opening vs Coolant Temp (Automatic)"
+doc = "Values: triplets (temperature byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: coolant temperature. Identified from the code. Carried from the table at 0x665E of the P30 type, whose code this was read from (the tables were paired by code 5, order); the RAM addresses named are that ROM's."
+address = 0x6844
+count = 9
+x = "temp"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Opening While Cranking vs Coolant (Manual)"
+doc = "Values: triplets (temperature byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: coolant temperature. Identified from the code. Carried from the table at 0x6679 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x685F
+count = 9
+x = "temp"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Opening While Cranking vs Coolant (Automatic)"
+doc = "Values: triplets (temperature byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: coolant temperature. Identified from the code. Carried from the table at 0x6694 of the P30 type, whose code this was read from (the tables were paired by code 8, order); the RAM addresses named are that ROM's."
+address = 0x687A
+count = 9
+x = "temp"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "After-Start Idle Valve Base Opening vs Coolant (Manual)"
+doc = "Values: triplets (temperature byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: coolant temperature. Probable: part of this reading is inferred. Carried from the table at 0x66AF of the P30 type, whose code this was read from (the tables were paired by code 4, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6895
+count = 9
+x = "temp"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "After-Start Idle Valve Base Opening vs Coolant (Automatic)"
+doc = "Values: triplets (temperature byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: coolant temperature. Probable: part of this reading is inferred. Carried from the table at 0x66CA of the P30 type, whose code this was read from (the tables were paired by code 4, order); the RAM addresses named are that ROM's."
+address = 0x68B0
+count = 9
+x = "temp"
+value = "valve"
+
+[[curve]]
+category = "Other Tables"
+name = "High Engine Speed Flag Clear Speed vs Coolant Temperature"
+doc = "Values: pairs (temperature byte, low-cam rpm code): speed below which flag 21Ah.2 is cleared. Breakpoints: coolant temperature. Probable: part of this reading is inferred. Carried from the table at 0x670F of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x68F5
+count = 7
+x = "temp"
+value = "rpm-code"
+
+[[curve]]
+category = "Other Tables"
+name = "High Engine Speed Flag Set Speed vs Coolant Temperature"
+doc = "Values: pairs (temperature byte, low-cam rpm code): speed above which flag 21Ah.2 is set. Breakpoints: coolant temperature. Probable: part of this reading is inferred. Carried from the table at 0x671D of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6903
+count = 7
+x = "temp"
+value = "rpm-code"
+
+[[curve]]
+category = "Idle"
+name = "Off-Idle Engine Speed vs Coolant, Lower (After Start)"
+doc = "Values: engine speed, low-cam rpm code (92h cold to 4Dh hot, about 2560 to 1200 rpm); threshold used while flag 21Ah.2 is set. Breakpoints: coolant temperature. Probable: part of this reading is inferred. Carried from the table at 0x672B of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6911
+count = 7
+x = "temp"
+value = "rpm-code"
+
+[[curve]]
+category = "Idle"
+name = "Off-Idle Engine Speed vs Coolant, Upper (After Start)"
+doc = "Values: engine speed, low-cam rpm code (9Ah cold to 5Ah hot, about 2810 to 1400 rpm); threshold used while flag 21Ah.2 is clear. Breakpoints: coolant temperature. Probable: part of this reading is inferred. Carried from the table at 0x6739 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x691F
+count = 7
+x = "temp"
+value = "rpm-code"
+
+[[grid]]
+category = "Idle"
+name = "Idle Feedback Small Error Limit vs Target (Below Target)"
+doc = "Seven points of two words (read at 0x34C9 with the word-pair lookup at 0x58D3): the idle target as a crank period (rpm = 1875000 / word), falling from FFFFh, and the limit at that target. Values: crank period error word (same units as the speed error 0CAh): at or below it the small-error gains 6981h are used, above it the large-error gains 6987h. Stock 4Bh at 620 rpm and below, 33h at 750, 22h at 810, 1Ch at 1000, 0Ah at 1500 and above. Breakpoints: idle target crank period, word 25Ch (rpm = 1875000 / value); 7 points of (word x, word y). Identified from the code. Values shown as stored."
+address = 0x692D
+rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7"]
+cols = ["Idle target (crank period)", "Error limit"]
+value = "raw16"
+
+[[grid]]
+category = "Idle"
+name = "Idle Feedback Small Error Limit vs Target (Above Target)"
+doc = "Values: crank period error word (units of 0CAh): limit between the small-error gains 6981h and the large-error gains 6987h. Stock 48h, 48h, 32h, 2Bh, 1Ch, 0Dh, 0Dh. Breakpoints: idle target crank period, word 25Ch (rpm = 1875000 / value); 7 points of (word x, word y). Identified from the code. Values shown as stored."
+address = 0x6949
+rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7"]
+cols = ["Idle target (crank period)", "Error limit"]
+value = "raw16"
+
+[[grid]]
+category = "Idle"
+name = "Idle Feedback High Speed Error Threshold vs Idle Target"
+doc = "Values: crank period error word (units of 0CAh): with the speed above target by more than this and countdown 29Ah running, the gain set 6993h (Vehicle Moving or RPM High) is used. Stock 01EDh at 620 rpm and below, 0159h at 750, 012Bh at 810, C9h at 1000, 48h at 1700 and above. Breakpoints: idle target crank period, word 25Ch (rpm = 1875000 / value); 7 points of (word x, word y). Identified from the code. Values shown as stored."
+address = 0x6965
+rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7"]
+cols = ["Idle target (crank period)", "Error threshold"]
+value = "raw16"
+
+[[grid]]
+category = "Idle"
+name = "Idle Feedback Gains (Small RPM Error)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 3 words, low byte first: derivative gain (x crank-period change 0B0h), proportional gain (x crank-period error 0B2h), integral gain (x 0B2h, summed into 284h:288h); each word / 65536 valve-command counts per period count. Identified from the code. Carried from the table at 0x6747 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6981
+rows = ["Value"]
+cols = ["Derivative", "Proportional", "Integral"]
+value = "raw16"
+
+[[grid]]
+category = "Idle"
+name = "Idle Feedback Gains (Large RPM Error)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 3 words, low byte first: derivative gain (x crank-period change 0B0h), proportional gain (x crank-period error 0B2h), integral gain (x 0B2h, summed into 284h:288h); each word / 65536 valve-command counts per period count. Identified from the code. Carried from the table at 0x674D of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6987
+rows = ["Value"]
+cols = ["Derivative", "Proportional", "Integral"]
+value = "raw16"
+
+[[grid]]
+category = "Idle"
+name = "Idle Feedback Gains (After Start, RPM Above Target)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 3 words, low byte first: derivative gain (x crank-period change 0B0h), proportional gain (x crank-period error 0B2h), integral gain (x 0B2h, summed into 284h:288h); each word / 65536 valve-command counts per period count. Probable: part of this reading is inferred. Carried from the table at 0x6753 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x698D
+rows = ["Value"]
+cols = ["Derivative", "Proportional", "Integral"]
+value = "raw16"
+
+[[grid]]
+category = "Idle"
+name = "Idle Feedback Gains (Vehicle Moving or RPM High)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 3 words, low byte first: derivative gain (x crank-period change 0B0h), proportional gain (x crank-period error 0B2h), integral gain (x 0B2h, summed into 284h:288h); each word / 65536 valve-command counts per period count. Probable: part of this reading is inferred. Carried from the table at 0x6759 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6993
+rows = ["Value"]
+cols = ["Derivative", "Proportional", "Integral"]
+value = "raw16"
+
+[[grid]]
+category = "Idle"
+name = "Idle Feedback Gains (Default)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 3 words, low byte first: derivative gain (x crank-period change 0B0h), proportional gain (x crank-period error 0B2h), integral gain (x 0B2h, summed into 284h:288h); each word / 65536 valve-command counts per period count. Probable: part of this reading is inferred. Carried from the table at 0x675F of the P30 type, whose code this was read from (the tables were paired by code 5, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6999
+rows = ["Value"]
+cols = ["Derivative", "Proportional", "Integral"]
+value = "raw16"
+
+[[grid]]
+category = "Idle"
+name = "Idle Feedback Gains (After Brake Release)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 3 words, low byte first: derivative gain (x crank-period change 0B0h), proportional gain (x crank-period error 0B2h), integral gain (x 0B2h, summed into 284h:288h); each word / 65536 valve-command counts per period count. Probable: part of this reading is inferred. Carried from the table at 0x6765 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x699F
+rows = ["Value"]
+cols = ["Derivative", "Proportional", "Integral"]
+value = "raw16"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Open-Loop Air Addition vs Intake Air Temp"
+doc = "Values: 6 triplets (temperature byte, little-endian word): idle valve opening word added to the base opening 264h (same units as the valve command). Stock 0180h cold to 0200h hot. Breakpoints: intake air temperature (0D8h). Probable: part of this reading is inferred."
+address = 0x69A5
+count = 6
+x = "temp"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Open-Loop Air Addition vs Intake Temp (A/C On)"
+doc = "Values: 6 triplets (temperature byte, little-endian word): idle valve opening word added to the base opening 264h. Stock 0180h cold, 0200h at 3Ch, 0300h at 2Eh, 0600h at 28h, 0900h hot. Breakpoints: intake air temperature (0D8h). Probable: part of this reading is inferred."
+address = 0x69B7
+count = 6
+x = "temp"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Learning Vacuum Threshold Offset vs Barometer"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: counts subtracted from the manifold-vacuum (0A6h) threshold A8h (automatic) or B8h (manual). Breakpoints: barometric sample 0A4h (2 points, clamped). Probable: part of this reading is inferred. Carried from the table at 0x676B of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x69C9
+count = 2
+x = "baro"
+value = "raw8"
+
+[[curve]]
+category = "Idle"
+name = "Idle Speed Drop Catch Speed vs Coolant Temperature"
+doc = "Values: pairs (temperature byte, low-cam rpm code): speed the engine must fall through. Breakpoints: coolant temperature. Identified from the code. Carried from the table at 0x676F of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x69CD
+count = 7
+x = "temp"
+value = "rpm-code"
+
+[[curve]]
+category = "Idle"
+name = "Idle Speed Drop Catch Minimum Drop Rate vs Coolant Temp"
+doc = "Values: triplets (temperature byte, little-endian word): crank period increase over 3 samples (0B0h) that triggers the catch. Breakpoints: coolant temperature. Identified from the code. Carried from the table at 0x677D of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x69DB
+count = 7
+x = "temp"
+value = "raw16"
+
+[[curve]]
+category = "Idle"
+name = "Idle Speed Drop Catch Window vs Coolant Temperature"
+doc = "Values: 7 pairs (temperature byte, timer byte): reload of countdown 2C2h, timer ticks; stock FFh throughout. Breakpoints: coolant temperature (0D9h). Probable: part of this reading is inferred. Values shown as stored."
+address = 0x69F0
+count = 7
+x = "temp"
+value = "raw8"
+
+[[curve]]
+category = "Idle"
+name = "Idle Speed Drop Catch Gain vs Coolant Temperature"
+doc = "Values: 7 pairs (temperature byte, gain byte): valve opening per count of crank period increase 0C8h, result limited to 2000h. Stock 0Ah cold to 02h hot. Breakpoints: coolant temperature (0D9h). Identified from the code. Values shown as stored."
+address = 0x69FE
+count = 7
+x = "temp"
+value = "raw8"
+
+[[curve]]
+category = "Idle"
+name = "Idle Speed Drop Catch Gain vs Coolant Temp (A/C On)"
+doc = "Values: 7 pairs (temperature byte, gain byte): valve opening per count of crank period increase 0C8h, result limited to 2000h. Stock bytes equal 69FEh. Breakpoints: coolant temperature (0D9h). Identified from the code. Values shown as stored."
+address = 0x6A0C
+count = 7
+x = "temp"
+value = "raw8"
+
+[[curve]]
+category = "Idle"
+name = "Alternator Load Speed Factor (ELD, Idle Target Low)"
+doc = "Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR signal 0C5h. Breakpoints: engine speed (low-cam rpm code). Identified from the code. Carried from the table at 0x67AE of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6A1A
+count = 6
+x = "rpm-code"
+value = "ratio128"
+
+[[curve]]
+category = "Idle"
+name = "Alternator Load Speed Factor (ELD, Idle Target Mid)"
+doc = "Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR signal 0C5h. Breakpoints: engine speed (low-cam rpm code). Identified from the code. Carried from the table at 0x67BA of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's."
+address = 0x6A26
+count = 6
+x = "rpm-code"
+value = "ratio128"
+
+[[curve]]
+category = "Idle"
+name = "Alternator Load Speed Factor (ELD, Idle Target High)"
+doc = "Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR signal 0C5h. Breakpoints: engine speed (low-cam rpm code). Identified from the code. Carried from the table at 0x67C6 of the P30 type, whose code this was read from (the tables were paired by code 8, order); the RAM addresses named are that ROM's."
+address = 0x6A32
+count = 6
+x = "rpm-code"
+value = "ratio128"
+
+[[curve]]
+category = "Idle"
+name = "Alternator Load Speed Factor (No ELD, Idle Target Low)"
+doc = "Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR signal 0C5h. Breakpoints: engine speed (low-cam rpm code). Identified from the code. Carried from the table at 0x67D2 of the P30 type, whose code this was read from (the tables were paired by code 8, order); the RAM addresses named are that ROM's."
+address = 0x6A3E
+count = 6
+x = "rpm-code"
+value = "ratio128"
+
+[[curve]]
+category = "Idle"
+name = "Alternator Load Speed Factor (No ELD, Idle Target High)"
+doc = "Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR signal 0C5h. Breakpoints: engine speed (low-cam rpm code). Identified from the code. Carried from the table at 0x67DE of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's."
+address = 0x6A4A
+count = 6
+x = "rpm-code"
+value = "ratio128"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Alternator Load Addition (ELD, Target Low)"
+doc = "Values: triplets (load byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: alternator load = FR signal x speed factor / 128. Identified from the code. Carried from the table at 0x67EA of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6A56
+count = 6
+x = "raw"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Alternator Load Addition (ELD, Target Mid)"
+doc = "Values: triplets (load byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: alternator load = FR signal x speed factor / 128. Identified from the code. Carried from the table at 0x67FC of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's."
+address = 0x6A68
+count = 6
+x = "raw"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Alternator Load Addition (ELD, Target High)"
+doc = "Values: triplets (load byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: alternator load = FR signal x speed factor / 128. Identified from the code. Carried from the table at 0x680E of the P30 type, whose code this was read from (the tables were paired by code 10, order); the RAM addresses named are that ROM's."
+address = 0x6A7A
+count = 6
+x = "raw"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Alternator Load Addition (No ELD, Target Low)"
+doc = "Values: triplets (load byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: alternator load = FR signal x speed factor / 128. Identified from the code. Carried from the table at 0x6820 of the P30 type, whose code this was read from (the tables were paired by code 8, order); the RAM addresses named are that ROM's."
+address = 0x6A8C
+count = 6
+x = "raw"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Alternator Load Addition (No ELD, Target High)"
+doc = "Values: triplets (load byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: alternator load = FR signal x speed factor / 128. Identified from the code. Carried from the table at 0x6832 of the P30 type, whose code this was read from (the tables were paired by code 10, order); the RAM addresses named are that ROM's."
+address = 0x6A9E
+count = 6
+x = "raw"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Alternator Load Addition Coolant Factor"
+doc = "Values: 5 pairs (temperature byte, factor byte): factor / 128 multiplies the alternator load addition. Stock FFh (2.0) cold, C0h at A1h, 8Fh at 2Eh, 80h (1.0) from 28h. Breakpoints: coolant temperature (0D9h). Identified from the code."
+address = 0x6AB0
+count = 5
+x = "temp"
+value = "ratio128"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve A/C Addition vs Intake Air Temp (Automatic)"
+doc = "Values: 5 triplets (temperature byte, little-endian word): idle valve opening word (same units as the valve command), before the speed factor 6AD8h. Stock 0700h cold to 1180h hot. Breakpoints: intake air temperature (0D8h). Identified from the code."
+address = 0x6ABA
+count = 5
+x = "temp"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve A/C Addition vs Intake Air Temp (Manual)"
+doc = "Values: 5 triplets (temperature byte, little-endian word): idle valve opening word, before the speed factor 6AD8h. Stock bytes equal 6ABAh. Breakpoints: intake air temperature (0D8h). Identified from the code."
+address = 0x6AC9
+count = 5
+x = "temp"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve A/C Addition Speed Factor"
+doc = "Values: 5 pairs (rpm code, factor byte); factor / 128 multiplies the A/C addition. Stock FFh above 80h (2000 rpm), C0h at 66h, 80h from 53h down. Breakpoints: engine speed (low-cam rpm code 238h). Identified from the code."
+address = 0x6AD8
+count = 5
+x = "rpm-code"
+value = "ratio128"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "Idle Valve In-Gear Addition vs Coolant Temp (Automatic)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 9 triplets (temperature byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: coolant temperature. Identified from the code. Carried from the table at 0x686C of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 96%); the RAM addresses named are that ROM's."
+address = 0x6AE2
+count = 9
+x = "temp"
+value = "valve"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Idle Valve In-Gear Addition vs Idle Target (Automatic)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 5 pairs of little-endian words (target period descending, value): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: idle target crank period, word 258h (rpm = 1875000 / value). Identified from the code. Carried from the table at 0x6887 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6AFD
+rows = ["6AFD", "6B01", "6B05", "6B09", "6B0D"]
+cols = ["Idle target period", "Opening word"]
+value = "raw16"
+
+[[curve]]
+category = "Idle"
+name = "Dashpot Step vs Throttle Closing Rate (Automatic)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 2 triplets (rate byte, little-endian word), input clamped to 08h..40h: step added to the dashpot term, idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: throttle movement per sample, 0BDh. Probable: part of this reading is inferred. Carried from the table at 0x689B of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6B11
+count = 2
+x = "raw"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Dashpot Step vs Throttle Closing Rate (Manual)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 2 triplets (rate byte, little-endian word), input clamped to 08h..40h: step added to the dashpot term, idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: throttle movement per sample, 0BDh. Probable: part of this reading is inferred. Carried from the table at 0x68A1 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6B17
+count = 2
+x = "raw"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Dashpot Maximum Opening vs Engine Speed"
+doc = "Values: triplets (rpm code, little-endian word): upper limit of the dashpot term, idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: engine speed (low-cam rpm code). Identified from the code. Carried from the table at 0x68A7 of the P30 type, whose code this was read from (the tables were paired by order, bytes 93%); the RAM addresses named are that ROM's."
+address = 0x6B1D
+count = 5
+x = "rpm-code"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Dashpot Minimum Opening vs Engine Speed (Manual)"
+doc = "Values: 5 triplets (rpm code, little-endian word): lowest value of the dashpot opening word 26Ch while the throttle is open. Stock 0A00h above C0h, 0800h at 80h, 0500h from 60h down. Breakpoints: engine speed (low-cam rpm code 238h). Identified from the code."
+address = 0x6B2C
+count = 5
+x = "rpm-code"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Dashpot Minimum Opening vs Engine Speed (Manual, A/C On)"
+doc = "Values: 5 triplets (rpm code, little-endian word): lowest value of the dashpot opening word 26Ch. Stock 0B00h above C0h, 0900h at 80h, 0600h from 60h down. Breakpoints: engine speed (low-cam rpm code 238h). Identified from the code."
+address = 0x6B3B
+count = 5
+x = "rpm-code"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Opening on Deceleration vs Speed (High Cam)"
+doc = "Values: 8 triplets (rpm code, little-endian word): idle valve opening word (same units as the valve command, limited to 3FFFh), 0 = no deceleration opening. Stock 3FFFh from 55h up, 0A00h at 39h, 0 from 2Dh down. Breakpoints: engine speed (linear rpm code 0C2h, 35.21 rpm per step). Probable: part of this reading is inferred."
+address = 0x6B4A
+count = 8
+x = "rpm-linear"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Opening on Deceleration vs Speed (Low Cam)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 8 triplets (rpm code, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh), 0 = no deceleration opening. Breakpoints: engine speed (low-cam rpm code). Probable: part of this reading is inferred. Carried from the table at 0x68CE of the P30 type, whose code this was read from (the tables were paired by order, bytes 96%); the RAM addresses named are that ROM's."
+address = 0x6B62
+count = 8
+x = "rpm-code"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve After-Start Air vs Coolant Temperature"
+doc = "Values: word added to the idle valve command (same units as 25Ch, 3FFFh = full scale). Breakpoints: coolant temperature. Identified from the code. Carried from the table at 0x68E6 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6B7A
+count = 6
+x = "temp"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve After-Start Air Decay Step (Fast)"
+doc = "Values: word subtracted from the after-start air 27Ch per pass. Breakpoints: coolant temperature. Identified from the code. Carried from the table at 0x68F8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6B8C
+count = 6
+x = "temp"
+value = "raw16"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve After-Start Air Decay Step (Slow)"
+doc = "Values: word subtracted from the after-start air 27Ch per pass. Breakpoints: coolant temperature. Identified from the code. Carried from the table at 0x690A of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6B9E
+count = 6
+x = "temp"
+value = "raw16"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Air Addition vs Intake Air Temperature"
+doc = "Values: 6 triplets (temperature byte, little-endian word): word added to the idle valve command (all zero in this ROM). Breakpoints: intake air temperature (0D8h). Probable: part of this reading is inferred."
+address = 0x6BB0
+count = 6
+x = "temp"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Barometric Correction Factor"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: multiplier byte / 128 (80h = 1.00 at F2h, 96h = 1.17 at 91h). Breakpoints: barometric sample 0A4h (2 points, clamped). Identified from the code. Carried from the table at 0x692E of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6BC2
+count = 2
+x = "baro"
+value = "ratio128"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Altitude Air Reference vs Coolant (Manual)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: valve-command word; (value - learned position 30Ch) x 2 x (baro factor - 80h) / 256 is added to the command. Breakpoints: coolant temperature. Probable: part of this reading is inferred. Carried from the table at 0x6932 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6BC6
+count = 9
+x = "temp"
+value = "valve"
+
+[[curve]]
+category = "Idle"
+name = "Idle Valve Altitude Air Reference vs Coolant (Automatic)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: valve-command word; (value - learned position 30Ch) x 2 x (baro factor - 80h) / 256 is added to the command. Breakpoints: coolant temperature. Probable: part of this reading is inferred. Carried from the table at 0x694D of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6BE1
+count = 9
+x = "temp"
+value = "valve"
+
+[[grid]]
+category = "Idle"
+name = "Idle Valve Target Current vs Valve Command"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: target coil current word 25Ah; 8 entries of (command word, current word), low byte first. Breakpoints: idle valve command word 25Ch (0..3FFFh). Identified from the code. Carried from the table at 0x6968 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6BFC
+rows = ["6BFC", "6C00", "6C04", "6C08", "6C0C", "6C10", "6C14", "6C18"]
+cols = ["Valve command", "Target current"]
+value = "raw16"
+
+[[grid]]
+category = "Idle"
+name = "Idle Valve Current Sense Scale vs PWM On-Time"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 8 pairs of little-endian words (on-time descending, factor); factor / 32768 multiplies the coil-current sample 0CCh (ADCR4). Breakpoints: idle valve PWM on-time, word 0C8h (timer counts, period A00h). Identified from the code. Carried from the table at 0x6988 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6C1C
+rows = ["6C1C", "6C20", "6C24", "6C28", "6C2C", "6C30", "6C34", "6C38"]
+cols = ["On-time", "Factor (32768 = 1.0)"]
+value = "raw16"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Shift-Up Indicator Condition Thresholds"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6C3C
+rows = ["Vacuum 1", "Vacuum 2", "Vacuum 3", "Vacuum 4", "Manifold pressure", "Throttle", "Engine speed 1", "Engine speed 2", "Road speed 1", "Road speed 2", "Road speed 3"]
+cols = ["Release", "Set"]
+value = "raw8"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Shift-Up Indicator Road Speed by Gear and Condition"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 40 road-speed bytes (km/h): index = condition offset (0, 4, 8, 0Ch, 10h, 14h, 18h, 1Ch or 22h, chosen from coolant/intake temperature, vacuum flags and 216h.0) + gear - 1 (+2 in two cases); all FFh in stock. Probable: part of this reading is inferred. Carried from the table at 0x69BE of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6C52
+rows = ["6C52", "6C56", "6C5A", "6C5E", "6C62", "6C66", "6C6A", "6C6E", "6C72", "6C76"]
+cols = ["+0", "+1", "+2", "+3"]
+value = "kmh"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Ignition Dwell vs RPM"
+doc = "Values: dwell angle factor, unknown units: 10h up to 387 rpm rising to B8h at 8976 rpm; multiplied by the battery voltage factor 24Bh (from 69F6h, 3EE2) to give the dwell angle 24Ch/24Dh. Breakpoints: engine speed, linear rpm code 0AAh (35.21 rpm per step), 8 points. Identified from the code. Carried from the table at 0x69E6 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6C7A
+count = 8
+x = "rpm-linear"
+value = "raw8"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Ignition Dwell Battery Voltage Factor"
+doc = "Values: dwell multiplier byte; 8 real pairs (FF..3F), the remaining 10 pairs are padding repeating 00,D9. Breakpoints: battery voltage (0C3h). Identified from the code. Carried from the table at 0x69F6 of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's."
+address = 0x6C8A
+count = 9
+x = "volts"
+value = "ratio64"
+
+[[block]]
+category = "Unmapped Data"
+name = "Ignition Dwell Battery Voltage Factor: Bytes 6C9C to 6C9D"
+doc = "The part of this table that its layout does not account for, as stored."
+address = 0x6C9C
+length = 2
+width = 2
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Ignition Delay Compensation Advance vs RPM"
+doc = "Values: ignition advance, byte / 4 deg, added after all limits: 0 up to 669 rpm, 02h at 986, 09h at 1972, 17h at 3979, 25h at 5986, 3Bh (14.75 deg) at 8976; close to a constant 0.25 ms. Breakpoints: engine speed, linear rpm code 0AAh (35.21 rpm per step), 7 points. Identified from the code. Carried from the table at 0x6A1A of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6C9E
+count = 7
+x = "rpm-linear"
+value = "degrees"
+
+[[grid]]
+category = "Idle"
+name = "Idle Ignition Correction vs Speed Error (Below Target)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: ignition advance, byte / 4 deg, limited to 8 (2 deg) by the code: 0 at error 0, 0Ch at 0136h, 0 from 0200h up. Breakpoints: idle speed error 0B2h: crank period word, actual 0ACh minus target period 258h, limited to 0300h; 4 points of (word x, word y). Identified from the code. Carried from the table at 0x6A79 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6CFC
+rows = ["6CFC", "6D00", "6D04", "6D08"]
+cols = ["Speed error (period counts)", "Correction (quarter degrees)"]
+value = "raw16"
+
+[[grid]]
+category = "Idle"
+name = "Idle Ignition Correction vs Speed Error (Above Target)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: ignition retard, byte / 4 deg, limited to 8 (2 deg) by the code: 0 at error 0, 0Ch at 0100h, 0 from 0200h up. Breakpoints: idle speed error 0B2h: crank period word, target period 258h minus actual 0ACh, limited to 0300h; 4 points of (word x, word y). Identified from the code. Carried from the table at 0x6A89 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6D0C
+rows = ["6D0C", "6D10", "6D14", "6D18"]
+cols = ["Speed error (period counts)", "Correction (quarter degrees)"]
+value = "raw16"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Open-Loop Ignition Advance vs RPM"
+doc = "Values: ignition advance, byte / 4 deg: 0 up to 1500 rpm, 04h at 2000, 0Ch (3 deg) from 2500. Breakpoints: engine speed, low-cam rpm code 236h, 6 points. Probable: part of this reading is inferred. Carried from the table at 0x6AC1 of the P30 type, whose code this was read from (the tables were paired by code 8, order); the RAM addresses named are that ROM's."
+address = 0x6D6C
+count = 6
+x = "rpm-code"
+value = "degrees"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Open-Loop Ignition Advance vs RPM (Sustained Load)"
+doc = "Values: ignition advance, byte / 4 deg; stock identical to 6AC1. Breakpoints: engine speed, low-cam rpm code 236h, 6 points. Probable: part of this reading is inferred. Carried from the table at 0x6ACD of the P30 type, whose code this was read from (the tables were paired by code 8, order); the RAM addresses named are that ROM's."
+address = 0x6D78
+count = 6
+x = "rpm-code"
+value = "degrees"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Tip-In Ignition Retard Throttle Limit vs Engine Speed"
+doc = "Values: throttle position, raw 8-bit sample 0BBh (5Ah to 40h); above it no new retard is started. Breakpoints: engine speed (low-cam rpm code). Probable: part of this reading is inferred. Carried from the table at 0x6AD9 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6D84
+count = 7
+x = "rpm-code"
+value = "tps-volts"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Tip-In Ignition Retard vs Engine Speed"
+doc = "Its last byte, 0x6D9F, is also the hold count for gear index 0 of Tip-In Ignition Retard Hold Count by Gear. Values: 7 pairs (rpm code, retard byte): ignition retard before gear scaling, byte / 4 degrees (15h to 40h); result = value x gear factor 252h / 128. The 14th byte of the curve is 6D9Fh, shared with the first entry of the hold-count table. Breakpoints: engine speed (low-cam rpm code 238h). Probable: part of this reading is inferred."
+address = 0x6D92
+count = 7
+x = "rpm-code"
+value = "degrees"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Tip-In Ignition Retard Hold Count by Gear (Gear Index 1 to 5)"
+doc = "The count for gear index 0 is the byte at 0x6D9F, the last value of Tip-In Ignition Retard vs Engine Speed (0x0E72 to 0x0E7A reads 0x6D9F plus the gear index 251h). Values: 6 bytes indexed by the gear byte 251h (0..5): number of passes the tip-in retard is held before it decays. Stock 15h 01h 06h 04h 01h 01h; byte 0 is also the last value of the curve at 6D92h. Identified from the code. Values shown as stored."
+address = 0x6DA0
+emulator = 0x6D9F
+rows = ["Value"]
+cols = ["Gear index 1", "Gear index 2", "Gear index 3", "Gear index 4", "Gear index 5"]
+value = "raw8"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "Tip-In Ignition Retard Throttle Factor"
+doc = "Values: 6 pairs (throttle byte, factor byte): factor / 128 scales the tip-in retard 239h. Stock 80h (1.0) from A0h up, 60h at 67h, 40h at 4Dh, 0 from 40h down. Breakpoints: throttle position (0D1h). Identified from the code."
+address = 0x6DA5
+count = 6
+x = "tps-volts"
+value = "ratio128"
+
+[[curve]]
+category = "Ignition Corrections"
+name = "High Vacuum Ignition Retard vs RPM"
+doc = "Values: ignition retard, byte / 4 deg: 0 up to 2500 rpm, 0Dh at 2750..2906, 11h (4.25 deg) at 3000..3406, 0 from 3719 rpm. Breakpoints: engine speed, low-cam rpm code 236h, 9 points. Probable: part of this reading is inferred. Carried from the table at 0x6AF5 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6DB1
+count = 9
+x = "rpm-code"
+value = "degrees"
+
+[[curve]]
+category = "Automatic Gearbox"
+name = "A/T Brake Stall Ignition Retard vs Throttle"
+doc = "Values: ignition retard, byte / 4 deg: 0 at 00h, 15h at 26h, 2Ah at 33h, 40h (16 deg) at 4Dh, 0Ch at 9Ah, 0 at FFh. Breakpoints: throttle position (0B9h, high byte of the throttle sample), 6 points. Identified from the code. Carried from the table at 0x6B07 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6DC3
+count = 6
+x = "tps-volts"
+value = "degrees"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Tip-In Ignition Retard Gear Factor"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: one byte per gear 1..5 (factor / 128: 0, 1.0, 0.8, 0.5, 0.25), then 3 unused FF bytes. Identified from the code. Carried from the table at 0x6B13 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6DCF
+rows = ["Value"]
+cols = ["1st", "2nd", "3rd", "4th", "5th"]
+value = "ratio128"
+
+[[block]]
+category = "Unused Bytes"
+name = "Unused Bytes 6DD4 to 6DD6"
+doc = "Filler, all FFh: the layout found for the table at 0x6DCF does not read these bytes."
+address = 0x6DD4
+length = 3
+width = 3
+
+[[curve]]
+category = "Fuel Corrections"
+name = "MAP Sensor Failure Substitute MAP vs Throttle"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: MAP code (same scale as 235h/0A7h, kPa = code x 0.36105 + 11.43): F0h at throttle 60h, 70h at throttle 20h, clamped outside (VCAL 2 layout: x high, y, x low, y). Breakpoints: throttle position (0B9h, high byte of the throttle sample), two points: 60h and 20h. Identified from the code. Carried from the table at 0x6B1B of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6DD7
+count = 2
+x = "tps-volts"
+value = "map-code"
+
+[[grid]]
+category = "Fuel Corrections"
+name = "Substitute Coolant Temperature While Cranking"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 5 coolant temperature sensor bytes, indexed by countdown timer 2BAh / 20 (index 4 first, 28h hot, down to index 0, DFh cold). Identified from the code. Carried from the table at 0x6B1F of the P30 type, whose code this was read from (the tables were paired by code 4, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6DDB
+rows = ["Value"]
+cols = ["Index 0", "Index 1", "Index 2", "Index 3", "Index 4"]
+value = "temp"
+
+[[curve]]
+category = "Firmware and Options"
+name = "Idle Valve Fault Check Upper Current vs Battery"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: target current word (25Ah units), low byte first: FA00h and 4700h. Breakpoints: battery voltage (2 points, clamped; C2h and 3Eh). Identified from the code. Carried from the table at 0x6B24 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6DE0
+count = 2
+x = "volts"
+value = "raw16"
+
+[[curve]]
+category = "Firmware and Options"
+name = "Idle Valve Fault Check Lower Current vs Battery"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: target current word (25Ah units), low byte first: 5100h and 1900h. Breakpoints: battery voltage (2 points, clamped; E5h and 3Eh). Identified from the code. Carried from the table at 0x6B2A of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6DE6
+count = 2
+x = "volts"
+value = "raw16"
+
+[[curve]]
+category = "Firmware and Options"
+name = "Idle Valve Fault Fuel Cut RPM vs Throttle"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: low-cam rpm code above which fuel is cut; two-point curve (VCAL 2: throttle high 6Bh, code A9h, throttle low 2Bh, code 62h = 1531 rpm). Breakpoints: throttle position 0B9h. Probable: part of this reading is inferred. Carried from the table at 0x6B30 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6DEC
+count = 2
+x = "tps-volts"
+value = "rpm-code"
+
+[[grid]]
+category = "Firmware and Options"
+name = "Serial Link RAM Address List"
+doc = "128 words, each the RAM address of one byte the diagnostic serial link can send (0400h: not available); entry n is at 0x6E18 + 2n (read at 0x0234 as tbl_6e12 plus an offset). Values: Three parts. 6B56..6B5B: last 6 bytes (08 0A 0B 0C 0D 00) of the 20-byte low-cam knock failsafe table that starts at 6B48. 6B5C..6C5B: 128 little-endian words, each the RAM address of one byte the diagnostic serial link can send (0400h = not available); entry n is at 6B5C + 2n. 6C5C..6C67: 12 of the 13 timer reload bytes copied to RAM 1A9h..1B5h at start-up and on fault clear (read as tbl_6ab3[DP] at 2511 and 262B, the 13th is 6C68).. Identified from the code. Carried from the table at 0x6B56 of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6E18
+emulator = 0x6E12
+rows = ["6E18", "6E28", "6E38", "6E48", "6E58", "6E68", "6E78", "6E88", "6E98", "6EA8", "6EB8", "6EC8", "6ED8", "6EE8", "6EF8", "6F08"]
+cols = ["+0", "+1", "+2", "+3", "+4", "+5", "+6", "+7"]
+value = "raw16"
+
+[[grid]]
+category = "Firmware and Options"
+name = "RAM Start-Up Values (1ADh to 1B8h)"
+doc = "Timer reload bytes copied to RAM 1ADh to 1B8h at start-up and when faults are cleared (0x2817, 0x2939, read as tbl_6d6b plus the RAM address). The thirteenth byte copied, for 1B9h, is the first byte of the fault confirmation delays that follow. Values: Three parts. 6B56..6B5B: last 6 bytes (08 0A 0B 0C 0D 00) of the 20-byte low-cam knock failsafe table that starts at 6B48. 6B5C..6C5B: 128 little-endian words, each the RAM address of one byte the diagnostic serial link can send (0400h = not available); entry n is at 6B5C + 2n. 6C5C..6C67: 12 of the 13 timer reload bytes copied to RAM 1A9h..1B5h at start-up and on fault clear (read as tbl_6ab3[DP] at 2511 and 262B, the 13th is 6C68).. Identified from the code. Carried from the table at 0x6B56 of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6F18
+emulator = 0x6E12
+rows = ["Value"]
+cols = ["1ADh", "1AEh", "1AFh", "1B0h", "1B1h", "1B2h", "1B3h", "1B4h", "1B5h", "1B6h", "1B7h", "1B8h"]
+value = "raw8"
+
+[[block]]
+category = "Firmware and Options"
+name = "Fault Confirmation Delay per Fault Index"
+doc = "Values: 49 bytes, one per fault index (index 0 unused); countdown ticks a fault bit must persist before it is stored, FFh on unused indexes; the fault code table 6C99h follows. Identified from the code. Carried from the table at 0x6C68 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 98%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6F24
+length = 49
+width = 7
+
+[[block]]
+category = "Firmware and Options"
+name = "Fault Code Numbers by Fault Index"
+doc = "Values: 49 bytes, one per internal fault index (r7): the Honda code number stored for that fault (03 MAP, 06 ECT, 07 TPS, 0Eh = 14 idle valve, 14h = 20 ELD ...), 00 = no code. Identified from the code. Carried from the table at 0x6C99 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 92%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6F55
+length = 49
+width = 7
+
+[[block]]
+category = "Firmware and Options"
+name = "Data Link Identification Bytes"
+doc = "Values: 3 fixed bytes (40 94 05) copied to the status block 3A4h..3A6h; 6 is added to the first byte when the option byte at 7BA5h is non-zero and bit 6 of [3CFh] is set. Uncertain: the evidence is weak. Values shown as stored."
+address = 0x6F86
+length = 3
+width = 3
+
+[[curve]]
+category = "Firmware and Options"
+name = "EGR Valve Command vs RPM (Test Mode)"
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: EGR lift command byte (stock all FFh); 6 pairs for VCAL 0. Breakpoints: engine speed (low-cam rpm code 12Dh). Probable: part of this reading is inferred. Carried from the table at 0x640B of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6F89
+count = 6
+x = "rpm-code"
+value = "raw8"
+
+[[block]]
+category = "Firmware and Options"
+name = "Fault Recovery Counter Limits (Fault Bits 39-43)"
+doc = "Values: 5 count limits, one byte each, for debounce counters 1AFh..1B3h (same values as the debounce table 6C68h entries 27h..2Bh). Identified from the code. Carried from the table at 0x6CCD of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6F95
+length = 5
+width = 5
+
+[[block]]
+category = "Firmware and Options"
+name = "Injection Done Flag Reset Mask by Crank Position"
+doc = "Values: 24 AND-mask bytes, one per crank position count 0..23 (12Ah): FEh at counts 5 and 17 clears 120h.0, FDh at counts 11 and 23 clears 120h.1, FFh elsewhere. Probable: part of this reading is inferred. Carried from the table at 0x6CD2 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6F9A
+length = 24
+width = 8
+
+[[block]]
+category = "Firmware and Options"
+name = "Injection Phase by Crank Position Counter"
+doc = "Values: 30 bytes: phase 0..11 within one crank revolution for crank position count 0..23 (index = 12Ah, plus 6 when cylinder index 134h is odd); value = (index + 7) mod 12. Identified from the code. Carried from the table at 0x6CEA of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6FB2
+length = 30
+width = 10
+
+[[grid]]
+category = "Firmware and Options"
+name = "Injector Output Sequence Check Table"
+doc = "Values: 16 words indexed by the injector output image 1BFh (low nibble): low byte = expected rotating mask 1B6h, high byte = expected 1BEh; 0000h/FFFFh = no check. Only the first 32 bytes are table, the rest up to 6FFFh is FFh fill. Probable: part of this reading is inferred. Carried from the table at 0x6D12 of the P30 type, whose code this was read from (the tables were paired by code 10); the RAM addresses named are that ROM's. Values shown as stored."
+address = 0x6FD0
+rows = ["Value"]
+cols = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F"]
+value = "raw16"
+
+[[block]]
+category = "Unused Bytes"
+name = "Unused Bytes 6FF0 to 6FFF"
+doc = "Filler, all FFh: the layout found for the table at 0x6FD0 does not read these bytes."
+address = 0x6FF0
+length = 16
+width = 8

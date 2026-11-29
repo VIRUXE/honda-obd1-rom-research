@@ -1,0 +1,12 @@
+# A cold start at -10 C coolant, a short drive and a pull while still cold, then two warmer idles.
+# MAP is in the emulator's own scale (see drive-warm.txt).
+key on;        3;    rpm=0 map=140 ect=-10 iat=5
+cranking;      1.5;  rpm=250 map=130 ect=-10 iat=5 starter
+after start;   8;    rpm=1600 map=50 ect=-10 iat=5
+cold idle;     6;    rpm=1500 map=45 ect=-10 iat=5
+cold cruise;   5;    rpm=2500 map=70 tps=20 ect=-10 iat=5 speed=40 in_gear
+cold tip in;   2;    rpm=2700 map=120 tps=60 ect=-10 iat=5 speed=45 in_gear
+cold pull;     6;    rpm=2500..6500 map=149 tps=100 ect=-10 iat=5 speed=60 in_gear
+cold lift off; 8;    rpm=4000..700 map=30 ect=-10 iat=5 speed=40 in_gear
+cool idle;     6;    rpm=1300 map=42 ect=20 iat=10
+tepid idle;    6;    rpm=1000 map=40 ect=50 iat=20

@@ -1,0 +1,32 @@
+675F	Data 675F (6 bytes)	first read at 2F29
+6753	Data 6753 (6 bytes)	first read at 2F4F
+6765	Data 6765 (6 bytes)	first read at 2F58
+674D	Data 674D (6 bytes)	first read at 2F5D
+6747	Data 6747 (6 bytes)	first read at 2F6E
+6759	Data 6759 (6 bytes)	first read at 2F83
+676B	Data 676B (4 bytes)	first read at 308C
+68E6	Curve 68E6 by coolant temperature	first read at 30C7
+68F8	Curve 68F8 by engine speed	first read at 30D3
+690A	Curve 690A by coolant temperature	first read at 30DF
+691C	Curve 691C by intake air temperature	first read at 30EF
+692E	Data 692E (4 bytes)	first read at 3165
+694D	Data 694D (27 bytes)	first read at 316D
+6932	Data 6932 (27 bytes)	first read at 3173
+6968	Data 6968 (32 bytes)	first read at 31C2
+6480	Curve 6480 by road speed	first read at 31E0
+648E	Curve 648E by road speed	first read at 31E7
+64A6	Curve 64A6 by road speed	first read at 31EE
+64BE	Curve 64BE by road speed	first read at 3207
+64D6	Curve 64D6 by road speed	first read at 320E
+6502	Curve 6502 by road speed	first read at 3228
+6510	Curve 6510 by road speed	first read at 322F
+651E	Curve 651E	first read at 3242
+652C	Curve 652C	first read at 3249
+64EE	Curve 64EE by road speed	first read at 325D
+64F8	Curve 64F8 by road speed	first read at 3263
+645A	Data 645A (38 bytes)	first read at 3279
+6CCD	Data 6CCD (5 bytes)	first read at 36F0
+6D12	Data 6D12 (750 bytes)	first read at 3AFD
+6B1F	Data 6B1F (5 bytes)	first read at 3BAD
+6B24	Data 6B24 (6 bytes)	first read at 3C5A
+6B2A	Data 6B2A (6 bytes)	first read at 3C64
