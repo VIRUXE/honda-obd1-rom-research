@@ -1,0 +1,2 @@
+address	kind	name	bytes changed	outputs that changed	RAM that moved (address: leg mean before>after)	note
+678A	curve	Torque Reduction Ignition Retard vs RPM (Stage 2) (Knock Retard Above 7Fh)	22		23D: full throttle 255.0>241.2; 206: full throttle 45.1>57.1; 398: cruise rich 136.4>130.4; 208: low battery 38.6>39.3	

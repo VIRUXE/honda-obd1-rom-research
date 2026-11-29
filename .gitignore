@@ -29,3 +29,4 @@ build/emu/cover/s-*/base*.csv
 build/emu/cover-p28/*.csv
 build/emu/cover-p28/s-*/base*.csv
 !build/emu/cover-p28/*-pc.csv
+!build/emu/cover-p28/serial-out.csv

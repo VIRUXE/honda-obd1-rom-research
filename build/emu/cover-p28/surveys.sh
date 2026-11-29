@@ -18,3 +18,10 @@ python emu_survey.py 304stock.bin drive-warm.txt $C/s-iacvf $T --only 6DEC --job
 python emu_survey.py 304stock.bin $C/drive-afterstart.txt $C/s-afterstart $T --only 6197 --jobs 3 $AUTO
 python emu_survey.py $C/cyltrim.bin drive-warm.txt $C/s-cyltrim $T --only 62C7 --jobs 3
 python emu_survey.py $C/sl.bin drive-warm.txt $C/s-sl $T --only 64A9 --jobs 3
+# Torque reduction: the P28 board holds P4.6 high, so these set-ups bypass the check at 0x4E29 in the code
+# (trb1 level 1; trb2 levels 2+; trb3 the second retard curve; trb4, trb5 with knock retard above 7Fh).
+python emu_survey.py $C/trb1.bin drive-warm.txt $C/s-trb1 $T --only 66EA,6706 --jobs 3
+python emu_survey.py $C/trb2.bin drive-warm.txt $C/s-trb2 $T --only 66DC,66EA,67B6,67D1,67FD --jobs 3
+python emu_survey.py $C/trb3.bin drive-warm.txt $C/s-trb3 $T --only 675E --jobs 3
+python emu_survey.py $C/trb4.bin drive-warm.txt $C/s-trb4 $T --only 6732 --jobs 3 --car knock_sensor=no
+python emu_survey.py $C/trb5.bin drive-warm.txt $C/s-trb5 $T --only 678A --jobs 3 --car knock_sensor=no

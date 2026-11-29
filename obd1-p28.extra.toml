@@ -1240,3 +1240,21 @@ value = "valve-per-ms8"
 [[units]]
 name = "Tip-In Ignition Retard Hold Count by Gear (Gear Index 1 to 5)"
 unit = "firings"
+
+# Torque reduction retard curves: measured by hand, because the survey cannot raise their stock FFh.
+
+[[units]]
+name = "Torque Reduction Ignition Retard vs RPM (Knock Retard up to 7Fh)"
+note = "Note: the P28 board holds port pin P4.6 high (pull-up R93), so the check at 0x4E29 keeps a stock board out of torque reduction; in the emulator, with that check bypassed in the code, filling this curve with 40h retarded the spark by up to 24.5 degrees at cruise and 9.8 at full throttle."
+
+[[units]]
+name = "Torque Reduction Ignition Retard vs RPM (Stage 2) (Knock Retard up to 7Fh)"
+note = "Note: the P28 board holds port pin P4.6 high (pull-up R93), so the check at 0x4E29 keeps a stock board out of torque reduction; in the emulator, with that check bypassed in the code and the first threshold row exceeded (flag 0B8h.6), filling this curve with 40h retarded the spark by up to 24.6 degrees at cruise."
+
+[[units]]
+name = "Torque Reduction Ignition Retard vs RPM (Knock Retard Above 7Fh)"
+note = "Note: used in place of the first curve while the knock retard 246h is above 7Fh (0x0D5B adds 2Ch). the P28 board holds port pin P4.6 high (pull-up R93), so the check at 0x4E29 keeps a stock board out of torque reduction; in the emulator, with that check bypassed in the code and the knock failsafe tables at 90h, the code read it, but filling it with 40h moved no spark in that drive."
+
+[[units]]
+name = "Torque Reduction Ignition Retard vs RPM (Stage 2) (Knock Retard Above 7Fh)"
+note = "Note: used in place of the second curve while the knock retard 246h is above 7Fh (0x0D5B adds 2Ch). the P28 board holds port pin P4.6 high (pull-up R93), so the check at 0x4E29 keeps a stock board out of torque reduction; in the emulator, with that check bypassed in the code and the knock failsafe tables at 90h, the code read it, but filling it with 40h moved no spark in that drive."

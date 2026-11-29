@@ -10,6 +10,11 @@ python emu_notes.py obd1-p28.emu.toml build/304stock.asm 60E5 77A8 \
   "knock failsafe set-up without VTEC=$C/s-kn2/effects.tsv" "stall=$C/s-stall/effects.tsv" "coolant fault=$C/s-ectf/effects.tsv" \
   "idle valve fault=$C/s-iacvf/effects.tsv" "in-gear start=$C/s-afterstart/effects.tsv" \
   "cylinder trim set-up=$C/s-cyltrim/effects.tsv" "speed limiter set-up=$C/s-sl/effects.tsv" \
+  "torque reduction set-up with the P4.6 check bypassed=$C/s-trb1/effects.tsv" \
+  "torque reduction level-2 set-up with the P4.6 check bypassed=$C/s-trb2/effects.tsv" \
+  "second retard curve set-up with the P4.6 check bypassed=$C/s-trb3/effects.tsv" \
+  "torque reduction and high knock retard set-up=$C/s-trb4/effects.tsv" \
+  "second retard curve and high knock retard set-up=$C/s-trb5/effects.tsv" \
   --profile normal=build/emu/p28warm-pc.csv normal=build/emu/p28warm2-pc.csv "in the cold drive=build/emu/p28cold-pc.csv" \
   "with the automatic gearbox=build/emu/p28auto-pc.csv" \
   "in test mode=$C/tm-pc.csv" "with EGR switched on and its thresholds in the code opened (an automatic)=$C/egr-pc.csv" \
@@ -24,4 +29,10 @@ python emu_notes.py obd1-p28.emu.toml build/304stock.asm 60E5 77A8 \
   "with the individual cylinder fuel trim switched on=$C/cyltrim-pc.csv" \
   "with the speed limiter switched on, its thresholds in the code opened and its gear rows set to 80h=$C/sl-pc.csv" \
   "with the torque reduction input switched on and its thresholds in the code opened=$C/tr1-pc.csv" \
-  --read-by 6F18=2817
+  "with a serial tester reading RAM through the list=$C/serial-pc.csv" \
+  "with torque reduction requested and the P4.6 check bypassed in the code=$C/trb1-pc.csv" \
+  "with torque reduction requested at level 2 and the P4.6 check bypassed=$C/trb2-pc.csv" \
+  "with the second retard curve chosen and the P4.6 check bypassed=$C/trb3-pc.csv" \
+  "with the P4.6 check bypassed and a knock retard above 7Fh=$C/trb4-pc.csv" \
+  "with the second retard curve, the P4.6 check bypassed and a knock retard above 7Fh=$C/trb5-pc.csv" \
+  --read-by 6F18=2817 6E18=0238 6732=0D5B 678A=0D5B

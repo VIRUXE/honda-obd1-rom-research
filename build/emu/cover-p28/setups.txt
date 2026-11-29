@@ -15,3 +15,8 @@ afterstart; drive-afterstart.txt; board_gearbox=automatic gearbox=automatic; (st
 cyltrim; drive-warm.txt; -; --patch 60F8=FF
 sl; drive-warm.txt; -; --patch 47E1=00 --patch 47E3=00,00 --patch 47E9=00,00 --patch 64AB=80,80,80,80,80,80,80,80,80,80
 tr1; drive-warm.txt; -; tr-patches.txt (the torque reduction input switched on and the inline thresholds before the request level opened). Not enough: every path to the torque reduction tables needs flag 21Ah.6, which 0x4E29 sets only once port pin P4.6 reads low, and the emulator used here does not read P4.6. With that test bypassed as well (0x4E29 = 95 00 00, a check only, not kept) the tables were read.
+trb1; drive-warm.txt; -; --from tr1.bin --patch 4E29=95,00,00 (tr1 plus the P4.6 test at 0x4E29 bypassed: the P28 board holds P4.6 high, so no stock board reaches torque reduction)
+trb2; drive-warm.txt; -; --from trb1.bin --patch 66EA=10,10,10,10,20,20,20,20 (request level 2 and up)
+trb3; drive-warm.txt; -; --from trb1.bin --patch 66EA=10,10,10,10 (level 1 with the second retard curve, flag 0B8h.6)
+trb4; drive-warm.txt; knock_sensor=no; --from trb1.bin --patch 60E7=FF, knock failsafe tables 6DF0/6E04 all 90h (knock retard above 7Fh)
+trb5; drive-warm.txt; knock_sensor=no; --from trb3.bin, the same knock patches
