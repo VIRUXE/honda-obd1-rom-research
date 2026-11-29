@@ -111,6 +111,16 @@ VALUES = {
     # The rpm dwell table: crank degrees of coil charge with the battery factor at 1.00 (40h). Measured
     # in the emulator on both types: dwell angle = table x battery factor x 45/4096 degrees.
     "dwell-deg": (8, "X*45/64", lambda x: x * 45 / 64, 1),
+    # A crank period word or a change of one: rpm = 1875000 / word, so one count is 32 us of the
+    # time of one revolution (the P30 type's period word 0ACh was 2343 at 800 rpm in the emulator).
+    "period-us": (16, "X*32", lambda x: x * 32, 0),
+    "period-us8": (8, "X*32", lambda x: x * 32, 0),
+    # Idle valve opening per crank period error: valve counts (3FFFh = 100 %) per period count,
+    # as a word / 65536 or a byte, in percent of the valve range per millisecond of period.
+    "valve-per-ms": (16, "X*100/65536/16383/0.032", lambda x: x * 100 / 65536 / 16383 / 0.032, 5),
+    "valve-per-ms8": (8, "X*100/16383/0.032", lambda x: x * 100 / 16383 / 0.032, 3),
+    # A crank position count: 24 per two revolutions, 30 degrees each.
+    "crank-30": (8, "X*30", lambda x: x * 30, 0),
     "temp": (8, temp_equation(), temp_value, 0),
     "raw8": (8, "X", lambda x: x, 0),
     "raw16": (16, "X", lambda x: x, 0),
@@ -118,7 +128,8 @@ VALUES = {
 # The unit shown with a value kind when the item gives none.
 UNITS = {"ms": "ms", "rpm-period": "RPM", "rpm-code": "RPM", "map-code": "kPa", "degrees": "°", "kmh": "km/h", "temp": "°C",
          "tps-volts": "V", "valve": "%", "kpa-delta": "kPa", "percent32768": "%", "ign-map": "° BTDC", "degrees16": "°",
-         "kmh-per-krpm": "km/h per 1000 rpm", "ticks10": "ms"}
+         "kmh-per-krpm": "km/h per 1000 rpm", "ticks10": "ms",
+         "period-us": "µs per rev", "period-us8": "µs per rev", "valve-per-ms": "% per ms", "valve-per-ms8": "% per ms", "crank-30": "° crank"}
 # What the first byte of a curve entry stands for: unit, TunerPro equation, the same here, decimals of the label.
 BREAKPOINTS = {
     "temp": ("°C", temp_equation(), temp_value, 0),
@@ -521,7 +532,7 @@ def xdf(pack, extra):
                          f'One multiplier for each column of "{p["name"]}": the engine computer multiplies every cell of the column by it. Changing one changes the whole column.',
                          categories.index(p["category"]),
                          label_axis("x", p["col_axis"], cols), plain_axis("y", 1),
-                         multipliers_at(p), 1, cols, "", 0, 0, 255, ["X"])
+                         multipliers_at(p), 1, cols, "x", 0, 0, 255, ["X"])
 
     for kind, item in extras(extra):
         out += extra_xml(kind, item, categories.index(item["category"]), notes)

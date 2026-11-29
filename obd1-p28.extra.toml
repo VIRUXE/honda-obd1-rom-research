@@ -862,13 +862,13 @@ value = "valve"
 
 [[units]]
 name = "Idle Ignition Correction vs Speed Error (Below Target)"
-cols = ["Speed error (period counts)", "Correction (degrees)"]
-col_values = ["raw16", "degrees16"]
+cols = ["Speed error (µs per rev)", "Correction (degrees)"]
+col_values = ["period-us", "degrees16"]
 
 [[units]]
 name = "Idle Ignition Correction vs Speed Error (Above Target)"
-cols = ["Speed error (period counts)", "Correction (degrees)"]
-col_values = ["raw16", "degrees16"]
+cols = ["Speed error (µs per rev)", "Correction (degrees)"]
+col_values = ["period-us", "degrees16"]
 
 [[units]]
 name = "Gear Detection Thresholds"
@@ -899,34 +899,34 @@ unit = "per firing"
 
 [[units]]
 name = "Idle Feedback Gains (Small RPM Error)"
-value = "ratio65536"
-unit = "valve counts per period count"
-note = "Shown as word / 65536: valve command counts per count of crank period error (or change, for the derivative)."
+value = "valve-per-ms"
+unit = "% per ms"
+note = "Shown in percent of the idle valve range per millisecond of crank period error (or change, for the derivative): the word / 65536 is valve command counts (3FFFh = 100 %) per period count, and a period count is 32 us of one revolution (rpm = 1875000 / period)."
 
 [[units]]
 name = "Idle Feedback Gains (Large RPM Error)"
-value = "ratio65536"
-unit = "valve counts per period count"
+value = "valve-per-ms"
+unit = "% per ms"
 
 [[units]]
 name = "Idle Feedback Gains (After Start, RPM Above Target)"
-value = "ratio65536"
-unit = "valve counts per period count"
+value = "valve-per-ms"
+unit = "% per ms"
 
 [[units]]
 name = "Idle Feedback Gains (Vehicle Moving or RPM High)"
-value = "ratio65536"
-unit = "valve counts per period count"
+value = "valve-per-ms"
+unit = "% per ms"
 
 [[units]]
 name = "Idle Feedback Gains (Default)"
-value = "ratio65536"
-unit = "valve counts per period count"
+value = "valve-per-ms"
+unit = "% per ms"
 
 [[units]]
 name = "Idle Feedback Gains (After Brake Release)"
-value = "ratio65536"
-unit = "valve counts per period count"
+value = "valve-per-ms"
+unit = "% per ms"
 
 [[units]]
 name = "Idle Valve In-Gear Addition vs Idle Target (Automatic)"
@@ -945,18 +945,18 @@ col_values = ["raw16", "ratio32768"]
 
 [[units]]
 name = "Idle Feedback Small Error Limit vs Target (Below Target)"
-cols = ["Idle target (RPM)", "Error limit (period counts)"]
-col_values = ["rpm-period", "raw16"]
+cols = ["Idle target (RPM)", "Error limit (µs per rev)"]
+col_values = ["rpm-period", "period-us"]
 
 [[units]]
 name = "Idle Feedback Small Error Limit vs Target (Above Target)"
-cols = ["Idle target (RPM)", "Error limit (period counts)"]
-col_values = ["rpm-period", "raw16"]
+cols = ["Idle target (RPM)", "Error limit (µs per rev)"]
+col_values = ["rpm-period", "period-us"]
 
 [[units]]
 name = "Idle Feedback High Speed Error Threshold vs Idle Target"
-cols = ["Idle target (RPM)", "Error threshold (period counts)"]
-col_values = ["rpm-period", "raw16"]
+cols = ["Idle target (RPM)", "Error threshold (µs per rev)"]
+col_values = ["rpm-period", "period-us"]
 
 [[units]]
 name = "MAP Prediction Delta Dead Band and Limit"
@@ -1003,15 +1003,21 @@ unit = "current counts"
 
 [[units]]
 name = "Idle Speed Drop Catch Minimum Drop Rate vs Coolant Temp"
-unit = "period counts over 3 samples"
+value = "period-us"
+unit = "µs per rev over 3 samples"
+note = "Shown as the rise of the time of one revolution over three samples (32 us per period count)."
 
 [[units]]
 name = "Fuel Resume Enrichment RPM Drop Threshold vs RPM"
-unit = "period counts over 3 samples"
+value = "period-us"
+unit = "µs per rev over 3 samples"
+note = "Shown as the change of the time of one revolution over three samples (32 us per period count)."
 
 [[units]]
 name = "Idle Speed Drop Catch Gain vs Coolant Temperature"
-unit = "valve counts per period count"
+value = "valve-per-ms8"
+unit = "% per ms"
+note = "Shown in percent of the idle valve range per millisecond of rise of the revolution time: valve counts (3FFFh = 100 %) per period count of 32 us."
 
 [[units]]
 name = "Tip-In Fuel Decay Rate vs Coolant Temperature"
@@ -1058,3 +1064,8 @@ name = "Ignition Dwell Battery Voltage Factor"
 value = "ratio64"
 unit = "x"
 note = "Shown as a factor, 40h = 1.00 (about 14 V)."
+
+[[units]]
+name = "Injection Timing Position by Coolant and Vacuum"
+value = "crank-30"
+note = "Shown in crank degrees: the crank position count runs 0 to 23 over two revolutions, 30 degrees a count."

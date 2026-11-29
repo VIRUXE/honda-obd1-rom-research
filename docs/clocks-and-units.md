@@ -59,7 +59,12 @@ A `[[units]]` entry of an extra file gives an item a conversion and a unit by it
 | Ignition dwell by rpm | crank degrees of coil charge at battery factor 1.00 (byte x 45/64) | measured: in every leg from 800 to 3500 rpm, on both types, the coil charged for table x battery factor x 45/4096 degrees to within 0.4%; 7% less at 5400 rpm |
 | Ignition dwell battery factor | factor, 40h = 1.00 (about 14 V) | the same measurement: the low-battery leg (factor 92.6) lengthened the dwell in proportion |
 
-Labels without a conversion were added where the scale is a count of something named (period counts, throttle counts, current counts, firings).
+| Speed errors and limits of the idle feedback, drop-catch and fuel-resume rates | µs of the time of one revolution (32 us per period count) | rpm = 1875000 / period word: the P30 type's period word 0ACh was 2343 at 800 rpm in the emulator, the P28 type's 0C4h the same |
+| Idle feedback gains, drop-catch gain | % of the idle valve range per ms of period error | valve counts (3FFFh = 100 %) per period count |
+| Injection timing position | crank degrees (30 per count) | 24 crank position counts over two revolutions |
+| Fuel map column multipliers | x | a plain factor on every cell of the column |
+
+Labels without a conversion remain where the scale needs more tracing (throttle counts, current counts).
 
 ## Each item without a unit
 
