@@ -1224,7 +1224,7 @@ doc = "Ticked: the road speed limiter runs even while flag 116h.2 is clear (0x7A
 address = 0x7A4D
 
 # Units of items that were shown as stored, from the evidence of the names file and from the clocks
-# measured in the emulator (docs/clocks-and-units.md): the engine calculation runs once per firing,
+# measured in the emulator (the wiki page Units and clocks): the engine calculation runs once per firing,
 # two per revolution; the timer task that counts down 19Fh to 1A8h, 2DFh to 2E9h and 37Fh runs every
 # 10.24 ms (0x26DA to 0x26F2, 7423 runs in 76 s of the warm drive).
 

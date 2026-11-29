@@ -856,7 +856,7 @@ x = "temp"
 value = "valve"
 
 # Units of items that were shown as stored, from the evidence of the names file and from the clocks
-# measured in the emulator on this ROM (build/emu/p28warm-pc.csv, docs/clocks-and-units.md): the
+# measured in the emulator on this ROM (build/emu/p28warm-pc.csv; the wiki page Units and clocks): the
 # engine calculation runs once per firing, two per revolution; the timer task that counts down
 # 1D3h to 1DAh, 2BFh to 2CAh and 3F7h to 3FAh runs every 10.24 ms (0x2A02 to 0x2A1A).
 

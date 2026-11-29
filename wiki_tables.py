@@ -1,11 +1,14 @@
-"""Make the reference pages of the wiki from the maps, extra, auto and names files.
+"""Make the table pages of the GitHub wiki from the maps, extra, auto and names files.
 
-usage: python -B wiki_tables.py [<source folder> [<wiki folder>]]   (default: this folder, docs/wiki)
+usage: python -B wiki_tables.py <wiki clone>
 
-For each firmware type: an index page (P30-type-tables.md, P28-type-tables.md) and one page per
-category of the definition (P30-Fuel.md, P30-Idle.md, ...), each item under a heading of its own,
-and the reference part of _Sidebar.md. Nothing is written by hand: every line comes from those
-files. Old pages of a type are removed first, so a category that is gone leaves no page behind.
+The wiki is its own git repository (git clone https://github.com/VIRUXE/honda-obd1-rom-research.wiki.git);
+this script writes into a clone of it, and the clone is committed and pushed from there. It makes,
+for each firmware type, one page per table ("P30 Fuel Map (Low Cam)"), one index page per category
+("P30 Fuel") and one index page for the type ("P30 type tables"). Every line comes from the
+definition files. Pages it made before (named "P30 ..." or "P28 ...") are removed first, so a
+table that was renamed leaves no page behind. The other pages of the wiki are written by hand in
+the wiki and are not touched.
 """
 import os
 import re
@@ -13,9 +16,10 @@ import sys
 import tomllib
 from collections import Counter, defaultdict
 
-here = os.path.dirname(os.path.abspath(__file__))
-src = sys.argv[1] if len(sys.argv) > 1 else here
-out_dir = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, "docs", "wiki")
+if len(sys.argv) != 2:
+    sys.exit(__doc__)
+src = os.path.dirname(os.path.abspath(__file__))
+out_dir = sys.argv[1]
 sys.path.insert(0, src)
 sys.dont_write_bytecode = True
 import make_xdf  # noqa: E402
@@ -146,86 +150,70 @@ def build(type_id, title, rom_name, area, maps, extras, auto, names_path, emu_pa
 
     order = make_xdf.CATEGORY_ORDER
     cats = sorted({i[0] for i in items}, key=lambda c: (order.index(c) if c in order else 99, c))
-    by_cat = defaultdict(list)
-    for i in items:
-        by_cat[i[0]].append(i)
-    short = title.split("-")[0]           # "P30" or "P28"
-
-    def page_of(category):
-        return f"{short}-" + re.sub(r"[^A-Za-z0-9]+", "-", category).strip("-")
-
-    def link(page):
-        return f"[[{page.replace('-', ' ')}|{page}]]"
-
-    levels = Counter(i[5].split(",")[0] for i in items)
-    index = [f"# {title.replace('-', ' ')}", "",
-             f"Every item of `{type_id}.xdf`, one page per category as TunerPro groups them. The ROM studied is `{rom_name}`; "
-             f"its calibration area is {area}. These pages are made by `wiki_tables.py` from `{maps}`, `{'`, `'.join(extras)}`, `{auto}` "
-             f"and `{names_path}`" + (f", with the emulator notes of `{emu_path}`" if emu_path else "")
-             + ", so they say what those files say and nothing more.", "",
-             "How to read an entry:", "",
-             "- **Address**: where the item starts in the ROM image. Words (two bytes) are stored low byte first.",
-             "- **Shape**: how the bytes are laid out. A curve is a list of entries, each a breakpoint byte followed by its value; "
-             "the breakpoints fall from `FF` to `00`.",
-             "- **Units**: what TunerPro shows, and the equation from the stored number. See [[Encodings]].",
-             "- **Confidence**: High (identified from the code), Medium (part of the reading is inferred) or Low (the evidence is weak), "
-             "from the names file. \"Hand-named\" items were each read from the code. \"Carried from the P30 type\" means the name was "
-             "carried over from the paired table of the other ROM; see [[Status and limits|Status-and-limits]].",
-             "- **Code**: the trace in the code that the name rests on. Addresses with an `h` are RAM; four-digit addresses are instructions "
-             "of the listing." + (" For a carried name the trace is that of the P30-type code it was read from." if type_id == "obd1-p28" else ""),
-             ] + (["- **In the emulator**: what changed when the item was changed in the emulator survey, or that the code never read it. "
-                   "See [[Emulator method|Emulator-method]]."] if emu_path else
-                  ["- No emulator notes yet: the P28-type surveys were started on 2026-11-29 and are not yet read. "
-                   "See [[Status and limits|Status-and-limits]]."]) + [
-             "",
-             f"{len(items)} items. Confidence: " + ", ".join(f"{n} {k}" for k, n in sorted(levels.items(), key=lambda kv: -kv[1])) + ".", "",
-             "| Category | Items |", "|---|---|"]
-    pages = {}
-    for c in cats:
-        index.append(f"| [[{c}|{page_of(c)}]] | {len(by_cat[c])} |")
-        entries = sorted(by_cat[c], key=lambda i: i[1])
-        lines = [f"# {short} type: {c}", "",
-                 f"The {len(entries)} items of the category \"{c}\" in `{type_id}.xdf` ({rom_name}). How to read an entry: {link(title)}.", "",
-                 "| Address | Item | Units | Confidence |", "|---|---|---|---|"]
-        for _, a, name, shape, units, conf, *_ in entries:
-            anchor = re.sub(r"[^a-z0-9 -]", "", f"0x{a:04x} {name}".lower()).replace(" ", "-")
-            lines.append(f"| `0x{a:04X}` | [{md(name)}](#{anchor}) | {md(units)} | {conf} |")
-        lines.append("")
-        for _, a, name, shape, units, conf, doc, evidence, note in entries:
-            lines += [f"## 0x{a:04X} {md(name)}", "", f"- Shape: {md(shape)}", f"- Units: {md(units)}", f"- Confidence: {conf}", ""]
-            if doc:
-                lines += [md(doc), ""]
-            if evidence:
-                lines += [f"Code: {md(evidence)}", ""]
-            if note:
-                lines += [f"In the emulator: {md(note)}", ""]
-        lines.append(f"Back to {link(title)}.")
-        pages[page_of(c)] = "\n".join(lines).rstrip() + "\n"
-    index += ["", f"The other type: {link(other_label)}. Back to [[Home]]."]
-    pages[title] = "\n".join(index).rstrip() + "\n"
-    return pages, [(page_of(c), c, len(by_cat[c])) for c in cats]
+    return {"title": title, "type_id": type_id, "rom": rom_name, "area": area, "sources": [maps, *extras, auto, names_path] + ([emu_path] if emu_path else []),
+            "emu": bool(emu_path), "items": items, "cats": cats, "other": other_label}
 
 
-p30, cats30 = build("obd1-p30", "P30-type-tables", "P28-230.bin (ROM number 230)", "`0x6000` to `0x7649`",
-                    "obd1-p30.maps.toml", ["obd1-p30.extra.toml"], "obd1-p30.auto.toml", "obd1-p30.names.tsv", "obd1-p30.emu.toml", "P28-type-tables")
-p28, cats28 = build("obd1-p28", "P28-type-tables", "304stock.bin (ROM number 304)", "`0x60E5` to `0x77A7`",
-                    "obd1-p28.maps.toml", ["obd1-p28.extra.toml"], "obd1-p28.auto.toml", "obd1-p28.names.tsv", None, "P30-type-tables")
+def slug(text):
+    """A wiki page name: GitHub turns spaces into hyphens, and some characters do not survive in a file name."""
+    return re.sub(r"-+", "-", re.sub(r"[^A-Za-z0-9()+,.]+", "-", text)).strip("-")
+
+
+def link(title):
+    return f"[[{title}|{slug(title)}]]"
+
+
+def write(name, lines):
+    with open(os.path.join(out_dir, slug(name) + ".md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines).rstrip() + "\n")
+
+
+types = [
+    build("obd1-p30", "P30 type tables", "P28-230.bin (ROM number 230)", "`0x6000` to `0x7649`",
+          "obd1-p30.maps.toml", ["obd1-p30.extra.toml"], "obd1-p30.auto.toml", "obd1-p30.names.tsv", "obd1-p30.emu.toml", "P28 type tables"),
+    build("obd1-p28", "P28 type tables", "304stock.bin (ROM number 304)", "`0x60E5` to `0x77A7`",
+          "obd1-p28.maps.toml", ["obd1-p28.extra.toml"], "obd1-p28.auto.toml", "obd1-p28.names.tsv", None, "P30 type tables"),
+]
 for old in os.listdir(out_dir):
     if old.startswith(("P30-", "P28-")) and old.endswith(".md"):
         os.remove(os.path.join(out_dir, old))
-for pages in (p30, p28):
-    for name, text in pages.items():
-        with open(os.path.join(out_dir, name + ".md"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
-# The sidebar: the part before "Reference" and from "How it was done" on is kept; the reference is made here.
-sidebar = os.path.join(out_dir, "_Sidebar.md")
-text = open(sidebar, encoding="utf-8").read()
-head = text.split("**Reference**")[0]
-tail = "**How it was done**" + text.split("**How it was done**")[1]
-ref = ["**Reference**", ""]
-for label, title, cats in (("P30 type", "P30-type-tables", cats30), ("P28 type", "P28-type-tables", cats28)):
-    ref.append(f"- [[{label}|{title}]]")
-    ref += [f"  - [[{c}|{page}]]" for page, c, _ in cats]
-with open(sidebar, "w", encoding="utf-8", newline="\n") as f:
-    f.write(head + "\n".join(ref) + "\n\n" + tail)
-print(len(p30), "P30 pages,", len(p28), "P28 pages")
+
+names_by_type = {ty["title"][:3]: {i[2] for i in ty["items"]} for ty in types}
+count = 0
+for ty in types:
+    short, other = ty["title"][:3], ty["other"][:3]
+    by_cat = defaultdict(list)
+    for i in ty["items"]:
+        by_cat[i[0]].append(i)
+    levels = Counter(i[5].split(",")[0] for i in ty["items"])
+    index = [f"Every item of `{ty['type_id']}.xdf`, which opens `{ty['rom']}` in TunerPro (calibration area {ty['area']}), "
+             "one page per table, grouped as TunerPro groups them.", "",
+             f"{len(ty['items'])} items. How sure the names are: "
+             + ", ".join(f"{n} {k.lower()}" for k, n in sorted(levels.items(), key=lambda kv: -kv[1])) + ". "
+             "See [[Reading a table page|Reading-a-table-page]] for what each line of a table page means.", "",
+             "| Category | Tables |", "|---|---|"]
+    for c in ty["cats"]:
+        cat_title = f"{short} {c}"
+        index.append(f"| {link(cat_title)} | {len(by_cat[c])} |")
+        entries = sorted(by_cat[c], key=lambda i: i[1])
+        cat = [f"The {len(entries)} tables of the category \"{c}\" in `{ty['type_id']}.xdf`. All categories: {link(ty['title'])}.", "",
+               "| Address | Table | Units | How sure |", "|---|---|---|---|"]
+        for _, a, name, shape, units, conf, doc, evidence, note in entries:
+            page = f"{short} {name}"
+            cat.append(f"| `0x{a:04X}` | {link(page)} | {md(units)} | {conf} |")
+            lines = [f"**{ty['type_id']}.xdf**, category {link(cat_title)}. Address `0x{a:04X}` in `{ty['rom']}`.", "",
+                     "| | |", "|---|---|", f"| Shape | {md(shape)} |", f"| Units | {md(units)} |", f"| How sure | {conf} |", ""]
+            if doc:
+                lines += [md(doc), ""]
+            if evidence:
+                lines += ["## In the code", "", md(evidence), ""]
+            if note:
+                lines += ["## In the emulator", "", md(note), ""]
+            if name in names_by_type[other]:
+                lines += [f"The same table in the other firmware type: {link(f'{other} {name}')}.", ""]
+            write(page, lines)
+            count += 1
+        write(cat_title, cat)
+    index += ["", f"The other firmware type: {link(ty['other'])}."]
+    write(ty["title"], index)
+print(count, "table pages")
