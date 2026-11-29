@@ -172,7 +172,7 @@ types = [
     build("obd1-p30", "P30 type tables", "P28-230.bin (ROM number 230)", "`0x6000` to `0x7649`",
           "obd1-p30.maps.toml", ["obd1-p30.extra.toml"], "obd1-p30.auto.toml", "obd1-p30.names.tsv", "obd1-p30.emu.toml", "P28 type tables"),
     build("obd1-p28", "P28 type tables", "304stock.bin (ROM number 304)", "`0x60E5` to `0x77A7`",
-          "obd1-p28.maps.toml", ["obd1-p28.extra.toml"], "obd1-p28.auto.toml", "obd1-p28.names.tsv", None, "P30 type tables"),
+          "obd1-p28.maps.toml", ["obd1-p28.extra.toml"], "obd1-p28.auto.toml", "obd1-p28.names.tsv", "obd1-p28.emu.toml", "P30 type tables"),
 ]
 for old in os.listdir(out_dir):
     if old.startswith(("P30-", "P28-")) and old.endswith(".md"):
