@@ -1798,21 +1798,23 @@ address = 0x6CCD
 length = 5
 width = 5
 
-[[block]]
+[[grid]]
 category = "Firmware and Options"
 name = "Injection Done Flag Reset Mask by Crank Position"
 doc = "Values: 24 AND-mask bytes, one per crank position count 0..23 (12Ah): FEh at counts 5 and 17 clears 120h.0, FDh at counts 11 and 23 clears 120h.1, FFh elsewhere. Probable: part of this reading is inferred. Values shown as stored."
 address = 0x6CD2
-length = 24
-width = 8
+rows = ["First revolution (counts 0 to 11)", "Second revolution (counts 12 to 23)"]
+cols = ["Count +0", "Count +1", "Count +2", "Count +3", "Count +4", "Count +5", "Count +6", "Count +7", "Count +8", "Count +9", "Count +10", "Count +11"]
+value = "raw8"
 
-[[block]]
+[[grid]]
 category = "Firmware and Options"
 name = "Injection Phase by Crank Position Counter"
-doc = "Values: 30 bytes: phase 0..11 within one crank revolution for crank position count 0..23 (index = 12Ah, plus 6 when cylinder index 134h is odd); value = (index + 7) mod 12. Identified from the code. Values shown as stored."
+doc = "Indexed by the crank position count (0 to 23), plus 6 when the cylinder index is odd, so 30 entries. Shown in crank degrees: the stored phase 0 to 11 is a twelfth of a revolution, 30 degrees, each. Values: 30 bytes: phase 0..11 within one crank revolution for crank position count 0..23 (index = 12Ah, plus 6 when cylinder index 134h is odd); value = (index + 7) mod 12. Identified from the code."
 address = 0x6CEA
-length = 30
-width = 10
+rows = ["Index 0 to 5", "Index 6 to 11", "Index 12 to 17", "Index 18 to 23", "Index 24 to 29"]
+cols = ["+0", "+1", "+2", "+3", "+4", "+5"]
+value = "crank-30"
 
 [[grid]]
 category = "Firmware and Options"

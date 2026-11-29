@@ -1266,3 +1266,21 @@ note = "Note: not reached in the emulator. Besides an automatic, the block needs
 [[units]]
 name = "A/T Torque Reduction Ignition Recovery Step vs Speed"
 note = "Note: not reached in the emulator. Besides an automatic, the block needs bit 7 of the option byte at 0x7BA6 (00 in this ROM) and a pattern on latch 4700h bits 7 and 6 that 0x5D0E..0x5D1C shift into 258h, where 0x2BCA accepts only 00h, FFh, AAh or 55h: AAh and 55h are a line that changes on every sample, a pulsed signal such as an automatic gearbox controller would send, not a selector held in one position. With the option on and the selector held in D3 or D4, the code did not read the table."
+
+# The crank-position tables, laid out by what indexes them (crank position count 12Ah, 0 to 23 over two revolutions).
+
+[[shape]]
+address = 0x6F9A
+layout = "bytes"
+count = 24
+rows = ["First revolution (counts 0 to 11)", "Second revolution (counts 12 to 23)"]
+cols = ["Count +0", "Count +1", "Count +2", "Count +3", "Count +4", "Count +5", "Count +6", "Count +7", "Count +8", "Count +9", "Count +10", "Count +11"]
+
+[[shape]]
+address = 0x6FB2
+layout = "bytes"
+count = 30
+value = "crank-30"
+rows = ["Index 0 to 5", "Index 6 to 11", "Index 12 to 17", "Index 18 to 23", "Index 24 to 29"]
+cols = ["+0", "+1", "+2", "+3", "+4", "+5"]
+doc = "Indexed by the crank position count (0 to 23), plus 6 when the cylinder index is odd, so 30 entries. Shown in crank degrees: the stored phase 0 to 11 is a twelfth of a revolution, 30 degrees, each."
