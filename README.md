@@ -19,7 +19,7 @@ The type is that of the program inside the ROM, not the part number: one part nu
 
 ## State
 
-**Every byte of both calibration areas is shown under a name** (2026-11-29). P30 type (230 image): 274 items, 17 of them tables or switches among the instructions. P28 type (304 image): 300 items, 11 of them among the instructions. No placeholder name is left; what is still shown as plain bytes is code-side data (fault tables, injection phase tables, the data link's identification bytes), the whole 6-byte rev limit entries, and filler, all named.
+**Every byte of both calibration areas is shown under a name** (2026-11-29). P30 type (230 image): 273 items, 17 of them tables or switches among the instructions. P28 type (304 image): 299 items, 11 of them among the instructions. No placeholder name is left; what is still shown as plain bytes is code-side data (fault tables, injection phase tables, the data link's identification bytes), the whole 6-byte rev limit entries, and filler, all named.
 
 How sure the names are: the names files give 97 high, 84 medium and 5 low for the P30 type, 119 high, 102 medium and 5 low for the P28 type; the hand-named items of the extra files were each read from the code. 24 P30 tables were never read by the code in any of the ten emulator set-ups (EGR, torque reduction, the "No ELD" variants and a few others), so their names rest on the code alone. The P28 type runs in the emulator too; its surveys were started on 2026-11-29 (`build/emu/survey-p28.sh`) and are not yet read. Most of its names were carried from the P30 type by pairing the tables, the rest read from its own code.
 
