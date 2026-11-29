@@ -1,0 +1,15 @@
+# Warm automatic car whose A/T controller signals shifts on the D4 and D3 lines
+# (hondaecu-cli docs/GEARBOX.md). Run on at-shift.bin: 304stock.bin with the A/T
+# controller option 7BA6h = 80h and the three code bytes that keep the ROM from
+# arming opened (2BEFh = 00, 2BF4h = 00, 2C26h = FFh), checksum 7FFFh fixed.
+key on;        3;    rpm=0 map=140
+cranking;      1.5;  rpm=300 map=130 starter
+after start;   5;    rpm=1000 map=45
+idle;          4;    rpm=800 map=38
+pull away;     4;    rpm=1500..2500 map=100 tps=30 speed=0..40 in_gear
+shift 1-2;     2;    rpm=2500..1800 map=100 tps=30 speed=40..45 in_gear shift
+second;        3;    rpm=1800..2800 map=100 tps=30 speed=45..65 in_gear
+shift 2-3;     2;    rpm=2800..2100 map=100 tps=30 speed=65..70 in_gear shift
+third;         3;    rpm=2100..2800 map=100 tps=30 speed=70..90 in_gear
+shift 3-4;     2;    rpm=2800..2200 map=90 tps=30 speed=90..95 in_gear shift
+cruise;        4;    rpm=2200 map=60 tps=10 speed=95 in_gear
