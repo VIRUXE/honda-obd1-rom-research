@@ -2655,162 +2655,6 @@
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x321A" flags="0x0">
-    <title>Idle Feedback Small Error Limit vs Target (Below Target)</title>
-    <description>Seven points of two words (read at 0x34C9 with the word-pair lookup at 0x58D3): the idle target as a crank period (rpm = 1875000 / word), falling from FFFFh, and the limit at that target. Values: crank period error word (same units as the speed error 0CAh): at or below it the small-error gains 6981h are used, above it the large-error gains 6987h. Stock 4Bh at 620 rpm and below, 33h at 750, 22h at 810, 1Ch at 1000, 0Ah at 1500 and above. Breakpoints: idle target crank period, word 25Ch (rpm = 1875000 / value); 7 points of (word x, word y). Identified from the code. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
-    <CATEGORYMEM index="0" category="7" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>2</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="Idle target (RPM)" />
-      <LABEL index="1" value="Error limit (µs per rev)" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>7</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="Point 1" />
-      <LABEL index="1" value="Point 2" />
-      <LABEL index="2" value="Point 3" />
-      <LABEL index="3" value="Point 4" />
-      <LABEL index="4" value="Point 5" />
-      <LABEL index="5" value="Point 6" />
-      <LABEL index="6" value="Point 7" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x692D" mmedelementsizebits="16" mmedrowcount="7" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>RPM</units>
-      <decimalpl>0</decimalpl>
-      <min>0.000000</min>
-      <max>65535.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="1875000/X">
-        <VAR id="X" />
-      </MATH>
-      <MATH col="2" equation="X*32">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x118F" flags="0x0">
-    <title>Idle Feedback Small Error Limit vs Target (Above Target)</title>
-    <description>Values: crank period error word (units of 0CAh): limit between the small-error gains 6981h and the large-error gains 6987h. Stock 48h, 48h, 32h, 2Bh, 1Ch, 0Dh, 0Dh. Breakpoints: idle target crank period, word 25Ch (rpm = 1875000 / value); 7 points of (word x, word y). Identified from the code. Values shown as stored. In the emulator, with its values raised by a quarter: injector time +248 % at cold lift off (cold drive); fuel cut stop 3802 resume 2519 became stop 3893 resume 2519 rpm at cold lift off (cold drive).</description>
-    <CATEGORYMEM index="0" category="7" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>2</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="Idle target (RPM)" />
-      <LABEL index="1" value="Error limit (µs per rev)" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>7</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="Point 1" />
-      <LABEL index="1" value="Point 2" />
-      <LABEL index="2" value="Point 3" />
-      <LABEL index="3" value="Point 4" />
-      <LABEL index="4" value="Point 5" />
-      <LABEL index="5" value="Point 6" />
-      <LABEL index="6" value="Point 7" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6949" mmedelementsizebits="16" mmedrowcount="7" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>RPM</units>
-      <decimalpl>0</decimalpl>
-      <min>0.000000</min>
-      <max>65535.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="1875000/X">
-        <VAR id="X" />
-      </MATH>
-      <MATH col="2" equation="X*32">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x50F5" flags="0x0">
-    <title>Idle Feedback High Speed Error Threshold vs Idle Target</title>
-    <description>Values: crank period error word (units of 0CAh): with the speed above target by more than this and countdown 29Ah running, the gain set 6993h (Vehicle Moving or RPM High) is used. Stock 01EDh at 620 rpm and below, 0159h at 750, 012Bh at 810, C9h at 1000, 48h at 1700 and above. Breakpoints: idle target crank period, word 25Ch (rpm = 1875000 / value); 7 points of (word x, word y). Identified from the code. Values shown as stored. In the emulator, with its values raised by a quarter: idle valve duty +1.0 points at idle neutral 2 (automatic drive).</description>
-    <CATEGORYMEM index="0" category="7" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>2</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="Idle target (RPM)" />
-      <LABEL index="1" value="Error threshold (µs per rev)" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>7</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="Point 1" />
-      <LABEL index="1" value="Point 2" />
-      <LABEL index="2" value="Point 3" />
-      <LABEL index="3" value="Point 4" />
-      <LABEL index="4" value="Point 5" />
-      <LABEL index="5" value="Point 6" />
-      <LABEL index="6" value="Point 7" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6965" mmedelementsizebits="16" mmedrowcount="7" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>RPM</units>
-      <decimalpl>0</decimalpl>
-      <min>0.000000</min>
-      <max>65535.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="1875000/X">
-        <VAR id="X" />
-      </MATH>
-      <MATH col="2" equation="X*32">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
   <XDFTABLE uniqueid="0x1D37" flags="0x0">
     <title>Idle Feedback Gains (Small RPM Error)</title>
     <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 3 words, low byte first: derivative gain (x crank-period change 0B0h), proportional gain (x crank-period error 0B2h), integral gain (x 0B2h, summed into 284h:288h); each word / 65536 valve-command counts per period count. Identified from the code. Carried from the table at 0x6747 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. Shown in percent of the idle valve range per millisecond of crank period error (or change, for the derivative): the word / 65536 is valve command counts (3FFFh = 100 %) per period count, and a period count is 32 us of one revolution (rpm = 1875000 / period). In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
@@ -3071,162 +2915,6 @@
       <max>65535.000000</max>
       <outputtype>1</outputtype>
       <MATH equation="X*100/65536/16383/0.032">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x65DF" flags="0x0">
-    <title>Idle Valve In-Gear Addition vs Idle Target (Automatic)</title>
-    <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 5 pairs of little-endian words (target period descending, value): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: idle target crank period, word 258h (rpm = 1875000 / value). Identified from the code. Carried from the table at 0x6887 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. In the emulator, with its values raised by a quarter: spark +0.5° at stall test (automatic drive); idle valve duty +1.5 points at stop in gear (automatic drive) and +1.5 points at idle in gear (automatic drive) (and in 6 more legs). The code read this table only with the automatic gearbox, in test mode, with EGR switched on and its thresholds in the code opened (an automatic), with the lock-up clutch on and the throttle swept through its slip window, with the automatic gearbox and the A/C on in gear, in a stall test at part throttle, with the automatic put in gear straight after the start, with the A/T controller option on, its arming opened in the code and shifts signalled on the D4 and D3 lines.</description>
-    <CATEGORYMEM index="0" category="10" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>2</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="Idle target (RPM)" />
-      <LABEL index="1" value="Opening (%)" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>5</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="Point 1" />
-      <LABEL index="1" value="Point 2" />
-      <LABEL index="2" value="Point 3" />
-      <LABEL index="3" value="Point 4" />
-      <LABEL index="4" value="Point 5" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6AFD" mmedelementsizebits="16" mmedrowcount="5" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>RPM</units>
-      <decimalpl>1</decimalpl>
-      <min>0.000000</min>
-      <max>65535.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="1875000/X">
-        <VAR id="X" />
-      </MATH>
-      <MATH col="2" equation="X/163.83">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x3D31" flags="0x0">
-    <title>Idle Valve Target Current vs Valve Command</title>
-    <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: target coil current word 25Ah; 8 entries of (command word, current word), low byte first. Breakpoints: idle valve command word 25Ch (0..3FFFh). Identified from the code. Carried from the table at 0x6968 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. In the emulator, with its values raised by a quarter: spark +0.5° at stall test (automatic drive); idle valve duty +3.8 points at low battery and +3.8 points at cold cruise (cold drive) (and in 43 more legs).</description>
-    <CATEGORYMEM index="0" category="7" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>2</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="Valve command (%)" />
-      <LABEL index="1" value="Target current (V at the sense input)" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>8</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="Point 1" />
-      <LABEL index="1" value="Point 2" />
-      <LABEL index="2" value="Point 3" />
-      <LABEL index="3" value="Point 4" />
-      <LABEL index="4" value="Point 5" />
-      <LABEL index="5" value="Point 6" />
-      <LABEL index="6" value="Point 7" />
-      <LABEL index="7" value="Point 8" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6BFC" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>%</units>
-      <decimalpl>2</decimalpl>
-      <min>0.000000</min>
-      <max>65535.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="X/163.83">
-        <VAR id="X" />
-      </MATH>
-      <MATH col="2" equation="X*5/65536">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x23C1" flags="0x0">
-    <title>Idle Valve Current Sense Scale vs PWM On-Time</title>
-    <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 8 pairs of little-endian words (on-time descending, factor); factor / 32768 multiplies the coil-current sample 0CCh (ADCR4). Breakpoints: idle valve PWM on-time, word 0C8h (timer counts, period A00h). Identified from the code. Carried from the table at 0x6988 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. The on-time is in counts of 0.8 us of a 2.048 ms period (about 488 Hz). In the emulator, with its values raised by a quarter: idle valve duty -4.8 points at lift off and -4.6 points at after start (cold drive) (and in 43 more legs).</description>
-    <CATEGORYMEM index="0" category="7" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>2</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="On-time (µs)" />
-      <LABEL index="1" value="Factor" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>8</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="Point 1" />
-      <LABEL index="1" value="Point 2" />
-      <LABEL index="2" value="Point 3" />
-      <LABEL index="3" value="Point 4" />
-      <LABEL index="4" value="Point 5" />
-      <LABEL index="5" value="Point 6" />
-      <LABEL index="6" value="Point 7" />
-      <LABEL index="7" value="Point 8" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6C1C" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>µs</units>
-      <decimalpl>2</decimalpl>
-      <min>0.000000</min>
-      <max>65535.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="X*0.8">
-        <VAR id="X" />
-      </MATH>
-      <MATH col="2" equation="X/32768">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -3502,104 +3190,6 @@
       <max>255.000000</max>
       <outputtype>1</outputtype>
       <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x10BD" flags="0x0">
-    <title>Idle Ignition Correction vs Speed Error (Below Target)</title>
-    <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: ignition advance, byte / 4 deg, limited to 8 (2 deg) by the code: 0 at error 0, 0Ch at 0136h, 0 from 0200h up. Breakpoints: idle speed error 0B2h: crank period word, actual 0ACh minus target period 258h, limited to 0300h; 4 points of (word x, word y). Identified from the code. Carried from the table at 0x6A79 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. In the emulator, with its values raised by a quarter: spark +0.5° at stall test (automatic drive) and +0.4° at tepid idle (cold drive); dwell -1 % at tepid idle (cold drive).</description>
-    <CATEGORYMEM index="0" category="7" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>2</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="Speed error (µs per rev)" />
-      <LABEL index="1" value="Correction (degrees)" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>4</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="Point 1" />
-      <LABEL index="1" value="Point 2" />
-      <LABEL index="2" value="Point 3" />
-      <LABEL index="3" value="Point 4" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6CFC" mmedelementsizebits="16" mmedrowcount="4" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>µs per rev</units>
-      <decimalpl>2</decimalpl>
-      <min>0.000000</min>
-      <max>65535.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="X*32">
-        <VAR id="X" />
-      </MATH>
-      <MATH col="2" equation="X/4">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x3328" flags="0x0">
-    <title>Idle Ignition Correction vs Speed Error (Above Target)</title>
-    <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: ignition retard, byte / 4 deg, limited to 8 (2 deg) by the code: 0 at error 0, 0Ch at 0100h, 0 from 0200h up. Breakpoints: idle speed error 0B2h: crank period word, target period 258h minus actual 0ACh, limited to 0300h; 4 points of (word x, word y). Identified from the code. Carried from the table at 0x6A89 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. In the emulator, with its values raised by a quarter: spark -1.2° at low battery and -1.2° at idle brake (second warm drive) (and in 7 more legs).</description>
-    <CATEGORYMEM index="0" category="7" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>2</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="Speed error (µs per rev)" />
-      <LABEL index="1" value="Correction (degrees)" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>4</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="Point 1" />
-      <LABEL index="1" value="Point 2" />
-      <LABEL index="2" value="Point 3" />
-      <LABEL index="3" value="Point 4" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6D0C" mmedelementsizebits="16" mmedrowcount="4" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>µs per rev</units>
-      <decimalpl>2</decimalpl>
-      <min>0.000000</min>
-      <max>65535.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="X*32">
-        <VAR id="X" />
-      </MATH>
-      <MATH col="2" equation="X/4">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9138,6 +8728,135 @@
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
+  <XDFTABLE uniqueid="0x321A" flags="0x0">
+    <title>Idle Feedback Small Error Limit vs Target (Below Target)</title>
+    <description>Seven points of two words (read at 0x34C9 with the word-pair lookup at 0x58D3): the idle target as a crank period (rpm = 1875000 / word), falling from FFFFh, and the limit at that target. Values: crank period error word (same units as the speed error 0CAh): at or below it the small-error gains 6981h are used, above it the large-error gains 6987h. Stock 4Bh at 620 rpm and below, 33h at 750, 22h at 810, 1Ch at 1000, 0Ah at 1500 and above. Breakpoints: idle target crank period, word 25Ch (rpm = 1875000 / value); 7 points of (word x, word y). Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x692D" mmedelementsizebits="16" mmedcolcount="7" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units>RPM</units>
+      <indexcount>7</indexcount>
+      <decimalpl>1</decimalpl>
+      <outputtype>2</outputtype>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="1875000/X+0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>1</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="µs per rev" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x692F" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units>µs per rev</units>
+      <decimalpl>0</decimalpl>
+      <min>0.000000</min>
+      <max>65535.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*32">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x118F" flags="0x0">
+    <title>Idle Feedback Small Error Limit vs Target (Above Target)</title>
+    <description>The last entry, a period of 0, is the end mark of the list; TunerPro shows its speed as -2147483648. Values: crank period error word (units of 0CAh): limit between the small-error gains 6981h and the large-error gains 6987h. Stock 48h, 48h, 32h, 2Bh, 1Ch, 0Dh, 0Dh. Breakpoints: idle target crank period, word 25Ch (rpm = 1875000 / value); 7 points of (word x, word y). Identified from the code. In the emulator, with its values raised by a quarter: injector time +248 % at cold lift off (cold drive); fuel cut stop 3802 resume 2519 became stop 3893 resume 2519 rpm at cold lift off (cold drive).</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6949" mmedelementsizebits="16" mmedcolcount="7" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units>RPM</units>
+      <indexcount>7</indexcount>
+      <decimalpl>1</decimalpl>
+      <outputtype>2</outputtype>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="1875000/X+0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>1</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="µs per rev" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x694B" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units>µs per rev</units>
+      <decimalpl>0</decimalpl>
+      <min>0.000000</min>
+      <max>65535.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*32">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x50F5" flags="0x0">
+    <title>Idle Feedback High Speed Error Threshold vs Idle Target</title>
+    <description>The last entry, a period of 0, is the end mark of the list; TunerPro shows its speed as -2147483648. Values: crank period error word (units of 0CAh): with the speed above target by more than this and countdown 29Ah running, the gain set 6993h (Vehicle Moving or RPM High) is used. Stock 01EDh at 620 rpm and below, 0159h at 750, 012Bh at 810, C9h at 1000, 48h at 1700 and above. Breakpoints: idle target crank period, word 25Ch (rpm = 1875000 / value); 7 points of (word x, word y). Identified from the code. In the emulator, with its values raised by a quarter: idle valve duty +1.0 points at idle neutral 2 (automatic drive).</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6965" mmedelementsizebits="16" mmedcolcount="7" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units>RPM</units>
+      <indexcount>7</indexcount>
+      <decimalpl>1</decimalpl>
+      <outputtype>2</outputtype>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="1875000/X+0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>1</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="µs per rev" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6967" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units>µs per rev</units>
+      <decimalpl>0</decimalpl>
+      <min>0.000000</min>
+      <max>65535.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*32">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
   <XDFTABLE uniqueid="0x4754" flags="0x0">
     <title>Idle Valve Open-Loop Air Addition vs Intake Air Temp</title>
     <description>Values: 6 triplets (temperature byte, little-endian word): idle valve opening word added to the base opening 264h (same units as the valve command). Stock 0180h cold to 0200h hot. Breakpoints: intake air temperature (0D8h). Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
@@ -10127,6 +9846,49 @@
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
+  <XDFTABLE uniqueid="0x65DF" flags="0x0">
+    <title>Idle Valve In-Gear Addition vs Idle Target (Automatic)</title>
+    <description>The last entry, a period of 0, is the end mark of the list; TunerPro shows its speed as -2147483648. Values: 5 pairs of little-endian words (target period descending, value): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: idle target crank period, word 258h (rpm = 1875000 / value). Identified from the code. Carried from the table at 0x6887 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. In the emulator, with its values raised by a quarter: spark +0.5° at stall test (automatic drive); idle valve duty +1.5 points at stop in gear (automatic drive) and +1.5 points at idle in gear (automatic drive) (and in 6 more legs). The code read this table only with the automatic gearbox, in test mode, with EGR switched on and its thresholds in the code opened (an automatic), with the lock-up clutch on and the throttle swept through its slip window, with the automatic gearbox and the A/C on in gear, in a stall test at part throttle, with the automatic put in gear straight after the start, with the A/T controller option on, its arming opened in the code and shifts signalled on the D4 and D3 lines.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6AFD" mmedelementsizebits="16" mmedcolcount="5" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units>RPM</units>
+      <indexcount>5</indexcount>
+      <decimalpl>1</decimalpl>
+      <outputtype>2</outputtype>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="1875000/X+0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>1</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="%" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6AFF" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="5" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units>%</units>
+      <decimalpl>1</decimalpl>
+      <min>0.000000</min>
+      <max>65535.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/163.83">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
   <XDFTABLE uniqueid="0x634A" flags="0x0">
     <title>Dashpot Step vs Throttle Closing Rate (Automatic)</title>
     <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 2 triplets (rate byte, little-endian word), input clamped to 08h..40h: step added to the dashpot term, idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: throttle movement per sample, 0BDh. Probable: part of this reading is inferred. Carried from the table at 0x689B of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
@@ -10729,6 +10491,92 @@
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
+  <XDFTABLE uniqueid="0x3D31" flags="0x0">
+    <title>Idle Valve Target Current vs Valve Command</title>
+    <description>Values: target coil current word 25Ah; 8 entries of (command word, current word), low byte first. Breakpoints: idle valve command word 25Ch (0..3FFFh). Identified from the code. Carried from the table at 0x6968 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. In the emulator, with its values raised by a quarter: spark +0.5° at stall test (automatic drive); idle valve duty +3.8 points at low battery and +3.8 points at cold cruise (cold drive) (and in 43 more legs).</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6BFC" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units>%</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X/163.83">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>1</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="V" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6BFE" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units>V</units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>65535.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*5/65536">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x23C1" flags="0x0">
+    <title>Idle Valve Current Sense Scale vs PWM On-Time</title>
+    <description>The on-time is in counts of 0.8 us of a 2.048 ms period (about 488 Hz). Values: 8 pairs of little-endian words (on-time descending, factor); factor / 32768 multiplies the coil-current sample 0CCh (ADCR4). Breakpoints: idle valve PWM on-time, word 0C8h (timer counts, period A00h). Identified from the code. Carried from the table at 0x6988 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's. In the emulator, with its values raised by a quarter: idle valve duty -4.8 points at lift off and -4.6 points at after start (cold drive) (and in 43 more legs).</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6C1C" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units>µs</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <outputtype>2</outputtype>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.8+0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>1</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="Value" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6C1E" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units></units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>65535.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/32768">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
   <XDFTABLE uniqueid="0x4E85" flags="0x0">
     <title>Ignition Dwell vs RPM</title>
     <description>Values: dwell angle factor, unknown units: 10h up to 387 rpm rising to B8h at 8976 rpm; multiplied by the battery voltage factor 24Bh (from 69F6h, 3EE2) to give the dwell angle 24Ch/24Dh. Breakpoints: engine speed, linear rpm code 0AAh (35.21 rpm per step), 8 points. Identified from the code. Carried from the table at 0x69E6 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. Shown as crank degrees of coil charge with the battery factor at 1.00: the dwell angle is this value x the battery factor. Measured in the emulator from 800 to 3500 rpm, the coil charged for table x battery factor x 45/4096 degrees to within 0.4% (the battery factor is 40h, 1.00, at 14 V); at 5400 rpm it came out 7% shorter. In the emulator, with its values raised by a quarter: spark +1.1° at stall test (automatic drive); dwell +27 % at idle in gear (automatic drive) and +27 % at stop in gear (automatic drive) (and in 39 more legs).</description>
@@ -10852,6 +10700,92 @@
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/4">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x10BD" flags="0x0">
+    <title>Idle Ignition Correction vs Speed Error (Below Target)</title>
+    <description>Values: ignition advance, byte / 4 deg, limited to 8 (2 deg) by the code: 0 at error 0, 0Ch at 0136h, 0 from 0200h up. Breakpoints: idle speed error 0B2h: crank period word, actual 0ACh minus target period 258h, limited to 0300h; 4 points of (word x, word y). Identified from the code. Carried from the table at 0x6A79 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. In the emulator, with its values raised by a quarter: spark +0.5° at stall test (automatic drive) and +0.4° at tepid idle (cold drive); dwell -1 % at tepid idle (cold drive).</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6CFC" mmedelementsizebits="16" mmedcolcount="4" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units>µs per rev</units>
+      <indexcount>4</indexcount>
+      <decimalpl>1</decimalpl>
+      <outputtype>2</outputtype>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*32+0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>1</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="°" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6CFE" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units>°</units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>65535.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/4">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x3328" flags="0x0">
+    <title>Idle Ignition Correction vs Speed Error (Above Target)</title>
+    <description>Values: ignition retard, byte / 4 deg, limited to 8 (2 deg) by the code: 0 at error 0, 0Ch at 0100h, 0 from 0200h up. Breakpoints: idle speed error 0B2h: crank period word, target period 258h minus actual 0ACh, limited to 0300h; 4 points of (word x, word y). Identified from the code. Carried from the table at 0x6A89 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. In the emulator, with its values raised by a quarter: spark -1.2° at low battery and -1.2° at idle brake (second warm drive) (and in 7 more legs).</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6D0C" mmedelementsizebits="16" mmedcolcount="4" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units>µs per rev</units>
+      <indexcount>4</indexcount>
+      <decimalpl>1</decimalpl>
+      <outputtype>2</outputtype>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*32+0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>1</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="°" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6D0E" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="32" mmedminorstridebits="0" />
+      <units>°</units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>65535.000000</max>
       <outputtype>1</outputtype>
       <MATH equation="X/4">
         <VAR id="X" />

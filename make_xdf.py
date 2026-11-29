@@ -92,6 +92,9 @@ VALUES = {
     "ratio32768": (16, "X/32768", lambda x: x / 32768, 2),
     "ratio1024": (16, "X/1024", lambda x: x / 1024, 2),
     "ms": (16, "X*0.0032", lambda x: x * 0.0032, 2),
+    # A crank period word as engine speed. Kept as a plain division: with a guard against the
+    # zero word that ends some lists, 1875000/(X+(X==0)), TunerPro 6.0 saved FFFFh for a typed
+    # 8000 rpm (2026-11-29), so a zero end mark shows as -2147483648 on an axis instead.
     "rpm-period": (16, "1875000/X", lambda x: 1875000 / x if x else 0, 0),
     "degrees": (8, "X/4", lambda x: x / 4, 2),
     "ratio128": (8, "X/128", lambda x: x / 128, 3),
@@ -281,8 +284,8 @@ def label_axis(axis_id, axis, count):
     return embedded_axis(axis_id, axis["address"], count, 0, axis_equation(axis, "INDEX()", rounded=True), axis["label"])
 
 
-def embedded_axis(axis_id, address, count, stride_bits, equation, unit, decimals=0):
-    """Labels read from the ROM: one byte each, `stride_bits` apart (0: next to each other).
+def embedded_axis(axis_id, address, count, stride_bits, equation, unit, decimals=0, bits=8):
+    """Labels read from the ROM: `bits` wide each (words low byte first), `stride_bits` apart (0: next to each other).
 
     With no decimals the labels are whole numbers (the equation is expected to round); with
     decimals they are shown to that many places.
@@ -290,7 +293,7 @@ def embedded_axis(axis_id, address, count, stride_bits, equation, unit, decimals
     counts = f'mmed{"col" if axis_id == "x" else "row"}count="{count}" '
     return (
         f'    <XDFAXIS id="{axis_id}" uniqueid="0x0">\n'
-        f'      {embedded(address, 8, stride_bits, counts)}\n'
+        f'      {embedded(address, bits, stride_bits, counts)}\n'
         f'      <units>{escape(unit)}</units>\n'
         f'      <indexcount>{count}</indexcount>\n'
         f'      <decimalpl>{decimals or 1}</decimalpl>\n'
@@ -391,7 +394,9 @@ def extras(extra):
                 item = with_units(kind, item, units[item["name"]])
             if kind not in ("flag", "block") and item["value"] not in VALUES:
                 fail(f'{item["name"]}: unknown value `{item["value"]}`')
-            if kind == "curve" and item["x"] not in BREAKPOINTS:
+            if kind == "curve" and "x_value" in item and (item["x_value"] not in VALUES or VALUES[item["x_value"]][0] != 16):
+                fail(f'{item["name"]}: x_value `{item["x_value"]}` is not a 16-bit value kind')
+            if kind == "curve" and "x_value" not in item and item["x"] not in BREAKPOINTS:
                 fail(f'{item["name"]}: unknown x `{item["x"]}`')
             yield kind, item
 
@@ -446,7 +451,8 @@ def span(kind, item):
         return address, address + size
     if kind == "grid":
         return address, address + len(item["rows"]) * len(item["cols"]) * size
-    return address, address + item["count"] * (1 + size)
+    x_size = VALUES[item["x_value"]][0] // 8 if "x_value" in item else 1
+    return address, address + item["count"] * (x_size + size)
 
 
 def covered(pack, extra):
@@ -493,13 +499,21 @@ def extra_xml(kind, item, category, notes):
             decimals = max(VALUES[k][3] for k in item["col_values"])
         return table(title, description, category, plain_axis("x", len(cols), names=cols), plain_axis("y", len(rows), names=rows),
                      address, len(rows), len(cols), unit, decimals, 0, top, equations, bits)
-    # A curve: entries of one breakpoint byte followed by the value.
-    x_unit, x_equation, _, x_decimals = BREAKPOINTS[item["x"]]
-    step = 8 + bits
+    # A curve: entries of a breakpoint followed by the value. The breakpoint is a byte of a
+    # BREAKPOINTS kind, or, with `x_value`, a word of a 16-bit VALUES kind.
+    if "x_value" in item:
+        x_bits, x_equation, _, x_decimals = VALUES[item["x_value"]]
+        x_unit = item.get("x_unit") or UNITS.get(item["x_value"], "")
+        x_equation = x_equation if x_decimals else label_equation(x_equation)
+    else:
+        x_bits = 8
+        x_unit, x_equation, _, x_decimals = BREAKPOINTS[item["x"]]
+        x_equation = ((rounded_equation(x_equation) if item["x"] == "temp" else label_equation(x_equation)) if not x_decimals else x_equation)
+    step = x_bits + bits
     return table(title, description, category,
-                 embedded_axis("x", address, item["count"], step, (rounded_equation(x_equation) if item["x"] == "temp" else label_equation(x_equation)) if not x_decimals else x_equation, x_unit, x_decimals),
+                 embedded_axis("x", address, item["count"], step, x_equation, x_unit, x_decimals, x_bits),
                  plain_axis("y", 1, names=[unit or "Value"]),
-                 address + 1, 1, item["count"], unit, decimals, 0, top, [equation], bits, step)
+                 address + x_bits // 8, 1, item["count"], unit, decimals, 0, top, [equation], bits, step)
 
 
 def breakpoint_tables(pack):
@@ -638,11 +652,16 @@ def read(pack, extra, rom):
             for r, row in enumerate(item["rows"]):
                 print(f"   {row}: " + " ".join(f"{kinds[c][2](at(address + (r * width + c) * bits // 8, bits)):.{kinds[c][3]}f}" for c in range(width)))
         else:
-            unit, _, x_value, x_decimals = BREAKPOINTS[item["x"]]
-            step = 1 + bits // 8
-            print(f"   {unit}: " + " ".join(f"{math.floor(x_value(rom[address + i * step]) * 10 ** x_decimals + 0.5) / 10 ** x_decimals:.{x_decimals}f}"
+            if "x_value" in item:
+                _, _, x_value, x_decimals = VALUES[item["x_value"]]
+                unit, x_size = item.get("x_unit") or UNITS.get(item["x_value"], ""), 2
+            else:
+                unit, _, x_value, x_decimals = BREAKPOINTS[item["x"]]
+                x_size = 1
+            step = x_size + bits // 8
+            print(f"   {unit}: " + " ".join(f"{math.floor(x_value(at(address + i * step, 8 * x_size)) * 10 ** x_decimals + 0.5) / 10 ** x_decimals:.{x_decimals}f}"
                                             for i in range(item["count"])))
-            print("   " + " ".join(f"{value(at(address + i * step + 1, bits)):.{decimals}f}" for i in range(item["count"])))
+            print("   " + " ".join(f"{value(at(address + i * step + x_size, bits)):.{decimals}f}" for i in range(item["count"])))
 
 
 def load(pack_path, extra_paths):

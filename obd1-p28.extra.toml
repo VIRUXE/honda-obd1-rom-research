@@ -677,25 +677,27 @@ part = "Knock Retard Above 7Fh"
 
 [[shape]]
 address = 0x692D
-layout = "words"
-count = 14
-rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7"]
-cols = ["Idle target (crank period)", "Error limit"]
+layout = "wordpairs"
+count = 7
+x = "rpm-period"
+value = "period-us"
 doc = "Seven points of two words (read at 0x34C9 with the word-pair lookup at 0x58D3): the idle target as a crank period (rpm = 1875000 / word), falling from FFFFh, and the limit at that target."
 
 [[shape]]
 address = 0x6949
-layout = "words"
-count = 14
-rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7"]
-cols = ["Idle target (crank period)", "Error limit"]
+layout = "wordpairs"
+count = 7
+x = "rpm-period"
+value = "period-us"
+doc = "The last entry, a period of 0, is the end mark of the list; TunerPro shows its speed as -2147483648."
 
 [[shape]]
 address = 0x6965
-layout = "words"
-count = 14
-rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7"]
-cols = ["Idle target (crank period)", "Error threshold"]
+layout = "wordpairs"
+count = 7
+x = "rpm-period"
+value = "period-us"
+doc = "The last entry, a period of 0, is the end mark of the list; TunerPro shows its speed as -2147483648."
 
 [[shape]]
 address = 0x69F0
@@ -864,16 +866,6 @@ value = "valve"
 # 1D3h to 1DAh, 2BFh to 2CAh and 3F7h to 3FAh runs every 10.24 ms (0x2A02 to 0x2A1A).
 
 [[units]]
-name = "Idle Ignition Correction vs Speed Error (Below Target)"
-cols = ["Speed error (µs per rev)", "Correction (degrees)"]
-col_values = ["period-us", "degrees16"]
-
-[[units]]
-name = "Idle Ignition Correction vs Speed Error (Above Target)"
-cols = ["Speed error (µs per rev)", "Correction (degrees)"]
-col_values = ["period-us", "degrees16"]
-
-[[units]]
 name = "Gear Detection Thresholds"
 value = "kmh-per-krpm"
 note = "Shown as road speed per 1000 rpm: the stored word is km/h x crank period / 256, and rpm = 1875000 / period."
@@ -930,26 +922,6 @@ unit = "% per ms"
 name = "Idle Feedback Gains (After Brake Release)"
 value = "valve-per-ms"
 unit = "% per ms"
-
-[[units]]
-name = "Idle Valve In-Gear Addition vs Idle Target (Automatic)"
-cols = ["Idle target (RPM)", "Opening (%)"]
-col_values = ["rpm-period", "valve"]
-
-[[units]]
-name = "Idle Feedback Small Error Limit vs Target (Below Target)"
-cols = ["Idle target (RPM)", "Error limit (µs per rev)"]
-col_values = ["rpm-period", "period-us"]
-
-[[units]]
-name = "Idle Feedback Small Error Limit vs Target (Above Target)"
-cols = ["Idle target (RPM)", "Error limit (µs per rev)"]
-col_values = ["rpm-period", "period-us"]
-
-[[units]]
-name = "Idle Feedback High Speed Error Threshold vs Idle Target"
-cols = ["Idle target (RPM)", "Error threshold (µs per rev)"]
-col_values = ["rpm-period", "period-us"]
 
 [[units]]
 name = "MAP Prediction Delta Dead Band and Limit"
@@ -1140,17 +1112,6 @@ unit = "x"
 x = "tps-rate"
 
 [[units]]
-name = "Idle Valve Target Current vs Valve Command"
-cols = ["Valve command (%)", "Target current (V at the sense input)"]
-col_values = ["valve", "sense-v"]
-
-[[units]]
-name = "Idle Valve Current Sense Scale vs PWM On-Time"
-cols = ["On-time (µs)", "Factor"]
-col_values = ["pwm-us", "ratio32768"]
-note = "The on-time is in counts of 0.8 us of a 2.048 ms period (about 488 Hz)."
-
-[[units]]
 name = "Idle Valve Fault Check Upper Current vs Battery"
 value = "sense-v"
 unit = "V at the sense input"
@@ -1294,3 +1255,40 @@ count = 40
 rows = ["Condition 1", "Condition 2", "Condition 3", "Condition 4", "Condition 5", "Condition 6", "Condition 7", "Condition 8", "Condition 9", "Condition 10"]
 cols = ["Gear 1", "Gear 2", "Gear 3", "Gear 4"]
 doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
+
+[[shape]]
+address = 0x6AFD
+layout = "wordpairs"
+count = 5
+x = "rpm-period"
+value = "valve"
+doc = "The last entry, a period of 0, is the end mark of the list; TunerPro shows its speed as -2147483648."
+
+[[shape]]
+address = 0x6BFC
+layout = "wordpairs"
+count = 8
+x = "valve"
+value = "sense-v"
+
+[[shape]]
+address = 0x6C1C
+layout = "wordpairs"
+count = 8
+x = "pwm-us"
+value = "ratio32768"
+doc = "The on-time is in counts of 0.8 us of a 2.048 ms period (about 488 Hz)."
+
+[[shape]]
+address = 0x6CFC
+layout = "wordpairs"
+count = 4
+x = "period-us"
+value = "degrees16"
+
+[[shape]]
+address = 0x6D0C
+layout = "wordpairs"
+count = 4
+x = "period-us"
+value = "degrees16"

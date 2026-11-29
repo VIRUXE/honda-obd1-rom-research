@@ -913,9 +913,11 @@ count = 9
 
 [[shape]]
 address = 0x6887
-layout = "words"
-count = 10
-cols = ["Idle target period", "Opening word"]
+layout = "wordpairs"
+count = 5
+x = "rpm-period"
+value = "valve"
+doc = "The last entry, a period of 0, is the end mark of the list; TunerPro shows its speed as -2147483648."
 
 [[shape]]
 address = 0x689B
@@ -949,15 +951,18 @@ count = 9
 
 [[shape]]
 address = 0x6968
-layout = "words"
-count = 16
-cols = ["Valve command", "Target current"]
+layout = "wordpairs"
+count = 8
+x = "valve"
+value = "sense-v"
 
 [[shape]]
 address = 0x6988
-layout = "words"
-count = 16
-cols = ["On-time", "Factor (32768 = 1.0)"]
+layout = "wordpairs"
+count = 8
+x = "pwm-us"
+value = "ratio32768"
+doc = "The on-time is in counts of 0.8 us of a 2.048 ms period (about 488 Hz)."
 
 [[shape]]
 address = 0x69A8
@@ -1018,15 +1023,17 @@ count = 9
 
 [[shape]]
 address = 0x6A79
-layout = "words"
-count = 8
-cols = ["Speed error (period counts)", "Correction (quarter degrees)"]
+layout = "wordpairs"
+count = 4
+x = "period-us"
+value = "degrees16"
 
 [[shape]]
 address = 0x6A89
-layout = "words"
-count = 8
-cols = ["Speed error (period counts)", "Correction (quarter degrees)"]
+layout = "wordpairs"
+count = 4
+x = "period-us"
+value = "degrees16"
 
 [[shape]]
 address = 0x6B13
@@ -1169,32 +1176,35 @@ count = 7
 x = "temp"
 value = "ratio64"
 
-[[grid]]
+[[curve]]
 category = "Idle"
 name = "Idle Feedback Small Error Limit vs Target (Below Target)"
 doc = "Seven points of two words (0x2F60 to 0x2F69, lookup at 0x4EFE): the idle target as a crank period (rpm = 1875000 / word), falling from FFFFh, and the speed error at or below which the small-error gains are used. Among the instructions (0x5D4C) in the ROM with number 230; the P28 type keeps it at 0x692D."
 address = 0x5D4C
-rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7"]
-cols = ["Idle target (crank period)", "Error limit"]
-value = "raw16"
+count = 7
+x = "raw"
+x_value = "rpm-period"
+value = "period-us"
 
-[[grid]]
+[[curve]]
 category = "Idle"
 name = "Idle Feedback Small Error Limit vs Target (Above Target)"
 doc = "The same while the engine speed is above the target (flag 21Ah.5, 0x2F63). Among the instructions (0x5D68) in the ROM with number 230; the P28 type keeps it at 0x6949."
 address = 0x5D68
-rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7"]
-cols = ["Idle target (crank period)", "Error limit"]
-value = "raw16"
+count = 7
+x = "raw"
+x_value = "rpm-period"
+value = "period-us"
 
-[[grid]]
+[[curve]]
 category = "Idle"
 name = "Idle Feedback High Speed Error Threshold vs Idle Target"
 doc = "Seven points of two words (0x5D84 to 0x5D8C): the idle target as a crank period and the speed error above which the gain set for a moving car or high engine speed is used. Among the instructions (0x5D8F) in the ROM with number 230; the P28 type keeps it at 0x6965."
 address = 0x5D8F
-rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7"]
-cols = ["Idle target (crank period)", "Error threshold"]
-value = "raw16"
+count = 7
+x = "raw"
+x_value = "rpm-period"
+value = "period-us"
 
 [[curve]]
 category = "Idle"
@@ -1230,16 +1240,6 @@ address = 0x7A4D
 # measured in the emulator (the wiki page Units and clocks): the engine calculation runs once per firing,
 # two per revolution; the timer task that counts down 19Fh to 1A8h, 2DFh to 2E9h and 37Fh runs every
 # 10.24 ms (0x26DA to 0x26F2, 7423 runs in 76 s of the warm drive).
-
-[[units]]
-name = "Idle Ignition Correction vs Speed Error (Below Target)"
-cols = ["Speed error (µs per rev)", "Correction (degrees)"]
-col_values = ["period-us", "degrees16"]
-
-[[units]]
-name = "Idle Ignition Correction vs Speed Error (Above Target)"
-cols = ["Speed error (µs per rev)", "Correction (degrees)"]
-col_values = ["period-us", "degrees16"]
 
 [[units]]
 name = "RPM Code Octave Crank Period Thresholds"
@@ -1306,26 +1306,6 @@ unit = "% per ms"
 name = "Idle Feedback Gains (After Brake Release)"
 value = "valve-per-ms"
 unit = "% per ms"
-
-[[units]]
-name = "Idle Valve In-Gear Addition vs Idle Target (Automatic)"
-cols = ["Idle target (RPM)", "Opening (%)"]
-col_values = ["rpm-period", "valve"]
-
-[[units]]
-name = "Idle Feedback Small Error Limit vs Target (Below Target)"
-cols = ["Idle target (RPM)", "Error limit (µs per rev)"]
-col_values = ["rpm-period", "period-us"]
-
-[[units]]
-name = "Idle Feedback Small Error Limit vs Target (Above Target)"
-cols = ["Idle target (RPM)", "Error limit (µs per rev)"]
-col_values = ["rpm-period", "period-us"]
-
-[[units]]
-name = "Idle Feedback High Speed Error Threshold vs Idle Target"
-cols = ["Idle target (RPM)", "Error threshold (µs per rev)"]
-col_values = ["rpm-period", "period-us"]
 
 [[units]]
 name = "MAP Prediction Delta Dead Band and Limit"
@@ -1477,17 +1457,6 @@ name = "Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, From 2400 rpm
 value = "ratio256w"
 unit = "x"
 x = "tps-rate"
-
-[[units]]
-name = "Idle Valve Target Current vs Valve Command"
-cols = ["Valve command (%)", "Target current (V at the sense input)"]
-col_values = ["valve", "sense-v"]
-
-[[units]]
-name = "Idle Valve Current Sense Scale vs PWM On-Time"
-cols = ["On-time (µs)", "Factor"]
-col_values = ["pwm-us", "ratio32768"]
-note = "The on-time is in counts of 0.8 us of a 2.048 ms period (about 488 Hz)."
 
 [[units]]
 name = "Idle Valve Fault Check Upper Current vs Battery"

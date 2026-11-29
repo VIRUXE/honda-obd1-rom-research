@@ -208,9 +208,19 @@ def shaped(shape, table_start, used, partly):
         sys.exit(f"shape at {address:04X}: a second item named `{name}`")
     used.add(name)
     doc = (shape["doc"] + " " + doc) if "doc" in shape and source in NAMES else shape.get("doc", doc)
-    if layout not in ("pairs", "triplets", "bytes", "words"):
+    if layout not in ("pairs", "triplets", "bytes", "words", "wordpairs"):
         sys.exit(f"shape at {address:04X}: unknown layout `{layout}`")
     bits = 8 if layout in ("pairs", "bytes") else 16
+    if layout == "wordpairs":
+        # Entries of a breakpoint word and a value word: a curve whose breakpoints are a 16-bit
+        # value kind (`x`, one of make_xdf.VALUES), shown on the axis in that kind's unit.
+        value = shape.get("value") or "raw16"
+        head = [f"category = {text(shape.get('category', category))}", f"name = {text(name)}", f"doc = {text(as_stored(doc, value))}", f"address = 0x{address:04X}"]
+        if address != source:
+            head.append(f"emulator = 0x{source:04X}")
+        extra = [f'x_unit = {text(shape["x_unit"])}'] if "x_unit" in shape else []
+        item = ["[[curve]]", *head, f"count = {count}", 'x = "raw"', f'x_value = "{shape["x"]}"', *extra, f'value = "{value}"', ""]
+        return item, range(address, address + count * 4)
     value = shape.get("value") or value_kind(unit, bits)
     head = [f"category = {text(shape.get('category', category))}", f"name = {text(name)}", f"doc = {text(as_stored(doc, value))}", f"address = 0x{address:04X}"]
     if address != source:
