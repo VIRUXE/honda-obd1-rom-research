@@ -335,7 +335,10 @@ if __name__ == "__main__":
             with open(path, "rb") as f:
                 loaded = tomllib.load(f)
             INPUTS.update({int(k, 16): tuple(v) for k, v in loaded.get("inputs", {}).items()})
-            SHAPES.extend(loaded.get("shape", []))
+            # A shape at an address an earlier file already shapes is left out: the hand-made extra
+            # file, given first, overrides a shape carried from the other firmware type.
+            taken = {s["address"] for s in SHAPES}
+            SHAPES.extend(s for s in loaded.get("shape", []) if s["address"] not in taken)
         with open(sys.argv[6], "w", encoding="utf-8", newline="\n") as f:
             f.write(auto(rom, code, tables, make_xdf.covered(pack, extra)))
     else:

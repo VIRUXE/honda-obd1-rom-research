@@ -64,7 +64,23 @@ A `[[units]]` entry of an extra file gives an item a conversion and a unit by it
 | Injection timing position | crank degrees (30 per count) | 24 crank position counts over two revolutions |
 | Fuel map column multipliers | x | a plain factor on every cell of the column |
 
-Labels without a conversion remain where the scale needs more tracing (throttle counts, current counts).
+| MAP rise and fall fuel gains (all six) | µs of injector time per kPa of MAP change over three firings (X x 1.6 / 0.36105) | gain x change / 2 is added to the pulse in counts of 3.2 us (P30 `0x1DB4` to `0x1DC6`, `0x1F0C`; P28 `0x1FEE` to `0x200A`); the change is capped at 8.7 kPa rising, 5.8 kPa falling |
+| Throttle-closing fuel reduction | factor on the fuel (0100h = 1.00), by the throttle's fall in V per firing (10-bit counts, 5 / 1024 V) | P30 `0x136A`, `0x1D13` to `0x1D1C`; P28 `0x1454`, `0x1F5A` |
+| Acceleration enrichment decay | ms of injector time; the last column in ms per firing | the enrichment level is added to the pulse unscaled (P30 `0x1384` to `0x13B7`) |
+| Tip-in fuel decay rate (middle band) | ms per firing (4Bh x X / 256 counts of 3.2 us) | `0x13A4`; the table at `0x6257` (P28 `0x6364`) is stored to 1E6h, which this band uses |
+| Tip-in fuel decay rate (lowest band) | factor on the final decay step | `0x1395`; `0x6269` (P28 `0x6376`) goes to 1E8h. This table was named "(Mid Band)" before, which was wrong; it is now "(Lowest Band)" and the other "(Middle Band)" |
+| Fuel cut recovery decay step | ms per 4 firings | taken off the added fuel when a counter reloaded to 4 runs out (P30 `0x1E6F`, `0x1EAF`) |
+| Long-term trim learning rates | fraction of the gap closed per learning step (X / 65536) | P30 `0x1C55` to `0x1C62` |
+| Barometric fuel correction gain | % of fuel added, before the gain by MAP (X / 5.12) | P30 `0x1C9F` to `0x1CB6`, P28 `0x1EDA` to `0x1EF7` |
+| Idle valve target and fault-check currents | V at the current-sense input (X x 5 / 65536) | compared with the sample x factor / 32768 (P30 `0x2875` to `0x2889`); the stock words are round volts. Amps need the sense resistor and amplifier gain of the board |
+| Idle valve PWM on-time | µs (0.8 us counts, 2.048 ms period) | TCON1 = 4Fh (P30 `0x22B9`, P28 `0x25C4`) |
+| EGR valve command (test mode) | V of lift above the closed position (top eight bits of 5 V) | compared with the lift at `0x2A36` (P28 `0x2EB9`) |
+| Lock-up throttle open thresholds | V above the learned closed throttle (10-bit counts) | P30 `0x325B` to `0x326F` |
+| Threshold grids (fan and alternator, lock-up switch points, idle control switches, shift-up indicator) | split into one item per kind of input: rpm, km/h, V, kPa, deg C | each pair is (release, set); P30 `0x4358` to `0x4394`, `0x3272` to `0x32A1`, `0x2AB1` to `0x2AD2`, `0x45F8` to `0x461A`; P28 shift-up `0x4F03` to `0x4F39` |
+| P28: fast-cranking point | rpm (7324.22 / byte, the crank period's high byte) | 0C5h |
+| P28: gear estimate ratio limits | km/h per 1000 rpm (30141.4 / word) | `0x3968` to `0x399D` |
+| P28: lock-up slip duty addition | % duty (3FFh = 100 %), by throttle V | `0x3C65` to `0x3C7E` |
+| P28: A/T torque reduction recovery step | ignition factor per 10.24 ms | added by the 10.24 ms task (`0x2C3F`) |
 
 ## Each item without a unit
 
@@ -88,7 +104,11 @@ python unit_hints.py obd1-p30.xdf build/230.asm drive-warm.txt build/emu/warm-pc
 
 ## What is left
 
-Still without a unit, and worth a unit: the MAP rise and fall fuel gains, the throttle-closing fuel reductions, the acceleration enrichment decay, the fuel cut recovery step, the EGR valve command, and the long-term trim learning rates. The grids of switch thresholds (fan and alternator, lock-up, idle control, shift-up indicator) hold a different input in each row; TunerPro can convert by column but not by row, so their row names say what each row is.
+Every item with a physical meaning now has a unit: 22 items in the P30 type and 23 in the P28 type are left without one, and all of them are fault tables, bit masks, filler, identification bytes, the serial link's address list, RAM start-up values, crank-position tables, whole rev-limit entries, or the low-cam rpm breakpoints.
+
+The low-cam rpm breakpoints stay as stored codes on purpose. With the rpm equation in the hidden TunerPro 6.0, typing 3000 rpm stored A0h, an exact step, but typing 1100 rpm stored FFh (7938 rpm) while the cell went on showing 1100: TunerPro cannot turn that equation round, so a typed speed would be saved wrong.
+
+Three scales need something outside the ROM: idle valve current in amps (the board's sense resistor and amplifier gain), EGR lift in mm (the lift sensor's curve), and throttle in percent of travel (the sensor's closed and open voltages). Two readings are medium confidence: that the electrical load reading 0F7h is an A/D byte, and that the fan row reads the coolant byte 0C1h.
 
 ## What is left to try
 

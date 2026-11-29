@@ -532,7 +532,7 @@ value = "raw16"
 
 [[curve]]
 category = "Fuel Corrections"
-name = "Tip-In Fuel Decay Rate vs Coolant Temperature"
+name = "Tip-In Fuel Decay Rate vs Coolant Temperature (Middle Band)"
 doc = "Values: 6 triplets (coolant byte, word): decay step factor, 004Dh cold to 0100h hot. Breakpoints: coolant temperature (0D9h). Probable: part of this reading is inferred. Values shown as stored."
 address = 0x6364
 count = 6
@@ -541,7 +541,7 @@ value = "raw16"
 
 [[curve]]
 category = "Fuel Corrections"
-name = "Tip-In Fuel Decay Rate vs Coolant Temp (Mid Band)"
+name = "Tip-In Fuel Decay Rate vs Coolant Temp (Lowest Band)"
 doc = "Values: bytes 0-17: 6 triplets (coolant byte, word), word multiplier of the decay step (4Dh cold, 100h hot). Bytes 18-29 (6388h-6393h) are not part of it: they are the first two 6-byte entries (rpm code below 8Dh; gear 3 and up, then gear 1-2) of the Throttle Closing Fuel Reduction table named at 6394h. Breakpoints: coolant temperature (0D9h). Probable: part of this reading is inferred. Values shown as stored."
 address = 0x6376
 count = 6
@@ -1693,12 +1693,52 @@ value = "raw16"
 
 [[grid]]
 category = "Automatic Gearbox"
-name = "Shift-Up Indicator Condition Thresholds"
-doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+name = "Shift-Up Indicator Condition Thresholds (Vacuum)"
+doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's."
 address = 0x6C3C
-rows = ["Vacuum 1", "Vacuum 2", "Vacuum 3", "Vacuum 4", "Manifold pressure", "Throttle", "Engine speed 1", "Engine speed 2", "Road speed 1", "Road speed 2", "Road speed 3"]
+rows = ["Vacuum 1", "Vacuum 2", "Vacuum 3", "Vacuum 4"]
+cols = ["Release", "Set (below)"]
+value = "kpa-delta"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Shift-Up Indicator Condition Thresholds (Manifold Pressure)"
+doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6C44
+emulator = 0x6C3C
+rows = ["Manifold pressure"]
 cols = ["Release", "Set"]
-value = "raw8"
+value = "map-code"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Shift-Up Indicator Condition Thresholds (Throttle)"
+doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6C46
+emulator = 0x6C3C
+rows = ["Throttle"]
+cols = ["Release", "Set"]
+value = "tps-volts"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Shift-Up Indicator Condition Thresholds (Engine Speed)"
+doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6C48
+emulator = 0x6C3C
+rows = ["Engine speed 1", "Engine speed 2"]
+cols = ["Release", "Set"]
+value = "rpm-code"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Shift-Up Indicator Condition Thresholds (Road Speed)"
+doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's."
+address = 0x6C4C
+emulator = 0x6C3C
+rows = ["Road speed 1", "Road speed 2", "Road speed 3"]
+cols = ["Release", "Set"]
+value = "kmh"
 
 [[grid]]
 category = "Automatic Gearbox"

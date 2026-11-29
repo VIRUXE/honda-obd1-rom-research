@@ -934,16 +934,6 @@ cols = ["Idle target (RPM)", "Opening (%)"]
 col_values = ["rpm-period", "valve"]
 
 [[units]]
-name = "Idle Valve Target Current vs Valve Command"
-cols = ["Valve command (%)", "Target current (counts)"]
-col_values = ["valve", "raw16"]
-
-[[units]]
-name = "Idle Valve Current Sense Scale vs PWM On-Time"
-cols = ["On-time (counts)", "Factor"]
-col_values = ["raw16", "ratio32768"]
-
-[[units]]
 name = "Idle Feedback Small Error Limit vs Target (Below Target)"
 cols = ["Idle target (RPM)", "Error limit (µs per rev)"]
 col_values = ["rpm-period", "period-us"]
@@ -994,14 +984,6 @@ value = "valve"
 unit = "% per firing"
 
 [[units]]
-name = "Idle Valve Fault Check Upper Current vs Battery"
-unit = "current counts"
-
-[[units]]
-name = "Idle Valve Fault Check Lower Current vs Battery"
-unit = "current counts"
-
-[[units]]
 name = "Idle Speed Drop Catch Minimum Drop Rate vs Coolant Temp"
 value = "period-us"
 unit = "µs per rev over 3 samples"
@@ -1020,17 +1002,6 @@ unit = "% per ms"
 note = "Shown in percent of the idle valve range per millisecond of rise of the revolution time: valve counts (3FFFh = 100 %) per period count of 32 us."
 
 [[units]]
-name = "Tip-In Fuel Decay Rate vs Coolant Temperature"
-value = "ratio256w"
-unit = "x"
-note = "Shown as a factor on the decay step, 1.00 when hot."
-
-[[units]]
-name = "Tip-In Fuel Decay Rate vs Coolant Temp (Mid Band)"
-value = "ratio256w"
-unit = "x"
-
-[[units]]
 name = "Cylinder Cut Recovery Fuel vs Coolant Temperature"
 value = "ms"
 note = "Shown in milliseconds on the scale of the injector pulse (3.2 us per count, as the dead time table)."
@@ -1040,18 +1011,6 @@ name = "Torque Reduction Request Level Thresholds"
 value = "tps-volts"
 unit = "V"
 note = "Shown as the voltage of the torque reduction request input 0D7h (A/D channel 5, top eight bits of 5 V)."
-
-[[units]]
-name = "Lock-Up Throttle Open Threshold vs Road Speed (Clear)"
-unit = "throttle counts above closed"
-
-[[units]]
-name = "Lock-Up Throttle Open Threshold vs Road Speed (Set)"
-unit = "throttle counts above closed"
-
-[[units]]
-name = "Long Term Fuel Trim Learning Rates"
-unit = "gain (word)"
 
 [[units]]
 name = "Ignition Dwell vs RPM"
@@ -1069,3 +1028,212 @@ note = "Shown as a factor, 40h = 1.00 (about 14 V)."
 name = "Injection Timing Position by Coolant and Vacuum"
 value = "crank-30"
 note = "Shown in crank degrees: the crank position count runs 0 to 23 over two revolutions, 30 degrees a count."
+
+# The shift-up thresholds, one item per kind of input (each row is a different input).
+[[shape]]
+address = 0x6C3C
+layout = "bytes"
+count = 8
+part = "Vacuum"
+value = "kpa-delta"
+rows = ["Vacuum 1", "Vacuum 2", "Vacuum 3", "Vacuum 4"]
+cols = ["Release", "Set (below)"]
+
+[[shape]]
+address = 0x6C44
+layout = "bytes"
+count = 2
+part = "Manifold Pressure"
+value = "map-code"
+rows = ["Manifold pressure"]
+cols = ["Release", "Set"]
+
+[[shape]]
+address = 0x6C46
+layout = "bytes"
+count = 2
+part = "Throttle"
+value = "tps-volts"
+rows = ["Throttle"]
+cols = ["Release", "Set"]
+
+[[shape]]
+address = 0x6C48
+layout = "bytes"
+count = 4
+part = "Engine Speed"
+value = "rpm-code"
+rows = ["Engine speed 1", "Engine speed 2"]
+cols = ["Release", "Set"]
+
+[[shape]]
+address = 0x6C4C
+layout = "bytes"
+count = 6
+part = "Road Speed"
+value = "kmh"
+rows = ["Road speed 1", "Road speed 2", "Road speed 3"]
+cols = ["Release", "Set"]
+
+# Units traced through the code to where each value is used (2026-11-29, second pass).
+
+[[units]]
+name = "Tip-In Fuel Decay Rate vs Coolant Temperature (Middle Band)"
+value = "tipin-mid-ms"
+note = "The acceleration enrichment falls by 4Bh x this / 256 injector counts per firing while it is between words 1 and 0 of Acceleration Enrichment Decay Thresholds and Rate (0x1499); shown as that step in milliseconds of injector time."
+
+[[units]]
+name = "Tip-In Fuel Decay Rate vs Coolant Temp (Lowest Band)"
+value = "ratio256w"
+unit = "x"
+note = "A factor on word 2 of Acceleration Enrichment Decay Thresholds and Rate, the step per firing below word 1 (0x147F); 1.00 keeps it whole."
+
+[[units]]
+name = "Acceleration Enrichment Decay Thresholds and Rate"
+cols = ["Fast decay above (ms)", "Medium decay above (ms)", "Final decay (ms per firing)"]
+col_values = ["ms", "ms", "ms"]
+note = "Shown in milliseconds of injector time (3.2 us per count): the enrichment level is added to the pulse as it stands. Above the first level it falls 100 counts (0.32 ms) per firing, between the two levels by the middle-band step, below the second by the final step times the lowest-band factor."
+
+[[units]]
+name = "Fuel Cut Recovery Fuel Decay Step vs Coolant"
+value = "ms"
+unit = "ms per 4 firings"
+note = "Taken off the fuel added after a fuel cut each time a counter reloaded to 4 runs out, so every fourth firing; the added fuel is injector time, 3.2 us per count."
+
+[[units]]
+name = "Long Term Fuel Trim Learning Rates"
+value = "ratio65536"
+unit = "of the gap per step"
+note = "The fraction of the difference between the short-term correction and the stored cell that is added to the cell on each learning step (closed-loop integral steps only)."
+
+[[units]]
+name = "Barometric Fuel Correction Gain"
+value = "pct512"
+unit = "%"
+note = "Shown as the percentage of fuel added, before the gain by MAP: the correction is B / 512 of the fuel times that gain."
+
+[[units]]
+name = "Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, Below 2400 rpm)"
+value = "ratio256w"
+unit = "x"
+x = "tps-rate"
+
+[[units]]
+name = "Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, Below 2400 rpm)"
+value = "ratio256w"
+unit = "x"
+x = "tps-rate"
+
+[[units]]
+name = "Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, From 2400 rpm)"
+value = "ratio256w"
+unit = "x"
+x = "tps-rate"
+
+[[units]]
+name = "Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, From 2400 rpm)"
+value = "ratio256w"
+unit = "x"
+x = "tps-rate"
+
+[[units]]
+name = "Idle Valve Target Current vs Valve Command"
+cols = ["Valve command (%)", "Target current (V at the sense input)"]
+col_values = ["valve", "sense-v"]
+
+[[units]]
+name = "Idle Valve Current Sense Scale vs PWM On-Time"
+cols = ["On-time (µs)", "Factor"]
+col_values = ["pwm-us", "ratio32768"]
+note = "The on-time is in counts of 0.8 us of a 2.048 ms period (about 488 Hz)."
+
+[[units]]
+name = "Idle Valve Fault Check Upper Current vs Battery"
+value = "sense-v"
+unit = "V at the sense input"
+
+[[units]]
+name = "Idle Valve Fault Check Lower Current vs Battery"
+value = "sense-v"
+unit = "V at the sense input"
+
+[[units]]
+name = "EGR Valve Command vs RPM (Test Mode)"
+value = "tps-volts"
+unit = "V of lift above closed"
+note = "Compared with the EGR lift sensor's reading above its closed position (top eight bits of 5 V)."
+
+[[units]]
+name = "Lock-Up Throttle Open Threshold vs Road Speed (Clear)"
+value = "adc10-v"
+unit = "V above closed"
+note = "Throttle sensor volts above the learned closed position (10-bit counts of 5 / 1024 V)."
+
+[[units]]
+name = "Lock-Up Throttle Open Threshold vs Road Speed (Set)"
+value = "adc10-v"
+unit = "V above closed"
+
+[[units]]
+name = "MAP Rise Fuel Gain vs Coolant Temp"
+value = "map-gain-us"
+note = "Shown as microseconds of injector time per kPa of MAP change over three firings: gain x change / 2 injector counts of 3.2 us, the change capped at 8.7 kPa rising and 5.8 kPa falling."
+
+[[units]]
+name = "MAP Rise Fuel Gain vs Coolant Temp (Automatic)"
+value = "map-gain-us"
+note = "Shown as microseconds of injector time per kPa of MAP change over three firings: gain x change / 2 injector counts of 3.2 us, the change capped at 8.7 kPa rising and 5.8 kPa falling."
+
+[[units]]
+name = "MAP Fall Fuel Gain vs Coolant Temp"
+value = "map-gain-us"
+note = "Shown as microseconds of injector time per kPa of MAP change over three firings: gain x change / 2 injector counts of 3.2 us, the change capped at 8.7 kPa rising and 5.8 kPa falling."
+
+[[units]]
+name = "MAP Fall Fuel Gain vs Coolant Temp (Automatic)"
+value = "map-gain-us"
+note = "Shown as microseconds of injector time per kPa of MAP change over three firings: gain x change / 2 injector counts of 3.2 us, the change capped at 8.7 kPa rising and 5.8 kPa falling."
+
+[[units]]
+name = "MAP Rise Fuel Gain vs Coolant (Above 2000 rpm, Automatic)"
+value = "map-gain-us"
+note = "Shown as microseconds of injector time per kPa of MAP change over three firings: gain x change / 2 injector counts of 3.2 us, the change capped at 8.7 kPa rising and 5.8 kPa falling."
+
+[[units]]
+name = "MAP Rise Fuel Gain vs Coolant (Above 2000 rpm)"
+value = "map-gain-us"
+note = "Shown as microseconds of injector time per kPa of MAP change over three firings: gain x change / 2 injector counts of 3.2 us, the change capped at 8.7 kPa rising and 5.8 kPa falling."
+
+[[units]]
+name = "Cranking Fuel Fast-Cranking Point vs Coolant"
+value = "period-hi-rpm"
+note = "Shown as engine speed: the byte is the high byte of the crank period, rpm = 1875000 / (256 x byte)."
+
+[[units]]
+name = "A/T Gear Estimate Ratio Limits by Gear"
+value = "ratio-limit-kmh"
+note = "Shown as road speed per 1000 rpm (30141.4 / word): the estimate compares the crank period with the speed word x 256 / value."
+
+[[units]]
+name = "Lock-Up Slip Duty Addition vs Throttle (3rd Gear)"
+value = "duty1023"
+x = "tps-volts"
+
+[[units]]
+name = "Lock-Up Slip Duty Addition vs Throttle (4th Gear)"
+value = "duty1023"
+x = "tps-volts"
+
+[[units]]
+name = "A/T Torque Reduction Ignition Recovery Step vs Speed"
+value = "ratio256"
+unit = "per 10.24 ms"
+note = "Added to the torque reduction ignition factor by the 10.24 ms task."
+
+[[units]]
+name = "Idle Speed Drop Catch Gain vs Coolant Temp (A/C On)"
+value = "valve-per-ms8"
+
+[[units]]
+name = "Tip-In Ignition Retard Hold Count by Gear (Gear Index 1 to 5)"
+unit = "firings"

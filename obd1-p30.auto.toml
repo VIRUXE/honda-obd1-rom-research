@@ -471,7 +471,7 @@ value = "raw16"
 
 [[curve]]
 category = "Fuel Corrections"
-name = "Tip-In Fuel Decay Rate vs Coolant Temperature"
+name = "Tip-In Fuel Decay Rate vs Coolant Temperature (Middle Band)"
 doc = "Values: 6 triplets (coolant byte, word): decay step factor, 004Dh cold to 0100h hot; step = 4Bh x value (via CAL 50be). Breakpoints: coolant temperature. Probable: part of this reading is inferred. Values shown as stored."
 address = 0x6257
 count = 6
@@ -480,7 +480,7 @@ value = "raw16"
 
 [[curve]]
 category = "Fuel Corrections"
-name = "Tip-In Fuel Decay Rate vs Coolant Temp (Mid Band)"
+name = "Tip-In Fuel Decay Rate vs Coolant Temp (Lowest Band)"
 doc = "Values: word multiplier of the decay step (4Dh cold, 100h hot). Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Values shown as stored."
 address = 0x6269
 count = 6
@@ -785,12 +785,42 @@ value = "raw8"
 
 [[grid]]
 category = "Outputs"
-name = "Fan and Alternator Control Thresholds"
-doc = "Values: 7 hysteresis pairs (release byte, set byte) into flags 224h.1-.7: bytes 0-1 engine speed low-cam rpm code (98/A8, about 2750/3250 rpm); 2-3, 4-5, 6-7 road speed km/h (10/30, 60/64, 60/64); 8-9, 10-11 filtered electrical load 0F7h (set below 80h / 60h, released at 88h / 70h); 12-13 coolant sensor byte (set below 26h = hotter, released at 29h). Probable: part of this reading is inferred. Values shown as stored."
+name = "Fan and Alternator Control Thresholds (Engine Speed)"
+doc = "Values: 7 hysteresis pairs (release byte, set byte) into flags 224h.1-.7: bytes 0-1 engine speed low-cam rpm code (98/A8, about 2750/3250 rpm); 2-3, 4-5, 6-7 road speed km/h (10/30, 60/64, 60/64); 8-9, 10-11 filtered electrical load 0F7h (set below 80h / 60h, released at 88h / 70h); 12-13 coolant sensor byte (set below 26h = hotter, released at 29h). Probable: part of this reading is inferred."
 address = 0x6424
-rows = ["Engine speed (rpm code)", "Road speed A (km/h)", "Road speed B (km/h)", "Road speed C (km/h)", "Electrical load A", "Electrical load B", "Coolant (sensor byte)"]
+rows = ["Engine speed"]
 cols = ["Release", "Set"]
-value = "raw8"
+value = "rpm-code"
+
+[[grid]]
+category = "Outputs"
+name = "Fan and Alternator Control Thresholds (Road Speed)"
+doc = "Values: 7 hysteresis pairs (release byte, set byte) into flags 224h.1-.7: bytes 0-1 engine speed low-cam rpm code (98/A8, about 2750/3250 rpm); 2-3, 4-5, 6-7 road speed km/h (10/30, 60/64, 60/64); 8-9, 10-11 filtered electrical load 0F7h (set below 80h / 60h, released at 88h / 70h); 12-13 coolant sensor byte (set below 26h = hotter, released at 29h). Probable: part of this reading is inferred."
+address = 0x6426
+emulator = 0x6424
+rows = ["Road speed A", "Road speed B", "Road speed C"]
+cols = ["Release", "Set"]
+value = "kmh"
+
+[[grid]]
+category = "Outputs"
+name = "Fan and Alternator Control Thresholds (Electrical Load)"
+doc = "Values: 7 hysteresis pairs (release byte, set byte) into flags 224h.1-.7: bytes 0-1 engine speed low-cam rpm code (98/A8, about 2750/3250 rpm); 2-3, 4-5, 6-7 road speed km/h (10/30, 60/64, 60/64); 8-9, 10-11 filtered electrical load 0F7h (set below 80h / 60h, released at 88h / 70h); 12-13 coolant sensor byte (set below 26h = hotter, released at 29h). Probable: part of this reading is inferred."
+address = 0x642C
+emulator = 0x6424
+rows = ["Electrical load A", "Electrical load B"]
+cols = ["Release", "Set (below)"]
+value = "tps-volts"
+
+[[grid]]
+category = "Outputs"
+name = "Fan and Alternator Control Thresholds (Coolant)"
+doc = "Values: 7 hysteresis pairs (release byte, set byte) into flags 224h.1-.7: bytes 0-1 engine speed low-cam rpm code (98/A8, about 2750/3250 rpm); 2-3, 4-5, 6-7 road speed km/h (10/30, 60/64, 60/64); 8-9, 10-11 filtered electrical load 0F7h (set below 80h / 60h, released at 88h / 70h); 12-13 coolant sensor byte (set below 26h = hotter, released at 29h). Probable: part of this reading is inferred."
+address = 0x6430
+emulator = 0x6424
+rows = ["Coolant"]
+cols = ["Release", "Set"]
+value = "temp"
 
 [[curve]]
 category = "VTEC"
@@ -803,12 +833,32 @@ value = "kpa-delta"
 
 [[grid]]
 category = "Automatic Gearbox"
-name = "Lock-Up Speed, RPM and Throttle Switch Points"
-doc = "Values: 19 pairs (clear threshold, set threshold): pairs 0-7 road speed km/h for flags 22Ch.0-7, pairs 8-15 road speed for 22Dh.0-7, pair 16 road speed for 22Eh.0, pair 17 low-cam rpm code 236h for 22Eh.1, pair 18 throttle byte 0B9h for 22Eh.2. Probable: part of this reading is inferred. Values shown as stored."
+name = "Lock-Up Speed, RPM and Throttle Switch Points (Road Speed)"
+doc = "Values: 19 pairs (clear threshold, set threshold): pairs 0-7 road speed km/h for flags 22Ch.0-7, pairs 8-15 road speed for 22Dh.0-7, pair 16 road speed for 22Eh.0, pair 17 low-cam rpm code 236h for 22Eh.1, pair 18 throttle byte 0B9h for 22Eh.2. Probable: part of this reading is inferred."
 address = 0x645A
-rows = ["Road speed 1", "Road speed 2", "Road speed 3", "Road speed 4", "Road speed 5", "Road speed 6", "Road speed 7", "Road speed 8", "Road speed 9", "Road speed 10", "Road speed 11", "Road speed 12", "Road speed 13", "Road speed 14", "Road speed 15", "Road speed 16", "Road speed 17", "Engine speed (rpm code)", "Throttle (sensor byte)"]
+rows = ["Road speed 1", "Road speed 2", "Road speed 3", "Road speed 4", "Road speed 5", "Road speed 6", "Road speed 7", "Road speed 8", "Road speed 9", "Road speed 10", "Road speed 11", "Road speed 12", "Road speed 13", "Road speed 14", "Road speed 15", "Road speed 16", "Road speed 17"]
 cols = ["Clear", "Set"]
-value = "raw8"
+value = "kmh"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Lock-Up Speed, RPM and Throttle Switch Points (Engine Speed)"
+doc = "Values: 19 pairs (clear threshold, set threshold): pairs 0-7 road speed km/h for flags 22Ch.0-7, pairs 8-15 road speed for 22Dh.0-7, pair 16 road speed for 22Eh.0, pair 17 low-cam rpm code 236h for 22Eh.1, pair 18 throttle byte 0B9h for 22Eh.2. Probable: part of this reading is inferred."
+address = 0x647C
+emulator = 0x645A
+rows = ["Engine speed"]
+cols = ["Clear", "Set"]
+value = "rpm-code"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Lock-Up Speed, RPM and Throttle Switch Points (Throttle)"
+doc = "Values: 19 pairs (clear threshold, set threshold): pairs 0-7 road speed km/h for flags 22Ch.0-7, pairs 8-15 road speed for 22Dh.0-7, pair 16 road speed for 22Eh.0, pair 17 low-cam rpm code 236h for 22Eh.1, pair 18 throttle byte 0B9h for 22Eh.2. Probable: part of this reading is inferred."
+address = 0x647E
+emulator = 0x645A
+rows = ["Throttle"]
+cols = ["Clear", "Set"]
+value = "tps-volts"
 
 [[curve]]
 category = "Automatic Gearbox"
@@ -992,12 +1042,32 @@ value = "ign-map"
 
 [[grid]]
 category = "Idle"
-name = "Idle Control Switch Thresholds"
-doc = "Values: 5 byte pairs (level used while the flag is set, level used while clear): [0-1] alternator FR signal 0C5h, flag 22Ah.0 set above F0h, cleared at or below E0h; [2-3] low-cam rpm code, 22Ah.1 set above 73h, cleared at 66h; [4-5] low-cam rpm code, 22Ah.2 set above E0h, cleared at DDh; [6-7] filtered ELD signal 0F7h, 22Ah.3 set below 30h, cleared at 38h; [8-9] ELD signal, 22Ah.4 set below 70h, cleared at 78h. Identified from the code. Values shown as stored."
+name = "Idle Control Switch Thresholds (Alternator FR Signal)"
+doc = "Values: 5 byte pairs (level used while the flag is set, level used while clear): [0-1] alternator FR signal 0C5h, flag 22Ah.0 set above F0h, cleared at or below E0h; [2-3] low-cam rpm code, 22Ah.1 set above 73h, cleared at 66h; [4-5] low-cam rpm code, 22Ah.2 set above E0h, cleared at DDh; [6-7] filtered ELD signal 0F7h, 22Ah.3 set below 30h, cleared at 38h; [8-9] ELD signal, 22Ah.4 set below 70h, cleared at 78h. Identified from the code."
 address = 0x6639
-rows = ["Alternator FR signal", "Engine speed A (rpm code)", "Engine speed B (rpm code)", "Electrical load A", "Electrical load B"]
+rows = ["Alternator FR signal"]
 cols = ["While set", "While clear"]
-value = "raw8"
+value = "tps-volts"
+
+[[grid]]
+category = "Idle"
+name = "Idle Control Switch Thresholds (Engine Speed)"
+doc = "Values: 5 byte pairs (level used while the flag is set, level used while clear): [0-1] alternator FR signal 0C5h, flag 22Ah.0 set above F0h, cleared at or below E0h; [2-3] low-cam rpm code, 22Ah.1 set above 73h, cleared at 66h; [4-5] low-cam rpm code, 22Ah.2 set above E0h, cleared at DDh; [6-7] filtered ELD signal 0F7h, 22Ah.3 set below 30h, cleared at 38h; [8-9] ELD signal, 22Ah.4 set below 70h, cleared at 78h. Identified from the code."
+address = 0x663B
+emulator = 0x6639
+rows = ["Engine speed A", "Engine speed B"]
+cols = ["While set", "While clear"]
+value = "rpm-code"
+
+[[grid]]
+category = "Idle"
+name = "Idle Control Switch Thresholds (Electrical Load)"
+doc = "Values: 5 byte pairs (level used while the flag is set, level used while clear): [0-1] alternator FR signal 0C5h, flag 22Ah.0 set above F0h, cleared at or below E0h; [2-3] low-cam rpm code, 22Ah.1 set above 73h, cleared at 66h; [4-5] low-cam rpm code, 22Ah.2 set above E0h, cleared at DDh; [6-7] filtered ELD signal 0F7h, 22Ah.3 set below 30h, cleared at 38h; [8-9] ELD signal, 22Ah.4 set below 70h, cleared at 78h. Identified from the code."
+address = 0x663F
+emulator = 0x6639
+rows = ["Electrical load A", "Electrical load B"]
+cols = ["While set", "While clear"]
+value = "tps-volts"
 
 [[curve]]
 category = "Idle"
@@ -1451,12 +1521,52 @@ value = "raw16"
 
 [[grid]]
 category = "Automatic Gearbox"
-name = "Shift-Up Indicator Condition Thresholds"
-doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Values shown as stored."
+name = "Shift-Up Indicator Condition Thresholds (Vacuum)"
+doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred."
 address = 0x69A8
-rows = ["Vacuum 1", "Vacuum 2", "Vacuum 3", "Vacuum 4", "Manifold pressure", "Throttle", "Engine speed 1", "Engine speed 2", "Road speed 1", "Road speed 2", "Road speed 3"]
+rows = ["Vacuum 1", "Vacuum 2", "Vacuum 3", "Vacuum 4"]
+cols = ["Release", "Set (below)"]
+value = "kpa-delta"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Shift-Up Indicator Condition Thresholds (Manifold Pressure)"
+doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred."
+address = 0x69B0
+emulator = 0x69A8
+rows = ["Manifold pressure"]
 cols = ["Release", "Set"]
-value = "raw8"
+value = "map-code"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Shift-Up Indicator Condition Thresholds (Throttle)"
+doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred."
+address = 0x69B2
+emulator = 0x69A8
+rows = ["Throttle"]
+cols = ["Release", "Set"]
+value = "tps-volts"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Shift-Up Indicator Condition Thresholds (Engine Speed)"
+doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred."
+address = 0x69B4
+emulator = 0x69A8
+rows = ["Engine speed 1", "Engine speed 2"]
+cols = ["Release", "Set"]
+value = "rpm-code"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Shift-Up Indicator Condition Thresholds (Road Speed)"
+doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred."
+address = 0x69B8
+emulator = 0x69A8
+rows = ["Road speed 1", "Road speed 2", "Road speed 3"]
+cols = ["Release", "Set"]
+value = "kmh"
 
 [[grid]]
 category = "Automatic Gearbox"

@@ -121,6 +121,25 @@ VALUES = {
     "valve-per-ms8": (8, "X*100/16383/0.032", lambda x: x * 100 / 16383 / 0.032, 3),
     # A crank position count: 24 per two revolutions, 30 degrees each.
     "crank-30": (8, "X*30", lambda x: x * 30, 0),
+    # The MAP-change fuel gains: gain x MAP change (MAP code steps over three firings) / 2 injector
+    # counts of 3.2 us, so 1.6 us per MAP code step, per 0.36105 kPa.
+    "map-gain-us": (8, "X*1.6/0.36105", lambda x: x * 1.6 / 0.36105, 1),
+    # The tip-in fuel decay's middle band: 4Bh x factor / 256 injector counts of 3.2 us per firing.
+    "tipin-mid-ms": (16, "X*75/256*0.0032", lambda x: x * 75 / 256 * 0.0032, 4),
+    # The barometric fuel correction's gain byte: B / 512 of the fuel, in percent.
+    "pct512": (8, "X/5.12", lambda x: x / 5.12, 1),
+    # The idle valve current-sense words: a 16-bit fraction of the 5 V converter range.
+    "sense-v": (16, "X*5/65536", lambda x: x * 5 / 65536, 2),
+    # The idle valve PWM on-time: counts of 0.8 us (TCON1 = 4Fh).
+    "pwm-us": (16, "X*0.8", lambda x: x * 0.8, 0),
+    # A 10-bit throttle count (5 / 1024 V a count), clipped to a byte.
+    "adc10-v": (8, "X*5/1024", lambda x: x * 5 / 1024, 3),
+    # The high byte of the crank period word: rpm = 1875000 / (256 x byte).
+    "period-hi-rpm": (8, "7324.22/X", lambda x: 7324.22 / x if x else 0, 0),
+    # The P28 gear estimate's ratio limits: km/h per 1000 rpm = 30141.4 / word.
+    "ratio-limit-kmh": (16, "30141.4/X", lambda x: 30141.4 / x if x else 0, 1),
+    # The P28 lock-up duty words: 3FFh is 100 %.
+    "duty1023": (16, "X*100/1023", lambda x: x * 100 / 1023, 1),
     "temp": (8, temp_equation(), temp_value, 0),
     "raw8": (8, "X", lambda x: x, 0),
     "raw16": (16, "X", lambda x: x, 0),
@@ -129,7 +148,9 @@ VALUES = {
 UNITS = {"ms": "ms", "rpm-period": "RPM", "rpm-code": "RPM", "map-code": "kPa", "degrees": "°", "kmh": "km/h", "temp": "°C",
          "tps-volts": "V", "valve": "%", "kpa-delta": "kPa", "percent32768": "%", "ign-map": "° BTDC", "degrees16": "°",
          "kmh-per-krpm": "km/h per 1000 rpm", "ticks10": "ms",
-         "period-us": "µs per rev", "period-us8": "µs per rev", "valve-per-ms": "% per ms", "valve-per-ms8": "% per ms", "crank-30": "° crank"}
+         "period-us": "µs per rev", "period-us8": "µs per rev", "valve-per-ms": "% per ms", "valve-per-ms8": "% per ms", "crank-30": "° crank",
+         "map-gain-us": "µs per kPa", "tipin-mid-ms": "ms per firing", "pct512": "%", "sense-v": "V", "pwm-us": "µs", "adc10-v": "V",
+         "period-hi-rpm": "RPM", "ratio-limit-kmh": "km/h per 1000 rpm", "duty1023": "%"}
 # What the first byte of a curve entry stands for: unit, TunerPro equation, the same here, decimals of the label.
 BREAKPOINTS = {
     "temp": ("°C", temp_equation(), temp_value, 0),
@@ -144,6 +165,8 @@ BREAKPOINTS = {
     # it (54h, 69h, 7Eh, 93h, A7h: 8, 10, 12, 14 and 16 V).
     "volts": ("V", "X/10.4", lambda x: x / 10.4, 1),
     "tps-volts": ("V", "X*5/256", lambda x: x * 5 / 256, 2),
+    # A throttle change per firing in 10-bit counts (5 / 1024 V), clipped to a byte (0BDh).
+    "tps-rate": ("V per firing", "X*5/1024", lambda x: x * 5 / 1024, 3),
     "raw": ("stored", "X", lambda x: x, 0),
 }
 
@@ -541,10 +564,13 @@ def xdf(pack, extra):
         log = axis.get("encoding") == "log-bytes"
         description = f'The {count} steps of the {axis["label"]} axis, in rising order.'
         if log:
-            description += " Shown as stored, 0 to 255: 0 is 500 rpm, 64 is 1000, 128 is 2000, 192 is 4000, and the steps in between are evenly spaced. The maps show the same steps in rpm."
+            # Shown as stored: TunerPro cannot turn this equation round. In TunerPro 6.0 (2026-11-29)
+            # typing 3000 rpm stored A0h, an exact step, but typing 1100 rpm stored FFh (7938 rpm)
+            # while the cell went on showing 1100.
+            description += " Shown as stored, 0 to 255: 0 is 500 rpm, 64 is 1000, 128 is 2000, 192 is 4000, and the steps in between are evenly spaced. The maps show the same steps in rpm. (TunerPro cannot store a typed rpm through this scale: it saves a wrong byte for any speed between two steps.)"
         out += table(title, description, len(categories) - 1,
                      plain_axis("x", count), plain_axis("y", 1),
-                     axis["address"], 1, count, "" if log else axis["label"], 0 if log else 1, 0, 255 if log else axis_value(axis, 255, 1),
+                     axis["address"], 1, count, "stored code" if log else axis["label"], 0 if log else 1, 0, 255 if log else axis_value(axis, 255, 1),
                      ["X" if log else axis_equation(axis, "COL()", rounded=False)])
 
     return out + '</XDFFORMAT>\n'

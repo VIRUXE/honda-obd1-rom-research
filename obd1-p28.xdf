@@ -1937,7 +1937,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1FC8" flags="0x0">
     <title>Long Term Fuel Trim Learning Rates</title>
-    <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 6 little-endian words: gain applied to (short-term correction - stored trim) when updating a long-term trim cell. Pairs for the cells at RAM 300h (idle), 304h (off idle) and 308h (just after idle); first word of each pair for cold coolant, second for coolant code below 2Eh (hot). Stock 0001h cold, 0100h/0200h/0400h hot. Probable: part of this reading is inferred. Carried from the table at 0x60BC of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.</description>
+    <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 6 little-endian words: gain applied to (short-term correction - stored trim) when updating a long-term trim cell. Pairs for the cells at RAM 300h (idle), 304h (off idle) and 308h (just after idle); first word of each pair for cold coolant, second for coolant code below 2Eh (hot). Stock 0001h cold, 0100h/0200h/0400h hot. Probable: part of this reading is inferred. Carried from the table at 0x60BC of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. The fraction of the difference between the short-term correction and the stored cell that is added to the cell on each learning step (closed-loop integral steps only).</description>
     <CATEGORYMEM index="0" category="8" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -1970,12 +1970,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x61B7" mmedelementsizebits="16" mmedrowcount="3" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>gain (word)</units>
-      <decimalpl>0</decimalpl>
+      <units>of the gap per step</units>
+      <decimalpl>5</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/65536">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -2174,7 +2174,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x6128" flags="0x0">
     <title>Acceleration Enrichment Decay Thresholds and Rate</title>
-    <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 9 entries of 3 little-endian words, same entry selection as the acceleration enrichment table: word 0 = level above which the enrichment drops 100 per pass, word 1 = level above which it drops 75 x coolant factor 1E6h, word 2 = final decay rate, multiplied by coolant factor 1E8h. Units are those of the enrichment word 13Ah. Identified from the code. Carried from the table at 0x6221 of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.</description>
+    <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 9 entries of 3 little-endian words, same entry selection as the acceleration enrichment table: word 0 = level above which the enrichment drops 100 per pass, word 1 = level above which it drops 75 x coolant factor 1E6h, word 2 = final decay rate, multiplied by coolant factor 1E8h. Units are those of the enrichment word 13Ah. Identified from the code. Carried from the table at 0x6221 of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. Shown in milliseconds of injector time (3.2 us per count): the enrichment level is added to the pulse as it stands. Above the first level it falls 100 counts (0.32 ms) per firing, between the two levels by the middle-band step, below the second by the final step times the lowest-band factor.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -2184,9 +2184,9 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Fast decay above" />
-      <LABEL index="1" value="Medium decay above" />
-      <LABEL index="2" value="Final decay rate" />
+      <LABEL index="0" value="Fast decay above (ms)" />
+      <LABEL index="1" value="Medium decay above (ms)" />
+      <LABEL index="2" value="Final decay (ms per firing)" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -2214,12 +2214,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x632E" mmedelementsizebits="16" mmedrowcount="9" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>ms</units>
+      <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*0.0032">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -2513,7 +2513,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x168A" flags="0x0">
     <title>A/T Gear Estimate Ratio Limits by Gear</title>
-    <description>Values: 8 little-endian words. Words 0-3 for estimated gear 4, 3, 2, 1: the estimate is lowered by one when crank period 0C4h is below speed word 0CEh x 256 / value (engine too fast for the gear). Words 4-7 for gear 4, 3, 2, 1: raised by one (up to 4, or 3 in D3) when 0C4h is at or above 0CEh x 256 / value. Stock 0475h 06B0h 0C43h 3ADEh, 032Eh 0453h 0666h 0B51h. Probable: part of this reading is inferred. Values shown as stored.</description>
+    <description>Values: 8 little-endian words. Words 0-3 for estimated gear 4, 3, 2, 1: the estimate is lowered by one when crank period 0C4h is below speed word 0CEh x 256 / value (engine too fast for the gear). Words 4-7 for gear 4, 3, 2, 1: raised by one (up to 4, or 3 in D3) when 0C4h is at or above 0CEh x 256 / value. Stock 0475h 06B0h 0C43h 3ADEh, 032Eh 0453h 0666h 0B51h. Probable: part of this reading is inferred. Values shown as stored. Shown as road speed per 1000 rpm (30141.4 / word): the estimate compares the crank period with the speed word x 256 / value.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -2547,12 +2547,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x65E4" mmedelementsizebits="16" mmedrowcount="2" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>km/h per 1000 rpm</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="30141.4/X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -3138,7 +3138,7 @@
       <unittype>0</unittype>
       <DALINK index="0" />
       <LABEL index="0" value="Valve command (%)" />
-      <LABEL index="1" value="Target current (counts)" />
+      <LABEL index="1" value="Target current (V at the sense input)" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3166,21 +3166,21 @@
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6BFC" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>%</units>
-      <decimalpl>1</decimalpl>
+      <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
       <MATH equation="X/163.83">
         <VAR id="X" />
       </MATH>
-      <MATH col="2" equation="X">
+      <MATH col="2" equation="X*5/65536">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x23C1" flags="0x0">
     <title>Idle Valve Current Sense Scale vs PWM On-Time</title>
-    <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 8 pairs of little-endian words (on-time descending, factor); factor / 32768 multiplies the coil-current sample 0CCh (ADCR4). Breakpoints: idle valve PWM on-time, word 0C8h (timer counts, period A00h). Identified from the code. Carried from the table at 0x6988 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.</description>
+    <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 8 pairs of little-endian words (on-time descending, factor); factor / 32768 multiplies the coil-current sample 0CCh (ADCR4). Breakpoints: idle valve PWM on-time, word 0C8h (timer counts, period A00h). Identified from the code. Carried from the table at 0x6988 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. The on-time is in counts of 0.8 us of a 2.048 ms period (about 488 Hz).</description>
     <CATEGORYMEM index="0" category="7" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3190,7 +3190,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="On-time (counts)" />
+      <LABEL index="0" value="On-time (µs)" />
       <LABEL index="1" value="Factor" />
       <MATH equation="X">
         <VAR id="X" />
@@ -3218,12 +3218,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6C1C" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>µs</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*0.8">
         <VAR id="X" />
       </MATH>
       <MATH col="2" equation="X/32768">
@@ -3231,9 +3231,55 @@
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x987" flags="0x0">
-    <title>Shift-Up Indicator Condition Thresholds</title>
-    <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -&gt; 22Dh.0-.3; 1 x MAP code 235h -&gt; 22Dh.4; 1 x throttle 0B9h -&gt; 22Dh.5; 2 x engine speed low-cam rpm code 236h -&gt; 22Dh.6-.7; 3 x road speed km/h 0B4h -&gt; 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.</description>
+  <XDFTABLE uniqueid="0x49AA" flags="0x0">
+    <title>Shift-Up Indicator Condition Thresholds (Vacuum)</title>
+    <description>Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -&gt; 22Dh.0-.3; 1 x MAP code 235h -&gt; 22Dh.4; 1 x throttle 0B9h -&gt; 22Dh.5; 2 x engine speed low-cam rpm code 236h -&gt; 22Dh.6-.7; 3 x road speed km/h 0B4h -&gt; 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>2</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="Release" />
+      <LABEL index="1" value="Set (below)" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>4</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="Vacuum 1" />
+      <LABEL index="1" value="Vacuum 2" />
+      <LABEL index="2" value="Vacuum 3" />
+      <LABEL index="3" value="Vacuum 4" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x6C3C" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>kPa</units>
+      <decimalpl>1</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.36105">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x55BB" flags="0x0">
+    <title>Shift-Up Indicator Condition Thresholds (Manifold Pressure)</title>
+    <description>Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -&gt; 22Dh.0-.3; 1 x MAP code 235h -&gt; 22Dh.4; 1 x throttle 0B9h -&gt; 22Dh.5; 2 x engine speed low-cam rpm code 236h -&gt; 22Dh.6-.7; 3 x road speed km/h 0B4h -&gt; 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3252,29 +3298,151 @@
     <XDFAXIS id="y" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
-      <indexcount>11</indexcount>
+      <indexcount>1</indexcount>
       <outputtype>4</outputtype>
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Vacuum 1" />
-      <LABEL index="1" value="Vacuum 2" />
-      <LABEL index="2" value="Vacuum 3" />
-      <LABEL index="3" value="Vacuum 4" />
-      <LABEL index="4" value="Manifold pressure" />
-      <LABEL index="5" value="Throttle" />
-      <LABEL index="6" value="Engine speed 1" />
-      <LABEL index="7" value="Engine speed 2" />
-      <LABEL index="8" value="Road speed 1" />
-      <LABEL index="9" value="Road speed 2" />
-      <LABEL index="10" value="Road speed 3" />
+      <LABEL index="0" value="Manifold pressure" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedaddress="0x6C3C" mmedelementsizebits="8" mmedrowcount="11" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <EMBEDDEDDATA mmedaddress="0x6C44" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>kPa</units>
+      <decimalpl>0</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.36105+11.43">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x174B" flags="0x0">
+    <title>Shift-Up Indicator Condition Thresholds (Throttle)</title>
+    <description>Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -&gt; 22Dh.0-.3; 1 x MAP code 235h -&gt; 22Dh.4; 1 x throttle 0B9h -&gt; 22Dh.5; 2 x engine speed low-cam rpm code 236h -&gt; 22Dh.6-.7; 3 x road speed km/h 0B4h -&gt; 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
+      <indexcount>2</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="Release" />
+      <LABEL index="1" value="Set" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>1</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="Throttle" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x6C46" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>V</units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*5/256">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x536E" flags="0x0">
+    <title>Shift-Up Indicator Condition Thresholds (Engine Speed)</title>
+    <description>Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -&gt; 22Dh.0-.3; 1 x MAP code 235h -&gt; 22Dh.4; 1 x throttle 0B9h -&gt; 22Dh.5; 2 x engine speed low-cam rpm code 236h -&gt; 22Dh.6-.7; 3 x road speed km/h 0B4h -&gt; 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>2</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="Release" />
+      <LABEL index="1" value="Set" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>2</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="Engine speed 1" />
+      <LABEL index="1" value="Engine speed 2" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x6C48" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM</units>
+      <decimalpl>0</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x6B20" flags="0x0">
+    <title>Shift-Up Indicator Condition Thresholds (Road Speed)</title>
+    <description>Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -&gt; 22Dh.0-.3; 1 x MAP code 235h -&gt; 22Dh.4; 1 x throttle 0B9h -&gt; 22Dh.5; 2 x engine speed low-cam rpm code 236h -&gt; 22Dh.6-.7; 3 x road speed km/h 0B4h -&gt; 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>2</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="Release" />
+      <LABEL index="1" value="Set" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>3</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="Road speed 1" />
+      <LABEL index="1" value="Road speed 2" />
+      <LABEL index="2" value="Road speed 3" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x6C4C" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>km/h</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
@@ -3472,7 +3640,7 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x6DA0" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="5" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>firings</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
@@ -4696,7 +4864,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x5267" flags="0x0">
     <title>Cranking Fuel Fast-Cranking Point vs Coolant</title>
-    <description>The crank period high byte (0C5h; rpm = 1875000 / (value x 256), so 12h is about 400 rpm) at and below which Cranking Fuel Fast-Cranking Factor applies in full, by coolant temperature (two points, 0x7904 to 0x790A). Shown as stored. Among the instructions (0x7923) in the ROM with number 304.</description>
+    <description>The crank period high byte (0C5h; rpm = 1875000 / (value x 256), so 12h is about 400 rpm) at and below which Cranking Fuel Fast-Cranking Factor applies in full, by coolant temperature (two points, 0x7904 to 0x790A). Shown as stored. Among the instructions (0x7923) in the ROM with number 304. Shown as engine speed: the byte is the high byte of the crank period, rpm = 1875000 / (256 x byte).</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x7923" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -4720,19 +4888,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="RPM" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x7924" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
+      <units>RPM</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="7324.22/X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5513,7 +5681,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x709B" flags="0x0">
     <title>Barometric Fuel Correction Gain</title>
-    <description>Values: gain byte (0 at F8h and above, 32h at 90h and below). Breakpoints: barometric sample (0A4h). Identified from the code. Carried from the table at 0x61BE of the P30 type, whose code this was read from (the tables were paired by order, bytes 92%); the RAM addresses named are that ROM's. Values shown as stored.</description>
+    <description>Values: gain byte (0 at F8h and above, 32h at 90h and below). Breakpoints: barometric sample (0A4h). Identified from the code. Carried from the table at 0x61BE of the P30 type, whose code this was read from (the tables were paired by order, bytes 92%); the RAM addresses named are that ROM's. Values shown as stored. Shown as the percentage of fuel added, before the gain by MAP: the correction is B / 512 of the fuel times that gain.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x62CB" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -5537,19 +5705,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="%" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x62CC" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>%</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/5.12">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6027,9 +6195,9 @@
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x764D" flags="0x0">
-    <title>Tip-In Fuel Decay Rate vs Coolant Temperature</title>
-    <description>Values: 6 triplets (coolant byte, word): decay step factor, 004Dh cold to 0100h hot. Breakpoints: coolant temperature (0D9h). Probable: part of this reading is inferred. Values shown as stored. Shown as a factor on the decay step, 1.00 when hot.</description>
+  <XDFTABLE uniqueid="0x5327" flags="0x0">
+    <title>Tip-In Fuel Decay Rate vs Coolant Temperature (Middle Band)</title>
+    <description>Values: 6 triplets (coolant byte, word): decay step factor, 004Dh cold to 0100h hot. Breakpoints: coolant temperature (0D9h). Probable: part of this reading is inferred. Values shown as stored. The acceleration enrichment falls by 4Bh x this / 256 injector counts per firing while it is between words 1 and 0 of Acceleration Enrichment Decay Thresholds and Rate (0x1499); shown as that step in milliseconds of injector time.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6364" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="24" mmedminorstridebits="0" />
@@ -6053,26 +6221,26 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="x" />
+      <LABEL index="0" value="ms per firing" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6365" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="6" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units>x</units>
-      <decimalpl>3</decimalpl>
+      <units>ms per firing</units>
+      <decimalpl>4</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X/256">
+      <MATH equation="X*75/256*0.0032">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x3201" flags="0x0">
-    <title>Tip-In Fuel Decay Rate vs Coolant Temp (Mid Band)</title>
-    <description>Values: bytes 0-17: 6 triplets (coolant byte, word), word multiplier of the decay step (4Dh cold, 100h hot). Bytes 18-29 (6388h-6393h) are not part of it: they are the first two 6-byte entries (rpm code below 8Dh; gear 3 and up, then gear 1-2) of the Throttle Closing Fuel Reduction table named at 6394h. Breakpoints: coolant temperature (0D9h). Probable: part of this reading is inferred. Values shown as stored.</description>
+  <XDFTABLE uniqueid="0x3851" flags="0x0">
+    <title>Tip-In Fuel Decay Rate vs Coolant Temp (Lowest Band)</title>
+    <description>Values: bytes 0-17: 6 triplets (coolant byte, word), word multiplier of the decay step (4Dh cold, 100h hot). Bytes 18-29 (6388h-6393h) are not part of it: they are the first two 6-byte entries (rpm code below 8Dh; gear 3 and up, then gear 1-2) of the Throttle Closing Fuel Reduction table named at 6394h. Breakpoints: coolant temperature (0D9h). Probable: part of this reading is inferred. Values shown as stored. A factor on word 2 of Acceleration Enrichment Decay Thresholds and Rate, the step per firing below word 1 (0x147F); 1.00 keeps it whole.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6376" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="24" mmedminorstridebits="0" />
@@ -6119,15 +6287,15 @@
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6388" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units>stored</units>
+      <units>V per firing</units>
       <indexcount>2</indexcount>
-      <decimalpl>1</decimalpl>
-      <outputtype>2</outputtype>
+      <decimalpl>3</decimalpl>
+      <outputtype>1</outputtype>
       <embedinfo type="1" />
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X*5/1024">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6139,19 +6307,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="x" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6389" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>x</units>
+      <decimalpl>3</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/256">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6162,15 +6330,15 @@
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x638E" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units>stored</units>
+      <units>V per firing</units>
       <indexcount>2</indexcount>
-      <decimalpl>1</decimalpl>
-      <outputtype>2</outputtype>
+      <decimalpl>3</decimalpl>
+      <outputtype>1</outputtype>
       <embedinfo type="1" />
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X*5/1024">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6182,19 +6350,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="x" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x638F" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>x</units>
+      <decimalpl>3</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/256">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6205,15 +6373,15 @@
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6394" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units>stored</units>
+      <units>V per firing</units>
       <indexcount>2</indexcount>
-      <decimalpl>1</decimalpl>
-      <outputtype>2</outputtype>
+      <decimalpl>3</decimalpl>
+      <outputtype>1</outputtype>
       <embedinfo type="1" />
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X*5/1024">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6225,19 +6393,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="x" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6395" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>x</units>
+      <decimalpl>3</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/256">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6248,15 +6416,15 @@
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x639A" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units>stored</units>
+      <units>V per firing</units>
       <indexcount>2</indexcount>
-      <decimalpl>1</decimalpl>
-      <outputtype>2</outputtype>
+      <decimalpl>3</decimalpl>
+      <outputtype>1</outputtype>
       <embedinfo type="1" />
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X*5/1024">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6268,19 +6436,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="x" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x639B" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>x</units>
+      <decimalpl>3</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/256">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6373,7 +6541,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x693F" flags="0x0">
     <title>Fuel Cut Recovery Fuel Decay Step vs Coolant</title>
-    <description>Values: word, amount subtracted per step from the added fuel 1DEh (4Bh cold, 7Dh warm). Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x62B8 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.</description>
+    <description>Values: word, amount subtracted per step from the added fuel 1DEh (4Bh cold, 7Dh warm). Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x62B8 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. Taken off the fuel added after a fuel cut each time a counter reloaded to 4 runs out, so every fourth firing; the added fuel is injector time, 3.2 us per count.</description>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x63B9" mmedelementsizebits="8" mmedcolcount="5" mmedmajorstridebits="24" mmedminorstridebits="0" />
@@ -6397,26 +6565,26 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="ms per 4 firings" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x63BA" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="5" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>ms per 4 firings</units>
+      <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*0.0032">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1D0F" flags="0x0">
     <title>MAP Rise Fuel Gain vs Coolant Temp</title>
-    <description>Values: gain byte multiplying the MAP change 0A9h. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x62C7 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.</description>
+    <description>Values: gain byte multiplying the MAP change 0A9h. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x62C7 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. Shown as microseconds of injector time per kPa of MAP change over three firings: gain x change / 2 injector counts of 3.2 us, the change capped at 8.7 kPa rising and 5.8 kPa falling.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x63C8" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -6440,26 +6608,26 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="µs per kPa" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x63C9" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>µs per kPa</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*1.6/0.36105">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xF81" flags="0x0">
     <title>MAP Rise Fuel Gain vs Coolant Temp (Automatic)</title>
-    <description>Values: gain byte multiplying the MAP change 0A9h. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x62D5 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.</description>
+    <description>Values: gain byte multiplying the MAP change 0A9h. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x62D5 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. Shown as microseconds of injector time per kPa of MAP change over three firings: gain x change / 2 injector counts of 3.2 us, the change capped at 8.7 kPa rising and 5.8 kPa falling.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x63D6" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -6483,26 +6651,26 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="µs per kPa" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x63D7" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>µs per kPa</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*1.6/0.36105">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x6F2F" flags="0x0">
     <title>MAP Fall Fuel Gain vs Coolant Temp</title>
-    <description>Values: gain byte multiplying the MAP change 0A9h. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x62E3 of the P30 type, whose code this was read from (the tables were paired by code 4, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.</description>
+    <description>Values: gain byte multiplying the MAP change 0A9h. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x62E3 of the P30 type, whose code this was read from (the tables were paired by code 4, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. Shown as microseconds of injector time per kPa of MAP change over three firings: gain x change / 2 injector counts of 3.2 us, the change capped at 8.7 kPa rising and 5.8 kPa falling.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x63E4" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -6526,26 +6694,26 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="µs per kPa" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x63E5" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>µs per kPa</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*1.6/0.36105">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x4EEC" flags="0x0">
     <title>MAP Fall Fuel Gain vs Coolant Temp (Automatic)</title>
-    <description>Values: gain byte multiplying the MAP change 0A9h. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x62F1 of the P30 type, whose code this was read from (the tables were paired by code 4, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.</description>
+    <description>Values: gain byte multiplying the MAP change 0A9h. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. Carried from the table at 0x62F1 of the P30 type, whose code this was read from (the tables were paired by code 4, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. Shown as microseconds of injector time per kPa of MAP change over three firings: gain x change / 2 injector counts of 3.2 us, the change capped at 8.7 kPa rising and 5.8 kPa falling.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x63F2" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -6569,26 +6737,26 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="µs per kPa" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x63F3" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>µs per kPa</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*1.6/0.36105">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x7FB5" flags="0x0">
     <title>MAP Rise Fuel Gain vs Coolant (Above 2000 rpm, Automatic)</title>
-    <description>Values: gain byte multiplying the MAP change 0C1h (limited to 18h): 80h cold to 10h hot. Breakpoints: coolant temperature (0D9h), 7 points. Probable: part of this reading is inferred. Values shown as stored.</description>
+    <description>Values: gain byte multiplying the MAP change 0C1h (limited to 18h): 80h cold to 10h hot. Breakpoints: coolant temperature (0D9h), 7 points. Probable: part of this reading is inferred. Values shown as stored. Shown as microseconds of injector time per kPa of MAP change over three firings: gain x change / 2 injector counts of 3.2 us, the change capped at 8.7 kPa rising and 5.8 kPa falling.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6400" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -6612,26 +6780,26 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="µs per kPa" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x6401" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>µs per kPa</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*1.6/0.36105">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xC04" flags="0x0">
     <title>MAP Rise Fuel Gain vs Coolant (Above 2000 rpm)</title>
-    <description>Values: gain byte multiplying the MAP change 0C1h (limited to 18h): 80h cold to 08h hot. Breakpoints: coolant temperature (0D9h), 7 points. Probable: part of this reading is inferred. Values shown as stored.</description>
+    <description>Values: gain byte multiplying the MAP change 0C1h (limited to 18h): 80h cold to 08h hot. Breakpoints: coolant temperature (0D9h), 7 points. Probable: part of this reading is inferred. Values shown as stored. Shown as microseconds of injector time per kPa of MAP change over three firings: gain x change / 2 injector counts of 3.2 us, the change capped at 8.7 kPa rising and 5.8 kPa falling.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x640E" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -6655,19 +6823,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="µs per kPa" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x640F" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>µs per kPa</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*1.6/0.36105">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7620,7 +7788,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x2285" flags="0x0">
     <title>Lock-Up Throttle Open Threshold vs Road Speed (Clear)</title>
-    <description>Values: scaled throttle counts (0BCh) above the learned closed position [311h]. Breakpoints: road speed km/h. Identified from the code. Carried from the table at 0x64EE of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.</description>
+    <description>Values: scaled throttle counts (0BCh) above the learned closed position [311h]. Breakpoints: road speed km/h. Identified from the code. Carried from the table at 0x64EE of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. Throttle sensor volts above the learned closed position (10-bit counts of 5 / 1024 V).</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6654" mmedelementsizebits="8" mmedcolcount="5" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7644,19 +7812,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="throttle counts above closed" />
+      <LABEL index="0" value="V above closed" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x6655" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="5" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units>throttle counts above closed</units>
-      <decimalpl>0</decimalpl>
+      <units>V above closed</units>
+      <decimalpl>3</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*5/1024">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7687,19 +7855,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="throttle counts above closed" />
+      <LABEL index="0" value="V above closed" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x665F" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="5" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units>throttle counts above closed</units>
-      <decimalpl>0</decimalpl>
+      <units>V above closed</units>
+      <decimalpl>3</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*5/1024">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7710,15 +7878,15 @@
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6668" mmedelementsizebits="8" mmedcolcount="5" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units>stored</units>
+      <units>V</units>
       <indexcount>5</indexcount>
-      <decimalpl>1</decimalpl>
-      <outputtype>2</outputtype>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
       <embedinfo type="1" />
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X*5/256">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7730,19 +7898,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="%" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6669" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="5" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>%</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*100/1023">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7753,15 +7921,15 @@
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6677" mmedelementsizebits="8" mmedcolcount="5" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units>stored</units>
+      <units>V</units>
       <indexcount>5</indexcount>
-      <decimalpl>1</decimalpl>
-      <outputtype>2</outputtype>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
       <embedinfo type="1" />
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X*5/256">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7773,19 +7941,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="%" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6678" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="5" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>%</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*100/1023">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8007,7 +8175,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x7FBD" flags="0x0">
     <title>A/T Torque Reduction Ignition Recovery Step vs Speed</title>
-    <description>Values: 4 pairs (speed, step byte): amount added to the ignition factor 247h on each pass after the request ends, until it overflows and the reduction stops; stock all FFh (ends at once). Breakpoints: road speed km/h (0CCh). Probable: part of this reading is inferred. Values shown as stored.</description>
+    <description>Values: 4 pairs (speed, step byte): amount added to the ignition factor 247h on each pass after the request ends, until it overflows and the reduction stops; stock all FFh (ends at once). Breakpoints: road speed km/h (0CCh). Probable: part of this reading is inferred. Values shown as stored. Added to the torque reduction ignition factor by the 10.24 ms task.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x66C6" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -8031,19 +8199,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="per 10.24 ms" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x66C7" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>per 10.24 ms</units>
+      <decimalpl>3</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/256">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9192,19 +9360,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="% per ms" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x6A0D" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>% per ms</units>
+      <decimalpl>3</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*100/16383/0.032">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -10955,19 +11123,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="current counts" />
+      <LABEL index="0" value="V at the sense input" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6DE1" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units>current counts</units>
-      <decimalpl>0</decimalpl>
+      <units>V at the sense input</units>
+      <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*5/65536">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -10998,19 +11166,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="current counts" />
+      <LABEL index="0" value="V at the sense input" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6DE7" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units>current counts</units>
-      <decimalpl>0</decimalpl>
+      <units>V at the sense input</units>
+      <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*5/65536">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -11060,7 +11228,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x7F4B" flags="0x0">
     <title>EGR Valve Command vs RPM (Test Mode)</title>
-    <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: EGR lift command byte (stock all FFh); 6 pairs for VCAL 0. Breakpoints: engine speed (low-cam rpm code 12Dh). Probable: part of this reading is inferred. Carried from the table at 0x640B of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's. Values shown as stored.</description>
+    <description>The layout and the labels of the rows and columns are those found in the P30 type's code. Values: EGR lift command byte (stock all FFh); 6 pairs for VCAL 0. Breakpoints: engine speed (low-cam rpm code 12Dh). Probable: part of this reading is inferred. Carried from the table at 0x640B of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's. Values shown as stored. Compared with the EGR lift sensor's reading above its closed position (top eight bits of 5 V).</description>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6F89" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -11084,19 +11252,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="V of lift above closed" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x6F8A" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>V of lift above closed</units>
+      <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*5/256">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -11947,7 +12115,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x4527" flags="0x0">
     <title>RPM Breakpoints (Low Cam)</title>
-    <description>The 20 steps of the RPM axis, in rising order. Shown as stored, 0 to 255: 0 is 500 rpm, 64 is 1000, 128 is 2000, 192 is 4000, and the steps in between are evenly spaced. The maps show the same steps in rpm.</description>
+    <description>The 20 steps of the RPM axis, in rising order. Shown as stored, 0 to 255: 0 is 500 rpm, 64 is 1000, 128 is 2000, 192 is 4000, and the steps in between are evenly spaced. The maps show the same steps in rpm. (TunerPro cannot store a typed rpm through this scale: it saves a wrong byte for any speed between two steps.)</description>
     <CATEGORYMEM index="0" category="16" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -11996,7 +12164,7 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x7014" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="20" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>stored code</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
@@ -12120,7 +12288,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x70FD" flags="0x0">
     <title>EGR Valve Lift Target Map RPM Breakpoints</title>
-    <description>The 20 steps of the RPM axis, in rising order. Shown as stored, 0 to 255: 0 is 500 rpm, 64 is 1000, 128 is 2000, 192 is 4000, and the steps in between are evenly spaced. The maps show the same steps in rpm.</description>
+    <description>The 20 steps of the RPM axis, in rising order. Shown as stored, 0 to 255: 0 is 500 rpm, 64 is 1000, 128 is 2000, 192 is 4000, and the steps in between are evenly spaced. The maps show the same steps in rpm. (TunerPro cannot store a typed rpm through this scale: it saves a wrong byte for any speed between two steps.)</description>
     <CATEGORYMEM index="0" category="16" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -12169,7 +12337,7 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x703C" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="20" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>stored code</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
