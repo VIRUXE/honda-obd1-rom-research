@@ -1,0 +1,291 @@
+unchanged ROM: Recorded 5150 lines, 51.5 s of ECU time over 10 legs, to build/emu/p28-cold\base.csv
+7050	param	Fuel Map (Low Cam)	200	after start: inj1 6506>7835us | cold idle: inj1 4247>5160us | cold cruise: inj1 8004>9684us | cold tip in: inj1 13595>16157us | cold pull: inj1 15904>16951us | cold lift off: inj1 2403>2818us | co
+7122	param	Fuel Map (High Cam)	200		398: cold pull 123.7>125.4	
+72E4	param	Ignition Map (Low Cam)	200	after start: ign 137.5>135.6deg, ign 4541>4617us | cold idle: ign 139.0>135.9deg, ign 4535>4608us | cold tip in: ign 142.7>136.6deg, ign 3776>3862us | cold pull: ign 141.1>139.3deg | cold lift
+73AC	param	Ignition Map (High Cam)	200		398: cold pull 123.7>124.8	
+71F4	param	Fuel Map (Low Cam, EGR On)	110		398: cold pull 123.7>125.8	
+726C	param	Fuel Map (High Cam, EGR On)	110		398: cold pull 123.7>125.9	
+7474	param	Ignition Map (Low Cam, EGR On)	110		398: cold pull 123.7>127.8; 208: after start 39.9>40.5	
+74E2	param	Ignition Map (High Cam, EGR On)	110		398: cold pull 123.7>126.4; 208: cold pull 47.6>48.2	
+7550	param	Open Loop Enrichment Map (Low Cam)	200		104: cold tip in 73.8>77.6; 398: cold pull 123.7>125.5; 08C: cold pull 148.0>148.9	
+7618	param	Open Loop Enrichment Map (High Cam)	200		398: cold pull 123.7>124.6	
+76E0	param	EGR Valve Lift Target Map	200		398: cold pull 123.7>126.6; 208: cold pull 47.6>48.2	
+6D1C	param	Minimum Ignition Advance (High Cam)	20		398: after start 125.1>123.6; 208: after start 39.9>41.0	
+6D30	param	Minimum Ignition Advance (High Cam, Torque Reduction)	20		398: after start 125.1>123.5; 208: after start 39.9>41.0	
+6D44	param	Minimum Ignition Advance (Low Cam)	20		24C: cold pull 22.2>28.6; 398: cold pull 123.7>125.4; 208: after start 39.9>40.6	
+6D58	param	Minimum Ignition Advance (Low Cam, Torque Reduction)	20		398: cold pull 123.7>125.4; 208: after start 39.9>40.6	
+6DF0	param	Knock Control Failsafe Retard (High Cam)	20		398: cold pull 123.7>128.7	
+6E04	param	Knock Control Failsafe Retard (Low Cam)	20		398: cold pull 123.7>128.6	
+60E6	flag	VTEC Enabled	1	cranking: VTEC series 95%>0% (first high at 250>- rpm) | after start: VTEC series 100%>0% (first high at 1600>- rpm) | cold idle: VTEC series 100%>0% (first high at 1500>- rpm) | cold cruise: VTEC series 1
+60E7	flag	Knock Sensor Enabled	1	cold pull: inj1 15904>15141us, MIL 0%>38% (first high at ->4987 rpm) | cold lift off: inj1 2403>2344us, MIL 0%>100% (first high at ->4000 rpm) | cool idle: MIL 0%>100% (first high at ->1300 rpm) | 
+60E8	flag	Oxygen Sensor Heater Enabled	1	cool idle: O2 heater off 10%>100% (first high at 1300>1300 rpm) | tepid idle: O2 heater off 0%>100% (first high at ->1000 rpm)	0A8: cool idle 229.0>4.0; 216: cranking 83.0>19.0; 11E: after 
+60E9	flag	Barometric Sensor Enabled	1	cranking: inj1 49738>53912us, iacv 33.7>31.1% | after start: inj1 6506>6404us, iacv 33.1>30.5% | cold idle: inj1 4247>4130us, iacv 30.2>28.0% | cold cruise: inj1 8004>8180us, iacv 30.8>28.6% |
+60EC	flag	Injector Test Disabled	1	cold lift off: inj1 2403>8374us, injections 264>238, fuel stops,resumes at stop 3802 resume 2519>stop 3893 resume 2519 rpm	13A: cool idle 125.0>81.7; 09C: cranking 123.3>95.6; 380: cranking 87.4>
+60F0	flag	EGR Enabled	1		3EC: cranking 0.0>255.0; 3ED: cranking 0.0>255.0; 2ED: cold pull 0.0>254.7; 0A8: cool idle 229.0>11.0; 2A1: cranking 0.0>147.0; 124: cold lift off 75.9>203.9; 21C: cold lift off 75.9>203.9; 216: cranking 8
+7CB8	flag	A/T Throttle Ignition Advance Enable	1	cold lift off: inj1 2403>8378us, injections 264>238, fuel stops,resumes at stop 3802 resume 2519>stop 3893 resume 2519 rpm	28C: cold idle 144.6>179.6; 28D: cold idle 144.4>179.4; 38
+7E02	flag	Debug Mode: High-Cam Ignition Map Always (Flag 227h.5)	1			
+60EA	flag	Ignore Gearbox Variant Strap (Use Alternate Strap Bit)	1		178: cranking 0.0>224.0; 17A: cranking 0.0>224.0; 22A: after start 0.0>112.0; 0DC: cranking 128.0>37.0; 0DF: cranking 128.0>37.0; 0DD: after start 128.0>37.0; 217
+60EB	flag	Oxygen Sensor Enabled	1	cold cruise: inj1 8004>6993us | cold tip in: inj1 13595>11972us | cold pull: inj1 15904>13723us | cold lift off: inj1 2403>2344us | cool idle: O2 heater off 10%>100% (first high at 1300>1300 rpm) 
+60ED	flag	Load Ignition Retard Enable (Moving, Above 1750 rpm)	1	cold lift off: inj1 2403>8378us, injections 264>238, fuel stops,resumes at stop 3802 resume 2519>stop 3893 resume 2519 rpm	227: cranking 146.0>18.0; 28C: cold idle 1
+60EE	flag	Part-Load Fuel Map Extended Region Enable	1		123: tepid idle 2.2>37.1; 21B: tepid idle 2.2>37.1; 13A: tepid idle 5.3>32.0; 0A8: cool idle 229.0>247.0; 084: cold tip in 106.1>91.7; 082: cold tip in 118.2>131.3; 0AC: cool 
+60EF	flag	Speed Limiter Always On	1		13A: cool idle 125.0>38.4; 1DD: cold pull 0.0>39.9; 0A8: cool idle 229.0>248.0; 28D: cold idle 144.4>127.0; 28C: cold idle 144.6>127.2; 082: cold lift off 119.8>104.3; 380: cold lift off 160.6>
+60F1	flag	Brake-Switch Alternator Control and P1.6 Output Enable	1		09C: cranking 123.3>96.9; 28C: cold idle 144.6>166.1; 28D: cold idle 144.4>165.9; 123: cranking 58.2>78.7; 21B: cranking 58.2>78.7; 380: cranking 87.4>102.4; 084:
+60F2	flag	Speed Limiter Disabled	1		31B: cold tip in 0.0>255.0; 3AD: cranking 0.0>128.0; 13A: cold tip in 128.0>0.0; 1DD: cold pull 0.0>39.9; 28D: cold idle 144.4>178.6; 28C: cold idle 144.6>178.8; 09C: cranking 123.3>91.7; 080: c
+60F3	flag	Shift-Up Indicator by Variant Strap Enable	1	key on: interlock 100%>31% (first high at 0>0 rpm) | cold lift off: inj1 2403>8374us, injections 264>238, fuel stops,resumes at stop 3802 resume 2519>stop 3893 resume 2519 rpm
+60F4	flag	Specification Code 20h Select	1	cold lift off: inj1 2403>8374us, injections 264>238, fuel stops,resumes at stop 3802 resume 2519>stop 3893 resume 2519 rpm	0A8: cool idle 229.0>23.0; 0AC: cool idle 203.0>253.0; 13A: cool 
+60F5	flag	Specification Code 02h Select	1		28C: cold idle 144.6>40.3; 28D: cold idle 144.4>40.7; 13A: cool idle 125.0>35.6; 09C: cranking 123.3>63.1; 229: cold idle 48.5>9.9; 1C5: cold cruise 200.9>238.3; 380: cranking 87.4>123.9;
+60F8	flag	Individual Cylinder Fuel Trim Enable	1		088: tepid idle 0.0>203.0; 13A: cold tip in 128.0>0.0; 089: cold idle 0.0>98.0; 123: tepid idle 2.2>42.6; 21B: tepid idle 2.2>42.6; 104: cold idle 17.7>35.3; 0A8: cool idle 229.0>2
+60F9	flag	Fan Output Coolant Temperature Control Disable	1	cranking: fan off 100%>13% (first high at 250>250 rpm) | after start: fan off 100%>0% (first high at 1600>- rpm) | cold idle: fan off 100%>0% (first high at 1500>- rpm) | 
+60FA	flag	VTEC Speed Check Disabled	1			
+60FB	flag	Test Mode	1	key on: MIL 69%>100% (first high at 0>0 rpm) | cranking: iacv 33.7>41.1%, MIL 0%>100% (first high at ->250 rpm) | after start: inj1 6506>6462us, iacv 33.1>42.1%, MIL 0%>100% (first high at ->1600 rpm) | cold 
+60FC	flag	Automatic Gearbox	1		398: cranking 116.5>115.1	
+60FD	flag	Speed Limiter in Test Mode	1			
+60FE	flag	Debug Mode: Calibration Set Select (O2/Idle Tables)	1		398: cranking 116.5>115.1	
+60FF	flag	Debug Mode: Electrical Load Detector Fitted	1		398: cranking 116.5>115.1	
+6100	flag	Debug Mode: Torque Reduction Input Fitted (A/D Channel 5)	1			
+6101	flag	Debug Mode: Unused Strap Substitute (No Effect)	1			
+6102	flag	Debug Mode: Shift-Up Indicator Enable	1			
+6103	flag	Debug Mode: No A/T Lock-Up Control	1			
+6104	flag	O2 Feedback Inhibit (Debug Mode) or Strap Enable	1			
+6105	flag	Debug Mode: Serial Data Link Enable	1			
+649B	scalar	Rev Limit Cut (Low Cam)	2	cold pull: injections 899>813 | cold lift off: inj1 2403>8390us, injections 264>237, fuel stops,resumes at stop 3802 resume 2519>stop 3897 resume 2519 rpm	1A4: cranking 253.0>60.0; 13A: cool i
+6495	scalar	Rev Limit Resume (Low Cam)	1		1A6: cranking 1.0>65.0; 398: cranking 116.5>120.3; 08C: cold tip in 144.2>147.7; 084: key on 105.3>107.9; 208: cold cruise 40.8>39.7	
+64A7	scalar	Rev Limit Cut (High Cam)	2		398: cranking 116.5>120.3; 208: cold cruise 40.8>39.7	
+64A1	scalar	Rev Limit Resume (High Cam)	1		398: cranking 116.5>120.3; 208: cold cruise 40.8>39.7	
+6542	grid	VTEC Switch Points	8		398: cold pull 123.7>131.8; 131: cold pull 2.8>1.0; 208: after start 39.9>41.1	
+62C7	grid	Individual Cylinder Fuel Trim	4		398: cold tip in 116.2>120.6; 208: cold cruise 40.8>39.5	
+6CD6	grid	Ignition Temperature Correction MAP Blend Points	4	cold tip in: ign 142.7>140.6deg	13A: cool idle 125.0>13.0; 123: tepid idle 2.2>39.4; 21B: tepid idle 2.2>39.4; 0A1: cold tip in 56.1>38.1; 359: cold tip in 56.1>38.1; 35
+6CB8	grid	Part Load Ignition Retard MAP Fade Points	2		398: cold pull 123.7>128.9; 208: after start 39.9>40.8	
+78B1	grid	Coolant Fuel Correction MAP Blend Points	12	cold tip in: inj1 13595>13461us | cold pull: inj1 15904>15732us | cold lift off: inj1 2403>8296us, injections 264>238, fuel stops,resumes at stop 3802 resume 2519>stop 3893 res
+794D	grid	Dashpot Step Gear Factor (Manual)	5		398: cold pull 123.7>125.0; 208: cold pull 47.6>48.2	
+6106	grid	Injection Timing Position by Coolant and Vacuum	6	after start: inj1 6506>10120us, injections 425>18, fuel stops,resumes at ->stop 1600 rpm | cold idle: inj1 4247>9547us, injections 299>0, fuel stops,resumes at ->stop 150
+610C	grid	MAP Prediction Delta Dead Band and Limit	4		398: cranking 116.5>119.5	
+6110	grid	MAP Prediction Gain (Rising, Falling) by MAP Band	6		398: cranking 116.5>124.6; 208: cranking 37.0>38.1	
+6187	grid	After-Start Enrichment Decay Rates (Manual)	6	after start: inj1 6506>6307us | cold idle: inj1 4247>4096us | cold cruise: inj1 8004>7512us | cold tip in: inj1 13595>11812us | cold pull: inj1 15904>15482us	15C: cold tip in
+618F	grid	After-Start Enrichment Decay Rates (Auto, Park/Neutral)	6		398: cranking 116.5>126.4; 208: cranking 37.0>38.3	
+6197	grid	After-Start Enrichment Decay Rates (Auto, In Gear)	5		398: cranking 116.5>128.4; 208: cold lift off 37.7>38.6	
+61B7	grid	Long Term Fuel Trim Learning Rates	6		398: cold tip in 116.2>121.4; 208: cranking 37.0>38.0	
+61CF	grid	Closed Loop Integral Step	12		196: tepid idle 93.2>80.7; 102: tepid idle 92.5>80.0; 3B6: tepid idle 92.5>80.0; 3B8: tepid idle 92.5>80.0; 3BA: tepid idle 92.5>80.0; 3BC: tepid idle 92.5>80.0; 15A: tepid idle 98.9>111.2; 
+61E7	grid	Closed Loop Proportional Step	20		398: cranking 116.5>127.5; 208: cranking 37.0>38.4	
+61FF	grid	Closed Loop Integral Step (Second Set)	12		398: cranking 116.5>126.1; 208: cold pull 47.6>48.9	
+6217	grid	Closed Loop Proportional Step (Second Set)	20		398: cranking 116.5>128.5; 208: cranking 37.0>38.4	
+632E	grid	Acceleration Enrichment Decay Thresholds and Rate	36	cold tip in: inj1 13595>13623us	292: cold pull 37.6>16.8; 123: tepid idle 2.2>22.4; 21B: tepid idle 2.2>22.4; 20F: tepid idle 81.6>96.5; 13A: tepid idle 5.3>18.8; 209:
+64A9	grid	Speed Limiter RPM Thresholds by Gear	2		398: cranking 116.5>115.7	
+64B5	grid	Fuel Trim by Adjustment Input	22	after start: inj1 6506>7832us | cold idle: inj1 4247>5161us | cold cruise: inj1 8004>9664us | cold tip in: inj1 13595>16271us | cold pull: inj1 15904>19505us | cold lift off: inj1 2403>10
+64CD	grid	Closed Loop Step by Adjustment Input	48		17A: cranking 0.0>128.0; 178: cranking 0.0>64.0; 398: cranking 116.5>121.6; 208: cranking 37.0>39.6; 179: cranking 5.0>6.0; 17B: cranking 6.0>7.0	
+64FD	grid	Closed Loop Step by Adjustment Input (Automatic)	48		398: cold pull 123.7>127.7; 208: cold cruise 40.8>40.2	
+652D	grid	Gear Detection Thresholds	5		13A: cool idle 125.0>45.2; 252: cold pull 103.7>72.4; 123: tepid idle 2.2>30.1; 21B: tepid idle 2.2>30.1; 292: cold pull 37.6>17.9; 082: cold lift off 119.8>103.7; 084: tepid idle 111.5>96.8;
+6535	grid	EGR Command Scaling by Analog Input	1		392: cranking 128.0>160.0; 398: cold pull 123.7>127.5	
+65E4	grid	A/T Gear Estimate Ratio Limits by Gear	15		398: cranking 116.5>117.5	
+66EA	grid	Torque Reduction Request Level Thresholds	28		398: cranking 116.5>117.4	
+67B6	grid	Torque Reduction Fuel Cut Cylinder Pattern	5		398: cold tip in 116.2>119.4; 208: cold cruise 40.8>40.1	
+692D	grid	Idle Feedback Small Error Limit vs Target (Below Target)	18		13A: cool idle 125.0>17.1; 082: cold lift off 119.8>105.3; 0B6: tepid idle 94.3>84.0; 20C: tepid idle 74.5>84.8; 20F: cold tip in 74.6>84.5; 083: tepid idle 62
+6949	grid	Idle Feedback Small Error Limit vs Target (Above Target)	18	cold lift off: inj1 2403>8374us, injections 264>238, fuel stops,resumes at stop 3802 resume 2519>stop 3893 resume 2519 rpm	0A8: cool idle 229.0>2.0; 13A: cool i
+6965	grid	Idle Feedback High Speed Error Threshold vs Idle Target	20		123: tepid idle 2.2>34.6; 21B: tepid idle 2.2>34.6; 0A8: cool idle 229.0>255.0; 13A: tepid idle 5.3>29.4; 0AC: cool idle 203.0>225.0; 380: cold lift off 160.6>1
+6981	grid	Idle Feedback Gains (Small RPM Error)	4		13A: cold tip in 128.0>0.0; 380: cold cruise 109.6>130.6; 123: tepid idle 2.2>21.8; 21B: tepid idle 2.2>21.8; 28D: cold idle 144.4>129.3; 28C: cold idle 144.6>129.5; 20C: tepid id
+6987	grid	Idle Feedback Gains (Large RPM Error)	6		13A: cold tip in 128.0>0.0; 288: cold idle 220.4>131.4; 28A: cold idle 220.4>131.5; 25E: tepid idle 117.6>30.1; 262: cold idle 217.9>132.4; 292: cold idle 100.1>164.2; 098: cold i
+698D	grid	Idle Feedback Gains (After Start, RPM Above Target)	5		288: cold idle 220.4>173.0; 28A: cold idle 220.4>173.0; 262: cold idle 217.9>174.0; 123: tepid idle 2.2>44.2; 21B: tepid idle 2.2>44.2; 13A: tepid idle 5.3>37.8; 20C
+6993	grid	Idle Feedback Gains (Vehicle Moving or RPM High)	3		13A: cool idle 125.0>7.0; 260: cold tip in 178.4>107.6; 262: cold pull 96.0>163.8; 28A: cold tip in 132.0>186.0; 288: cold tip in 134.0>185.2; 380: cold lift off 160.6>
+6999	grid	Idle Feedback Gains (Default)	3		398: cold pull 123.7>127.2	
+699F	grid	Idle Feedback Gains (After Brake Release)	5		398: cold pull 123.7>127.3	
+6AFD	grid	Idle Valve In-Gear Addition vs Idle Target (Automatic)	15		398: cold pull 123.7>127.7; 208: after start 39.9>40.7	
+6BFC	grid	Idle Valve Target Current vs Valve Command	25	cranking: iacv 33.7>36.8% | after start: iacv 33.1>36.7% | cold idle: iacv 30.2>33.9% | cold cruise: iacv 30.8>34.6% | cold tip in: iacv 30.5>34.3% | cold pull: iacv 28.3>31.
+6C1C	grid	Idle Valve Current Sense Scale vs PWM On-Time	23	cranking: iacv 33.7>29.3% | after start: iacv 33.1>28.5% | cold idle: iacv 30.2>26.1% | cold cruise: iacv 30.8>26.6% | cold tip in: iacv 30.5>26.4% | cold pull: iacv 28.3>
+6C3C	grid	Shift-Up Indicator Condition Thresholds	22		398: cold tip in 116.2>118.7; 208: after start 39.9>40.8	
+6C52	grid	Shift-Up Indicator Road Speed by Gear and Condition	40			
+6CFC	grid	Idle Ignition Correction vs Speed Error (Below Target)	7	tepid idle: ign 162.4>162.0deg, ign 4581>4523us	0A4: tepid idle 58.7>51.0; 10A: tepid idle 58.9>51.2; 09C: tepid idle 99.5>94.9; 201: tepid idle 144.8>141.1; 357: 
+6D0C	grid	Idle Ignition Correction vs Speed Error (Above Target)	7		208: cold idle 50.1>50.8; 398: cold pull 123.7>124.3	
+6DA0	grid	Tip-In Ignition Retard Hold Count by Gear (Gear Index 1 to 5)	5		398: cold pull 123.7>126.1	
+6DCF	grid	Tip-In Ignition Retard Gear Factor	5		252: cold tip in 128.0>160.0; 398: cold pull 123.7>127.6; 208: after start 39.9>40.6	
+6DDB	grid	Substitute Coolant Temperature While Cranking	5		398: after start 125.1>123.6; 208: tepid idle 32.8>33.3	
+6E18	grid	Serial Link RAM Address List	202		398: after start 125.1>126.3	
+6F18	grid	RAM Start-Up Values (1ADh to 1B8h)	10		1B4: cranking 120.0>150.0; 1AD: key on 44.5>55.4; 1AE: key on 44.5>55.4; 1B3: cranking 25.0>31.0; 1B5: cranking 24.1>30.1; 1B6: cranking 25.0>31.0; 1B7: cranking 25.0>31.0; 1AF: key
+6FD0	grid	Injector Output Sequence Check Table	26	cranking: inj1 49738>19743us | after start: inj1 6506>2828us | cold idle: inj1 4247>2615us | cold cruise: inj1 8004>4434us | cold tip in: inj1 13595>7290us | cold pull: inj1 15904>
+654A	curve	VTEC Load Threshold (Copy 1)	7		398: cold tip in 116.2>123.1; 208: cold lift off 37.7>38.6	
+6558	curve	VTEC Load Threshold (Copy 2)	7		198: after start 208.0>255.0; 398: cold tip in 116.2>123.1; 106: cold tip in 23.2>24.8; 208: cold lift off 37.7>38.6	
+68CB	curve	Idle Speed vs Coolant Temperature	14	cool idle: iacv 28.7>26.7% | tepid idle: ign 162.4>163.7deg, iacv 29.6>23.0%	243: tepid idle 0.9>228.0; 25C: tepid idle 45.2>237.4; 292: tepid idle 244.1>76.9; 098: tepid idle 243.2>
+68E0	curve	Idle Speed vs Coolant Temperature (After Start)	14	after start: iacv 33.1>30.7% | cold idle: iacv 30.2>26.0%	138: cold idle 224.7>0.0; 25C: after start 226.0>26.0; 13A: cold tip in 128.0>0.0; 12C: cold idle 143.4>16.0; 
+6172	curve	Intake Air Temperature Fuel Correction	13	after start: inj1 6506>7833us | cold idle: inj1 4247>5162us | cold cruise: inj1 8004>9964us | cold tip in: inj1 13595>17175us | cold pull: inj1 15904>19816us | cold lift off: in
+611E	curve	Coolant Fuel Correction (Open Loop, Light Load)	7	after start: inj1 6506>7800us | cold idle: inj1 4247>5140us | cold cruise: inj1 8004>9373us | cold tip in: inj1 13595>14062us | cold lift off: inj1 2403>8611us, injectio
+612C	curve	Coolant Fuel Correction (Open Loop, High Load)	7	cold cruise: inj1 8004>8321us | cold tip in: inj1 13595>14741us | cold pull: inj1 15904>16392us | cold lift off: inj1 2403>8374us, injections 264>238, fuel stops,resumes 
+613A	curve	Coolant Fuel Correction (Closed Loop, Light Load)	7		16C: cranking 64.0>80.0; 398: cranking 116.5>129.6; 208: cranking 37.0>38.4	
+6148	curve	Coolant Fuel Correction (Closed Loop, High Load)	7		16D: cranking 95.0>119.0; 398: cranking 116.5>126.1; 208: cranking 37.0>39.0	
+6156	curve	Transient Fuel Coolant Multiplier	7	cold cruise: inj1 8004>8300us | cold tip in: inj1 13595>14397us | cold pull: inj1 15904>16203us | cold lift off: inj1 2403>8374us, injections 264>238, fuel stops,resumes at stop 3802 
+6164	curve	Coolant Fuel Correction (Open Loop, High Load, Settled)	7	cold cruise: inj1 8004>8323us | cold tip in: inj1 13595>15959us | cold pull: inj1 15904>19582us | cold lift off: inj1 2403>10125us, injections 264>238, fuel stop
+619F	curve	After-Start Fuel vs Coolant Temperature	14	after start: inj1 6506>7677us | cold idle: inj1 4247>4782us | cold cruise: inj1 8004>9085us | cold tip in: inj1 13595>15484us | cold pull: inj1 15904>17443us	196: cold idle 51.
+641C	curve	Cranking Fuel vs Coolant Temperature	18	cranking: inj1 49738>61109us | after start: inj1 6506>6661us	3A2: cranking 234.2>35.1; 3B4: cranking 234.2>35.1; 140: cranking 197.3>64.8; 102: cranking 136.6>91.0; 380: cranking 
+6CE6	curve	Hot Engine Ignition Retard (High Load)	6		398: cold pull 123.7>125.9	
+6CDA	curve	Hot Engine Ignition Retard (Light Load)	6		398: cold pull 123.7>125.9	
+6CC8	curve	Cold Engine Ignition Advance (High Load)	7	cold tip in: ign 142.7>138.3deg | cold pull: ign 141.1>139.5deg	0A1: cold tip in 56.1>18.1; 359: cold tip in 56.1>18.1; 35F: cold tip in 196.1>158.1; 09F: cold tip in 66.1>28.1
+6CBA	curve	Cold Engine Ignition Advance (Light Load)	7	after start: ign 137.5>135.6deg, ign 4541>4617us | cold idle: ign 139.0>135.9deg, ign 4535>4608us | cold lift off: ign 138.7>137.3deg | cool idle: ign 150.9>147.6deg | tepid i
+6CAC	curve	Part Load Ignition Retard vs Coolant Temperature	6		256: cool idle 32.6>40.9; 398: cold pull 123.7>126.0	
+6CF2	curve	Hot Intake Air Ignition Retard	5	cold tip in: ign 142.7>143.2deg	13A: cool idle 125.0>31.6; 123: tepid idle 2.2>25.6; 21B: tepid idle 2.2>25.6; 380: cold lift off 160.6>145.8; 30E: tepid idle 110.4>120.2; 20D: tepid idl
+78BD	curve	Coolant Fuel Correction (Open Loop, Mid Load)	7		13A: cool idle 125.0>83.4; 123: tepid idle 2.2>27.2; 21B: tepid idle 2.2>27.2; 292: cold pull 37.6>16.7; 1FE: cranking 82.0>102.0; 208: cold tip in 40.0>54.7; 20C: tepid 
+78CB	curve	Coolant Fuel Correction (Closed Loop, Mid Load)	7		1FF: cranking 94.0>117.0	
+791F	curve	Cranking Fuel Fast-Cranking Factor vs Coolant	2	cranking: inj1 49738>53691us | after start: inj1 6506>6590us	13A: cold tip in 128.0>0.0; 3A2: cranking 234.2>139.8; 3B4: cranking 234.2>139.8; 3B6: cranking 68.4>118.2; 3B
+7923	curve	Cranking Fuel Fast-Cranking Point vs Coolant	2	cranking: inj1 49738>48802us | after start: inj1 6506>6488us	0A8: cool idle 229.0>6.0; 3A2: cranking 234.2>142.5; 3B4: cranking 234.2>142.5; 28C: cold idle 144.6>82.2; 28D:
+7CB9	curve	A/T Throttle Ignition Advance vs Throttle Position	6		398: cold pull 123.7>124.2	
+7DE3	curve	Cranking Coolant Fuel Correction Multiplier	7	cold cruise: inj1 8004>8300us | cold tip in: inj1 13595>14398us | cold pull: inj1 15904>16203us	184: after start 201.0>131.0; 182: after start 123.0>154.0; 102: cold cruise 
+7E11	curve	Idle Valve Base Opening Addition vs Coolant	9		082: tepid idle 116.9>105.9; 380: cold tip in 129.9>140.2; 0B6: tepid idle 94.3>84.4; 28C: cool idle 124.0>133.7; 083: tepid idle 62.2>52.6; 20F: tepid idle 81.6>90.8; 080:
+61C3	curve	Closed Loop Min Coolant Temp vs Intake Temp (Stopped)	2		398: cold pull 123.7>127.7; 208: cold cruise 40.8>39.6; 20E: cranking 137.3>137.9	
+61C7	curve	Closed Loop Min Coolant Temp vs Intake Temp (Moving)	2		398: cold pull 123.7>128.0; 208: cold cruise 40.8>39.8; 20E: cold tip in 120.7>121.3	
+61CB	curve	Closed Loop Min Coolant Temp vs Intake Temp (Above 56 km/h)	2		398: cranking 116.5>120.5; 208: cold cruise 40.8>39.8; 20E: cold pull 120.2>120.8	
+622F	curve	Open Loop MAP Threshold vs RPM	8		292: cold pull 37.6>17.4; 123: tepid idle 2.2>13.4; 21B: tepid idle 2.2>13.4; 28C: cool idle 124.0>133.3; 28D: cool idle 123.4>132.1; 13A: tepid idle 5.3>13.7; 080: cold lift off 132.6>
+623F	curve	Open Loop MAP Threshold Altitude Offset	2		180: cranking 18.0>23.0; 398: cold pull 123.7>126.5	
+6243	curve	Open Loop MAP Threshold vs RPM (High RPM, Delayed)	8		292: cold pull 37.6>17.7; 380: cold lift off 160.6>153.0; 080: cold lift off 132.6>137.6; 225: tepid idle 52.8>57.8; 208: cold lift off 37.7>41.8; 082: tepid idle 11
+6253	curve	Open Loop Enrichment Coolant Multiplier	6		17F: cranking 128.0>160.0; 398: cold tip in 116.2>117.9; 208: cold idle 50.1>51.0	
+625F	curve	Full Throttle TPS Threshold vs RPM (Exit)	6		398: cranking 116.5>122.6; 208: cold idle 50.1>51.0	
+626B	curve	Full Throttle TPS Threshold vs RPM (Enter)	6		398: cold tip in 116.2>119.2; 208: cold idle 50.1>51.1	
+6277	curve	Open Loop Enrichment Knock Multiplier vs RPM (Low Cam)	6		398: cranking 116.5>121.2; 208: cold idle 50.1>51.0	
+6283	curve	Open Loop Enrichment Knock Multiplier vs RPM (High Cam)	6		398: cranking 116.5>119.5; 208: cold idle 50.1>51.0	
+628F	curve	Decel Lean-Out Entry RPM vs Coolant Temp	7	cold lift off: inj1 2403>2664us	166: cold lift off 115.4>0.0; 158: cold lift off 125.3>208.2; 13A: cool idle 125.0>73.2; 1A9: cranking 160.0>200.0; 123: tepid idle 2.2>34.5; 21
+629D	curve	Decel Lean-Out Exit RPM vs Coolant Temp	7	cold lift off: inj1 2403>2419us	166: cold lift off 115.4>52.9; 13A: cool idle 125.0>66.6; 158: cold lift off 125.3>173.7; 1A8: cranking 142.0>178.0; 12B: cold lift off 79.2>71.0
+62AB	curve	Decel Lean-Out Entry RPM vs Coolant Temp (Automatic)	7		398: cranking 116.5>120.4; 208: cold idle 50.1>51.1	
+62B9	curve	Decel Lean-Out Exit RPM vs Coolant Temp (Automatic)	7		398: cold tip in 116.2>125.2; 208: cold cruise 40.8>39.8	
+62CB	curve	Barometric Fuel Correction Gain	6	after start: inj1 6506>6556us | cold idle: inj1 4247>4281us | cold cruise: inj1 8004>8054us | cold tip in: inj1 13595>13677us | cold pull: inj1 15904>16020us | cold lift off: inj1 2403>
+62D7	curve	Barometric Fuel Correction Gain vs MAP	5		21B: tepid idle 2.2>22.4; 123: tepid idle 2.2>22.4; 292: cold pull 37.6>17.6; 13A: tepid idle 5.3>20.7; 30E: tepid idle 110.4>123.0; 28C: cold pull 140.8>152.4; 380: cold idle 1
+62E3	curve	Injector Dead Time vs Battery Voltage	9	cranking: inj1 49738>49875us | after start: inj1 6506>6654us | cold idle: inj1 4247>4395us | cold cruise: inj1 8004>8152us | cold tip in: inj1 13595>13740us | cold pull: inj1 1590
+62F8	curve	Acceleration Enrichment vs Throttle Opening Rate (Pulling Away)	3	cold cruise: inj1 8004>8298us | cold lift off: inj1 2403>8374us, injections 264>237, fuel stops,resumes at stop 3802 resume 2519>stop 3897 resume 2519 rp
+62FE	curve	Acceleration Enrichment vs Throttle Opening Rate (Below 1600 rpm)	3		398: cranking 116.5>118.7	
+6304	curve	Acceleration Enrichment vs Throttle Opening Rate (Below 1600 rpm, After Fuel Cut)	3		398: cranking 116.5>118.9	
+630A	curve	Acceleration Enrichment vs Throttle Opening Rate (1600 to 2400 rpm)	3		398: cranking 116.5>115.1	
+6310	curve	Acceleration Enrichment vs Throttle Opening Rate (1600 to 2400 rpm, After Fuel Cut)	3		398: cold pull 123.7>125.5	
+6316	curve	Acceleration Enrichment vs Throttle Opening Rate (2400 to 3600 rpm)	3	cold tip in: inj1 13595>14392us | cold pull: inj1 15904>16201us	123: tepid idle 2.2>22.7; 21B: tepid idle 2.2>22.7; 208: cold tip in 40.0>55.8; 13A: 
+631C	curve	Acceleration Enrichment vs Throttle Opening Rate (2400 to 3600 rpm, After Fuel Cut)	3		398: cold pull 123.7>126.5	
+6322	curve	Acceleration Enrichment vs Throttle Opening Rate (Above 3600 rpm)	3		398: cold pull 123.7>126.5	
+6328	curve	Acceleration Enrichment vs Throttle Opening Rate (Above 3600 rpm, After Fuel Cut)	3		398: cold pull 123.7>126.0	
+6364	curve	Tip-In Fuel Decay Rate vs Coolant Temperature	6		13A: cool idle 125.0>44.4; 186: tepid idle 133.7>167.4; 380: cold lift off 160.6>147.0; 0B6: tepid idle 94.3>84.2; 20E: cold tip in 120.7>111.9; 28C: cool idle 124.0>132.
+6376	curve	Tip-In Fuel Decay Rate vs Coolant Temp (Mid Band)	6	cold cruise: inj1 8004>7954us | cold tip in: inj1 13595>13481us | cold pull: inj1 15904>15869us | cold lift off: inj1 2403>8374us, injections 264>238, fuel stops,resum
+6388	curve	Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, Below 2400 rpm)	3		398: cold tip in 116.2>122.2; 208: after start 39.9>41.0	
+638E	curve	Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, Below 2400 rpm)	3		398: cold tip in 116.2>122.2; 208: after start 39.9>41.0	
+6394	curve	Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, From 2400 rpm)	3		398: cold tip in 116.2>122.8; 208: after start 39.9>40.9	
+639A	curve	Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, From 2400 rpm)	3	cold lift off: inj1 2403>2013us	123: tepid idle 2.2>26.9; 21B: tepid idle 2.2>26.9; 13A: tepid idle 5.3>23.9; 20F: tepid idle 81.6>69.8; 28D: c
+63A0	curve	Tip-In Fuel Barometric Factor	2	cold cruise: inj1 8004>8305us | cold tip in: inj1 13595>14400us | cold pull: inj1 15904>16204us | cold lift off: inj1 2403>8374us, injections 264>237, fuel stops,resumes at stop 3802 resu
+63A4	curve	Fuel Resume Enrichment RPM Drop Threshold vs RPM	7		398: cold tip in 116.2>123.6; 208: cold pull 47.6>48.9	
+63B9	curve	Fuel Cut Recovery Fuel Decay Step vs Coolant	5		154: tepid idle 124.9>155.9; 398: cold tip in 116.2>122.7; 208: after start 39.9>41.0	
+63C8	curve	MAP Rise Fuel Gain vs Coolant Temp	7	cool idle: inj1 3074>3094us	18B: cranking 118.0>147.0; 398: cold tip in 116.2>123.1; 30E: tepid idle 110.4>103.6; 09C: tepid idle 99.5>92.9; 209: cool idle 34.6>38.8; 123: tepid idle
+63D6	curve	MAP Rise Fuel Gain vs Coolant Temp (Automatic)	7		398: cranking 116.5>124.7; 208: after start 39.9>41.0	
+63E4	curve	MAP Fall Fuel Gain vs Coolant Temp	7		18C: cranking 96.0>120.0; 398: cranking 116.5>125.4; 208: after start 39.9>41.1	
+63F2	curve	MAP Fall Fuel Gain vs Coolant Temp (Automatic)	7		398: cranking 116.5>124.4; 208: cold cruise 40.8>39.5	
+6400	curve	MAP Rise Fuel Gain vs Coolant (Above 2000 rpm, Automatic)	7		398: cranking 116.5>126.3; 208: after start 39.9>41.1	
+640E	curve	MAP Rise Fuel Gain vs Coolant (Above 2000 rpm)	7	cold cruise: inj1 8004>8026us | cold tip in: inj1 13595>13623us | cold pull: inj1 15904>15922us	123: tepid idle 2.2>33.3; 21B: tepid idle 2.2>33.3; 18D: cranking 118.0>14
+643B	curve	Cranking Fuel Factor vs Barometric Pressure	2	cranking: inj1 49738>61517us | after start: inj1 6506>6660us	102: cranking 136.6>231.0; 165: cranking 111.5>139.2; 380: cranking 87.4>113.9; 09C: cranking 123.3>97.7; 28D: c
+643F	curve	Decel Fuel Cut Entry RPM vs Coolant Temp	7	cold lift off: inj1 2403>2349us, injections 264>622, fuel stops,resumes at stop 3802 resume 2519>- rpm	13A: cool idle 125.0>50.3; 3B4: cold lift off 55.0>121.2; 3A2: cold lift 
+644D	curve	Decel Fuel Cut Resume RPM vs Coolant Temp	7	cold lift off: inj1 2403>2358us, injections 264>538, fuel stops,resumes at stop 3802 resume 2519>stop 3802 resume 3649 rpm	3A2: cold lift off 55.0>107.4; 3B4: cold lift off 55
+645B	curve	Decel Fuel Cut Entry RPM vs Coolant Temp (Automatic)	7		398: cold tip in 116.2>113.7; 208: cold idle 50.1>50.8	
+6469	curve	Decel Fuel Cut Resume RPM vs Coolant Temp (Automatic)	7		398: cranking 116.5>124.4; 208: cold lift off 37.7>38.6	
+6477	curve	Decel Fuel Cut MAP Threshold vs RPM (Cut Active)	6		398: cold pull 123.7>127.5; 208: cold cruise 40.8>39.6	
+6483	curve	Decel Fuel Cut MAP Threshold vs RPM	6		398: cold pull 123.7>126.7; 208: cold cruise 40.8>40.0	
+648F	curve	Decel Fuel Cut MAP Threshold Altitude Offset	2		1AC: cranking 8.0>12.0; 398: cold pull 123.7>126.3; 209: cold idle 38.4>40.9	
+653A	curve	EGR Map Switch-On Delay vs MAP	2		398: cold tip in 116.2>121.3; 208: after start 39.9>41.0	
+653E	curve	EGR Map Switch-Off Delay vs MAP	2		398: cold tip in 116.2>121.6; 208: after start 39.9>41.0	
+6566	curve	VTEC MAP Threshold Altitude Offset	2		199: cranking 28.0>37.0; 398: cranking 116.5>113.4; 209: cranking 48.5>50.4; 20F: cranking 88.4>87.6	
+656A	curve	Lock-Up Throttle Line Margin vs Road Speed	7		398: cold pull 123.7>125.6	
+6578	curve	A/T Gear Estimate 4-3 Downshift Speed vs Throttle	9		398: cold tip in 116.2>120.8; 208: cold lift off 37.7>38.7	
+658A	curve	A/T Gear Estimate 3-4 Upshift Speed vs Throttle	9		398: cranking 116.5>118.3	
+659C	curve	A/T Gear Estimate 3-2 Downshift Speed vs Throttle	9		398: cold tip in 116.2>121.4; 208: after start 39.9>41.0	
+65AE	curve	A/T Gear Estimate 2-3 Upshift Speed vs Throttle	9		398: cold tip in 116.2>121.1; 208: cold lift off 37.7>38.6	
+65C0	curve	A/T Gear Estimate 2-1 Downshift Speed vs Throttle	9		398: cranking 116.5>121.6; 208: after start 39.9>40.6	
+65D2	curve	A/T Gear Estimate 1-2 Upshift Speed vs Throttle	9		398: cranking 116.5>121.8; 208: after start 39.9>40.8	
+65F4	curve	Lock-Up Release Throttle vs Road Speed (D3)	12		398: cranking 116.5>118.4	
+660C	curve	Lock-Up Re-Engage Throttle vs Road Speed (D3)	12		398: cold tip in 116.2>120.4; 208: cold lift off 37.7>38.7	
+6624	curve	Lock-Up Release Throttle vs Road Speed (D4)	12		398: cold idle 121.5>123.5; 208: cold cruise 40.8>40.0	
+663C	curve	Lock-Up Re-Engage Throttle vs Road Speed (D4)	12		398: cold cruise 126.8>127.8	
+6654	curve	Lock-Up Throttle Open Threshold vs Road Speed (Clear)	5		398: cold pull 123.7>125.9	
+665E	curve	Lock-Up Throttle Open Threshold vs Road Speed (Set)	5		398: cold pull 123.7>126.0	
+6668	curve	Lock-Up Slip Duty Addition vs Throttle (3rd Gear)	5		398: cranking 116.5>120.5; 208: cold idle 50.1>50.7	
+6677	curve	Lock-Up Slip Duty Addition vs Throttle (4th Gear)	5		398: cold tip in 116.2>121.2; 208: cold lift off 37.7>38.5	
+6686	curve	Lock-Up Slip Control Throttle Low Limit (3rd Gear)	7		398: cold pull 123.7>127.8; 208: cold cruise 40.8>40.1	
+6694	curve	Lock-Up Slip Control Throttle High Limit (3rd Gear)	7		398: cold tip in 116.2>120.7; 208: after start 39.9>40.8	
+66A2	curve	Lock-Up Slip Control Throttle Low Limit (4th Gear)	7		398: cold pull 123.7>127.5; 208: cold cruise 40.8>40.1	
+66B0	curve	Lock-Up Slip Control Throttle High Limit (4th Gear)	7		398: cold pull 123.7>127.8; 208: after start 39.9>40.7	
+66BE	curve	A/T Torque Reduction Ignition Factor vs Road Speed	4			
+66C6	curve	A/T Torque Reduction Ignition Recovery Step vs Speed	4			
+66CE	curve	Coolant Fuel Correction (Cylinder Cut Mode)	7		16E: cranking 255.0>191.0; 398: cold tip in 116.2>119.7; 208: after start 39.9>40.6	
+66DC	curve	Torque Reduction Fuel Factor vs MAP	7		398: cold tip in 116.2>119.7; 208: after start 39.9>40.6	
+6706	curve	Torque Reduction Ignition Retard vs RPM (Knock Retard up to 7Fh)	22		398: cold tip in 116.2>118.7; 208: after start 39.9>41.0	
+6732	curve	Torque Reduction Ignition Retard vs RPM (Knock Retard Above 7Fh)	22		398: cold tip in 116.2>118.4; 208: after start 39.9>41.0	
+675E	curve	Torque Reduction Ignition Retard vs RPM (Stage 2) (Knock Retard up to 7Fh)	22		398: cold tip in 116.2>119.7; 208: after start 39.9>41.0	
+678A	curve	Torque Reduction Ignition Retard vs RPM (Stage 2) (Knock Retard Above 7Fh)	22		398: cold tip in 116.2>120.0; 208: after start 39.9>41.0	
+67BC	curve	Cylinder Cut Recovery Fuel vs Coolant Temperature	7		14F: cranking 255.0>191.0; 398: cold tip in 116.2>119.4; 208: after start 39.9>40.6	
+67D1	curve	Torque Reduction Base Ignition vs RPM (High Cam)	22		398: cold tip in 116.2>119.4; 208: after start 39.9>41.0	
+67FD	curve	Torque Reduction Base Ignition vs RPM (Low Cam)	22		398: cold tip in 116.2>119.7; 208: after start 39.9>41.0	
+6829	curve	Idle Valve Base Opening vs Coolant Temp (Manual)	16	cold cruise: iacv 30.8>31.8% | cold tip in: iacv 30.5>31.5% | cold pull: iacv 28.3>29.2% | cold lift off: iacv 28.5>29.4% | cool idle: iacv 28.7>29.6% | tepid idle: ia
+6844	curve	Idle Valve Base Opening vs Coolant Temp (Automatic)	13		398: cold pull 123.7>125.8; 208: cold cruise 40.8>40.0	
+685F	curve	Idle Valve Opening While Cranking vs Coolant (Manual)	15	cranking: iacv 33.7>37.2% | after start: iacv 33.1>36.2% | cold idle: iacv 30.2>32.0% | cold lift off: inj1 2403>8374us, injections 264>238, fuel stops,resumes at
+687A	curve	Idle Valve Opening While Cranking vs Coolant (Automatic)	16		398: cold tip in 116.2>118.9; 208: after start 39.9>40.5	
+6895	curve	After-Start Idle Valve Base Opening vs Coolant (Manual)	17		266: cranking 0.0>192.0; 2FA: cranking 0.0>192.0; 290: cold idle 132.0>227.0; 28E: cold idle 188.0>105.0; 28F: cold idle 45.0>51.0; 267: cool idle 19.9>24.8; 2
+68B0	curve	After-Start Idle Valve Base Opening vs Coolant (Automatic)	15		398: cold pull 123.7>125.3	
+68F5	curve	High Engine Speed Flag Clear Speed vs Coolant Temperature	7	cool idle: iacv 28.7>28.2% | tepid idle: iacv 29.6>29.2%	13A: cool idle 125.0>34.3; 25E: cold pull 164.1>102.1; 288: cold lift off 81.8>142.1; 28A: cold lift o
+6903	curve	High Engine Speed Flag Set Speed vs Coolant Temperature	7		13A: cool idle 125.0>54.2; 262: cold pull 96.0>160.3; 288: cold pull 105.2>154.9; 28A: cold pull 105.9>155.2; 260: cold pull 108.3>156.2; 297: cold tip in 154.0
+6911	curve	Off-Idle Engine Speed vs Coolant, Lower (After Start)	7		296: after start 146.0>182.0; 398: cranking 116.5>118.6; 20A: cold idle 25.6>26.7; 208: after start 39.9>39.2	
+691F	curve	Off-Idle Engine Speed vs Coolant, Upper (After Start)	7		297: after start 154.0>192.0; 398: cold tip in 116.2>113.8; 20E: cold idle 136.0>136.9; 208: cold idle 50.1>50.8	
+69A5	curve	Idle Valve Open-Loop Air Addition vs Intake Air Temp	6		28A: cold lift off 81.8>136.6; 288: cold lift off 81.8>136.7; 262: cold lift off 93.8>148.7; 25E: cold lift off 157.1>107.9; 09C: cold lift off 59.4>107.6; 380: co
+69B7	curve	Idle Valve Open-Loop Air Addition vs Intake Temp (A/C On)	8		398: cold tip in 116.2>118.0; 208: cold idle 50.1>50.8	
+69C9	curve	Idle Learning Vacuum Threshold Offset vs Barometer	2		398: cold pull 123.7>125.9	
+69CD	curve	Idle Speed Drop Catch Speed vs Coolant Temperature	7		2C2: cold tip in 253.1>0.0; 22B: cold tip in 202.5>12.1; 37B: cranking 146.0>182.0; 28C: cool idle 124.0>136.2; 0B6: tepid idle 94.3>84.4; 123: tepid idle 2.2>11.8; 
+69DB	curve	Idle Speed Drop Catch Minimum Drop Rate vs Coolant Temp	7		398: cold pull 123.7>126.0; 208: cold cruise 40.8>40.0	
+69F0	curve	Idle Speed Drop Catch Window vs Coolant Temperature	7		2C2: cold pull 253.2>189.2; 298: cranking 255.0>191.0; 123: tepid idle 2.2>34.6; 21B: tepid idle 2.2>34.6; 13A: tepid idle 5.3>30.9; 380: cold lift off 160.6>145.8;
+69FE	curve	Idle Speed Drop Catch Gain vs Coolant Temperature	7		292: cold pull 37.6>17.1; 123: tepid idle 2.2>16.0; 21B: tepid idle 2.2>16.0; 380: cold lift off 160.6>147.0; 28D: cool idle 123.4>133.5; 28C: cool idle 124.0>133.2; 
+6A0C	curve	Idle Speed Drop Catch Gain vs Coolant Temp (A/C On)	7		398: cold pull 123.7>126.6	
+6A1A	curve	Alternator Load Speed Factor (ELD, Idle Target Low)	6		398: cranking 116.5>114.4	
+6A26	curve	Alternator Load Speed Factor (ELD, Idle Target Mid)	6		398: cold tip in 116.2>118.7; 208: cold idle 50.1>50.8	
+6A32	curve	Alternator Load Speed Factor (ELD, Idle Target High)	6	after start: iacv 33.1>34.5% | cold idle: iacv 30.2>31.1% | cold cruise: iacv 30.8>31.7% | cold tip in: iacv 30.5>31.4% | cold pull: iacv 28.3>29.2% | cold lift off
+6A3E	curve	Alternator Load Speed Factor (No ELD, Idle Target Low)	6		398: cold tip in 116.2>117.9; 208: cold idle 50.1>50.8	
+6A4A	curve	Alternator Load Speed Factor (No ELD, Idle Target High)	6		398: cold tip in 116.2>118.1; 208: cold idle 50.1>50.7	
+6A56	curve	Idle Valve Alternator Load Addition (ELD, Target Low)	9		398: cold pull 123.7>130.1; 208: after start 39.9>40.9	
+6A68	curve	Idle Valve Alternator Load Addition (ELD, Target Mid)	8		398: cranking 116.5>114.8	
+6A7A	curve	Idle Valve Alternator Load Addition (ELD, Target High)	9	after start: iacv 33.1>33.9% | cold idle: iacv 30.2>30.8% | cold cruise: iacv 30.8>31.4% | cold tip in: iacv 30.5>31.1% | cold pull: iacv 28.3>28.8% | cold lift o
+6A8C	curve	Idle Valve Alternator Load Addition (No ELD, Target Low)	8		398: cranking 116.5>115.0	
+6A9E	curve	Idle Valve Alternator Load Addition (No ELD, Target High)	9		398: cold tip in 116.2>114.7	
+6AB0	curve	Idle Valve Alternator Load Addition Coolant Factor	4		268: tepid idle 198.6>37.6; 295: cool idle 182.7>45.1; 28A: cold idle 220.4>85.2; 288: cold idle 220.4>85.2; 28E: cold idle 188.0>55.0; 262: cold idle 217.9>86.2; 29
+6ABA	curve	Idle Valve A/C Addition vs Intake Air Temp (Automatic)	9		398: cold pull 123.7>129.4; 208: after start 39.9>41.0	
+6AC9	curve	Idle Valve A/C Addition vs Intake Air Temp (Manual)	9		398: cold pull 123.7>129.1; 208: after start 39.9>41.0	
+6AD8	curve	Idle Valve A/C Addition Speed Factor	3		398: cold pull 123.7>128.5; 208: after start 39.9>41.0	
+6AE2	curve	Idle Valve In-Gear Addition vs Coolant Temp (Automatic)	15		398: cold tip in 116.2>119.3; 208: after start 39.9>40.7	
+6B11	curve	Dashpot Step vs Throttle Closing Rate (Automatic)	2		398: cold pull 123.7>125.3	
+6B17	curve	Dashpot Step vs Throttle Closing Rate (Manual)	2		13A: cool idle 125.0>34.6; 123: tepid idle 2.2>27.2; 21B: tepid idle 2.2>27.2; 30E: tepid idle 110.4>121.5; 20D: tepid idle 25.5>17.1; 084: tepid idle 111.5>103.4; 380: 
+6B1D	curve	Dashpot Maximum Opening vs Engine Speed	6		398: cold tip in 116.2>118.3; 084: cool idle 106.9>105.2; 208: cold idle 50.1>50.7	
+6B2C	curve	Dashpot Minimum Opening vs Engine Speed (Manual)	9	cold cruise: iacv 30.8>31.4% | cold tip in: iacv 30.5>31.2% | cold pull: iacv 28.3>29.1%	262: cold pull 96.0>183.2; 26C: cold pull 54.7>129.7; 13A: cool idle 125.0>56.5
+6B3B	curve	Dashpot Minimum Opening vs Engine Speed (Manual, A/C On)	10		398: cold tip in 116.2>118.1; 208: cold idle 50.1>50.8	
+6B4A	curve	Idle Valve Opening on Deceleration vs Speed (High Cam)	9		398: cold tip in 116.2>118.8; 208: cold idle 50.1>50.8	
+6B62	curve	Idle Valve Opening on Deceleration vs Speed (Low Cam)	9			
+6B7A	curve	Idle Valve After-Start Air vs Coolant Temperature	10	cranking: iacv 33.7>35.6% | after start: iacv 33.1>34.8% | cold idle: iacv 30.2>31.3% | cold cruise: iacv 30.8>31.7%	274: cranking 155.4>72.5; 280: cranking 155.4>72.
+6B8C	curve	Idle Valve After-Start Air Decay Step (Fast)	6		398: cold pull 123.7>126.3; 208: after start 39.9>40.6	
+6B9E	curve	Idle Valve After-Start Air Decay Step (Slow)	6	after start: iacv 33.1>32.6% | cold idle: iacv 30.2>29.0%	098: cold idle 100.1>230.3; 292: cold idle 100.1>230.3; 274: cold cruise 60.9>0.0; 280: cold cruise 60.8>0.0; 25E:
+6BB0	curve	Idle Valve Air Addition vs Intake Air Temperature	6		13A: cool idle 125.0>27.7; 28C: cold idle 144.6>189.5; 28D: cold idle 144.4>189.3; 292: cold pull 37.6>17.1; 084: cold tip in 106.1>92.7; 380: cold lift off 160.6>148
+6BC2	curve	Idle Valve Barometric Correction Factor	2	cranking: iacv 33.7>41.0% | after start: iacv 33.1>42.1% | cold idle: iacv 30.2>42.1% | cold cruise: iacv 30.8>42.1% | cold tip in: iacv 30.5>42.1% | cold pull: iacv 28.3>38.6% 
+6BC6	curve	Idle Valve Altitude Air Reference vs Coolant (Manual)	13	cranking: iacv 33.7>34.4% | after start: iacv 33.1>33.8% | cold idle: iacv 30.2>30.6% | cold cruise: iacv 30.8>31.3% | cold tip in: iacv 30.5>31.0% | cold pull: i
+6BE1	curve	Idle Valve Altitude Air Reference vs Coolant (Automatic)	13		398: cold tip in 116.2>119.2; 208: after start 39.9>40.8	
+6C7A	curve	Ignition Dwell vs RPM	8	after start: ign 4541>5712us | cold idle: ign 4535>5706us | cold cruise: ign 3996>5012us | cold tip in: ign 3776>4730us | cold pull: ign 3272>4066us | cold lift off: ign 4109>5122us | cool idle: 
+6C8A	curve	Ignition Dwell Battery Voltage Factor	9	after start: ign 4541>5639us | cold idle: ign 4535>5627us | cold cruise: ign 3996>5011us | cold tip in: ign 3776>4689us | cold pull: ign 3272>4060us | cold lift off: ign 4109>5093
+6C9E	curve	Ignition Delay Compensation Advance vs RPM	7	after start: ign 137.5>137.0deg | cold idle: ign 139.0>138.5deg | cold tip in: ign 142.7>141.8deg | cold pull: ign 141.1>140.6deg | cool idle: ign 150.9>150.4deg | tepid idle
+6D6C	curve	Open-Loop Ignition Advance vs RPM	6		13A: cool idle 125.0>21.1; 123: tepid idle 2.2>31.0; 21B: tepid idle 2.2>31.0; 380: cold lift off 160.6>146.1; 082: tepid idle 116.9>125.4; 202: cold pull 200.3>208.2; 20C: cold lift
+6D78	curve	Open-Loop Ignition Advance vs RPM (Sustained Load)	6		398: cold pull 123.7>126.3	
+6D84	curve	Tip-In Ignition Retard Throttle Limit vs Engine Speed	7		231: cranking 142.1>137.0; 398: cold pull 123.7>122.3; 208: after start 39.9>41.1	
+6D92	curve	Tip-In Ignition Retard vs Engine Speed	7		398: cold pull 123.7>125.5; 208: after start 39.9>40.5	
+6DA5	curve	Tip-In Ignition Retard Throttle Factor	6		398: cold pull 123.7>129.6; 208: after start 39.9>40.8	
+6DB1	curve	High Vacuum Ignition Retard vs RPM	9		398: cold pull 123.7>125.8	
+6DC3	curve	A/T Brake Stall Ignition Retard vs Throttle	6		398: cold pull 123.7>128.3	
+6DD7	curve	MAP Sensor Failure Substitute MAP vs Throttle	2		398: cold pull 123.7>126.5	
+6DE0	curve	Idle Valve Fault Check Upper Current vs Battery	4		20D: cool idle 22.8>24.5; 20E: cold pull 120.2>121.8; 20A: cold tip in 41.5>40.3; 398: cold cruise 126.8>127.6; 208: cold idle 50.1>50.8	
+6DE6	curve	Idle Valve Fault Check Lower Current vs Battery	4		20E: cold idle 136.0>141.3; 20A: cold cruise 41.8>44.2; 398: after start 125.1>123.9; 20F: cold cruise 71.1>72.0; 208: cold idle 50.1>50.6	
+6DEC	curve	Idle Valve Fault Fuel Cut RPM vs Throttle	2		398: cold pull 123.7>126.2; 208: after start 39.9>40.5	
+6F89	curve	EGR Valve Command vs RPM (Test Mode)	6		208: after start 39.9>41.0; 398: cold pull 123.7>124.7	
+60E5	block	Adjuster Input Option Bits	1	after start: ign 137.5>135.6deg, ign 4541>4618us | cold idle: ign 139.0>135.9deg, ign 4535>4607us | cold tip in: ign 142.7>136.6deg, ign 3776>3862us | cold pull: ign 141.1>137.7deg, ign 3272
+60F6	block	Serial Data Idle Valve Byte Half Scale	2		3A9: cranking 199.2>99.1; 123: cranking 58.2>104.3; 21B: cranking 58.2>104.3; 09C: cranking 123.3>93.9; 28D: cold pull 135.5>109.8; 28C: cold pull 140.8>116.1; 13A: tepid idle 5
+6116	block	Unused Bytes 6116 to 611D	8		398: cold pull 123.7>126.5	
+6437	block	Unused Bytes 6437 to 643A	0			nothing to change
+6493	block	Rev Limit Resume (Low Cam) (Whole Entry)	6		398: cold pull 123.7>125.7; 1A6: cranking 1.0>3.0; 1A7: cranking 1.0>3.0	
+6499	block	Rev Limit Cut (Low Cam) (Whole Entry)	6	cold cruise: inj1 8004>8661us, injections 417>209 | cold tip in: inj1 13595>14258us, injections 178>90 | cold pull: inj1 15904>15603us, injections 899>448 | cold lift off: inj1 24
+649F	block	Rev Limit Resume (High Cam) (Whole Entry)	6		398: cold pull 123.7>125.7	
+64A5	block	Rev Limit Cut (High Cam) (Whole Entry)	4		398: cranking 116.5>114.8	
+6C9C	block	Ignition Dwell Battery Voltage Factor: Bytes 6C9C to 6C9D	2		398: cold pull 123.7>124.7	
+6DD4	block	Unused Bytes 6DD4 to 6DD6	0			nothing to change
+6F24	block	Fault Confirmation Delay per Fault Index	26		398: cold pull 123.7>126.9	
+6F55	block	Fault Code Numbers by Fault Index	49		398: cold pull 123.7>128.2; 208: after start 39.9>40.7	
+6F86	block	Data Link Identification Bytes	3		3A4: cranking 64.0>66.0; 3A5: cranking 148.0>150.0; 3A6: cranking 5.0>7.0; 398: cold pull 123.7>125.0	
+6F95	block	Fault Recovery Counter Limits (Fault Bits 39-43)	5		13A: cold tip in 128.0>0.0; 28D: cold idle 144.4>77.7; 28C: cold idle 144.6>77.9; 123: tepid idle 2.2>41.0; 21B: tepid idle 2.2>41.0; 0AC: cool idle 203.0>190.0; 20F: 
+6F9A	block	Injection Done Flag Reset Mask by Crank Position	4	cranking: inj1 49738>56797us, injections 14>4, fuel stops,resumes at stop 250 resume 250>stop 250 rpm | after start: inj1 6506>62187us, injections 425>0, fuel stops,res
+6FB2	block	Injection Phase by Crank Position Counter	30	after start: inj1 6506>6462us | cold tip in: inj1 13595>13551us | cold lift off: inj1 2403>8373us, injections 264>239, fuel stops,resumes at stop 3802 resume 2519>stop 3893 r
+6FF0	block	Unused Bytes 6FF0 to 6FFF	0			nothing to change

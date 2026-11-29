@@ -6,8 +6,6 @@ build/emu/snap2/
 build/*-before*.toml
 build/*-before*.tsv
 build/emu/*/v*
-# The P28 surveys are still running; added when they finish
-build/emu/p28-*
 # Names extracted from another program's source
 build/ectune-names.tsv
 # Coverage set-ups: the recordings and RAM summaries are remade by build/emu/cover/run.py;

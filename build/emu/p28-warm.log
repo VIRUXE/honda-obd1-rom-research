@@ -1,0 +1,291 @@
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/p28-warm\base.csv
+7050	param	Fuel Map (Low Cam)	200	after start: inj1 3106>3693us | idle: inj1 2363>2805us | idle ac: inj1 2653>3165us | cruise: inj1 4700>5713us | cruise lean: inj1 5232>6395us | cruise rich: inj1 4565>5560us | tip in: inj1 8444>10
+7122	param	Fuel Map (High Cam)	200	full throttle: inj1 11056>11712us | lift off: inj1 11410>12666us	140: full throttle 151.8>186.4; 3B6: full throttle 167.2>133.2; 3B8: full throttle 167.2>133.2; 3BA: full throttle 167.2>133.2; 3B
+72E4	param	Ignition Map (Low Cam)	200	after start: ign 168.8>162.3deg | idle: ign 173.6>168.4deg | idle ac: ign 173.7>168.5deg | cruise: ign 152.1>143.0deg | cruise lean: ign 152.6>142.7deg | cruise rich: ign 152.6>142.7deg | tip 
+73AC	param	Ignition Map (High Cam)	200	full throttle: ign 155.6>151.1deg | lift off: ign 149.1>148.1deg	09F: full throttle 135.3>95.9; 357: full throttle 135.2>95.8; 35D: full throttle 135.2>95.8; 35F: full throttle 142.1>102.7; 2
+71F4	param	Fuel Map (Low Cam, EGR On)	110		398: cruise rich 116.6>120.5	
+726C	param	Fuel Map (High Cam, EGR On)	110		398: cruise rich 116.6>120.1	
+7474	param	Ignition Map (Low Cam, EGR On)	110		398: cruise rich 116.6>120.0; 208: low battery 34.5>35.3	
+74E2	param	Ignition Map (High Cam, EGR On)	110		398: idle ac 121.2>123.3; 208: idle ac 40.5>41.1	
+7550	param	Open Loop Enrichment Map (Low Cam)	200	full throttle: inj1 11056>11681us	28C: low battery 49.0>251.0; 28D: low battery 49.0>251.0; 158: full throttle 98.1>137.0; 196: full throttle 167.4>152.4; 3B6: full throttle 167.2>
+7618	param	Open Loop Enrichment Map (High Cam)	200	full throttle: inj1 11056>11966us | lift off: inj1 11410>13002us | idle again: inj1 2531>2551us	3B4: full throttle 83.4>135.2; 158: full throttle 98.1>149.2; 3A2: full throttle 76
+76E0	param	EGR Valve Lift Target Map	200		398: cruise rich 116.6>120.4; 208: low battery 34.5>35.1	
+6D1C	param	Minimum Ignition Advance (High Cam)	20		24C: full throttle 27.0>33.2; 398: cruise rich 116.6>117.9; 208: load 38.1>38.7	
+6D30	param	Minimum Ignition Advance (High Cam, Torque Reduction)	20		398: load 124.4>123.1; 208: low battery 34.5>35.0	
+6D44	param	Minimum Ignition Advance (Low Cam)	20		398: cruise rich 116.6>119.0; 24C: after start 0.0>2.0	
+6D58	param	Minimum Ignition Advance (Low Cam, Torque Reduction)	20		398: cruise rich 116.6>119.0	
+6DF0	param	Knock Control Failsafe Retard (High Cam)	20		398: cruise rich 116.6>121.4; 208: idle ac 40.5>39.7	
+6E04	param	Knock Control Failsafe Retard (Low Cam)	20		398: cruise rich 116.6>121.2; 208: idle ac 40.5>39.7	
+60E6	flag	VTEC Enabled	1	cranking: VTEC series 95%>0% (first high at 300>- rpm) | after start: VTEC series 100%>0% (first high at 1000>- rpm) | idle: VTEC series 100%>0% (first high at 800>- rpm) | idle ac: VTEC series 100%>0% (fi
+60E7	flag	Knock Sensor Enabled	1	cruise lean: MIL 0%>9% (first high at ->2500 rpm) | cruise rich: MIL 0%>100% (first high at ->2500 rpm) | tip in: MIL 0%>100% (first high at ->2600 rpm) | load: MIL 0%>100% (first high at ->3500 rp
+60E8	flag	Oxygen Sensor Heater Enabled	1	cranking: O2 heater off 17%>100% (first high at 300>300 rpm) | after start: O2 heater off 0%>100% (first high at ->1000 rpm) | idle: O2 heater off 0%>100% (first high at 800>800 rpm) | idle
+60E9	flag	Barometric Sensor Enabled	1	cranking: inj1 6819>7345us | after start: inj1 3106>3053us | idle: inj1 2363>2303us | idle ac: inj1 2653>2588us, iacv 27.2>26.8% | cruise: inj1 4700>4602us | cruise lean: inj1 5232>5098us | cr
+60EC	flag	Injector Test Disabled	1	full throttle: fuel stops,resumes at stop 7565>stop 7559 rpm	28C: lift off 124.9>66.9; 28D: lift off 67.0>9.8; 26C: lift off 41.4>3.7; 29A: lift off 32.0>60.7; 20F: idle ac 89.7>67.6; 13A: idle 1
+60F0	flag	EGR Enabled	1		3EC: cranking 0.0>255.0; 3ED: cranking 0.0>255.0; 2ED: full throttle 0.0>254.7; 2A1: cranking 0.0>147.0; 216: cranking 83.0>211.0; 11E: cranking 83.0>211.0; 124: idle 64.0>192.0; 21C: idle 64.0>192.0; 0B6:
+7CB8	flag	A/T Throttle Ignition Advance Enable	1		28C: low battery 49.0>20.0; 28D: low battery 49.0>20.0; 13A: idle 101.1>120.5; 080: idle 143.8>128.9; 201: idle again 233.9>247.4; 1A3: hot air 206.0>193.1; 1C5: cruise lean 209.9>
+7E02	flag	Debug Mode: High-Cam Ignition Map Always (Flag 227h.5)	1			
+60EA	flag	Ignore Gearbox Variant Strap (Use Alternate Strap Bit)	1	cranking: iacv 24.7>25.2% | after start: iacv 23.6>24.1% | idle: iacv 21.5>22.2% | idle ac: iacv 27.2>28.1% | cruise: iacv 24.8>25.3% | cruise lean: iacv 24.9>25.4
+60EB	flag	Oxygen Sensor Enabled	1	cranking: iacv 24.7>25.6%, O2 heater off 17%>100% (first high at 300>300 rpm) | after start: iacv 23.6>24.7%, O2 heater off 0%>100% (first high at ->1000 rpm) | idle: inj1 2363>2288us, iacv 21.5>2
+60ED	flag	Load Ignition Retard Enable (Moving, Above 1750 rpm)	1	full throttle: fuel stops,resumes at stop 7565>stop 7553 rpm	227: cranking 146.0>18.0; 292: full throttle 80.9>117.6; 100: cruise rich 31.3>3.5; 28C: low battery 49.
+60EE	flag	Part-Load Fuel Map Extended Region Enable	1	full throttle: fuel stops,resumes at stop 7565>stop 7559 rpm	28C: lift off 124.9>66.9; 28D: lift off 67.0>9.8; 26C: lift off 41.4>3.7; 29A: lift off 32.0>60.7; 082: tip in 105.
+60EF	flag	Speed Limiter Always On	1		1DD: load 0.0>40.0; 380: idle again 133.8>112.9; 20F: idle ac 89.7>71.6; 28C: low battery 49.0>67.0; 28D: low battery 49.0>67.0; 09C: cruise 135.0>118.5; 20C: idle ac 91.2>75.5; 08C: load 166.5
+60F1	flag	Brake-Switch Alternator Control and P1.6 Output Enable	1		28C: low battery 49.0>249.0; 28D: low battery 49.0>249.0; 09C: cruise lean 58.0>83.4; 20F: idle ac 89.7>68.4; 380: hot air 135.4>154.4; 20C: idle ac 91.2>72.3; 13
+60F2	flag	Speed Limiter Disabled	1		31B: cruise lean 0.0>255.0; 3AD: cranking 0.0>128.0; 1DD: load 0.0>40.0; 380: key on 101.0>138.0; 25A: key on 135.2>102.1; 09A: low battery 52.3>83.3; 394: tip in 108.9>137.0; 28C: low battery 4
+60F3	flag	Shift-Up Indicator by Variant Strap Enable	1	key on: interlock 100%>31% (first high at 0>0 rpm) | cranking: O2 heater off 17%>100% (first high at 300>300 rpm) | after start: O2 heater off 0%>100% (first high at ->1000 rp
+60F4	flag	Specification Code 20h Select	1	full throttle: fuel stops,resumes at stop 7565>stop 7570 rpm	28C: lift off 124.9>67.0; 28D: lift off 67.0>9.8; 20F: hot air 82.6>30.2; 20C: hot air 78.6>30.9; 082: hot air 128.3>175.5; 26C
+60F5	flag	Specification Code 02h Select	1	full throttle: fuel stops,resumes at stop 7565>stop 7570 rpm	28C: lift off 124.9>66.9; 28D: lift off 67.0>9.7; 0A8: idle again 4.0>60.0; 0AC: idle again 117.0>172.0; 26C: lift off 41.4>3.7
+60F8	flag	Individual Cylinder Fuel Trim Enable	1		088: after start 1.3>202.2; 089: after start 0.4>97.4; 082: tip in 105.6>163.8; 20C: tip in 89.2>49.8; 394: tip in 108.9>140.8; 20F: tip in 78.4>46.6; 28C: low battery 49.0>20.0; 2
+60F9	flag	Fan Output Coolant Temperature Control Disable	1	cranking: fan off 100%>11% (first high at 300>300 rpm) | after start: fan off 100%>0% (first high at 1000>- rpm) | idle: fan off 100%>0% (first high at 800>- rpm) | idle a
+60FA	flag	VTEC Speed Check Disabled	1	full throttle: fuel stops,resumes at stop 7565>stop 7553 rpm	09C: cruise lean 58.0>90.5; 380: cruise lean 86.2>62.2; 13A: idle 101.1>120.2; 207: low battery 255.0>238.2; 206: low battery 253.0
+60FB	flag	Test Mode	1	key on: MIL 69%>100% (first high at 0>0 rpm) | cranking: iacv 24.7>27.6%, MIL 0%>100% (first high at ->300 rpm) | after start: inj1 3106>3079us, ign 168.8>167.9deg, iacv 23.6>26.0%, MIL 0%>100% (first high at
+60FC	flag	Automatic Gearbox	1		398: cranking 119.4>118.1	
+60FD	flag	Speed Limiter in Test Mode	1			
+60FE	flag	Debug Mode: Calibration Set Select (O2/Idle Tables)	1		398: cranking 119.4>118.1	
+60FF	flag	Debug Mode: Electrical Load Detector Fitted	1		398: cranking 119.4>118.1	
+6100	flag	Debug Mode: Torque Reduction Input Fitted (A/D Channel 5)	1			
+6101	flag	Debug Mode: Unused Strap Substitute (No Effect)	1			
+6102	flag	Debug Mode: Shift-Up Indicator Enable	1			
+6103	flag	Debug Mode: No A/T Lock-Up Control	1			
+6104	flag	O2 Feedback Inhibit (Debug Mode) or Strap Enable	1			
+6105	flag	Debug Mode: Serial Data Link Enable	1			
+649B	scalar	Rev Limit Cut (Low Cam)	2		1A4: cranking 253.0>60.0; 28C: low battery 49.0>77.0; 28D: low battery 49.0>77.0; 380: idle again 133.8>116.2; 207: hot air 255.0>238.2; 206: low battery 253.0>236.4; 201: low battery 248.0>2
+6495	scalar	Rev Limit Resume (Low Cam)	1		1A6: cranking 1.0>65.0; 28C: low battery 49.0>77.0; 28D: low battery 49.0>77.0; 380: idle again 133.8>116.2; 207: hot air 255.0>238.2; 206: low battery 253.0>236.4; 201: low battery 248.0>
+64A7	scalar	Rev Limit Cut (High Cam)	2	full throttle: inj1 11056>11094us, injections 1504>1186, fuel stops,resumes at stop 7565>stop 7446 rpm	1A4: full throttle 253.0>144.4; 28C: lift off 124.9>67.3; 28D: lift off 67.0>10.8; 201: 
+64A1	scalar	Rev Limit Resume (High Cam)	1		28C: lift off 124.9>68.0; 28D: lift off 67.0>13.1; 1A6: full throttle 1.0>37.0; 380: hot air 135.4>122.0; 20F: low battery 81.2>69.6; 208: low battery 34.5>43.1; 272: lift off 188.9>180.5
+6542	grid	VTEC Switch Points	8	full throttle: inj1 11056>10891us, VTEC solenoid 58%>0% (first high at 4879>- rpm) | lift off: inj1 11410>11180us, VTEC solenoid 27%>0% (first high at 6000>- rpm)	3B4: full throttle 83.4>159.2; 3AC: 
+62C7	grid	Individual Cylinder Fuel Trim	4		398: cruise rich 116.6>121.3; 208: hot air 40.6>41.6	
+6CD6	grid	Ignition Temperature Correction MAP Blend Points	4	full throttle: fuel stops,resumes at stop 7565>stop 7553 rpm	28C: low battery 49.0>78.0; 28D: low battery 49.0>78.0; 380: idle again 133.8>124.5; 208: hot air 40.6>33.3;
+6CB8	grid	Part Load Ignition Retard MAP Fade Points	2		28C: low battery 49.0>91.0; 28D: low battery 49.0>91.0; 380: idle again 133.8>113.3; 201: idle again 233.9>246.3; 207: idle again 241.0>252.4; 206: idle again 240.3>250.5; 1A3
+78B1	grid	Coolant Fuel Correction MAP Blend Points	12		398: low battery 123.0>125.1; 208: idle ac 40.5>41.1	
+794D	grid	Dashpot Step Gear Factor (Manual)	5		398: cruise rich 116.6>118.2	
+6106	grid	Injection Timing Position by Coolant and Vacuum	6	tip in: inj1 8444>8464us | full throttle: fuel stops,resumes at stop 7565>stop 7570 rpm | idle again: inj1 2531>2463us	106: load 217.5>3.2; 28C: lift off 124.9>67.1; 28D:
+610C	grid	MAP Prediction Delta Dead Band and Limit	4		398: cruise rich 116.6>120.8; 208: idle ac 40.5>39.6	
+6110	grid	MAP Prediction Gain (Rising, Falling) by MAP Band	6		398: cruise rich 116.6>125.5; 208: cranking 44.6>43.5	
+6187	grid	After-Start Enrichment Decay Rates (Manual)	6	after start: inj1 3106>3069us | idle: inj1 2363>2348us | full throttle: fuel stops,resumes at stop 7565>stop 7559 rpm	171: after start 0.0>73.7; 28C: lift off 124.9>66.9; 28D
+618F	grid	After-Start Enrichment Decay Rates (Auto, Park/Neutral)	6		398: cruise rich 116.6>126.8; 208: cranking 44.6>43.6	
+6197	grid	After-Start Enrichment Decay Rates (Auto, In Gear)	5		398: cranking 119.4>133.1; 208: hot air 40.6>41.7	
+61B7	grid	Long Term Fuel Trim Learning Rates	6		306: cruise rich 0.0>128.0; 307: tip in 120.0>16.0; 30B: cruise lean 124.0>209.0; 308: cruise lean 149.0>217.0; 304: tip in 139.0>174.0; 398: cranking 119.4>127.5; 309: cruise lean 1
+61CF	grid	Closed Loop Integral Step	12	idle: inj1 2363>2388us | idle ac: inj1 2653>2699us | cruise: inj1 4700>4815us | cruise rich: inj1 4565>4427us | tip in: inj1 8444>8101us | load: inj1 9662>9645us | idle again: inj1 2531>2577u
+61E7	grid	Closed Loop Proportional Step	20	cruise rich: inj1 4565>4536us | tip in: inj1 8444>8386us | full throttle: fuel stops,resumes at stop 7565>stop 7559 rpm	307: cruise rich 170.0>74.0; 28C: lift off 124.9>67.0; 28D: lift of
+61FF	grid	Closed Loop Integral Step (Second Set)	12		398: cruise rich 116.6>127.5; 208: cruise 42.3>41.2	
+6217	grid	Closed Loop Proportional Step (Second Set)	20		398: cruise rich 116.6>129.5; 208: cranking 44.6>43.6	
+632E	grid	Acceleration Enrichment Decay Thresholds and Rate	36	tip in: inj1 8444>8461us | full throttle: fuel stops,resumes at stop 7565>stop 7559 rpm	28C: lift off 124.9>67.3; 28D: lift off 67.0>9.7; 26C: lift off 41.4>3.7; 29A: 
+64A9	grid	Speed Limiter RPM Thresholds by Gear	2		398: cruise rich 116.6>118.1	
+64B5	grid	Fuel Trim by Adjustment Input	22	after start: inj1 3106>3688us | idle: inj1 2363>2807us | idle ac: inj1 2653>3166us | cruise: inj1 4700>5715us | cruise lean: inj1 5232>6394us | cruise rich: inj1 4565>5563us | tip in: inj
+64CD	grid	Closed Loop Step by Adjustment Input	48	tip in: inj1 8444>8516us	17A: cranking 0.0>128.0; 178: cranking 0.0>64.0; 380: idle again 133.8>119.6; 201: idle again 233.9>246.6; 207: idle again 241.0>252.4; 206: idle again 240
+64FD	grid	Closed Loop Step by Adjustment Input (Automatic)	48		398: cruise rich 116.6>121.2; 208: idle ac 40.5>39.7	
+652D	grid	Gear Detection Thresholds	5		28C: lift off 124.9>67.0; 28D: lift off 67.0>9.7; 26C: lift off 41.4>3.9; 29A: lift off 32.0>60.7; 252: load 102.0>127.9; 09C: cruise lean 58.0>74.9; 207: low battery 255.0>238.2; 206: low ba
+6535	grid	EGR Command Scaling by Analog Input	1		392: cranking 128.0>160.0; 398: cruise rich 116.6>120.7; 208: idle ac 40.5>39.7	
+65E4	grid	A/T Gear Estimate Ratio Limits by Gear	15		398: idle ac 121.2>122.7	
+66EA	grid	Torque Reduction Request Level Thresholds	28		398: cranking 119.4>120.3	
+67B6	grid	Torque Reduction Fuel Cut Cylinder Pattern	5		398: cruise rich 116.6>121.8	
+692D	grid	Idle Feedback Small Error Limit vs Target (Below Target)	18		0A8: idle again 4.0>29.0; 0AC: idle again 117.0>142.0; 08C: load 166.5>145.0; 10E: load 22.0>3.5; 1A3: cruise rich 200.3>218.7; 10F: load 19.5>2.6; 13A: idle 1
+6949	grid	Idle Feedback Small Error Limit vs Target (Above Target)	18		08C: load 166.5>134.5; 0A8: idle again 4.0>35.0; 0AC: idle again 117.0>148.0; 1A3: cruise rich 200.3>227.6; 28C: low battery 49.0>23.0; 28D: low battery 49.0>2
+6965	grid	Idle Feedback High Speed Error Threshold vs Idle Target	20		13A: cruise 128.0>0.0; 28C: lift off 124.9>66.9; 28D: lift off 67.0>9.9; 26C: lift off 41.4>3.7; 29A: lift off 32.0>60.7; 207: hot air 255.0>238.2; 206: low bat
+6981	grid	Idle Feedback Gains (Small RPM Error)	4		28C: lift off 124.9>67.3; 28D: lift off 67.0>9.6; 26C: lift off 41.4>3.7; 29A: lift off 32.0>60.7; 09C: tip in 99.2>115.2; 0A8: idle again 4.0>20.0; 0AC: idle again 117.0>133.0; 2
+6987	grid	Idle Feedback Gains (Large RPM Error)	6	full throttle: fuel stops,resumes at stop 7565>stop 7559 rpm	28C: lift off 124.9>67.0; 28D: lift off 67.0>9.8; 26C: lift off 41.4>3.7; 29A: lift off 32.0>60.7; 08C: load 166.5>145.
+698D	grid	Idle Feedback Gains (After Start, RPM Above Target)	5		13A: cruise 128.0>0.0; 380: after start 146.2>112.8; 08C: load 166.5>138.7; 25E: after start 138.6>114.9; 1A3: cruise rich 200.3>220.5; 0A8: idle again 4.0>24.0; 10E
+6993	grid	Idle Feedback Gains (Vehicle Moving or RPM High)	3	full throttle: fuel stops,resumes at stop 7565>stop 7553 rpm	288: low battery 6.0>236.0; 28A: low battery 6.0>236.0; 262: tip in 36.8>213.8; 28D: lift off 67.0>197.9; 26
+6999	grid	Idle Feedback Gains (Default)	3		398: cruise rich 116.6>119.9; 208: idle ac 40.5>39.8	
+699F	grid	Idle Feedback Gains (After Brake Release)	5		398: cruise rich 116.6>119.8; 208: idle ac 40.5>39.7	
+6AFD	grid	Idle Valve In-Gear Addition vs Idle Target (Automatic)	15		398: cruise rich 116.6>122.0; 208: cranking 44.6>43.5	
+6BFC	grid	Idle Valve Target Current vs Valve Command	25	cranking: iacv 24.7>27.7% | after start: iacv 23.6>26.8% | idle: iacv 21.5>24.8% | idle ac: iacv 27.2>30.8% | cruise: iacv 24.8>28.1% | cruise lean: iacv 24.9>28.2% | cruise 
+6C1C	grid	Idle Valve Current Sense Scale vs PWM On-Time	23	cranking: iacv 24.7>21.8% | after start: iacv 23.6>20.8% | idle: iacv 21.5>19.2% | idle ac: iacv 27.2>23.7% | cruise: iacv 24.8>21.8% | cruise lean: iacv 24.9>21.9% | crui
+6C3C	grid	Shift-Up Indicator Condition Thresholds	22		398: cruise rich 116.6>119.2; 208: cranking 44.6>43.8	
+6C52	grid	Shift-Up Indicator Road Speed by Gear and Condition	40			
+6CFC	grid	Idle Ignition Correction vs Speed Error (Below Target)	7		380: idle again 133.8>114.3; 09C: cruise lean 58.0>73.2; 0A4: idle ac 83.8>68.8; 201: idle again 233.9>246.6; 207: idle again 241.0>252.4; 206: idle again 240.3>2
+6D0C	grid	Idle Ignition Correction vs Speed Error (Above Target)	7	after start: ign 168.8>169.8deg | idle again: ign 174.4>175.6deg | low battery: ign 174.6>175.8deg | hot air: ign 174.6>175.8deg	35F: low battery 248.0>2.0; 201: l
+6DA0	grid	Tip-In Ignition Retard Hold Count by Gear (Gear Index 1 to 5)	5	full throttle: fuel stops,resumes at stop 7565>stop 7553 rpm	201: idle again 233.9>247.0; 1A3: hot air 206.0>193.8; 208: tip in 46.5>34.7; 207: idle again 2
+6DCF	grid	Tip-In Ignition Retard Gear Factor	5		28C: low battery 49.0>7.0; 28D: low battery 49.0>7.0; 252: cruise lean 102.0>128.0; 380: load 143.0>130.5; 123: low battery 7.2>17.0; 21B: low battery 7.2>17.0; 082: low battery 117.
+6DDB	grid	Substitute Coolant Temperature While Cranking	5		398: load 124.4>122.4; 208: low battery 34.5>35.2	
+6E18	grid	Serial Link RAM Address List	202		398: idle ac 121.2>122.7	
+6F18	grid	RAM Start-Up Values (1ADh to 1B8h)	10		1B4: cranking 120.0>150.0; 1AD: key on 44.5>55.4; 1AE: key on 44.5>55.4; 1B3: cranking 25.0>31.0; 1B5: cranking 24.0>30.0; 1B6: cranking 25.0>31.0; 1B7: cranking 25.0>31.0; 1AF: key
+6FD0	grid	Injector Output Sequence Check Table	26	cranking: inj1 6819>4879us | after start: inj1 3106>2600us | idle: inj1 2363>1855us | idle ac: inj1 2653>2119us | cruise: inj1 4700>3187us | cruise lean: inj1 5232>3007us | cruise 
+654A	curve	VTEC Load Threshold (Copy 1)	7		398: cruise rich 116.6>124.4; 208: cruise 42.3>41.5	
+6558	curve	VTEC Load Threshold (Copy 2)	7		28C: low battery 49.0>147.0; 28D: low battery 49.0>147.0; 198: after start 208.0>255.0; 201: idle again 233.9>247.4; 1A3: hot air 206.0>192.9; 1A2: hot air 38.4>26.1; 207: idle again 241.
+68CB	curve	Idle Speed vs Coolant Temperature	14		398: cranking 119.4>124.5; 208: hot air 40.6>41.3	
+68E0	curve	Idle Speed vs Coolant Temperature (After Start)	14	after start: ign 168.8>167.9deg, iacv 23.6>23.1% | idle: iacv 21.5>21.1% | idle ac: iacv 27.2>25.7%	207: after start 252.4>0.0; 206: after start 249.5>0.0; 243: after s
+6172	curve	Intake Air Temperature Fuel Correction	13	after start: inj1 3106>3688us | idle: inj1 2363>2807us | idle ac: inj1 2653>3168us | cruise: inj1 4700>5717us | cruise lean: inj1 5232>6395us | cruise rich: inj1 4565>5563us | t
+611E	curve	Coolant Fuel Correction (Open Loop, Light Load)	7	after start: inj1 3106>3183us | full throttle: fuel stops,resumes at stop 7565>stop 7559 rpm	28C: lift off 124.9>66.9; 28D: lift off 67.0>10.1; 26C: lift off 41.4>3.6; 2
+612C	curve	Coolant Fuel Correction (Open Loop, High Load)	7	full throttle: inj1 11056>9698us | lift off: inj1 11410>9974us | idle again: inj1 2531>2515us	12F: full throttle 205.6>77.6; 158: full throttle 98.1>18.5; 196: full throt
+613A	curve	Coolant Fuel Correction (Closed Loop, Light Load)	7		16C: cranking 64.0>80.0; 380: idle again 133.8>118.2; 398: cruise rich 116.6>130.2; 25A: hot air 128.3>120.4; 102: hot air 124.3>130.8; 080: low battery 134.0>138.3; 
+6148	curve	Coolant Fuel Correction (Closed Loop, High Load)	7	cruise: inj1 4700>4890us | cruise lean: inj1 5232>5450us | cruise rich: inj1 4565>4752us | tip in: inj1 8444>10125us | load: inj1 9662>11649us	158: cruise lean 255.0>35
+6156	curve	Transient Fuel Coolant Multiplier	7	tip in: inj1 8444>8493us	184: idle ac 17.0>213.0; 08C: load 166.5>147.2; 09C: cruise lean 58.0>76.4; 181: cranking 64.0>80.0; 28C: low battery 49.0>65.0; 28D: low battery 49.0>65.0; 1
+6164	curve	Coolant Fuel Correction (Open Loop, High Load, Settled)	7	full throttle: fuel stops,resumes at stop 7565>stop 7559 rpm	28C: lift off 124.9>66.9; 28D: lift off 67.0>10.1; 26C: lift off 41.4>3.6; 29A: lift off 32.0>60.7; 
+619F	curve	After-Start Fuel vs Coolant Temperature	14	after start: inj1 3106>3357us | idle: inj1 2363>2512us | idle ac: inj1 2653>2736us | cruise: inj1 4700>4721us | full throttle: fuel stops,resumes at stop 7565>stop 7553 rpm	196
+641C	curve	Cranking Fuel vs Coolant Temperature	18	cranking: inj1 6819>8312us | after start: inj1 3106>3159us	3A2: cranking 94.6>196.9; 3B4: cranking 94.6>196.9; 3B6: cranking 232.3>197.2; 3B8: cranking 232.3>197.2; 3BA: cranking 
+6CE6	curve	Hot Engine Ignition Retard (High Load)	6		398: load 124.4>126.8	
+6CDA	curve	Hot Engine Ignition Retard (Light Load)	6		398: cruise rich 116.6>118.9	
+6CC8	curve	Cold Engine Ignition Advance (High Load)	7	full throttle: ign 155.6>155.1deg	0E8: tip in 26.2>73.8; 10A: tip in 6.1>53.0; 28D: low battery 49.0>92.0; 28C: low battery 49.0>92.0; 207: idle again 241.0>251.2; 09C: load 93
+6CBA	curve	Cold Engine Ignition Advance (Light Load)	7	after start: ign 168.8>168.4deg | idle: ign 173.6>173.1deg | idle ac: ign 173.7>173.2deg | cruise: ign 152.1>151.6deg | cruise lean: ign 152.6>152.1deg | cruise rich: ign 152.
+6CAC	curve	Part Load Ignition Retard vs Coolant Temperature	6	cruise: ign 152.1>152.5deg | cruise lean: ign 152.6>153.0deg | cruise rich: ign 152.6>153.0deg | lift off: ign 149.1>149.5deg	207: cruise lean 0.0>255.0; 206: cruise le
+6CF2	curve	Hot Intake Air Ignition Retard	5	tip in: ign 160.7>161.1deg | load: ign 153.3>153.8deg | full throttle: ign 155.6>156.0deg	207: load 0.0>212.3; 206: load 7.0>218.4; 380: idle again 133.8>121.0; 082: low battery 117.1>12
+78BD	curve	Coolant Fuel Correction (Open Loop, Mid Load)	7		1FE: cranking 65.0>81.0; 398: idle ac 121.2>121.9; 208: idle ac 40.5>41.2	
+78CB	curve	Coolant Fuel Correction (Closed Loop, Mid Load)	7	cruise: inj1 4700>5519us | cruise lean: inj1 5232>6170us | cruise rich: inj1 4565>5373us | tip in: inj1 8444>8695us | load: inj1 9662>9943us | idle again: inj1 2531>2555
+791F	curve	Cranking Fuel Fast-Cranking Factor vs Coolant	2	cranking: inj1 6819>7569us | after start: inj1 3106>3153us	3B6: cranking 232.3>83.1; 3B8: cranking 232.3>83.1; 3BA: cranking 232.3>83.1; 3BC: cranking 232.3>83.1; 196: cra
+7923	curve	Cranking Fuel Fast-Cranking Point vs Coolant	2	cranking: inj1 6819>6611us | full throttle: fuel stops,resumes at stop 7565>stop 7553 rpm	28C: low battery 49.0>250.0; 28D: low battery 49.0>250.0; 3B6: cranking 232.3>146.
+7CB9	curve	A/T Throttle Ignition Advance vs Throttle Position	6		398: cruise rich 116.6>117.1	
+7DE3	curve	Cranking Coolant Fuel Correction Multiplier	7		0A8: idle again 4.0>28.0; 0AC: idle again 117.0>141.0; 182: after start 84.0>105.0; 196: full throttle 167.4>151.7; 1C5: cruise rich 202.5>218.1; 3B8: full throttle 167.2>1
+7E11	curve	Idle Valve Base Opening Addition vs Coolant	9		380: idle again 133.8>113.7; 1C5: cruise rich 202.5>219.8; 1C4: cruise rich 180.3>195.6; 28C: low battery 49.0>64.0; 28D: low battery 49.0>64.0; 201: idle again 233.9>246.7
+61C3	curve	Closed Loop Min Coolant Temp vs Intake Temp (Stopped)	2		398: cruise rich 116.6>121.1; 208: idle ac 40.5>39.3	
+61C7	curve	Closed Loop Min Coolant Temp vs Intake Temp (Moving)	2		398: cruise rich 116.6>123.8; 208: idle ac 40.5>39.7	
+61CB	curve	Closed Loop Min Coolant Temp vs Intake Temp (Above 56 km/h)	2		398: cruise rich 116.6>122.1; 20E: tip in 124.6>125.4; 208: idle ac 40.5>39.8	
+622F	curve	Open Loop MAP Threshold vs RPM	8		28D: low battery 49.0>36.0; 28C: low battery 49.0>36.0; 208: low battery 34.5>44.7; 25A: low battery 121.0>130.6; 380: idle again 133.8>125.3; 292: full throttle 80.9>89.0; 20C: lift of
+623F	curve	Open Loop MAP Threshold Altitude Offset	2		180: cranking 18.0>23.0; 398: cruise rich 116.6>120.6; 209: cranking 41.8>41.2	
+6243	curve	Open Loop MAP Threshold vs RPM (High RPM, Delayed)	8		28C: low battery 49.0>77.0; 28D: low battery 49.0>77.0; 380: idle again 133.8>119.5; 081: low battery 76.2>66.9; 292: full throttle 80.9>89.4; 20F: low battery 81.2>
+6253	curve	Open Loop Enrichment Coolant Multiplier	6	full throttle: inj1 11056>12592us | lift off: inj1 11410>13003us | idle again: inj1 2531>2551us	158: full throttle 98.1>188.1; 3B4: full throttle 83.4>146.0; 3A2: full throttle 
+625F	curve	Full Throttle TPS Threshold vs RPM (Exit)	6		398: cruise rich 116.6>123.2; 208: hot air 40.6>41.9	
+626B	curve	Full Throttle TPS Threshold vs RPM (Enter)	6		398: cranking 119.4>124.5; 208: idle ac 40.5>39.5	
+6277	curve	Open Loop Enrichment Knock Multiplier vs RPM (Low Cam)	6		398: cruise rich 116.6>123.0; 208: hot air 40.6>41.9	
+6283	curve	Open Loop Enrichment Knock Multiplier vs RPM (High Cam)	6		398: cruise rich 116.6>122.6; 208: hot air 40.6>41.9	
+628F	curve	Decel Lean-Out Entry RPM vs Coolant Temp	7		28C: low battery 49.0>20.0; 28D: low battery 49.0>20.0; 1A9: cranking 91.0>114.0; 201: idle again 233.9>246.6; 09A: low battery 52.3>64.7; 207: idle again 241.0>252.4; 206: id
+629D	curve	Decel Lean-Out Exit RPM vs Coolant Temp	7		28C: low battery 49.0>21.0; 28D: low battery 49.0>21.0; 1A8: cranking 62.0>78.0; 380: idle again 133.8>119.8; 201: idle again 233.9>246.6; 207: idle again 241.0>252.4; 20C: idl
+62AB	curve	Decel Lean-Out Entry RPM vs Coolant Temp (Automatic)	7		398: cranking 119.4>125.1; 208: idle ac 40.5>39.5	
+62B9	curve	Decel Lean-Out Exit RPM vs Coolant Temp (Automatic)	7		398: cranking 119.4>130.1; 208: idle ac 40.5>39.2	
+62CB	curve	Barometric Fuel Correction Gain	6	after start: inj1 3106>3129us | idle: inj1 2363>2380us | idle ac: inj1 2653>2672us | cruise: inj1 4700>4730us | cruise lean: inj1 5232>5265us | cruise rich: inj1 4565>4595us | tip in: i
+62D7	curve	Barometric Fuel Correction Gain vs MAP	5		107: lift off 76.2>57.1; 08C: load 166.5>148.5; 10E: load 22.0>4.1; 207: low battery 255.0>238.2; 082: hot air 128.3>111.8; 380: idle again 133.8>117.4; 10F: load 19.5>3.2; 201:
+62E3	curve	Injector Dead Time vs Battery Voltage	9	cranking: inj1 6819>6961us | after start: inj1 3106>3255us | idle: inj1 2363>2511us | idle ac: inj1 2653>2800us | cruise: inj1 4700>4848us | cruise lean: inj1 5232>5380us | cruise
+62F8	curve	Acceleration Enrichment vs Throttle Opening Rate (Pulling Away)	3		28C: low battery 49.0>23.0; 28D: low battery 49.0>23.0; 09C: cruise lean 58.0>76.4; 380: idle again 133.8>119.7; 1C5: cruise rich 202.5>214.0; 1C4: crui
+62FE	curve	Acceleration Enrichment vs Throttle Opening Rate (Below 1600 rpm)	3		398: cruise rich 116.6>119.2; 208: hot air 40.6>41.4	
+6304	curve	Acceleration Enrichment vs Throttle Opening Rate (Below 1600 rpm, After Fuel Cut)	3		398: cruise rich 116.6>119.3; 208: hot air 40.6>41.4	
+630A	curve	Acceleration Enrichment vs Throttle Opening Rate (1600 to 2400 rpm)	3		398: cranking 119.4>118.0	
+6310	curve	Acceleration Enrichment vs Throttle Opening Rate (1600 to 2400 rpm, After Fuel Cut)	3		398: cruise rich 116.6>119.4	
+6316	curve	Acceleration Enrichment vs Throttle Opening Rate (2400 to 3600 rpm)	3	tip in: inj1 8444>8493us	207: hot air 255.0>238.2; 206: low battery 253.0>236.4; 201: low battery 248.0>232.4; 295: idle again 157.9>172.4; 1A3: low 
+631C	curve	Acceleration Enrichment vs Throttle Opening Rate (2400 to 3600 rpm, After Fuel Cut)	3		398: cruise rich 116.6>120.4	
+6322	curve	Acceleration Enrichment vs Throttle Opening Rate (Above 3600 rpm)	3		398: cruise rich 116.6>120.4	
+6328	curve	Acceleration Enrichment vs Throttle Opening Rate (Above 3600 rpm, After Fuel Cut)	3		398: cranking 119.4>116.0; 208: idle ac 40.5>39.7	
+6364	curve	Tip-In Fuel Decay Rate vs Coolant Temperature	6		186: cranking 0.0>64.0; 398: cruise rich 116.6>119.1; 08A: tip in 116.5>117.7; 3B6: tip in 140.8>141.9; 3B8: tip in 140.8>141.9; 3BA: tip in 140.8>141.9; 196: tip in 141.
+6376	curve	Tip-In Fuel Decay Rate vs Coolant Temp (Mid Band)	6	tip in: inj1 8444>8425us | full throttle: fuel stops,resumes at stop 7565>stop 7553 rpm	188: cranking 0.0>64.0; 28C: low battery 49.0>77.0; 28D: low battery 49.0>77.0;
+6388	curve	Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, Below 2400 rpm)	3		398: cruise rich 116.6>122.7; 208: hot air 40.6>41.6	
+638E	curve	Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, Below 2400 rpm)	3		398: cruise rich 116.6>122.7; 208: hot air 40.6>41.6	
+6394	curve	Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, From 2400 rpm)	3		398: cruise rich 116.6>125.8; 208: hot air 40.6>41.6	
+639A	curve	Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, From 2400 rpm)	3		28C: low battery 49.0>21.0; 28D: low battery 49.0>21.0; 1A3: hot air 206.0>192.0; 201: idle again 233.9>247.4; 1A2: hot air 38.4>25.3; 207: id
+63A0	curve	Tip-In Fuel Barometric Factor	2	tip in: inj1 8444>8493us	184: idle ac 17.0>215.0; 183: cranking 99.0>124.0; 08C: load 166.5>147.2; 09C: cruise lean 58.0>76.4; 28C: low battery 49.0>65.0; 28D: low battery 49.0>65.0; 10E:
+63A4	curve	Fuel Resume Enrichment RPM Drop Threshold vs RPM	7		398: cruise rich 116.6>126.2; 208: hot air 40.6>41.8	
+63B9	curve	Fuel Cut Recovery Fuel Decay Step vs Coolant	5		154: cranking 125.0>156.0; 398: cruise rich 116.6>123.5; 208: hot air 40.6>41.6	
+63C8	curve	MAP Rise Fuel Gain vs Coolant Temp	7		398: cranking 119.4>126.0; 18B: cranking 20.0>25.0; 208: hot air 40.6>41.7; 102: idle again 137.5>138.5; 3B6: idle again 137.5>138.5; 3B8: idle again 137.5>138.5; 3BA: idle again 13
+63D6	curve	MAP Rise Fuel Gain vs Coolant Temp (Automatic)	7		398: cruise rich 116.6>126.9; 208: cranking 44.6>43.6	
+63E4	curve	MAP Fall Fuel Gain vs Coolant Temp	7		398: cruise rich 116.6>128.2; 18C: cranking 8.0>10.0; 208: load 38.1>39.2	
+63F2	curve	MAP Fall Fuel Gain vs Coolant Temp (Automatic)	7		398: cruise rich 116.6>127.5; 208: load 38.1>39.1	
+6400	curve	MAP Rise Fuel Gain vs Coolant (Above 2000 rpm, Automatic)	7		398: cruise rich 116.6>128.7; 208: load 38.1>39.2	
+640E	curve	MAP Rise Fuel Gain vs Coolant (Above 2000 rpm)	7		380: idle again 133.8>114.3; 09C: cruise lean 58.0>74.2; 201: idle again 233.9>246.6; 207: idle again 241.0>252.4; 206: idle again 240.3>250.5; 28D: low battery 49.0>39.
+643B	curve	Cranking Fuel Factor vs Barometric Pressure	2	cranking: inj1 6819>8298us | after start: inj1 3106>3158us	3A2: cranking 94.6>193.8; 3B4: cranking 94.6>193.8; 3B6: cranking 232.3>193.2; 3B8: cranking 232.3>193.2; 3BA: cra
+643F	curve	Decel Fuel Cut Entry RPM vs Coolant Temp	7		12B: idle 0.0>64.0; 1AB: cranking 91.0>114.0; 08C: load 166.5>147.3; 10E: load 22.0>4.1; 207: hot air 255.0>238.2; 206: low battery 253.0>236.4; 10F: load 19.5>3.2; 201: low b
+644D	curve	Decel Fuel Cut Resume RPM vs Coolant Temp	7		1AA: cranking 64.0>80.0; 398: cruise rich 116.6>125.5; 208: hot air 40.6>41.6	
+645B	curve	Decel Fuel Cut Entry RPM vs Coolant Temp (Automatic)	7		398: cruise rich 116.6>118.3; 208: idle ac 40.5>39.7	
+6469	curve	Decel Fuel Cut Resume RPM vs Coolant Temp (Automatic)	7		398: cranking 119.4>129.1; 208: hot air 40.6>41.7	
+6477	curve	Decel Fuel Cut MAP Threshold vs RPM (Cut Active)	6		398: cruise rich 116.6>120.9; 208: low battery 34.5>35.1	
+6483	curve	Decel Fuel Cut MAP Threshold vs RPM	6		398: cranking 119.4>115.6; 208: idle ac 40.5>39.7; 106: load 217.5>218.0	
+648F	curve	Decel Fuel Cut MAP Threshold Altitude Offset	2		1AC: cranking 8.0>12.0; 398: cruise rich 116.6>120.2; 209: after start 31.0>33.9	
+653A	curve	EGR Map Switch-On Delay vs MAP	2		398: cruise rich 116.6>121.8; 208: load 38.1>39.0	
+653E	curve	EGR Map Switch-Off Delay vs MAP	2		398: cruise rich 116.6>122.0; 208: load 38.1>39.0	
+6566	curve	VTEC MAP Threshold Altitude Offset	2		28C: low battery 49.0>23.0; 28D: low battery 49.0>23.0; 380: idle again 133.8>118.7; 199: cranking 28.0>37.0; 207: idle again 241.0>249.5; 201: idle again 233.9>242.1; 084: idle aga
+656A	curve	Lock-Up Throttle Line Margin vs Road Speed	7		398: cruise rich 116.6>119.0	
+6578	curve	A/T Gear Estimate 4-3 Downshift Speed vs Throttle	9		398: cruise rich 116.6>123.1; 208: hot air 40.6>41.4	
+658A	curve	A/T Gear Estimate 3-4 Upshift Speed vs Throttle	9		398: cruise rich 116.6>119.0; 208: hot air 40.6>41.4	
+659C	curve	A/T Gear Estimate 3-2 Downshift Speed vs Throttle	9		398: cruise rich 116.6>122.1; 208: cranking 44.6>43.8	
+65AE	curve	A/T Gear Estimate 2-3 Upshift Speed vs Throttle	9		398: cranking 119.4>126.0; 208: cruise 42.3>41.5	
+65C0	curve	A/T Gear Estimate 2-1 Downshift Speed vs Throttle	9		398: cruise rich 116.6>122.4; 208: cranking 44.6>43.3	
+65D2	curve	A/T Gear Estimate 1-2 Upshift Speed vs Throttle	9		398: cruise rich 116.6>124.1; 208: cranking 44.6>43.5	
+65F4	curve	Lock-Up Release Throttle vs Road Speed (D3)	12		398: cruise rich 116.6>119.7; 208: hot air 40.6>41.3	
+660C	curve	Lock-Up Re-Engage Throttle vs Road Speed (D3)	12		398: cranking 119.4>124.9; 208: hot air 40.6>41.4	
+6624	curve	Lock-Up Release Throttle vs Road Speed (D4)	12		398: cruise rich 116.6>121.8; 208: low battery 34.5>35.1	
+663C	curve	Lock-Up Re-Engage Throttle vs Road Speed (D4)	12		398: idle ac 121.2>122.5	
+6654	curve	Lock-Up Throttle Open Threshold vs Road Speed (Clear)	5		398: cruise rich 116.6>119.9	
+665E	curve	Lock-Up Throttle Open Threshold vs Road Speed (Set)	5		398: cruise rich 116.6>119.4	
+6668	curve	Lock-Up Slip Duty Addition vs Throttle (3rd Gear)	5		398: cranking 119.4>125.1; 208: idle ac 40.5>39.8	
+6677	curve	Lock-Up Slip Duty Addition vs Throttle (4th Gear)	5		398: cruise rich 116.6>123.2; 208: cruise 42.3>41.4	
+6686	curve	Lock-Up Slip Control Throttle Low Limit (3rd Gear)	7		398: cruise rich 116.6>123.4; 208: hot air 40.6>41.2	
+6694	curve	Lock-Up Slip Control Throttle High Limit (3rd Gear)	7		398: cruise rich 116.6>122.9; 208: cranking 44.6>43.4	
+66A2	curve	Lock-Up Slip Control Throttle Low Limit (4th Gear)	7		398: cruise rich 116.6>123.1; 208: hot air 40.6>41.1	
+66B0	curve	Lock-Up Slip Control Throttle High Limit (4th Gear)	7		398: cruise rich 116.6>123.8; 208: cranking 44.6>43.4	
+66BE	curve	A/T Torque Reduction Ignition Factor vs Road Speed	4			
+66C6	curve	A/T Torque Reduction Ignition Recovery Step vs Speed	4			
+66CE	curve	Coolant Fuel Correction (Cylinder Cut Mode)	7		16E: cranking 255.0>191.0; 398: cruise rich 116.6>121.5; 208: cranking 44.6>43.3	
+66DC	curve	Torque Reduction Fuel Factor vs MAP	7		398: cruise rich 116.6>121.5; 208: cranking 44.6>43.3	
+6706	curve	Torque Reduction Ignition Retard vs RPM (Knock Retard up to 7Fh)	22		398: cruise rich 116.6>120.0; 208: cranking 44.6>43.8	
+6732	curve	Torque Reduction Ignition Retard vs RPM (Knock Retard Above 7Fh)	22		398: cruise rich 116.6>119.8; 208: cranking 44.6>43.8	
+675E	curve	Torque Reduction Ignition Retard vs RPM (Stage 2) (Knock Retard up to 7Fh)	22		398: cruise rich 116.6>120.7; 208: cranking 44.6>43.8	
+678A	curve	Torque Reduction Ignition Retard vs RPM (Stage 2) (Knock Retard Above 7Fh)	22		398: cruise rich 116.6>120.9; 208: cranking 44.6>43.8	
+67BC	curve	Cylinder Cut Recovery Fuel vs Coolant Temperature	7		14F: cranking 255.0>191.0; 398: cruise rich 116.6>121.3; 208: cranking 44.6>43.3	
+67D1	curve	Torque Reduction Base Ignition vs RPM (High Cam)	22		398: cruise rich 116.6>120.5; 208: cranking 44.6>43.8	
+67FD	curve	Torque Reduction Base Ignition vs RPM (Low Cam)	22		398: cruise rich 116.6>120.9; 208: cranking 44.6>43.8	
+6829	curve	Idle Valve Base Opening vs Coolant Temp (Manual)	16	full throttle: fuel stops,resumes at stop 7565>stop 7553 rpm	09C: cruise lean 58.0>75.5; 380: cruise lean 86.2>71.3; 28D: low battery 49.0>35.0; 28C: low battery 49.0>
+6844	curve	Idle Valve Base Opening vs Coolant Temp (Automatic)	13		398: cruise rich 116.6>121.8; 208: low battery 34.5>35.2	
+685F	curve	Idle Valve Opening While Cranking vs Coolant (Manual)	15	cranking: iacv 24.7>25.2% | after start: iacv 23.6>24.2%	28C: low battery 49.0>252.0; 28D: low battery 49.0>252.0; 270: after start 0.0>192.0; 262: cranking 0.0>1
+687A	curve	Idle Valve Opening While Cranking vs Coolant (Automatic)	16		398: cruise rich 116.6>121.2; 208: cranking 44.6>43.4	
+6895	curve	After-Start Idle Valve Base Opening vs Coolant (Manual)	17	idle ac: iacv 27.2>27.7%	28A: idle 184.5>26.6; 288: idle 184.6>26.8; 262: idle 183.2>30.1; 290: idle ac 236.0>91.0; 266: cranking 0.0>128.0; 2FA: cranking 0.0>1
+68B0	curve	After-Start Idle Valve Base Opening vs Coolant (Automatic)	15		398: idle ac 121.2>123.2	
+68F5	curve	High Engine Speed Flag Clear Speed vs Coolant Temperature	7	idle again: inj1 2531>2462us, iacv 20.9>20.4%	28C: low battery 49.0>208.0; 28D: low battery 49.0>208.0; 28A: idle again 124.7>82.6; 288: idle again 123.5>82.0;
+6903	curve	High Engine Speed Flag Set Speed vs Coolant Temperature	7		297: cruise lean 77.0>96.0; 398: cranking 119.4>124.3	
+6911	curve	Off-Idle Engine Speed vs Coolant, Lower (After Start)	7		296: after start 77.0>96.0; 398: cranking 119.4>123.3; 208: hot air 40.6>41.4	
+691F	curve	Off-Idle Engine Speed vs Coolant, Upper (After Start)	7		297: after start 90.0>112.0; 398: idle again 126.0>124.9; 208: idle ac 40.5>39.9	
+69A5	curve	Idle Valve Open-Loop Air Addition vs Intake Air Temp	6		288: low battery 6.0>236.0; 28A: low battery 6.0>236.0; 28C: low battery 49.0>185.0; 28D: low battery 49.0>185.0; 262: idle again 153.4>122.0; 260: idle again 116.
+69B7	curve	Idle Valve Open-Loop Air Addition vs Intake Temp (A/C On)	8		398: cruise rich 116.6>119.9; 208: hot air 40.6>41.4	
+69C9	curve	Idle Learning Vacuum Threshold Offset vs Barometer	2		398: cruise rich 116.6>119.0	
+69CD	curve	Idle Speed Drop Catch Speed vs Coolant Temperature	7		2C2: idle again 55.1>35.2; 37B: cranking 66.0>82.0; 26E: idle again 13.4>0.0; 09A: idle again 87.0>75.6; 380: idle again 133.8>123.9; 25A: hot air 128.3>118.8; 084: 
+69DB	curve	Idle Speed Drop Catch Minimum Drop Rate vs Coolant Temp	7		398: cruise rich 116.6>121.1; 208: idle ac 40.5>40.0	
+69F0	curve	Idle Speed Drop Catch Window vs Coolant Temperature	7		298: cranking 255.0>191.0; 2C2: after start 253.7>189.7; 28C: low battery 49.0>63.0; 28D: low battery 49.0>63.0; 380: idle again 133.8>126.2; 20F: hot air 82.6>75.4
+69FE	curve	Idle Speed Drop Catch Gain vs Coolant Temperature	7		09A: idle again 87.0>102.0; 28C: low battery 49.0>62.0; 28D: low battery 49.0>62.0; 380: low battery 197.9>185.0; 26E: idle again 13.4>25.1; 262: idle again 153.4>142
+6A0C	curve	Idle Speed Drop Catch Gain vs Coolant Temp (A/C On)	7		398: cruise rich 116.6>119.9	
+6A1A	curve	Alternator Load Speed Factor (ELD, Idle Target Low)	6	idle again: iacv 20.9>21.4% | low battery: iacv 22.9>23.7% | hot air: iacv 18.7>19.3%	09A: low battery 52.3>217.8; 262: low battery 236.0>80.0; 268: low battery 236.
+6A26	curve	Alternator Load Speed Factor (ELD, Idle Target Mid)	6		398: cruise rich 116.6>119.9	
+6A32	curve	Alternator Load Speed Factor (ELD, Idle Target High)	6	after start: iacv 23.6>24.1% | idle: iacv 21.5>22.2% | idle ac: iacv 27.2>27.7% | cruise: iacv 24.8>25.3% | cruise lean: iacv 24.9>25.4% | cruise rich: iacv 24.9>25
+6A3E	curve	Alternator Load Speed Factor (No ELD, Idle Target Low)	6		398: cruise rich 116.6>119.4	
+6A4A	curve	Alternator Load Speed Factor (No ELD, Idle Target High)	6		398: cranking 119.4>121.7; 208: hot air 40.6>41.3	
+6A56	curve	Idle Valve Alternator Load Addition (ELD, Target Low)	9	idle again: iacv 20.9>21.3% | low battery: iacv 22.9>23.3%	260: low battery 42.0>241.0; 09A: low battery 52.3>226.3; 288: low battery 6.0>167.0; 28A: low battery 6
+6A68	curve	Idle Valve Alternator Load Addition (ELD, Target Mid)	8		398: cranking 119.4>117.8	
+6A7A	curve	Idle Valve Alternator Load Addition (ELD, Target High)	9	idle: iacv 21.5>21.9%	268: idle ac 48.0>188.0; 28E: idle ac 92.0>232.0; 260: tip in 50.0>189.2; 28A: idle ac 59.9>198.7; 262: idle ac 60.1>198.9; 288: idle ac 60.
+6A8C	curve	Idle Valve Alternator Load Addition (No ELD, Target Low)	8		398: cranking 119.4>117.9	
+6A9E	curve	Idle Valve Alternator Load Addition (No ELD, Target High)	9		398: cruise rich 116.6>118.2	
+6AB0	curve	Idle Valve Alternator Load Addition Coolant Factor	4	idle: iacv 21.5>22.0% | idle again: iacv 20.9>21.3% | low battery: iacv 22.9>23.3%	260: low battery 42.0>241.0; 09A: low battery 52.3>226.5; 288: low battery 6.0>167.
+6ABA	curve	Idle Valve A/C Addition vs Intake Air Temp (Automatic)	9		398: cruise rich 116.6>124.4; 208: cranking 44.6>43.7	
+6AC9	curve	Idle Valve A/C Addition vs Intake Air Temp (Manual)	9	idle ac: iacv 27.2>27.8%	0A8: idle again 4.0>249.0; 28C: low battery 49.0>77.0; 28D: low battery 49.0>77.0; 09C: cruise lean 58.0>82.6; 25E: idle ac 131.9>113.0; 208
+6AD8	curve	Idle Valve A/C Addition Speed Factor	3	idle ac: iacv 27.2>27.8%	0A8: idle again 4.0>249.0; 28C: low battery 49.0>77.0; 28D: low battery 49.0>77.0; 09C: cruise lean 58.0>82.6; 25E: idle ac 131.9>113.0; 208: tip in 46.5>3
+6AE2	curve	Idle Valve In-Gear Addition vs Coolant Temp (Automatic)	15		398: cruise rich 116.6>121.1; 208: cranking 44.6>43.5	
+6B11	curve	Dashpot Step vs Throttle Closing Rate (Automatic)	2		398: cruise rich 116.6>118.3	
+6B17	curve	Dashpot Step vs Throttle Closing Rate (Manual)	2	full throttle: fuel stops,resumes at stop 7565>stop 7559 rpm	28C: lift off 124.9>66.8; 28D: lift off 67.0>9.6; 26C: lift off 41.4>4.9; 29A: lift off 32.0>60.7; 380: idle 
+6B1D	curve	Dashpot Maximum Opening vs Engine Speed	6		201: idle again 233.9>246.4; 207: idle again 241.0>252.4; 380: idle again 133.8>123.3; 206: idle again 240.3>250.5; 09A: low battery 52.3>61.7; 08C: hot air 171.3>162.3; 28C: l
+6B2C	curve	Dashpot Minimum Opening vs Engine Speed (Manual)	9	cruise: iacv 24.8>25.4% | cruise lean: iacv 24.9>25.6% | cruise rich: iacv 24.9>25.6% | tip in: iacv 24.9>25.5% | load: iacv 25.0>25.7% | full throttle: iacv 18.3>18.8%
+6B3B	curve	Dashpot Minimum Opening vs Engine Speed (Manual, A/C On)	10		398: cruise rich 116.6>119.3	
+6B4A	curve	Idle Valve Opening on Deceleration vs Speed (High Cam)	9		273: lift off 39.9>44.4; 263: lift off 45.0>49.5; 398: cruise rich 116.6>119.7	
+6B62	curve	Idle Valve Opening on Deceleration vs Speed (Low Cam)	9	lift off: iacv 34.0>35.0%	28C: low battery 49.0>7.0; 28D: low battery 49.0>7.0; 380: idle again 133.8>115.5; 262: lift off 204.1>186.3; 272: lift off 188.9>171.2; 
+6B7A	curve	Idle Valve After-Start Air vs Coolant Temperature	10	after start: iacv 23.6>24.1% | idle: iacv 21.5>22.1% | full throttle: fuel stops,resumes at stop 7565>stop 7570 rpm	274: tip in 174.1>52.5; 280: tip in 174.1>52.5; 26
+6B8C	curve	Idle Valve After-Start Air Decay Step (Fast)	6		398: cruise rich 116.6>120.6; 208: cranking 44.6>43.4	
+6B9E	curve	Idle Valve After-Start Air Decay Step (Slow)	6	idle: iacv 21.5>20.6% | idle ac: iacv 27.2>26.3% | cruise: iacv 24.8>23.8% | cruise lean: iacv 24.9>24.1% | cruise rich: iacv 24.9>24.2% | tip in: iacv 24.9>24.3% | load: i
+6BB0	curve	Idle Valve Air Addition vs Intake Air Temperature	6	full throttle: fuel stops,resumes at stop 7565>stop 7553 rpm	28C: low battery 49.0>6.0; 28D: low battery 49.0>6.0; 09C: cruise lean 58.0>77.4; 13A: idle 101.1>117.9; 3
+6BC2	curve	Idle Valve Barometric Correction Factor	2	cranking: iacv 24.7>26.1% | after start: iacv 23.6>24.9% | idle: iacv 21.5>22.7% | idle ac: iacv 27.2>29.2% | cruise: iacv 24.8>26.2% | cruise lean: iacv 24.9>26.3% | cruise ric
+6BC6	curve	Idle Valve Altitude Air Reference vs Coolant (Manual)	13		25E: low battery 229.0>43.0; 09A: low battery 52.3>234.9; 09C: low battery 171.9>23.9; 380: low battery 197.9>55.6; 37C: cranking 0.0>64.0; 28C: low battery 49.0
+6BE1	curve	Idle Valve Altitude Air Reference vs Coolant (Automatic)	13		398: cruise rich 116.6>120.7; 208: cranking 44.6>43.7	
+6C7A	curve	Ignition Dwell vs RPM	8	after start: ign 4569>5640us | idle: ign 4543>5571us | idle ac: ign 4540>5566us | cruise: ign 3939>4919us | cruise lean: ign 3945>4928us | cruise rich: ign 3946>4929us | tip in: ign 3875>4822us |
+6C8A	curve	Ignition Dwell Battery Voltage Factor	9	after start: ign 4569>5624us | idle: ign 4543>5571us | idle ac: ign 4540>5566us | cruise: ign 3939>4919us | cruise lean: ign 3945>4929us | cruise rich: ign 3946>4929us | tip in: i
+6C9E	curve	Ignition Delay Compensation Advance vs RPM	7	after start: ign 168.8>168.4deg | idle: ign 173.6>173.1deg | idle ac: ign 173.7>173.2deg | cruise: ign 152.1>151.4deg | cruise lean: ign 152.6>151.8deg | cruise rich: ign 152
+6D6C	curve	Open-Loop Ignition Advance vs RPM	6	full throttle: ign 155.6>154.9deg	28C: lift off 124.9>66.7; 28D: lift off 67.0>9.7; 26C: lift off 41.4>3.8; 29A: lift off 32.0>60.7; 207: low battery 255.0>238.2; 206: low battery 253
+6D78	curve	Open-Loop Ignition Advance vs RPM (Sustained Load)	6		398: cruise rich 116.6>119.3	
+6D84	curve	Tip-In Ignition Retard Throttle Limit vs Engine Speed	7	full throttle: fuel stops,resumes at stop 7565>stop 7559 rpm	28C: lift off 124.9>66.9; 28D: lift off 67.0>10.1; 26C: lift off 41.4>3.6; 29A: lift off 32.0>60.7; 0A
+6D92	curve	Tip-In Ignition Retard vs Engine Speed	7		208: tip in 46.5>33.1; 09C: tip in 99.2>87.0; 201: idle again 233.9>245.9; 207: idle again 241.0>252.4; 380: idle again 133.8>122.4; 206: idle again 240.3>250.5; 28D: low batter
+6DA5	curve	Tip-In Ignition Retard Throttle Factor	6		201: idle again 233.9>247.1; 09A: low battery 52.3>63.8; 207: idle again 241.0>252.4; 380: tip in 81.3>91.6; 206: idle again 240.3>250.5; 1A3: hot air 206.0>195.9; 1A2: hot air 
+6DB1	curve	High Vacuum Ignition Retard vs RPM	9	after start: ign 168.8>169.3deg | idle: ign 173.6>174.0deg | idle ac: ign 173.7>174.1deg | cruise: ign 152.1>152.5deg | cruise lean: ign 152.6>153.0deg | cruise rich: ign 152.6>153.0
+6DC3	curve	A/T Brake Stall Ignition Retard vs Throttle	6		398: cruise rich 116.6>120.9; 208: idle ac 40.5>39.7	
+6DD7	curve	MAP Sensor Failure Substitute MAP vs Throttle	2		398: cruise rich 116.6>121.3; 208: idle ac 40.5>39.8	
+6DE0	curve	Idle Valve Fault Check Upper Current vs Battery	4		28C: low battery 49.0>7.0; 28D: low battery 49.0>7.0; 380: hot air 135.4>120.1; 081: low battery 76.2>67.2; 20F: low battery 81.2>72.7; 208: hot air 40.6>32.8; 084: hot
+6DE6	curve	Idle Valve Fault Check Lower Current vs Battery	4		20E: idle again 131.8>138.7; 20A: tip in 47.0>49.6; 398: cruise rich 116.6>118.8; 20F: tip in 78.4>79.5; 208: low battery 34.5>35.2	
+6DEC	curve	Idle Valve Fault Fuel Cut RPM vs Throttle	2		398: cruise rich 116.6>120.1; 208: low battery 34.5>35.0	
+6F89	curve	EGR Valve Command vs RPM (Test Mode)	6		398: cruise rich 116.6>118.8; 208: idle ac 40.5>41.1	
+60E5	block	Adjuster Input Option Bits	1	after start: ign 168.8>139.7deg | idle: ign 173.6>143.9deg | idle ac: ign 173.7>143.9deg | cruise: ign 152.1>136.6deg, ign 3939>4046us | cruise lean: ign 152.6>136.5deg, ign 3945>3999us | cr
+60F6	block	Serial Data Idle Valve Byte Half Scale	2		3A9: lift off 178.6>89.0; 1C5: cruise rich 202.5>241.1; 1C4: cruise rich 180.3>214.6; 123: cranking 82.8>48.7; 21B: cranking 82.7>48.5; 28C: low battery 49.0>22.0; 28D: low batt
+6116	block	Unused Bytes 6116 to 611D	8		398: cruise rich 116.6>120.8	
+6437	block	Unused Bytes 6437 to 643A	0			nothing to change
+6493	block	Rev Limit Resume (Low Cam) (Whole Entry)	6	full throttle: fuel stops,resumes at stop 7565>stop 7559 rpm	28C: lift off 124.9>67.0; 28D: lift off 67.0>9.8; 26C: lift off 41.4>3.7; 29A: lift off 32.0>60.7; 1A6: full thrott
+6499	block	Rev Limit Cut (Low Cam) (Whole Entry)	6	cruise: inj1 4700>3868us, injections 415>207 | cruise lean: inj1 5232>3812us, injections 249>124 | cruise rich: inj1 4565>3812us, injections 249>124 | tip in: inj1 8444>6923us, in
+649F	block	Rev Limit Resume (High Cam) (Whole Entry)	6	lift off: iacv 34.0>26.7%	272: lift off 188.9>85.6; 28A: lift off 151.6>68.8; 288: lift off 150.6>68.4; 28D: lift off 67.0>144.2; 28C: lift off 124.9>49.0; 3A9: lift off 178.6
+64A5	block	Rev Limit Cut (High Cam) (Whole Entry)	4	full throttle: inj1 11056>10983us, injections 1504>1032, fuel stops,resumes at stop 7565>stop 7446 rpm | lift off: iacv 34.0>30.4%	28C: lift off 124.9>75.5; 272: lift off 188.9>1
+6C9C	block	Ignition Dwell Battery Voltage Factor: Bytes 6C9C to 6C9D	2		398: cruise rich 116.6>117.7	
+6DD4	block	Unused Bytes 6DD4 to 6DD6	0			nothing to change
+6F24	block	Fault Confirmation Delay per Fault Index	26		398: cruise rich 116.6>121.7	
+6F55	block	Fault Code Numbers by Fault Index	49		398: cruise rich 116.6>120.9; 208: cruise rich 39.7>39.2	
+6F86	block	Data Link Identification Bytes	3		3A4: cranking 64.0>66.0; 3A5: cranking 148.0>150.0; 3A6: cranking 5.0>7.0; 398: cruise rich 116.6>118.0	
+6F95	block	Fault Recovery Counter Limits (Fault Bits 39-43)	5	full throttle: fuel stops,resumes at stop 7565>stop 7553 rpm	09C: cruise lean 58.0>90.7; 28D: low battery 49.0>21.0; 28C: low battery 49.0>21.0; 08C: load 166.5>140.0; 
+6F9A	block	Injection Done Flag Reset Mask by Crank Position	4	cranking: inj1 6819>8112us, injections 16>4, fuel stops,resumes at stop 300 resume 300>stop 300 rpm | after start: inj1 3106>8450us, injections 166>0, fuel stops,resume
+6FB2	block	Injection Phase by Crank Position Counter	30		380: idle again 133.8>109.7; 100: cruise rich 31.3>7.4; 123: cranking 82.8>64.5; 0A8: tip in 134.8>116.5; 09C: cruise rich 48.6>30.7; 21B: cranking 82.7>65.6; 107: cruise ri
+6FF0	block	Unused Bytes 6FF0 to 6FFF	0			nothing to change

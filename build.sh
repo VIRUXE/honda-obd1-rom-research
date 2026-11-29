@@ -11,4 +11,4 @@ python survey_tables.py $P30_ROM $P30_LISTING 6000 764A --toml obd1-p30.auto.tom
 python make_xdf.py obd1-p30.maps.toml obd1-p30.extra.toml obd1-p30.auto.toml obd1-p30.emu.toml obd1-p30.xdf
 
 python survey_tables.py $P28_ROM $P28_LISTING 60E5 77A8 --toml obd1-p28.auto.toml obd1-p28.maps.toml obd1-p28.extra.toml build/shapes-carried-304.toml obd1-p28.names.tsv
-python make_xdf.py obd1-p28.maps.toml obd1-p28.extra.toml obd1-p28.auto.toml obd1-p28.xdf
+python make_xdf.py obd1-p28.maps.toml obd1-p28.extra.toml obd1-p28.auto.toml obd1-p28.emu.toml obd1-p28.xdf
