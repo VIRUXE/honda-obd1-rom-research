@@ -20,4 +20,5 @@ python emu_notes.py obd1-p30.emu.toml build/230.asm 6000 764A \
   "with the knock sensor on and no knock board=$C/kn2-pc.csv" "with the knock sensor on, no knock board and VTEC off=$C/kn3-pc.csv" \
   "with the knock sensor on, no knock board and the low-cam failsafe table raised=$C/kn4-pc.csv" \
   "in a stall test at part throttle=$C/stall-pc.csv" "with a coolant sensor fault=$C/ectf-pc.csv" \
-  --read-by 6C5C=2511
+  "with a serial tester reading RAM through the list=$C/serial-pc.csv" \
+  --read-by 6C5C=2511 6B5C=0222 6B56=0222

@@ -1,0 +1,7 @@
+# A tester on the serial link reads RAM through the address list at 0x6B5C (command 20h, length 5,
+# first entry, count, checksum; see docs/SERIAL.md of hondaecu-cli).
+key on;        3;    rpm=0 map=100
+idle;          3;    rpm=800 map=35
+ask 16-27;     0.5;  rpm=800 map=35 serial=20,05,10,0C,BF
+ask 0-63;      0.5;  rpm=800 map=35 serial=20,05,00,40,9B
+ask 64-127;    0.5;  rpm=800 map=35 serial=20,05,40,40,5B

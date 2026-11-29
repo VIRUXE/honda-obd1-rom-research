@@ -23,3 +23,5 @@ build/emu/cover/s-*/base*.csv
 !build/emu/cover/kn4-pc.csv
 !build/emu/cover/stall-pc.csv
 !build/emu/cover/ectf-pc.csv
+!build/emu/cover/serial-pc.csv
+!build/emu/cover/serial-out.csv

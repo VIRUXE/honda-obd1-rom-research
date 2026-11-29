@@ -1064,7 +1064,7 @@ address = 0x6B5C
 layout = "words"
 count = 128
 name = "Serial Link RAM Address List"
-doc = "128 words, each the RAM address of one byte the diagnostic serial link can send (0400h: not available); entry n is at 0x6B5C + 2n (read at 0x021E as tbl_6b56 plus an offset)."
+doc = "128 words, each the RAM address of one byte the diagnostic serial link can send (0400h: not available); entry n is at 0x6B5C + 2n (read at 0x021E as tbl_6b56 plus an offset). A tester asks with the frame [20h, 05h, first entry, count, checksum] (all bytes summing to 0, at 9470 bps 8N1) and the ECU replies [00h, count + 3, the RAM bytes, checksum]; in the emulator a request for entries 16 to 27 got back exactly the RAM values at those addresses (hondaecu-cli docs/SERIAL.md)."
 cols = ["+0", "+1", "+2", "+3", "+4", "+5", "+6", "+7"]
 
 [[shape]]
