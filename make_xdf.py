@@ -20,7 +20,7 @@ import zlib
 from xml.sax.saxutils import escape, quoteattr
 
 # How TunerPro writes the choices this script uses, read from definitions it saved.
-OUTPUT_FLOAT, OUTPUT_INTEGER, OUTPUT_STRING = 1, 2, 4
+OUTPUT_FLOAT, OUTPUT_INTEGER, OUTPUT_HEX, OUTPUT_STRING = 1, 2, 3, 4
 LABELS_FROM_BIN = 1
 CHECKSUM_NEGATED_SUM = 1
 LOW_BYTE_FIRST = "0x02"
@@ -325,7 +325,8 @@ def plain_axis(axis_id, count, unit="", names=None):
     )
 
 
-def table(title, description, category, x_axis, y_axis, address, rows, cols, unit, decimals, low, high, equations, bits=8, stride_bits=0):
+def table(title, description, category, x_axis, y_axis, address, rows, cols, unit, decimals, low, high, equations, bits=8, stride_bits=0,
+          output=OUTPUT_FLOAT):
     """`equations` is the table equation followed by (column, equation, address of the byte it calls Y)."""
     body = math_xml(equations[0], "      ")
     for col, equation, byte_at in equations[1:]:
@@ -343,7 +344,7 @@ def table(title, description, category, x_axis, y_axis, address, rows, cols, uni
         f'      <decimalpl>{decimals}</decimalpl>\n'
         f'      <min>{low:.6f}</min>\n'
         f'      <max>{high:.6f}</max>\n'
-        f'      <outputtype>{OUTPUT_FLOAT}</outputtype>\n'
+        f'      <outputtype>{output}</outputtype>\n'
         + body +
         '    </XDFAXIS>\n'
         '  </XDFTABLE>\n'
@@ -368,15 +369,15 @@ def scalar(title, description, category, address, bits, unit, decimals, equation
     )
 
 
-def flag(title, description, category, address):
-    """A switch: a byte that is 00 or FF, shown as a tick box."""
+def flag(title, description, category, address, mask=0xFF):
+    """A switch: a byte that is 00 or FF, or one bit of a byte (`mask`), shown as a tick box."""
     return (
         f'  <XDFFLAG uniqueid="{unique_id(title)}">\n'
         f'    <title>{escape(title)}</title>\n'
         f'    <description>{escape(description)}</description>\n'
         f'    <CATEGORYMEM index="0" category="{category + 1}" />\n'
         f'    <EMBEDDEDDATA mmedaddress="0x{address:X}" mmedelementsizebits="8" />\n'
-        f'    <mask>0xFF</mask>\n'
+        f'    <mask>0x{mask:02X}</mask>\n'
         '  </XDFFLAG>\n'
     )
 
@@ -477,7 +478,7 @@ def with_note(description, item, notes):
 def extra_xml(kind, item, category, notes):
     title, description, unit, address = item["name"], with_note(item.get("doc", ""), item, notes), item.get("unit", ""), item["address"]
     if kind == "flag":
-        return flag(title, description, category, address)
+        return flag(title, description, category, address, item.get("mask", 0xFF))
     if kind == "block":
         # Bytes as stored, `width` to a row, each row named by the address of its first byte.
         width = item["width"]
@@ -485,7 +486,7 @@ def extra_xml(kind, item, category, notes):
         # Rows are index ranges and columns what to add, so a cell's index is row start + column.
         return table(title, description, category, plain_axis("x", width, names=[f"+{c}" for c in range(width)]),
                      plain_axis("y", rows, names=[f"{r * width}-{r * width + width - 1}" if width > 1 else str(r) for r in range(rows)]),
-                     address, rows, width, "", 0, 0, 255, ["X"])
+                     address, rows, width, "", 0, 0, 255, ["X"], output=OUTPUT_HEX)
     bits, equation, _, decimals = VALUES[item["value"]]
     unit = unit or UNITS.get(item["value"], "")
     top = (1 << bits) - 1
@@ -497,8 +498,9 @@ def extra_xml(kind, item, category, notes):
         if "col_values" in item:
             equations += [(c, VALUES[k][1], None) for c, k in enumerate(item["col_values"]) if c and VALUES[k][1] != equation]
             decimals = max(VALUES[k][3] for k in item["col_values"])
+        output = OUTPUT_HEX if item.get("output") == "hex" else OUTPUT_FLOAT
         return table(title, description, category, plain_axis("x", len(cols), names=cols), plain_axis("y", len(rows), names=rows),
-                     address, len(rows), len(cols), unit, decimals, 0, top, equations, bits)
+                     address, len(rows), len(cols), unit, decimals, 0, top, equations, bits, output=output)
     # A curve: entries of a breakpoint followed by the value. The breakpoint is a byte of a
     # BREAKPOINTS kind, or, with `x_value`, a word of a 16-bit VALUES kind.
     if "x_value" in item:
@@ -596,7 +598,7 @@ def xdf(pack, extra):
             out += table(f'{p["name"]} Column Multipliers',
                          f'One multiplier for each column of "{p["name"]}": the engine computer multiplies every cell of the column by it. Changing one changes the whole column.',
                          categories.index(p["category"]),
-                         label_axis("x", p["col_axis"], cols), plain_axis("y", 1),
+                         label_axis("x", p["col_axis"], cols), plain_axis("y", 1, names=["Multiplier"]),
                          multipliers_at(p), 1, cols, "x", 0, 0, 255, ["X"])
 
     for kind, item in extras(extra):
@@ -608,7 +610,7 @@ def xdf(pack, extra):
         if log:
             description += " The stored code doubles the engine speed every 64 steps (0 is 500 rpm, 64 is 1000, 128 is 2000, 192 is 4000) and is evenly spaced in between, so a typed speed is stored as the nearest step."
         out += table(title, description, len(categories) - 1,
-                     plain_axis("x", count), plain_axis("y", 1),
+                     plain_axis("x", count), plain_axis("y", 1, names=["Breakpoint"]),
                      axis["address"], 1, count, axis["label"], 0 if log else 1, 0, axis_value(axis, 255, 1),
                      [axis_equation(axis, "COL()", rounded=False)])
 
@@ -637,7 +639,8 @@ def read(pack, extra, rom):
         address = item["address"]
         print(f'-- {item["name"]}')
         if kind == "flag":
-            print(f"   {'on' if rom[address] else 'off'} ({rom[address]:02X})")
+            mask = item.get("mask", 0xFF)
+            print(f"   {'on' if rom[address] & mask else 'off'} ({rom[address]:02X})")
             continue
         if kind == "block":
             for r in range(item["length"] // item["width"]):

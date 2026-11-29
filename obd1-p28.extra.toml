@@ -605,12 +605,14 @@ count = 2
 part = "Gear 1-2, From 2400 rpm"
 
 [[shape]]
-address = 0x64A9
+address = 0x64AB
 layout = "bytes"
-count = 12
-rows = ["Gear index 0", "Gear index 1", "Gear index 2", "Gear index 3", "Gear index 4", "Gear index 5"]
+count = 10
+name = "Speed Limiter RPM Thresholds by Gear"
+rows = ["Gear index 1", "Gear index 2", "Gear index 3", "Gear index 4", "Gear index 5"]
 cols = ["While 234h.3 is set", "While 234h.3 is clear"]
 value = "rpm-code"
+doc = "Read at 0x4817 as the table at 0x64A9 indexed by gear index 251h x 2; gear index 0 would be its first two bytes, 0x64A9 and 0x64AA, which are the Ramp Slope word of Rev Limit Cut (High Cam)."
 
 [[shape]]
 address = 0x65E4
@@ -743,7 +745,9 @@ count = 128
 name = "Serial Link RAM Address List"
 category = "Firmware and Options"
 doc = "128 words, each the RAM address of one byte the diagnostic serial link can send (0400h: not available); entry n is at 0x6E18 + 2n (read at 0x0234 as tbl_6e12 plus an offset)."
-cols = ["+0", "+1", "+2", "+3", "+4", "+5", "+6", "+7"]
+rows = ["Entry 0", "Entry 1", "Entry 2", "Entry 3", "Entry 4", "Entry 5", "Entry 6", "Entry 7", "Entry 8", "Entry 9", "Entry 10", "Entry 11", "Entry 12", "Entry 13", "Entry 14", "Entry 15", "Entry 16", "Entry 17", "Entry 18", "Entry 19", "Entry 20", "Entry 21", "Entry 22", "Entry 23", "Entry 24", "Entry 25", "Entry 26", "Entry 27", "Entry 28", "Entry 29", "Entry 30", "Entry 31", "Entry 32", "Entry 33", "Entry 34", "Entry 35", "Entry 36", "Entry 37", "Entry 38", "Entry 39", "Entry 40", "Entry 41", "Entry 42", "Entry 43", "Entry 44", "Entry 45", "Entry 46", "Entry 47", "Entry 48", "Entry 49", "Entry 50", "Entry 51", "Entry 52", "Entry 53", "Entry 54", "Entry 55", "Entry 56", "Entry 57", "Entry 58", "Entry 59", "Entry 60", "Entry 61", "Entry 62", "Entry 63", "Entry 64", "Entry 65", "Entry 66", "Entry 67", "Entry 68", "Entry 69", "Entry 70", "Entry 71", "Entry 72", "Entry 73", "Entry 74", "Entry 75", "Entry 76", "Entry 77", "Entry 78", "Entry 79", "Entry 80", "Entry 81", "Entry 82", "Entry 83", "Entry 84", "Entry 85", "Entry 86", "Entry 87", "Entry 88", "Entry 89", "Entry 90", "Entry 91", "Entry 92", "Entry 93", "Entry 94", "Entry 95", "Entry 96", "Entry 97", "Entry 98", "Entry 99", "Entry 100", "Entry 101", "Entry 102", "Entry 103", "Entry 104", "Entry 105", "Entry 106", "Entry 107", "Entry 108", "Entry 109", "Entry 110", "Entry 111", "Entry 112", "Entry 113", "Entry 114", "Entry 115", "Entry 116", "Entry 117", "Entry 118", "Entry 119", "Entry 120", "Entry 121", "Entry 122", "Entry 123", "Entry 124", "Entry 125", "Entry 126", "Entry 127"]
+cols = ["RAM address"]
+output = "hex"
 
 [[shape]]
 address = 0x6F18
@@ -1317,3 +1321,115 @@ layout = "bytes"
 count = 5
 rows = ["39: code 16 Injector", "40: code 19 Lock-up sol", "41: code 4 Crank angle", "42: code 8 TDC", "43: code 9 Cylinder pos"]
 cols = ["Limit"]
+
+# Proper parts for items that had placeholder rows: the adjuster option byte as one switch per bit, the
+# data link ID bytes by where they are copied, the rev limit entries' two other words, and the dwell padding.
+
+[[flag]]
+category = "Firmware and Options"
+name = "Adjuster Option: Trim from Analog Input 3C2h"
+doc = "Bit 1: the fuel trim 241h comes straight from analog input 3C2h instead of the resistor-coded lookup at 0x638B (0x4071). Off in the factory ROM."
+address = 0x60E5
+mask = 0x02
+
+[[flag]]
+category = "Firmware and Options"
+name = "Adjuster Option: Adjuster from Input 3CCh"
+doc = "Bit 0: with the test-mode option on, the adjuster 137h comes from input 3CCh (0x40BF). Off in the factory ROM."
+address = 0x60E5
+mask = 0x01
+
+[[flag]]
+category = "Firmware and Options"
+name = "Adjuster Option: Trim 2F1h from Input 3CBh"
+doc = "Bit 2: the trim 2F1h comes from input 3CBh (0x40D2). Off in the factory ROM."
+address = 0x60E5
+mask = 0x04
+
+[[flag]]
+category = "Firmware and Options"
+name = "Adjuster Option: Idle Valve Offset from Input 3CBh"
+doc = "Bit 3: the idle valve offset 282h, added to the idle valve command at 0x31A3, comes from input 3CBh. Off in the factory ROM."
+address = 0x60E5
+mask = 0x08
+
+[[shape]]
+address = 0x6F86
+layout = "bytes"
+count = 3
+rows = ["Copied to"]
+cols = ["394h", "395h", "396h"]
+output = "hex"
+
+[[scalar]]
+category = "Limits"
+name = "Rev Limit Resume (Low Cam): Ramp Start"
+doc = "The first word of the entry: the value of the input word 0B6h above which the limit's crank period is raised (period = limit + (0B6h - this) x Ramp Slope / 65536, when warm and above the rpm gate 223h.2; 0x511D). 0B6h looks like the road-speed pulse period, which is not proven. Shown as stored."
+address = 0x6493
+value = "raw16"
+
+[[scalar]]
+category = "Limits"
+name = "Rev Limit Resume (Low Cam): Ramp Slope"
+doc = "The third word of the entry: how much the limit's crank period rises per unit of 0B6h above Ramp Start, / 65536 (0x511D). Shown as stored."
+address = 0x6497
+value = "raw16"
+
+[[scalar]]
+category = "Limits"
+name = "Rev Limit Cut (Low Cam): Ramp Start"
+doc = "The first word of the entry: the value of the input word 0B6h above which the limit's crank period is raised (period = limit + (0B6h - this) x Ramp Slope / 65536, when warm and above the rpm gate 223h.2; 0x511D). 0B6h looks like the road-speed pulse period, which is not proven. Shown as stored."
+address = 0x6499
+value = "raw16"
+
+[[scalar]]
+category = "Limits"
+name = "Rev Limit Cut (Low Cam): Ramp Slope"
+doc = "The third word of the entry: how much the limit's crank period rises per unit of 0B6h above Ramp Start, / 65536 (0x511D). Shown as stored."
+address = 0x649D
+value = "raw16"
+
+[[scalar]]
+category = "Limits"
+name = "Rev Limit Resume (High Cam): Ramp Start"
+doc = "The first word of the entry: the value of the input word 0B6h above which the limit's crank period is raised (period = limit + (0B6h - this) x Ramp Slope / 65536, when warm and above the rpm gate 223h.2; 0x511D). 0B6h looks like the road-speed pulse period, which is not proven. Shown as stored."
+address = 0x649F
+value = "raw16"
+
+[[scalar]]
+category = "Limits"
+name = "Rev Limit Resume (High Cam): Ramp Slope"
+doc = "The third word of the entry: how much the limit's crank period rises per unit of 0B6h above Ramp Start, / 65536 (0x511D). Shown as stored."
+address = 0x64A3
+value = "raw16"
+
+[[scalar]]
+category = "Limits"
+name = "Rev Limit Cut (High Cam): Ramp Start"
+doc = "The first word of the entry: the value of the input word 0B6h above which the limit's crank period is raised (period = limit + (0B6h - this) x Ramp Slope / 65536, when warm and above the rpm gate 223h.2; 0x511D). 0B6h looks like the road-speed pulse period, which is not proven. Shown as stored."
+address = 0x64A5
+value = "raw16"
+
+[[scalar]]
+category = "Limits"
+name = "Rev Limit Cut (High Cam): Ramp Slope"
+doc = "The third word of the entry: how much the limit's crank period rises per unit of 0B6h above Ramp Start, / 65536 (0x511D). Shown as stored."
+address = 0x64A9
+value = "raw16"
+
+
+# The dwell battery factor table: its curve, and the padding pairs after it that the code does not read.
+[[shape]]
+address = 0x6C9C
+layout = "bytes"
+count = 2
+name = "Ignition Dwell Battery Voltage Factor: Padding (Not Read)"
+category = "Unused Bytes"
+doc = "Pairs after the battery factor table's end mark (a 00h breakpoint ends the lookup), repeating 00, D9h; the code does not read them."
+cols = ["+0", "+1"]
+
+[[flag]]
+category = "Firmware and Options"
+name = "Serial Data Idle Valve Byte Half Scale"
+doc = "Ticked (any value but 00): the idle valve command 260h and the stored idle value [30Ch] are reported on the serial link as word x 2 / 256; clear (00, the factory value): as word x 4 / 256, FFh on overflow (0x5298 to 0x52C2). The byte after it, 0x60F7, is read by no instruction."
+address = 0x60F6

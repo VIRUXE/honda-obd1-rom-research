@@ -1,14 +1,6 @@
 # Made by survey_tables.py: every table of the data area that the maps file and the named extra
 # files do not show in full. Do not edit; run the script again.
 
-[[block]]
-category = "Firmware and Options"
-name = "Adjuster Input Option Bits"
-doc = "Values: one byte of flag bits (stock 00): bit 1 = use analog input 3C2h directly as trim 241h instead of the resistor-coded lookup in 638Bh; bit 0 = with option 6011h, take adjuster 137h from input 3CCh; bit 2 = trim 2F1h from input 3CBh; bit 3 = idle valve offset 282h from input 3CBh. Probable: part of this reading is inferred. Carried from the table at 0x6000 of the P30 type, whose code this was read from (the tables were paired by code 10, order); the RAM addresses named are that ROM's. Values shown as stored."
-address = 0x60E5
-length = 1
-width = 1
-
 [[flag]]
 category = "Firmware and Options"
 name = "Ignore Gearbox Variant Strap (Use Alternate Strap Bit)"
@@ -70,12 +62,12 @@ doc = "Values: option byte, 00 = off (stock); with 60F2h non-zero: non-zero give
 address = 0x60F5
 
 [[block]]
-category = "Firmware and Options"
-name = "Serial Data Idle Valve Byte Half Scale"
-doc = "Values: 2 bytes: byte 0 = option, 00 (stock) = the idle valve command 260h and the stored idle value [30Ch] are reported as word x 4 / 256 (FFh on overflow), non-zero = word x 2 / 256; byte 1 (60F7h) is not read by any instruction. Probable: part of this reading is inferred. Values shown as stored."
-address = 0x60F6
-length = 2
-width = 2
+category = "Unused Bytes"
+name = "Unused Bytes 60F7"
+doc = "Filler, all 00h, after what the named item at 0x60F6 shows."
+address = 0x60F7
+length = 1
+width = 1
 
 [[flag]]
 category = "Firmware and Options"
@@ -748,44 +740,13 @@ count = 2
 x = "baro"
 value = "kpa-delta"
 
-[[block]]
-category = "Limits"
-name = "Rev Limit Resume (Low Cam) (Whole Entry)"
-doc = "Values: 3 little-endian words: [0] threshold on word 0B6h (2B1Eh), [2] crank period, rpm = 1875000 / value (0101h = 7296), [4] slope raising the period per unit of 0B6h above [0]. Identified from the code. Carried from the table at 0x6373 of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's. Values shown as stored."
-address = 0x6493
-length = 6
-width = 3
-
-[[block]]
-category = "Limits"
-name = "Rev Limit Cut (Low Cam) (Whole Entry)"
-doc = "Values: 3 little-endian words: [0] threshold on 0B6h, [2] crank period, rpm = 1875000 / value (00FDh = 7411), [4] slope. Identified from the code. Carried from the table at 0x6379 of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
-address = 0x6499
-length = 6
-width = 3
-
-[[block]]
-category = "Limits"
-name = "Rev Limit Resume (High Cam) (Whole Entry)"
-doc = "Values: 3 little-endian words as the low-cam entry: threshold on 0B6h, crank period (0101h = 7296 rpm), slope. Identified from the code. Carried from the table at 0x637F of the P30 type, whose code this was read from (the tables were paired by code 8, order); the RAM addresses named are that ROM's. Values shown as stored."
-address = 0x649F
-length = 6
-width = 3
-
-[[block]]
-category = "Limits"
-name = "Rev Limit Cut (High Cam) (Whole Entry)"
-doc = "Values: 3 little-endian words as the low-cam entry: threshold on 0B6h, crank period (00FDh = 7411 rpm), slope. Identified from the code. Carried from the table at 0x6385 of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's. Values shown as stored."
-address = 0x64A5
-length = 4
-width = 2
-
 [[grid]]
 category = "Limits"
 name = "Speed Limiter RPM Thresholds by Gear"
-doc = "Values: 6 byte pairs indexed by the detected gear 251h (0..5): byte 0 = low-cam rpm code used while flag 234h.3 is set, byte 1 = code used while it is clear; the flag is set when the code is below the engine speed 238h. Stock 02h/01h for gear 0, FFh/FFh (never) for the rest. Probable: part of this reading is inferred."
-address = 0x64A9
-rows = ["Gear index 0", "Gear index 1", "Gear index 2", "Gear index 3", "Gear index 4", "Gear index 5"]
+doc = "Read at 0x4817 as the table at 0x64A9 indexed by gear index 251h x 2; gear index 0 would be its first two bytes, 0x64A9 and 0x64AA, which are the Ramp Slope word of Rev Limit Cut (High Cam). Values: 6 byte pairs indexed by the detected gear 251h (0..5): byte 0 = low-cam rpm code used while flag 234h.3 is set, byte 1 = code used while it is clear; the flag is set when the code is below the engine speed 238h. Stock 02h/01h for gear 0, FFh/FFh (never) for the rest. Probable: part of this reading is inferred."
+address = 0x64AB
+emulator = 0x64A9
+rows = ["Gear index 1", "Gear index 2", "Gear index 3", "Gear index 4", "Gear index 5"]
 cols = ["While 234h.3 is set", "While 234h.3 is clear"]
 value = "rpm-code"
 
@@ -1773,13 +1734,15 @@ count = 9
 x = "volts"
 value = "ratio64"
 
-[[block]]
-category = "Unmapped Data"
-name = "Ignition Dwell Battery Voltage Factor: Bytes 6C9C to 6C9D"
-doc = "The part of this table that its layout does not account for, as stored."
+[[grid]]
+category = "Unused Bytes"
+name = "Ignition Dwell Battery Voltage Factor: Padding (Not Read)"
+doc = "Pairs after the battery factor table's end mark (a 00h breakpoint ends the lookup), repeating 00, D9h; the code does not read them. Values: dwell multiplier byte; 8 real pairs (FF..3F), the remaining 10 pairs are padding repeating 00,D9. Breakpoints: battery voltage (0C3h). Identified from the code. Carried from the table at 0x69F6 of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's."
 address = 0x6C9C
-length = 2
-width = 2
+emulator = 0x6C8A
+rows = ["Value"]
+cols = ["+0", "+1"]
+value = "ratio64"
 
 [[curve]]
 category = "Ignition Corrections"
@@ -1951,9 +1914,10 @@ name = "Serial Link RAM Address List"
 doc = "128 words, each the RAM address of one byte the diagnostic serial link can send (0400h: not available); entry n is at 0x6E18 + 2n (read at 0x0234 as tbl_6e12 plus an offset). Values: Three parts. 6B56..6B5B: last 6 bytes (08 0A 0B 0C 0D 00) of the 20-byte low-cam knock failsafe table that starts at 6B48. 6B5C..6C5B: 128 little-endian words, each the RAM address of one byte the diagnostic serial link can send (0400h = not available); entry n is at 6B5C + 2n. 6C5C..6C67: 12 of the 13 timer reload bytes copied to RAM 1A9h..1B5h at start-up and on fault clear (read as tbl_6ab3[DP] at 2511 and 262B, the 13th is 6C68).. Identified from the code. Carried from the table at 0x6B56 of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's. Values shown as stored."
 address = 0x6E18
 emulator = 0x6E12
-rows = ["0-7", "8-15", "16-23", "24-31", "32-39", "40-47", "48-55", "56-63", "64-71", "72-79", "80-87", "88-95", "96-103", "104-111", "112-119", "120-127"]
-cols = ["+0", "+1", "+2", "+3", "+4", "+5", "+6", "+7"]
+rows = ["Entry 0", "Entry 1", "Entry 2", "Entry 3", "Entry 4", "Entry 5", "Entry 6", "Entry 7", "Entry 8", "Entry 9", "Entry 10", "Entry 11", "Entry 12", "Entry 13", "Entry 14", "Entry 15", "Entry 16", "Entry 17", "Entry 18", "Entry 19", "Entry 20", "Entry 21", "Entry 22", "Entry 23", "Entry 24", "Entry 25", "Entry 26", "Entry 27", "Entry 28", "Entry 29", "Entry 30", "Entry 31", "Entry 32", "Entry 33", "Entry 34", "Entry 35", "Entry 36", "Entry 37", "Entry 38", "Entry 39", "Entry 40", "Entry 41", "Entry 42", "Entry 43", "Entry 44", "Entry 45", "Entry 46", "Entry 47", "Entry 48", "Entry 49", "Entry 50", "Entry 51", "Entry 52", "Entry 53", "Entry 54", "Entry 55", "Entry 56", "Entry 57", "Entry 58", "Entry 59", "Entry 60", "Entry 61", "Entry 62", "Entry 63", "Entry 64", "Entry 65", "Entry 66", "Entry 67", "Entry 68", "Entry 69", "Entry 70", "Entry 71", "Entry 72", "Entry 73", "Entry 74", "Entry 75", "Entry 76", "Entry 77", "Entry 78", "Entry 79", "Entry 80", "Entry 81", "Entry 82", "Entry 83", "Entry 84", "Entry 85", "Entry 86", "Entry 87", "Entry 88", "Entry 89", "Entry 90", "Entry 91", "Entry 92", "Entry 93", "Entry 94", "Entry 95", "Entry 96", "Entry 97", "Entry 98", "Entry 99", "Entry 100", "Entry 101", "Entry 102", "Entry 103", "Entry 104", "Entry 105", "Entry 106", "Entry 107", "Entry 108", "Entry 109", "Entry 110", "Entry 111", "Entry 112", "Entry 113", "Entry 114", "Entry 115", "Entry 116", "Entry 117", "Entry 118", "Entry 119", "Entry 120", "Entry 121", "Entry 122", "Entry 123", "Entry 124", "Entry 125", "Entry 126", "Entry 127"]
+cols = ["RAM address"]
 value = "raw16"
+output = "hex"
 
 [[grid]]
 category = "Firmware and Options"
@@ -1983,13 +1947,15 @@ rows = ["0: code 11", "1: code 3 MAP sensor", "2: code 6 Coolant temp", "3: code
 cols = ["Code"]
 value = "raw8"
 
-[[block]]
+[[grid]]
 category = "Firmware and Options"
 name = "Data Link Identification Bytes"
 doc = "Values: 3 fixed bytes (40 94 05) copied to the status block 3A4h..3A6h; 6 is added to the first byte when the option byte at 7BA5h is non-zero and bit 6 of [3CFh] is set. Uncertain: the evidence is weak. Values shown as stored."
 address = 0x6F86
-length = 3
-width = 3
+rows = ["Copied to"]
+cols = ["394h", "395h", "396h"]
+value = "raw8"
+output = "hex"
 
 [[curve]]
 category = "Firmware and Options"

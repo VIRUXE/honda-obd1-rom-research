@@ -22,8 +22,7 @@
     <CATEGORY index="0xB" name="Firmware and Options" />
     <CATEGORY index="0xC" name="Other Tables" />
     <CATEGORY index="0xD" name="Breakpoints" />
-    <CATEGORY index="0xE" name="Unmapped Data" />
-    <CATEGORY index="0xF" name="Unused Bytes" />
+    <CATEGORY index="0xE" name="Unused Bytes" />
   </XDFHEADER>
   <XDFCHECKSUM uniqueid="0x5F9A">
     <title>Whole ROM sums to zero</title>
@@ -146,7 +145,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
+      <LABEL index="0" value="Multiplier" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -273,7 +272,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
+      <LABEL index="0" value="Multiplier" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -488,7 +487,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
+      <LABEL index="0" value="Multiplier" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -1023,6 +1022,34 @@
     <EMBEDDEDDATA mmedaddress="0x7A4D" mmedelementsizebits="8" />
     <mask>0xFF</mask>
   </XDFFLAG>
+  <XDFFLAG uniqueid="0x1A84">
+    <title>Adjuster Option: Trim from Analog Input 3C2h</title>
+    <description>Bit 1: the fuel trim 241h comes straight from analog input 3C2h instead of the resistor-coded lookup at 0x638B (0x4071). Off in the factory ROM. In the emulator, with every byte raised by 2: spark +29.8° at stop in gear (automatic drive) and +29.8° at low battery (and in 38 more legs); dwell +5 % at cruise (second warm drive) and +3 % at full throttle (second warm drive) (and in 21 more legs).</description>
+    <CATEGORYMEM index="0" category="12" />
+    <EMBEDDEDDATA mmedaddress="0x6000" mmedelementsizebits="8" />
+    <mask>0x02</mask>
+  </XDFFLAG>
+  <XDFFLAG uniqueid="0x4C7">
+    <title>Adjuster Option: Adjuster from Input 3CCh</title>
+    <description>Bit 0: with the test-mode option on, the adjuster 137h comes from input 3CCh (0x40BF). Off in the factory ROM. In the emulator, with every byte raised by 2: spark +29.8° at stop in gear (automatic drive) and +29.8° at low battery (and in 38 more legs); dwell +5 % at cruise (second warm drive) and +3 % at full throttle (second warm drive) (and in 21 more legs).</description>
+    <CATEGORYMEM index="0" category="12" />
+    <EMBEDDEDDATA mmedaddress="0x6000" mmedelementsizebits="8" />
+    <mask>0x01</mask>
+  </XDFFLAG>
+  <XDFFLAG uniqueid="0x76E2">
+    <title>Adjuster Option: Trim 2F1h from Input 3CBh</title>
+    <description>Bit 2: the trim 2F1h comes from input 3CBh (0x40D2). Off in the factory ROM. In the emulator, with every byte raised by 2: spark +29.8° at stop in gear (automatic drive) and +29.8° at low battery (and in 38 more legs); dwell +5 % at cruise (second warm drive) and +3 % at full throttle (second warm drive) (and in 21 more legs).</description>
+    <CATEGORYMEM index="0" category="12" />
+    <EMBEDDEDDATA mmedaddress="0x6000" mmedelementsizebits="8" />
+    <mask>0x04</mask>
+  </XDFFLAG>
+  <XDFFLAG uniqueid="0x5706">
+    <title>Adjuster Option: Idle Valve Offset from Input 3CBh</title>
+    <description>Bit 3: the idle valve offset 282h, added to the idle valve command at 0x31A3, comes from input 3CBh. Off in the factory ROM. In the emulator, with every byte raised by 2: spark +29.8° at stop in gear (automatic drive) and +29.8° at low battery (and in 38 more legs); dwell +5 % at cruise (second warm drive) and +3 % at full throttle (second warm drive) (and in 21 more legs).</description>
+    <CATEGORYMEM index="0" category="12" />
+    <EMBEDDEDDATA mmedaddress="0x6000" mmedelementsizebits="8" />
+    <mask>0x08</mask>
+  </XDFFLAG>
   <XDFFLAG uniqueid="0x450F">
     <title>Load Ignition Retard Enable (Moving, Above 1750 rpm)</title>
     <description>Values: option byte, FF = on (stock), 00 = off; sets flag 227h.7. Probable: part of this reading is inferred. In the emulator, with the switch the other way: idle valve duty +4.5 points at cold lift off (cold drive).</description>
@@ -1229,6 +1256,126 @@
     <unittype>0</unittype>
     <DALINK index="0" />
     <MATH equation="((((((2.5474417)*(X/100)-23.508627)*(X/100)+91.6174199)*(X/100)-200.752967)*(X/100)+262.461268)*(X/100)-229.269735)*(X/100)+140.961092">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x75A0">
+    <title>Rev Limit Resume (Low Cam): Ramp Start</title>
+    <description>The first word of the entry: the value of the input word 0B6h above which the limit's crank period is raised (period = limit + (0B6h - this) x Ramp Slope / 65536, when warm and above the rpm gate 223h.2; 0x511D). 0B6h looks like the road-speed pulse period, which is not proven. Shown as stored. In the emulator, with every byte raised by 2: fuel cut stop 3880 resume 2519 became stop 3880 resume 2428 rpm at cold lift off (cold drive).</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6373" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units></units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x65AA">
+    <title>Rev Limit Resume (Low Cam): Ramp Slope</title>
+    <description>The third word of the entry: how much the limit's crank period rises per unit of 0B6h above Ramp Start, / 65536 (0x511D). Shown as stored.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6377" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units></units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x5D05">
+    <title>Rev Limit Cut (Low Cam): Ramp Start</title>
+    <description>The first word of the entry: the value of the input word 0B6h above which the limit's crank period is raised (period = limit + (0B6h - this) x Ramp Slope / 65536, when warm and above the rpm gate 223h.2; 0x511D). 0B6h looks like the road-speed pulse period, which is not proven. Shown as stored. In the emulator, with every byte raised by 2: injector time +403 % at lift off (automatic drive) and +219 % at cold lift off (cold drive) (and in 13 more legs); idle valve duty +4.5 points at cold lift off (cold drive) and -3.4 points at lift off (and in 3 more legs); number of injections 38 to 12 at lift off (automatic drive) and 174 to 85 at tip in (and in 14 more legs).</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6379" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units></units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4D0F">
+    <title>Rev Limit Cut (Low Cam): Ramp Slope</title>
+    <description>The third word of the entry: how much the limit's crank period rises per unit of 0B6h above Ramp Start, / 65536 (0x511D). Shown as stored.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x637D" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units></units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1107">
+    <title>Rev Limit Resume (High Cam): Ramp Start</title>
+    <description>The first word of the entry: the value of the input word 0B6h above which the limit's crank period is raised (period = limit + (0B6h - this) x Ramp Slope / 65536, when warm and above the rpm gate 223h.2; 0x511D). 0B6h looks like the road-speed pulse period, which is not proven. Shown as stored. In the emulator, with every byte raised by 2: idle valve duty -9.3 points at lift off and -6.1 points at coast 2 (second warm drive).</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x637F" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units></units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x10D">
+    <title>Rev Limit Resume (High Cam): Ramp Slope</title>
+    <description>The third word of the entry: how much the limit's crank period rises per unit of 0B6h above Ramp Start, / 65536 (0x511D). Shown as stored.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6383" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units></units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x3D48">
+    <title>Rev Limit Cut (High Cam): Ramp Start</title>
+    <description>The first word of the entry: the value of the input word 0B6h above which the limit's crank period is raised (period = limit + (0B6h - this) x Ramp Slope / 65536, when warm and above the rpm gate 223h.2; 0x511D). 0B6h looks like the road-speed pulse period, which is not proven. Shown as stored. In the emulator, with every byte raised by 2: injector time -1 % at full throttle (second warm drive); idle valve duty -5.0 points at lift off and -0.7 points at coast 2 (second warm drive); number of injections 1533 to 995 at full throttle (second warm drive) and 1504 to 1023 at full throttle.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6385" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units></units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2D42">
+    <title>Rev Limit Cut (High Cam): Ramp Slope</title>
+    <description>The third word of the entry: how much the limit's crank period rises per unit of 0B6h above Ramp Start, / 65536 (0x511D). Shown as stored.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6389" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units></units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -3337,6 +3484,55 @@
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
+  <XDFTABLE uniqueid="0x7E70" flags="0x0">
+    <title>Ignition Dwell Battery Voltage Factor: Padding (Not Read)</title>
+    <description>Pairs after the battery factor table's end mark (a 00h breakpoint ends the lookup), repeating 00, D9h; the code does not read them. Values: dwell multiplier byte; 8 real pairs (FF..3F), the remaining 10 pairs are padding repeating 00,D9. Breakpoints: battery voltage (0C3h). Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
+    <CATEGORYMEM index="0" category="15" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>6</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
+      <LABEL index="3" value="+3" />
+      <LABEL index="4" value="+4" />
+      <LABEL index="5" value="+5" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>3</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0-5" />
+      <LABEL index="1" value="6-11" />
+      <LABEL index="2" value="12-17" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x6A08" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/64">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
   <XDFTABLE uniqueid="0x2581" flags="0x0">
     <title>Tip-In Ignition Retard Gear Factor</title>
     <description>Values: one byte per gear 1..5 (factor / 128: 0, 1.0, 0.8, 0.5, 0.25), then 3 unused FF bytes. Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
@@ -3436,19 +3632,12 @@
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
-      <indexcount>8</indexcount>
+      <indexcount>1</indexcount>
       <outputtype>4</outputtype>
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="+0" />
-      <LABEL index="1" value="+1" />
-      <LABEL index="2" value="+2" />
-      <LABEL index="3" value="+3" />
-      <LABEL index="4" value="+4" />
-      <LABEL index="5" value="+5" />
-      <LABEL index="6" value="+6" />
-      <LABEL index="7" value="+7" />
+      <LABEL index="0" value="RAM address" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3456,38 +3645,150 @@
     <XDFAXIS id="y" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
-      <indexcount>16</indexcount>
+      <indexcount>128</indexcount>
       <outputtype>4</outputtype>
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="0-7" />
-      <LABEL index="1" value="8-15" />
-      <LABEL index="2" value="16-23" />
-      <LABEL index="3" value="24-31" />
-      <LABEL index="4" value="32-39" />
-      <LABEL index="5" value="40-47" />
-      <LABEL index="6" value="48-55" />
-      <LABEL index="7" value="56-63" />
-      <LABEL index="8" value="64-71" />
-      <LABEL index="9" value="72-79" />
-      <LABEL index="10" value="80-87" />
-      <LABEL index="11" value="88-95" />
-      <LABEL index="12" value="96-103" />
-      <LABEL index="13" value="104-111" />
-      <LABEL index="14" value="112-119" />
-      <LABEL index="15" value="120-127" />
+      <LABEL index="0" value="Entry 0" />
+      <LABEL index="1" value="Entry 1" />
+      <LABEL index="2" value="Entry 2" />
+      <LABEL index="3" value="Entry 3" />
+      <LABEL index="4" value="Entry 4" />
+      <LABEL index="5" value="Entry 5" />
+      <LABEL index="6" value="Entry 6" />
+      <LABEL index="7" value="Entry 7" />
+      <LABEL index="8" value="Entry 8" />
+      <LABEL index="9" value="Entry 9" />
+      <LABEL index="10" value="Entry 10" />
+      <LABEL index="11" value="Entry 11" />
+      <LABEL index="12" value="Entry 12" />
+      <LABEL index="13" value="Entry 13" />
+      <LABEL index="14" value="Entry 14" />
+      <LABEL index="15" value="Entry 15" />
+      <LABEL index="16" value="Entry 16" />
+      <LABEL index="17" value="Entry 17" />
+      <LABEL index="18" value="Entry 18" />
+      <LABEL index="19" value="Entry 19" />
+      <LABEL index="20" value="Entry 20" />
+      <LABEL index="21" value="Entry 21" />
+      <LABEL index="22" value="Entry 22" />
+      <LABEL index="23" value="Entry 23" />
+      <LABEL index="24" value="Entry 24" />
+      <LABEL index="25" value="Entry 25" />
+      <LABEL index="26" value="Entry 26" />
+      <LABEL index="27" value="Entry 27" />
+      <LABEL index="28" value="Entry 28" />
+      <LABEL index="29" value="Entry 29" />
+      <LABEL index="30" value="Entry 30" />
+      <LABEL index="31" value="Entry 31" />
+      <LABEL index="32" value="Entry 32" />
+      <LABEL index="33" value="Entry 33" />
+      <LABEL index="34" value="Entry 34" />
+      <LABEL index="35" value="Entry 35" />
+      <LABEL index="36" value="Entry 36" />
+      <LABEL index="37" value="Entry 37" />
+      <LABEL index="38" value="Entry 38" />
+      <LABEL index="39" value="Entry 39" />
+      <LABEL index="40" value="Entry 40" />
+      <LABEL index="41" value="Entry 41" />
+      <LABEL index="42" value="Entry 42" />
+      <LABEL index="43" value="Entry 43" />
+      <LABEL index="44" value="Entry 44" />
+      <LABEL index="45" value="Entry 45" />
+      <LABEL index="46" value="Entry 46" />
+      <LABEL index="47" value="Entry 47" />
+      <LABEL index="48" value="Entry 48" />
+      <LABEL index="49" value="Entry 49" />
+      <LABEL index="50" value="Entry 50" />
+      <LABEL index="51" value="Entry 51" />
+      <LABEL index="52" value="Entry 52" />
+      <LABEL index="53" value="Entry 53" />
+      <LABEL index="54" value="Entry 54" />
+      <LABEL index="55" value="Entry 55" />
+      <LABEL index="56" value="Entry 56" />
+      <LABEL index="57" value="Entry 57" />
+      <LABEL index="58" value="Entry 58" />
+      <LABEL index="59" value="Entry 59" />
+      <LABEL index="60" value="Entry 60" />
+      <LABEL index="61" value="Entry 61" />
+      <LABEL index="62" value="Entry 62" />
+      <LABEL index="63" value="Entry 63" />
+      <LABEL index="64" value="Entry 64" />
+      <LABEL index="65" value="Entry 65" />
+      <LABEL index="66" value="Entry 66" />
+      <LABEL index="67" value="Entry 67" />
+      <LABEL index="68" value="Entry 68" />
+      <LABEL index="69" value="Entry 69" />
+      <LABEL index="70" value="Entry 70" />
+      <LABEL index="71" value="Entry 71" />
+      <LABEL index="72" value="Entry 72" />
+      <LABEL index="73" value="Entry 73" />
+      <LABEL index="74" value="Entry 74" />
+      <LABEL index="75" value="Entry 75" />
+      <LABEL index="76" value="Entry 76" />
+      <LABEL index="77" value="Entry 77" />
+      <LABEL index="78" value="Entry 78" />
+      <LABEL index="79" value="Entry 79" />
+      <LABEL index="80" value="Entry 80" />
+      <LABEL index="81" value="Entry 81" />
+      <LABEL index="82" value="Entry 82" />
+      <LABEL index="83" value="Entry 83" />
+      <LABEL index="84" value="Entry 84" />
+      <LABEL index="85" value="Entry 85" />
+      <LABEL index="86" value="Entry 86" />
+      <LABEL index="87" value="Entry 87" />
+      <LABEL index="88" value="Entry 88" />
+      <LABEL index="89" value="Entry 89" />
+      <LABEL index="90" value="Entry 90" />
+      <LABEL index="91" value="Entry 91" />
+      <LABEL index="92" value="Entry 92" />
+      <LABEL index="93" value="Entry 93" />
+      <LABEL index="94" value="Entry 94" />
+      <LABEL index="95" value="Entry 95" />
+      <LABEL index="96" value="Entry 96" />
+      <LABEL index="97" value="Entry 97" />
+      <LABEL index="98" value="Entry 98" />
+      <LABEL index="99" value="Entry 99" />
+      <LABEL index="100" value="Entry 100" />
+      <LABEL index="101" value="Entry 101" />
+      <LABEL index="102" value="Entry 102" />
+      <LABEL index="103" value="Entry 103" />
+      <LABEL index="104" value="Entry 104" />
+      <LABEL index="105" value="Entry 105" />
+      <LABEL index="106" value="Entry 106" />
+      <LABEL index="107" value="Entry 107" />
+      <LABEL index="108" value="Entry 108" />
+      <LABEL index="109" value="Entry 109" />
+      <LABEL index="110" value="Entry 110" />
+      <LABEL index="111" value="Entry 111" />
+      <LABEL index="112" value="Entry 112" />
+      <LABEL index="113" value="Entry 113" />
+      <LABEL index="114" value="Entry 114" />
+      <LABEL index="115" value="Entry 115" />
+      <LABEL index="116" value="Entry 116" />
+      <LABEL index="117" value="Entry 117" />
+      <LABEL index="118" value="Entry 118" />
+      <LABEL index="119" value="Entry 119" />
+      <LABEL index="120" value="Entry 120" />
+      <LABEL index="121" value="Entry 121" />
+      <LABEL index="122" value="Entry 122" />
+      <LABEL index="123" value="Entry 123" />
+      <LABEL index="124" value="Entry 124" />
+      <LABEL index="125" value="Entry 125" />
+      <LABEL index="126" value="Entry 126" />
+      <LABEL index="127" value="Entry 127" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6B5C" mmedelementsizebits="16" mmedrowcount="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6B5C" mmedelementsizebits="16" mmedrowcount="128" mmedcolcount="1" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
-      <outputtype>1</outputtype>
+      <outputtype>3</outputtype>
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3721,6 +4022,50 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x179F" flags="0x0">
+    <title>Data Link Identification Bytes</title>
+    <description>Values: 3 fixed bytes (20 92 05) copied to the status block 394h..396h. Uncertain: the evidence is weak. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
+    <CATEGORYMEM index="0" category="12" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>3</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="394h" />
+      <LABEL index="1" value="395h" />
+      <LABEL index="2" value="396h" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>1</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="Copied to" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x6CCA" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <decimalpl>0</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>3</outputtype>
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -10820,52 +11165,10 @@
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x4BD7" flags="0x0">
-    <title>Adjuster Input Option Bits</title>
-    <description>Values: one byte of flag bits (stock 00): bit 1 = use analog input 3C2h directly as trim 241h instead of the resistor-coded lookup in 638Bh; bit 0 = with option 6011h, take adjuster 137h from input 3CCh; bit 2 = trim 2F1h from input 3CBh; bit 3 = idle valve offset 282h from input 3CBh. Probable: part of this reading is inferred. Values shown as stored. In the emulator, with every byte raised by 2: spark +29.8° at stop in gear (automatic drive) and +29.8° at low battery (and in 38 more legs); dwell +5 % at cruise (second warm drive) and +3 % at full throttle (second warm drive) (and in 21 more legs).</description>
-    <CATEGORYMEM index="0" category="12" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>1</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="+0" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>1</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="0" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedaddress="0x6000" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
   <XDFTABLE uniqueid="0x13C6" flags="0x0">
     <title>Unused Bytes 6102 to 6121</title>
     <description>Filler, all 00h: the layout found for the table at 0x60EA does not read these bytes. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
-    <CATEGORYMEM index="0" category="16" />
+    <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
@@ -10914,187 +11217,7 @@
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x600C" flags="0x0">
-    <title>Rev Limit Resume (Low Cam) (Whole Entry)</title>
-    <description>Values: 3 little-endian words: [0] threshold on word 0B6h (2B1Eh), [2] crank period, rpm = 1875000 / value (0101h = 7296), [4] slope raising the period per unit of 0B6h above [0]. Identified from the code. Values shown as stored. In the emulator, with every byte raised by 2: fuel cut stop 3880 resume 2519 became stop 3880 resume 2428 rpm at cold lift off (cold drive).</description>
-    <CATEGORYMEM index="0" category="3" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>3</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="+0" />
-      <LABEL index="1" value="+1" />
-      <LABEL index="2" value="+2" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>2</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="0-2" />
-      <LABEL index="1" value="3-5" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedaddress="0x6373" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x621" flags="0x0">
-    <title>Rev Limit Cut (Low Cam) (Whole Entry)</title>
-    <description>Values: 3 little-endian words: [0] threshold on 0B6h, [2] crank period, rpm = 1875000 / value (00FDh = 7411), [4] slope. Identified from the code. Values shown as stored. In the emulator, with every byte raised by 2: injector time +403 % at lift off (automatic drive) and +219 % at cold lift off (cold drive) (and in 13 more legs); idle valve duty +4.5 points at cold lift off (cold drive) and -3.4 points at lift off (and in 3 more legs); number of injections 38 to 12 at lift off (automatic drive) and 174 to 85 at tip in (and in 14 more legs).</description>
-    <CATEGORYMEM index="0" category="3" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>3</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="+0" />
-      <LABEL index="1" value="+1" />
-      <LABEL index="2" value="+2" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>2</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="0-2" />
-      <LABEL index="1" value="3-5" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedaddress="0x6379" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x6A49" flags="0x0">
-    <title>Rev Limit Resume (High Cam) (Whole Entry)</title>
-    <description>Values: 3 little-endian words as the low-cam entry: threshold on 0B6h, crank period (0101h = 7296 rpm), slope. Identified from the code. Values shown as stored. In the emulator, with every byte raised by 2: idle valve duty -9.3 points at lift off and -6.1 points at coast 2 (second warm drive).</description>
-    <CATEGORYMEM index="0" category="3" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>3</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="+0" />
-      <LABEL index="1" value="+1" />
-      <LABEL index="2" value="+2" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>2</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="0-2" />
-      <LABEL index="1" value="3-5" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedaddress="0x637F" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x735A" flags="0x0">
-    <title>Rev Limit Cut (High Cam) (Whole Entry)</title>
-    <description>Values: 3 little-endian words as the low-cam entry: threshold on 0B6h, crank period (00FDh = 7411 rpm), slope. Identified from the code. Values shown as stored. In the emulator, with every byte raised by 2: injector time -1 % at full throttle (second warm drive); idle valve duty -5.0 points at lift off and -0.7 points at coast 2 (second warm drive); number of injections 1533 to 995 at full throttle (second warm drive) and 1504 to 1023 at full throttle.</description>
-    <CATEGORYMEM index="0" category="3" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>3</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="+0" />
-      <LABEL index="1" value="+1" />
-      <LABEL index="2" value="+2" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>2</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="0-2" />
-      <LABEL index="1" value="3-5" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedaddress="0x6385" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
-      <outputtype>1</outputtype>
+      <outputtype>3</outputtype>
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11103,7 +11226,7 @@
   <XDFTABLE uniqueid="0x1267" flags="0x0">
     <title>Unused Bytes 6556 to 656D</title>
     <description>Filler, all 00h: the layout found for the table at 0x6548 does not read these bytes. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with torque reduction requested at level 2.</description>
-    <CATEGORYMEM index="0" category="16" />
+    <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
@@ -11145,56 +11268,7 @@
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x21C4" flags="0x0">
-    <title>Ignition Dwell Battery Voltage Factor: Bytes 6A08 to 6A19</title>
-    <description>The part of this table that its layout does not account for, as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
-    <CATEGORYMEM index="0" category="15" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>6</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="+0" />
-      <LABEL index="1" value="+1" />
-      <LABEL index="2" value="+2" />
-      <LABEL index="3" value="+3" />
-      <LABEL index="4" value="+4" />
-      <LABEL index="5" value="+5" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>3</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="0-5" />
-      <LABEL index="1" value="6-11" />
-      <LABEL index="2" value="12-17" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedaddress="0x6A08" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
-      <outputtype>1</outputtype>
+      <outputtype>3</outputtype>
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11203,7 +11277,7 @@
   <XDFTABLE uniqueid="0x3262" flags="0x0">
     <title>Unused Bytes 6B18 to 6B1A</title>
     <description>Filler, all FFh: the layout found for the table at 0x6B13 does not read these bytes.</description>
-    <CATEGORYMEM index="0" category="16" />
+    <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
@@ -11238,51 +11312,7 @@
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x179F" flags="0x0">
-    <title>Data Link Identification Bytes</title>
-    <description>Values: 3 fixed bytes (20 92 05) copied to the status block 394h..396h. Uncertain: the evidence is weak. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
-    <CATEGORYMEM index="0" category="12" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>3</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="+0" />
-      <LABEL index="1" value="+1" />
-      <LABEL index="2" value="+2" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>1</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="0-2" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedaddress="0x6CCA" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
-      <outputtype>1</outputtype>
+      <outputtype>3</outputtype>
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11291,7 +11321,7 @@
   <XDFTABLE uniqueid="0x1453" flags="0x0">
     <title>Unused Bytes 6D32 to 6FF1</title>
     <description>Filler, all FFh: the layout found for the table at 0x6D12 does not read these bytes.</description>
-    <CATEGORYMEM index="0" category="16" />
+    <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
@@ -11382,7 +11412,7 @@
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
-      <outputtype>1</outputtype>
+      <outputtype>3</outputtype>
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11391,7 +11421,7 @@
   <XDFTABLE uniqueid="0x7D1" flags="0x0">
     <title>Unused Bytes 6FF2 to 6FFF</title>
     <description>Filler, all FFh: the layout found for the table at 0x6D12 does not read these bytes.</description>
-    <CATEGORYMEM index="0" category="16" />
+    <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
@@ -11431,7 +11461,7 @@
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
-      <outputtype>1</outputtype>
+      <outputtype>3</outputtype>
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11440,7 +11470,7 @@
   <XDFTABLE uniqueid="0x227E" flags="0x0">
     <title>MAP kPa Breakpoints</title>
     <description>The 10 steps of the MAP kPa axis, in rising order.</description>
-    <CATEGORYMEM index="0" category="16" />
+    <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
@@ -11471,7 +11501,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
+      <LABEL index="0" value="Breakpoint" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11491,7 +11521,7 @@
   <XDFTABLE uniqueid="0x4527" flags="0x0">
     <title>RPM Breakpoints (Low Cam)</title>
     <description>The 20 steps of the RPM axis, in rising order. The stored code doubles the engine speed every 64 steps (0 is 500 rpm, 64 is 1000, 128 is 2000, 192 is 4000) and is evenly spaced in between, so a typed speed is stored as the nearest step.</description>
-    <CATEGORYMEM index="0" category="16" />
+    <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
@@ -11532,7 +11562,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
+      <LABEL index="0" value="Breakpoint" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11552,7 +11582,7 @@
   <XDFTABLE uniqueid="0x6046" flags="0x0">
     <title>RPM Breakpoints (High Cam)</title>
     <description>The 20 steps of the RPM axis, in rising order.</description>
-    <CATEGORYMEM index="0" category="16" />
+    <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
@@ -11593,7 +11623,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
+      <LABEL index="0" value="Breakpoint" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>

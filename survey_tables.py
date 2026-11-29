@@ -245,7 +245,7 @@ def shaped(shape, table_start, used, partly):
         if len(row_names) != rows:
             sys.exit(f"shape at {address:04X}: {len(row_names)} row names for {rows} rows")
         item = ["[[grid]]", *head, "rows = [" + ", ".join(text(r) for r in row_names) + "]", "cols = [" + ", ".join(text(c) for c in col_names) + "]",
-                f'value = "{value}"', ""]
+                f'value = "{value}"'] + ([f'output = "{shape["output"]}"'] if "output" in shape else []) + [""]
     return item, range(address, address + size)
 
 
