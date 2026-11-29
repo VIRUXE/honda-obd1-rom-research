@@ -94,13 +94,28 @@ VALUES = {
     "rpm-code": (8, RPM_CODE, rpm_code_value, 0),
     "map-code": (8, "X*0.36105+11.43", lambda x: x * 0.36105 + 11.43, 0),
     "kmh": (8, "X", lambda x: x, 0),
+    # A quarter-degree word, as the idle ignition corrections store it.
+    "degrees16": (16, "X/4", lambda x: x / 4, 2),
+    # Road speed over engine speed: km/h x crank period / 256, with rpm = 1875000 / period.
+    "kmh-per-krpm": (16, "X*256000/1875000", lambda x: x * 256000 / 1875000, 2),
+    # A gain of 1 + byte / 512 (the barometric correction's gain by MAP).
+    "gain512": (8, "1+X/512", lambda x: 1 + x / 512, 3),
+    "gain128": (8, "1+X/128", lambda x: 1 + x / 128, 3),
+    # A step of the after-start enrichment factor, 160h with 2000h as 1.0 and a fraction byte below
+    # it (15Fh): the word's low byte comes off 15Fh and its high byte off 160h (0x1540 to 0x154C).
+    "after-start-step": (16, "X/2097152", lambda x: x / 2097152, 6),
+    "ratio65536": (16, "X/65536", lambda x: x / 65536, 5),
+    "ratio256w": (16, "X/256", lambda x: x / 256, 3),
+    # A countdown byte of the 10.24 ms timer task (19Fh to 1A8h, 2DFh to 2E9h, 37Fh).
+    "ticks10": (8, "X*10.24", lambda x: x * 10.24, 0),
     "temp": (8, temp_equation(), temp_value, 0),
     "raw8": (8, "X", lambda x: x, 0),
     "raw16": (16, "X", lambda x: x, 0),
 }
 # The unit shown with a value kind when the item gives none.
 UNITS = {"ms": "ms", "rpm-period": "RPM", "rpm-code": "RPM", "map-code": "kPa", "degrees": "°", "kmh": "km/h", "temp": "°C",
-         "tps-volts": "V", "valve": "%", "kpa-delta": "kPa", "percent32768": "%", "ign-map": "° BTDC"}
+         "tps-volts": "V", "valve": "%", "kpa-delta": "kPa", "percent32768": "%", "ign-map": "° BTDC", "degrees16": "°",
+         "kmh-per-krpm": "km/h per 1000 rpm", "ticks10": "ms"}
 # What the first byte of a curve entry stands for: unit, TunerPro equation, the same here, decimals of the label.
 BREAKPOINTS = {
     "temp": ("°C", temp_equation(), temp_value, 0),
@@ -301,14 +316,59 @@ def flag(title, description, category, address):
 
 
 def extras(extra):
-    """(kind, item) of the extra files in the order: switches, single values, grids, curves, blocks."""
+    """(kind, item) of the extra files in the order: switches, single values, grids, curves, blocks.
+
+    A `[[units]]` entry of an extra file changes the item of that `name`: `value` and `x` (kinds of
+    the same width), `unit`, `cols` (new column names) and `col_values` (a value kind per column, for
+    a grid whose columns hold different things), and `note`, added to its description."""
+    units = {u["name"]: u for u in extra.get("units", [])}
     for kind in ("flag", "scalar", "grid", "curve", "block"):
         for item in extra.get(kind, []):
+            if item["name"] in units:
+                item = with_units(kind, item, units[item["name"]])
             if kind not in ("flag", "block") and item["value"] not in VALUES:
                 fail(f'{item["name"]}: unknown value `{item["value"]}`')
             if kind == "curve" and item["x"] not in BREAKPOINTS:
                 fail(f'{item["name"]}: unknown x `{item["x"]}`')
             yield kind, item
+
+
+def check_units(extra):
+    """Every `[[units]]` entry names an item (checked once all extra files are loaded, not by survey_tables.py)."""
+    names = {item["name"] for kind in ("flag", "scalar", "grid", "curve", "block") for item in extra.get(kind, [])}
+    for change in extra.get("units", []):
+        if change["name"] not in names:
+            fail(f'[[units]] `{change["name"]}`: no item has that name')
+
+
+def with_units(kind, item, change):
+    """The item with the changes of its `[[units]]` entry; a kind must keep the width of the one it replaces."""
+    item = dict(item)
+    if kind in ("flag", "block"):
+        fail(f'[[units]] `{item["name"]}`: a {kind} has no unit')
+    for key in ("value", "x"):
+        if key in change:
+            table = VALUES if key == "value" else BREAKPOINTS
+            if change[key] not in table:
+                fail(f'[[units]] `{item["name"]}`: unknown {key} `{change[key]}`')
+            if key == "value" and VALUES[change[key]][0] != VALUES[item["value"]][0]:
+                fail(f'[[units]] `{item["name"]}`: `{change[key]}` is not as wide as `{item["value"]}`')
+            item[key] = change[key]
+    if "cols" in change:
+        if kind != "grid" or len(change["cols"]) != len(item["cols"]):
+            fail(f'[[units]] `{item["name"]}`: `cols` must name each column of a grid')
+        item["cols"] = change["cols"]
+    if "col_values" in change:
+        kinds = change["col_values"]
+        if kind != "grid" or len(kinds) != len(item["cols"]) or any(VALUES.get(k, (0,))[0] != VALUES[item["value"]][0] for k in kinds):
+            fail(f'[[units]] `{item["name"]}`: `col_values` needs a kind of the same width for each column')
+        item["col_values"] = kinds
+        item["value"] = kinds[0]
+    if "unit" in change:
+        item["unit"] = change["unit"]
+    if "note" in change:
+        item["doc"] = (item.get("doc", "") + " " + change["note"]).strip()
+    return item
 
 
 def span(kind, item):
@@ -362,8 +422,12 @@ def extra_xml(kind, item, category, notes):
         return scalar(title, description, category, address, bits, unit, decimals, equation)
     if kind == "grid":
         rows, cols = item["rows"], item["cols"]
+        equations = [equation]
+        if "col_values" in item:
+            equations += [(c, VALUES[k][1], None) for c, k in enumerate(item["col_values"]) if c and VALUES[k][1] != equation]
+            decimals = max(VALUES[k][3] for k in item["col_values"])
         return table(title, description, category, plain_axis("x", len(cols), names=cols), plain_axis("y", len(rows), names=rows),
-                     address, len(rows), len(cols), unit, decimals, 0, top, [equation], bits)
+                     address, len(rows), len(cols), unit, decimals, 0, top, equations, bits)
     # A curve: entries of one breakpoint byte followed by the value.
     x_unit, x_equation, _, x_decimals = BREAKPOINTS[item["x"]]
     step = 8 + bits
@@ -397,6 +461,7 @@ def breakpoint_tables(pack):
 
 def xdf(pack, extra):
     check(pack)
+    check_units(extra)
     size = pack["rom_size"]
     notes = extra.get("emulator", {})
     found = list(dict.fromkeys([p["category"] for p in pack["param"]] + [item["category"] for _, item in extras(extra)])) + ["Breakpoints"]
@@ -504,8 +569,9 @@ def read(pack, extra, rom):
             print(f"   {value(at(address, bits)):.{decimals}f}")
         elif kind == "grid":
             width = len(item["cols"])
+            kinds = [VALUES[k] for k in item.get("col_values", [item["value"]] * width)]
             for r, row in enumerate(item["rows"]):
-                print(f"   {row}: " + " ".join(f"{value(at(address + (r * width + c) * bits // 8, bits)):.{decimals}f}" for c in range(width)))
+                print(f"   {row}: " + " ".join(f"{kinds[c][2](at(address + (r * width + c) * bits // 8, bits)):.{kinds[c][3]}f}" for c in range(width)))
         else:
             unit, _, x_value, x_decimals = BREAKPOINTS[item["x"]]
             step = 1 + bits // 8

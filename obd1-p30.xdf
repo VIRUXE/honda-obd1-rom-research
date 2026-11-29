@@ -1414,7 +1414,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA1D" flags="0x0">
     <title>Torque Reduction Request Level Thresholds</title>
-    <description>Thresholds for the torque reduction request input 0BFh: the request level is 1 plus the number of rows whose threshold it exceeds (0x10D2 to 0x10E3 with the comparisons at 0x5828). The column depends on engine speed and manifold pressure flags. FFh throughout in the factory ROM, so the request never rises. Among the instructions (0x584D) in the ROM with number 230; the P28 type keeps this table at 0x66EA.</description>
+    <description>Thresholds for the torque reduction request input 0BFh: the request level is 1 plus the number of rows whose threshold it exceeds (0x10D2 to 0x10E3 with the comparisons at 0x5828). The column depends on engine speed and manifold pressure flags. FFh throughout in the factory ROM, so the request never rises. Among the instructions (0x584D) in the ROM with number 230; the P28 type keeps this table at 0x66EA. Shown as the voltage of the torque reduction request input 0BFh (an A/D channel, top eight bits of 5 V).</description>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -1453,19 +1453,19 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x584D" mmedelementsizebits="8" mmedrowcount="7" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>V</units>
+      <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*5/256">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x3FDF" flags="0x0">
     <title>Tip-In Ignition Retard Hold Count by Gear</title>
-    <description>Number of passes the tip-in ignition retard is held before it decays, by the gear index 24Fh (read at 0x5ADC). Among the instructions (0x5B2E) in the ROM with number 230; the P28 type keeps it at 0x6D9F.</description>
+    <description>Number of passes the tip-in ignition retard is held before it decays, by the gear index 24Fh (read at 0x5ADC). Among the instructions (0x5B2E) in the ROM with number 230; the P28 type keeps it at 0x6D9F. Loaded into 24Eh, which the engine calculation counts down at 0x0E12.</description>
     <CATEGORYMEM index="0" category="6" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -1500,7 +1500,7 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x5B2E" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>firings</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
@@ -1522,8 +1522,8 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Idle target (crank period)" />
-      <LABEL index="1" value="Error limit" />
+      <LABEL index="0" value="Idle target (RPM)" />
+      <LABEL index="1" value="Error limit (period counts)" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -1549,12 +1549,15 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x5D4C" mmedelementsizebits="16" mmedrowcount="7" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>RPM</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="1875000/X">
+        <VAR id="X" />
+      </MATH>
+      <MATH col="2" equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -1571,8 +1574,8 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Idle target (crank period)" />
-      <LABEL index="1" value="Error limit" />
+      <LABEL index="0" value="Idle target (RPM)" />
+      <LABEL index="1" value="Error limit (period counts)" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -1598,12 +1601,15 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x5D68" mmedelementsizebits="16" mmedrowcount="7" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>RPM</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="1875000/X">
+        <VAR id="X" />
+      </MATH>
+      <MATH col="2" equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -1620,8 +1626,8 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Idle target (crank period)" />
-      <LABEL index="1" value="Error threshold" />
+      <LABEL index="0" value="Idle target (RPM)" />
+      <LABEL index="1" value="Error threshold (period counts)" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -1647,12 +1653,15 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x5D8F" mmedelementsizebits="16" mmedrowcount="7" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>RPM</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="1875000/X">
+        <VAR id="X" />
+      </MATH>
+      <MATH col="2" equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -1736,12 +1745,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x6022" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>kPa per sample</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*0.36105">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -1839,7 +1848,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x9F4" flags="0x0">
     <title>After-Start Enrichment Decay Rates (Manual)</title>
-    <description>Values: 4 little-endian words, each an 8.8 fixed-point amount subtracted per pass from the after-start factor 160h (2000h = 1.0): word 0 while above the first level 162h, word 1 while above the second level 164h, word 2 below that when intake air is cool (0C0h &gt;= 48h), word 3 below that when intake air is hot. Identified from the code. Values shown as stored. In the emulator, with its values raised by a quarter: injector time -7 % at cold tip in (cold drive) and -6 % at cold cruise (cold drive) (and in 5 more legs).</description>
+    <description>Values: 4 little-endian words, each an 8.8 fixed-point amount subtracted per pass from the after-start factor 160h (2000h = 1.0): word 0 while above the first level 162h, word 1 while above the second level 164h, word 2 below that when intake air is cool (0C0h &gt;= 48h), word 3 below that when intake air is hot. Identified from the code. Values shown as stored. Shown as the step taken off the after-start factor (160h, 2000h = 1.00) on each pass of the engine calculation, which runs once per firing; the word is 256 times finer than the factor, its low byte coming off the fraction byte 15Fh (0x1540 to 0x154C). In the emulator, with its values raised by a quarter: injector time -7 % at cold tip in (cold drive) and -6 % at cold cruise (cold drive) (and in 5 more legs).</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -1872,19 +1881,19 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x608F" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>per firing</units>
+      <decimalpl>6</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/2097152">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x219D" flags="0x0">
     <title>After-Start Enrichment Decay Rates (Auto, Park/Neutral)</title>
-    <description>Values: 4 little-endian 8.8 fixed-point words, same layout as the manual table. Probable: part of this reading is inferred. Values shown as stored. In the emulator, with its values raised by a quarter: injector time -1 % at after start (automatic drive) and -1 % at idle neutral (automatic drive). The code read this table only with the automatic gearbox.</description>
+    <description>Values: 4 little-endian 8.8 fixed-point words, same layout as the manual table. Probable: part of this reading is inferred. Values shown as stored. Shown as the step taken off the after-start factor on each firing, as in the manual table. In the emulator, with its values raised by a quarter: injector time -1 % at after start (automatic drive) and -1 % at idle neutral (automatic drive). The code read this table only with the automatic gearbox.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -1917,19 +1926,19 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6097" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>per firing</units>
+      <decimalpl>6</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/2097152">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x24F1" flags="0x0">
     <title>After-Start Enrichment Decay Rates (Auto, In Gear)</title>
-    <description>Values: 4 little-endian 8.8 fixed-point words, same layout as the manual table. Probable: part of this reading is inferred. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: 4 little-endian 8.8 fixed-point words, same layout as the manual table. Probable: part of this reading is inferred. Values shown as stored. Shown as the step taken off the after-start factor on each firing, as in the manual table. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -1962,12 +1971,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x609F" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>per firing</units>
+      <decimalpl>6</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/2097152">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -2007,7 +2016,7 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x60BC" mmedelementsizebits="16" mmedrowcount="3" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>gain (word)</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
@@ -2019,7 +2028,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x9F5" flags="0x0">
     <title>Closed Loop Integral Update Interval (Lean, Rich)</title>
-    <description>Values: 2 bytes: number of passes between integral steps while the oxygen sensor reads lean (byte 0, counter 16Ah) and rich (byte 1, counter 16Bh). Identified from the code. Values shown as stored. In the emulator, with its values raised by a quarter: injector time +15 % at hot air and -7 % at coast (second warm drive) (and in 16 more legs).</description>
+    <description>Values: 2 bytes: number of passes between integral steps while the oxygen sensor reads lean (byte 0, counter 16Ah) and rich (byte 1, counter 16Bh). Identified from the code. Values shown as stored. Counted on each pass of the engine calculation (0x1AD2, which ran twice per revolution in every leg of the emulator's drives). In the emulator, with its values raised by a quarter: injector time +15 % at hot air and -7 % at coast (second warm drive) (and in 16 more legs).</description>
     <CATEGORYMEM index="0" category="8" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -2050,7 +2059,7 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x60D0" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>firings</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
@@ -2358,7 +2367,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x7B82" flags="0x0">
     <title>Gear Detection Thresholds</title>
-    <description>Values: 4 words, ascending: road speed km/h x crank period / 256 (about 7324 x km/h per rpm); upper limits of gears 1 to 4, above the last = gear 5. Identified from the code. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
+    <description>Values: 4 words, ascending: road speed km/h x crank period / 256 (about 7324 x km/h per rpm); upper limits of gears 1 to 4, above the last = gear 5. Identified from the code. Values shown as stored. Shown as road speed per 1000 rpm: the stored word is km/h x crank period / 256, and rpm = 1875000 / period. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -2391,12 +2400,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6403" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>km/h per 1000 rpm</units>
+      <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*256000/1875000">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -2653,7 +2662,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1D37" flags="0x0">
     <title>Idle Feedback Gains (Small RPM Error)</title>
-    <description>Values: 3 words, low byte first: derivative gain (x crank-period change 0B0h), proportional gain (x crank-period error 0B2h), integral gain (x 0B2h, summed into 284h:288h); each word / 65536 valve-command counts per period count. Identified from the code. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
+    <description>Values: 3 words, low byte first: derivative gain (x crank-period change 0B0h), proportional gain (x crank-period error 0B2h), integral gain (x 0B2h, summed into 284h:288h); each word / 65536 valve-command counts per period count. Identified from the code. Values shown as stored. Shown as word / 65536: valve command counts per count of crank period error (or change, for the derivative). In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
     <CATEGORYMEM index="0" category="7" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -2685,12 +2694,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6747" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>valve counts per period count</units>
+      <decimalpl>5</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/65536">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -2729,12 +2738,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x674D" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>valve counts per period count</units>
+      <decimalpl>5</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/65536">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -2773,12 +2782,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6753" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>valve counts per period count</units>
+      <decimalpl>5</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/65536">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -2817,12 +2826,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6759" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>valve counts per period count</units>
+      <decimalpl>5</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/65536">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -2861,12 +2870,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x675F" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>valve counts per period count</units>
+      <decimalpl>5</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/65536">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -2905,12 +2914,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6765" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>valve counts per period count</units>
+      <decimalpl>5</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/65536">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -2927,8 +2936,8 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Idle target period" />
-      <LABEL index="1" value="Opening word" />
+      <LABEL index="0" value="Idle target (RPM)" />
+      <LABEL index="1" value="Opening (%)" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -2952,12 +2961,15 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6887" mmedelementsizebits="16" mmedrowcount="5" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>RPM</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="1875000/X">
+        <VAR id="X" />
+      </MATH>
+      <MATH col="2" equation="X/163.83">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -2974,8 +2986,8 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Valve command" />
-      <LABEL index="1" value="Target current" />
+      <LABEL index="0" value="Valve command (%)" />
+      <LABEL index="1" value="Target current (counts)" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3002,12 +3014,15 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6968" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>%</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/163.83">
+        <VAR id="X" />
+      </MATH>
+      <MATH col="2" equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -3024,8 +3039,8 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="On-time" />
-      <LABEL index="1" value="Factor (32768 = 1.0)" />
+      <LABEL index="0" value="On-time (counts)" />
+      <LABEL index="1" value="Factor" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3053,11 +3068,14 @@
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6988" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
-      <decimalpl>0</decimalpl>
+      <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
       <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+      <MATH col="2" equation="X/32768">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -3182,7 +3200,7 @@
       <unittype>0</unittype>
       <DALINK index="0" />
       <LABEL index="0" value="Speed error (period counts)" />
-      <LABEL index="1" value="Correction (quarter degrees)" />
+      <LABEL index="1" value="Correction (degrees)" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3206,11 +3224,14 @@
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6A79" mmedelementsizebits="16" mmedrowcount="4" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
-      <decimalpl>0</decimalpl>
+      <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
       <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+      <MATH col="2" equation="X/4">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -3228,7 +3249,7 @@
       <unittype>0</unittype>
       <DALINK index="0" />
       <LABEL index="0" value="Speed error (period counts)" />
-      <LABEL index="1" value="Correction (quarter degrees)" />
+      <LABEL index="1" value="Correction (degrees)" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3252,11 +3273,14 @@
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6A89" mmedelementsizebits="16" mmedrowcount="4" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
-      <decimalpl>0</decimalpl>
+      <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
       <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+      <MATH col="2" equation="X/4">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -3472,7 +3496,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x3D2" flags="0x0">
     <title>RPM Code Octave Crank Period Thresholds</title>
-    <description>Values: 5 little-endian crank period words, rpm = 1875000 / value: 0753h (1000 rpm), 03A9h (2000), 01D4h (4000), 00EAh (8000), 0000h terminator. Identified from the code. Values shown as stored. In the emulator, with its values raised by a quarter: injector time +3 % at idle again (second warm drive) and +3 % at lift off (automatic drive) (and in 3 more legs); spark +2.5° at idle neutral 2 (automatic drive) and +2.3° at idle brake (second warm drive) (and in 10 more legs); idle valve duty +4.4 points at cold lift off (cold drive) and +0.8 points at coast 2 (second warm drive) (and in 3 more legs); 2 more kinds of output changed.</description>
+    <description>Values: 5 little-endian crank period words, rpm = 1875000 / value: 0753h (1000 rpm), 03A9h (2000), 01D4h (4000), 00EAh (8000), 0000h terminator. Identified from the code. Values shown as stored. Shown as engine speed (rpm = 1875000 / word); the last word is the 0000h end mark. In the emulator, with its values raised by a quarter: injector time +3 % at idle again (second warm drive) and +3 % at lift off (automatic drive) (and in 3 more legs); spark +2.5° at idle neutral 2 (automatic drive) and +2.3° at idle brake (second warm drive) (and in 10 more legs); idle valve duty +4.4 points at cold lift off (cold drive) and +0.8 points at coast 2 (second warm drive) (and in 3 more legs); 2 more kinds of output changed.</description>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3506,12 +3530,15 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6D08" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="5" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>RPM</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="1875000/X">
+        <VAR id="X" />
+      </MATH>
+      <MATH col="5" equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5338,7 +5365,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x49C9" flags="0x0">
     <title>Barometric Fuel Correction Gain vs MAP</title>
-    <description>Values: gain on the barometric correction, gain = 1 + byte / 512 (stock DAh below code 10h falling to 00h from code 70h). Breakpoints: MAP code 12Ch. Identified from the code. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
+    <description>Values: gain on the barometric correction, gain = 1 + byte / 512 (stock DAh below code 10h falling to 00h from code 70h). Breakpoints: MAP code 12Ch. Identified from the code. Values shown as stored. Shown as the gain itself, 1 + byte / 512. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x61CA" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -5362,19 +5389,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="x" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x61CB" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>x</units>
+      <decimalpl>3</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="1+X/512">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5811,7 +5838,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x764D" flags="0x0">
     <title>Tip-In Fuel Decay Rate vs Coolant Temperature</title>
-    <description>Values: 6 triplets (coolant byte, word): decay step factor, 004Dh cold to 0100h hot; step = 4Bh x value (via CAL 50be). Breakpoints: coolant temperature. Probable: part of this reading is inferred. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
+    <description>Values: 6 triplets (coolant byte, word): decay step factor, 004Dh cold to 0100h hot; step = 4Bh x value (via CAL 50be). Breakpoints: coolant temperature. Probable: part of this reading is inferred. Values shown as stored. Shown as a factor on the decay step, 1.00 when hot. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6257" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="24" mmedminorstridebits="0" />
@@ -5835,19 +5862,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="x" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6258" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="6" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>x</units>
+      <decimalpl>3</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/256">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5878,19 +5905,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="x" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x626A" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="6" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>x</units>
+      <decimalpl>3</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/256">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6179,14 +6206,14 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="period counts over 3 samples" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x62A4" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
+      <units>period counts over 3 samples</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
@@ -6867,14 +6894,14 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="firings" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x641D" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
+      <units>firings</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
@@ -6910,14 +6937,14 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="firings" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x6421" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
+      <units>firings</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
@@ -7211,14 +7238,14 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="throttle counts above closed" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x64EF" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="5" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
+      <units>throttle counts above closed</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
@@ -7254,14 +7281,14 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="throttle counts above closed" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x64F9" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="5" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
+      <units>throttle counts above closed</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
@@ -7617,7 +7644,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x6A65" flags="0x0">
     <title>Cylinder Cut Recovery Fuel vs Coolant Temperature</title>
-    <description>Values: 7 triplets (coolant byte, word); extra injection amount for a cylinder's first injection after it was cut, injector time units; all FFFFh in stock. Breakpoints: coolant temperature. Probable: part of this reading is inferred. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
+    <description>Values: 7 triplets (coolant byte, word); extra injection amount for a cylinder's first injection after it was cut, injector time units; all FFFFh in stock. Breakpoints: coolant temperature. Probable: part of this reading is inferred. Values shown as stored. Shown in milliseconds on the scale of the injector pulse (3.2 us per count, as the dead time table, which the emulator confirmed). In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x65CC" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="24" mmedminorstridebits="0" />
@@ -7641,19 +7668,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="ms" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x65CD" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>ms</units>
+      <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*0.0032">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8176,7 +8203,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x24C6" flags="0x0">
     <title>Idle Learning Vacuum Threshold Offset vs Barometer</title>
-    <description>Values: counts subtracted from the manifold-vacuum (0A6h) threshold A8h (automatic) or B8h (manual). Breakpoints: barometric sample 0A4h (2 points, clamped). Probable: part of this reading is inferred. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only in the cold drive, with the automatic gearbox.</description>
+    <description>Values: counts subtracted from the manifold-vacuum (0A6h) threshold A8h (automatic) or B8h (manual). Breakpoints: barometric sample 0A4h (2 points, clamped). Probable: part of this reading is inferred. Values shown as stored. Shown in kPa: the manifold vacuum 0A6h is a difference of two readings on the MAP code's scale. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only in the cold drive, with the automatic gearbox.</description>
     <CATEGORYMEM index="0" category="7" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x676B" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -8200,19 +8227,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="kPa" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x676C" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>kPa</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*0.36105">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8286,14 +8313,14 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="period counts over 3 samples" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x677E" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
+      <units>period counts over 3 samples</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
@@ -8305,7 +8332,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1FF5" flags="0x0">
     <title>Idle Speed Drop Catch Window vs Coolant Temperature</title>
-    <description>Values: pairs (temperature byte, timer byte): reload of countdown 2E0h, timer ticks. Breakpoints: coolant temperature. Probable: part of this reading is inferred. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
+    <description>Values: pairs (temperature byte, timer byte): reload of countdown 2E0h, timer ticks. Breakpoints: coolant temperature. Probable: part of this reading is inferred. Values shown as stored. Shown in milliseconds: the value is loaded into 2E0h (0x2DFB), which the 10.24 ms timer task counts down. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
     <CATEGORYMEM index="0" category="7" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6792" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -8329,19 +8356,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="ms" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x6793" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
+      <units>ms</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*10.24">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8372,14 +8399,14 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="valve counts per period count" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x67A1" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
+      <units>valve counts per period count</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
@@ -9251,7 +9278,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x3A32" flags="0x0">
     <title>Idle Valve After-Start Air Decay Step (Fast)</title>
-    <description>Values: word subtracted from the after-start air 27Ch per pass. Breakpoints: coolant temperature. Identified from the code. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
+    <description>Values: word subtracted from the after-start air 27Ch per pass. Breakpoints: coolant temperature. Identified from the code. Values shown as stored. Shown on the idle valve opening's scale, taken off the after-start air 27Ch on each pass of the engine calculation (0x30D3, twice per revolution). In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
     <CATEGORYMEM index="0" category="7" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x68F8" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="24" mmedminorstridebits="0" />
@@ -9275,19 +9302,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="% per firing" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x68F9" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="6" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>% per firing</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/163.83">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9318,19 +9345,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="% per firing" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x690B" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="6" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>% per firing</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/163.83">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9963,14 +9990,14 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="current counts" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6B25" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
+      <units>current counts</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>
@@ -10006,14 +10033,14 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="current counts" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x6B2B" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="24" mmedminorstridebits="0" />
-      <units></units>
+      <units>current counts</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>65535.000000</max>

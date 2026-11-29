@@ -1115,3 +1115,213 @@ category = "Limits"
 name = "Speed Limiter Always On"
 doc = "Ticked: the road speed limiter runs even while flag 116h.2 is clear (0x7A3E to 0x7A47). On in the factory ROM, but the speed it cuts at is FFh, so it never acts. Among the instructions (0x7A4D) in the ROM with number 230; the P28 type has the same switch at 0x60EF."
 address = 0x7A4D
+
+# Units of items that were shown as stored, from the evidence of the names file and from the clocks
+# measured in the emulator (docs/clocks-and-units.md): the engine calculation runs once per firing,
+# two per revolution; the timer task that counts down 19Fh to 1A8h, 2DFh to 2E9h and 37Fh runs every
+# 10.24 ms (0x26DA to 0x26F2, 7423 runs in 76 s of the warm drive).
+
+[[units]]
+name = "Idle Ignition Correction vs Speed Error (Below Target)"
+cols = ["Speed error (period counts)", "Correction (degrees)"]
+col_values = ["raw16", "degrees16"]
+
+[[units]]
+name = "Idle Ignition Correction vs Speed Error (Above Target)"
+cols = ["Speed error (period counts)", "Correction (degrees)"]
+col_values = ["raw16", "degrees16"]
+
+[[units]]
+name = "RPM Code Octave Crank Period Thresholds"
+col_values = ["rpm-period", "rpm-period", "rpm-period", "rpm-period", "raw16"]
+unit = "RPM"
+note = "Shown as engine speed (rpm = 1875000 / word); the last word is the 0000h end mark."
+
+[[units]]
+name = "Gear Detection Thresholds"
+value = "kmh-per-krpm"
+note = "Shown as road speed per 1000 rpm: the stored word is km/h x crank period / 256, and rpm = 1875000 / period."
+
+[[units]]
+name = "Barometric Fuel Correction Gain vs MAP"
+value = "gain512"
+unit = "x"
+note = "Shown as the gain itself, 1 + byte / 512."
+
+[[units]]
+name = "After-Start Enrichment Decay Rates (Manual)"
+value = "after-start-step"
+unit = "per firing"
+note = "Shown as the step taken off the after-start factor (160h, 2000h = 1.00) on each pass of the engine calculation, which runs once per firing; the word is 256 times finer than the factor, its low byte coming off the fraction byte 15Fh (0x1540 to 0x154C)."
+
+[[units]]
+name = "After-Start Enrichment Decay Rates (Auto, Park/Neutral)"
+value = "after-start-step"
+unit = "per firing"
+note = "Shown as the step taken off the after-start factor on each firing, as in the manual table."
+
+[[units]]
+name = "After-Start Enrichment Decay Rates (Auto, In Gear)"
+value = "after-start-step"
+unit = "per firing"
+note = "Shown as the step taken off the after-start factor on each firing, as in the manual table."
+
+[[units]]
+name = "Idle Feedback Gains (Small RPM Error)"
+value = "ratio65536"
+unit = "valve counts per period count"
+note = "Shown as word / 65536: valve command counts per count of crank period error (or change, for the derivative)."
+
+[[units]]
+name = "Idle Feedback Gains (Large RPM Error)"
+value = "ratio65536"
+unit = "valve counts per period count"
+
+[[units]]
+name = "Idle Feedback Gains (After Start, RPM Above Target)"
+value = "ratio65536"
+unit = "valve counts per period count"
+
+[[units]]
+name = "Idle Feedback Gains (Vehicle Moving or RPM High)"
+value = "ratio65536"
+unit = "valve counts per period count"
+
+[[units]]
+name = "Idle Feedback Gains (Default)"
+value = "ratio65536"
+unit = "valve counts per period count"
+
+[[units]]
+name = "Idle Feedback Gains (After Brake Release)"
+value = "ratio65536"
+unit = "valve counts per period count"
+
+[[units]]
+name = "Idle Valve In-Gear Addition vs Idle Target (Automatic)"
+cols = ["Idle target (RPM)", "Opening (%)"]
+col_values = ["rpm-period", "valve"]
+
+[[units]]
+name = "Idle Valve Target Current vs Valve Command"
+cols = ["Valve command (%)", "Target current (counts)"]
+col_values = ["valve", "raw16"]
+
+[[units]]
+name = "Idle Valve Current Sense Scale vs PWM On-Time"
+cols = ["On-time (counts)", "Factor"]
+col_values = ["raw16", "ratio32768"]
+
+[[units]]
+name = "Idle Feedback Small Error Limit vs Target (Below Target)"
+cols = ["Idle target (RPM)", "Error limit (period counts)"]
+col_values = ["rpm-period", "raw16"]
+
+[[units]]
+name = "Idle Feedback Small Error Limit vs Target (Above Target)"
+cols = ["Idle target (RPM)", "Error limit (period counts)"]
+col_values = ["rpm-period", "raw16"]
+
+[[units]]
+name = "Idle Feedback High Speed Error Threshold vs Idle Target"
+cols = ["Idle target (RPM)", "Error threshold (period counts)"]
+col_values = ["rpm-period", "raw16"]
+
+[[units]]
+name = "MAP Prediction Delta Dead Band and Limit"
+value = "kpa-delta"
+unit = "kPa per sample"
+
+[[units]]
+name = "Idle Learning Vacuum Threshold Offset vs Barometer"
+value = "kpa-delta"
+note = "Shown in kPa: the manifold vacuum 0A6h is a difference of two readings on the MAP code's scale."
+
+[[units]]
+name = "EGR Map Switch-On Delay vs MAP"
+unit = "firings"
+
+[[units]]
+name = "EGR Map Switch-Off Delay vs MAP"
+unit = "firings"
+
+[[units]]
+name = "Closed Loop Integral Update Interval (Lean, Rich)"
+unit = "firings"
+note = "Counted on each pass of the engine calculation (0x1AD2, which ran twice per revolution in every leg of the emulator's drives)."
+
+[[units]]
+name = "Tip-In Ignition Retard Hold Count by Gear"
+unit = "firings"
+note = "Loaded into 24Eh, which the engine calculation counts down at 0x0E12."
+
+[[units]]
+name = "Idle Speed Drop Catch Window vs Coolant Temperature"
+value = "ticks10"
+note = "Shown in milliseconds: the value is loaded into 2E0h (0x2DFB), which the 10.24 ms timer task counts down."
+
+[[units]]
+name = "Idle Valve After-Start Air Decay Step (Fast)"
+value = "valve"
+unit = "% per firing"
+note = "Shown on the idle valve opening's scale, taken off the after-start air 27Ch on each pass of the engine calculation (0x30D3, twice per revolution)."
+
+[[units]]
+name = "Idle Valve After-Start Air Decay Step (Slow)"
+value = "valve"
+unit = "% per firing"
+
+[[units]]
+name = "Idle Valve Fault Check Upper Current vs Battery"
+unit = "current counts"
+
+[[units]]
+name = "Idle Valve Fault Check Lower Current vs Battery"
+unit = "current counts"
+
+[[units]]
+name = "Idle Speed Drop Catch Minimum Drop Rate vs Coolant Temp"
+unit = "period counts over 3 samples"
+
+[[units]]
+name = "Fuel Resume Enrichment RPM Drop Threshold vs RPM"
+unit = "period counts over 3 samples"
+
+[[units]]
+name = "Idle Speed Drop Catch Gain vs Coolant Temperature"
+unit = "valve counts per period count"
+
+[[units]]
+name = "Tip-In Fuel Decay Rate vs Coolant Temperature"
+value = "ratio256w"
+unit = "x"
+note = "Shown as a factor on the decay step, 1.00 when hot."
+
+[[units]]
+name = "Tip-In Fuel Decay Rate vs Coolant Temp (Mid Band)"
+value = "ratio256w"
+unit = "x"
+
+[[units]]
+name = "Cylinder Cut Recovery Fuel vs Coolant Temperature"
+value = "ms"
+note = "Shown in milliseconds on the scale of the injector pulse (3.2 us per count, as the dead time table, which the emulator confirmed)."
+
+[[units]]
+name = "Torque Reduction Request Level Thresholds"
+value = "tps-volts"
+unit = "V"
+note = "Shown as the voltage of the torque reduction request input 0BFh (an A/D channel, top eight bits of 5 V)."
+
+[[units]]
+name = "Lock-Up Throttle Open Threshold vs Road Speed (Clear)"
+unit = "throttle counts above closed"
+
+[[units]]
+name = "Lock-Up Throttle Open Threshold vs Road Speed (Set)"
+unit = "throttle counts above closed"
+
+[[units]]
+name = "Long Term Fuel Trim Learning Rates"
+unit = "gain (word)"
+
