@@ -1292,3 +1292,28 @@ layout = "wordpairs"
 count = 4
 x = "period-us"
 value = "degrees16"
+
+# The fault tables, a row per fault index named by its code (generated from the ROM's own code table).
+
+[[shape]]
+address = 0x6F24
+layout = "bytes"
+count = 49
+rows = ["0: code 11", "1: code 3 MAP sensor", "2: code 6 Coolant temp", "3: code 7 Throttle pos", "4: code 5 MAP hose", "5: code 1 O2 sensor", "6: code 8 TDC", "7: code 10 Intake temp", "8: code 11", "9: code 12 EGR", "10: code 12 EGR", "11: code 13 Baro pressure", "12: code 14 Idle valve", "13: code 17 Road speed", "14: unused", "15: code 19 Lock-up sol", "16: code 20 Load detector", "17: code 21 VTEC sol", "18: code 22 VTEC press", "19: code 23 Knock sensor", "20: code 24 Knock board", "21: code 30 A/T signal A", "22: code 31 A/T signal B", "23: unused", "24: unused", "25: code 25", "26: code 26", "27: code 27", "28: unused", "29: unused", "30: unused", "31: unused", "32: unused", "33: code 4 Crank angle", "34: code 8 TDC", "35: code 9 Cylinder pos", "36: code 15 Ignition out", "37: code 30 A/T signal A", "38: code 31 A/T signal B", "39: code 16 Injector", "40: code 19 Lock-up sol", "41: code 4 Crank angle", "42: code 8 TDC", "43: code 9 Cylinder pos", "44: unused", "45: unused", "46: unused", "47: unused", "48: code 29"]
+cols = ["Ticks"]
+doc = "Rows are the internal fault indexes, each named by the code number this ROM stores for it at 0x6F55 (the factory values; changing that table renames nothing here). Code names are the usual Honda OBD1 ones; code 24 is the knock board's heartbeat, as read from this firmware."
+
+[[shape]]
+address = 0x6F55
+layout = "bytes"
+count = 49
+rows = ["0: code 11", "1: code 3 MAP sensor", "2: code 6 Coolant temp", "3: code 7 Throttle pos", "4: code 5 MAP hose", "5: code 1 O2 sensor", "6: code 8 TDC", "7: code 10 Intake temp", "8: code 11", "9: code 12 EGR", "10: code 12 EGR", "11: code 13 Baro pressure", "12: code 14 Idle valve", "13: code 17 Road speed", "14: unused", "15: code 19 Lock-up sol", "16: code 20 Load detector", "17: code 21 VTEC sol", "18: code 22 VTEC press", "19: code 23 Knock sensor", "20: code 24 Knock board", "21: code 30 A/T signal A", "22: code 31 A/T signal B", "23: unused", "24: unused", "25: code 25", "26: code 26", "27: code 27", "28: unused", "29: unused", "30: unused", "31: unused", "32: unused", "33: code 4 Crank angle", "34: code 8 TDC", "35: code 9 Cylinder pos", "36: code 15 Ignition out", "37: code 30 A/T signal A", "38: code 31 A/T signal B", "39: code 16 Injector", "40: code 19 Lock-up sol", "41: code 4 Crank angle", "42: code 8 TDC", "43: code 9 Cylinder pos", "44: unused", "45: unused", "46: unused", "47: unused", "48: code 29"]
+cols = ["Code"]
+doc = "Rows are the internal fault indexes, each named by the code number this ROM stores for it at 0x6F55 (the factory values; changing that table renames nothing here). Code names are the usual Honda OBD1 ones; code 24 is the knock board's heartbeat, as read from this firmware."
+
+[[shape]]
+address = 0x6F95
+layout = "bytes"
+count = 5
+rows = ["39: code 16 Injector", "40: code 19 Lock-up sol", "41: code 4 Crank angle", "42: code 8 TDC", "43: code 9 Cylinder pos"]
+cols = ["Limit"]

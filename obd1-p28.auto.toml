@@ -1965,21 +1965,23 @@ rows = ["Value"]
 cols = ["1ADh", "1AEh", "1AFh", "1B0h", "1B1h", "1B2h", "1B3h", "1B4h", "1B5h", "1B6h", "1B7h", "1B8h"]
 value = "raw8"
 
-[[block]]
+[[grid]]
 category = "Firmware and Options"
 name = "Fault Confirmation Delay per Fault Index"
-doc = "Values: 49 bytes, one per fault index (index 0 unused); countdown ticks a fault bit must persist before it is stored, FFh on unused indexes; the fault code table 6C99h follows. Identified from the code. Carried from the table at 0x6C68 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 98%); the RAM addresses named are that ROM's. Values shown as stored."
+doc = "Rows are the internal fault indexes, each named by the code number this ROM stores for it at 0x6F55 (the factory values; changing that table renames nothing here). Code names are the usual Honda OBD1 ones; code 24 is the knock board's heartbeat, as read from this firmware. Values: 49 bytes, one per fault index (index 0 unused); countdown ticks a fault bit must persist before it is stored, FFh on unused indexes; the fault code table 6C99h follows. Identified from the code. Carried from the table at 0x6C68 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 98%); the RAM addresses named are that ROM's. Values shown as stored."
 address = 0x6F24
-length = 49
-width = 7
+rows = ["0: code 11", "1: code 3 MAP sensor", "2: code 6 Coolant temp", "3: code 7 Throttle pos", "4: code 5 MAP hose", "5: code 1 O2 sensor", "6: code 8 TDC", "7: code 10 Intake temp", "8: code 11", "9: code 12 EGR", "10: code 12 EGR", "11: code 13 Baro pressure", "12: code 14 Idle valve", "13: code 17 Road speed", "14: unused", "15: code 19 Lock-up sol", "16: code 20 Load detector", "17: code 21 VTEC sol", "18: code 22 VTEC press", "19: code 23 Knock sensor", "20: code 24 Knock board", "21: code 30 A/T signal A", "22: code 31 A/T signal B", "23: unused", "24: unused", "25: code 25", "26: code 26", "27: code 27", "28: unused", "29: unused", "30: unused", "31: unused", "32: unused", "33: code 4 Crank angle", "34: code 8 TDC", "35: code 9 Cylinder pos", "36: code 15 Ignition out", "37: code 30 A/T signal A", "38: code 31 A/T signal B", "39: code 16 Injector", "40: code 19 Lock-up sol", "41: code 4 Crank angle", "42: code 8 TDC", "43: code 9 Cylinder pos", "44: unused", "45: unused", "46: unused", "47: unused", "48: code 29"]
+cols = ["Ticks"]
+value = "raw8"
 
-[[block]]
+[[grid]]
 category = "Firmware and Options"
 name = "Fault Code Numbers by Fault Index"
-doc = "Values: 49 bytes, one per internal fault index (r7): the Honda code number stored for that fault (03 MAP, 06 ECT, 07 TPS, 0Eh = 14 idle valve, 14h = 20 ELD ...), 00 = no code. Identified from the code. Named from the P30 type's table at 0x6C99; traced again in this ROM's code and read in the emulator (build/emu/cover-p28). Values shown as stored."
+doc = "Rows are the internal fault indexes, each named by the code number this ROM stores for it at 0x6F55 (the factory values; changing that table renames nothing here). Code names are the usual Honda OBD1 ones; code 24 is the knock board's heartbeat, as read from this firmware. Values: 49 bytes, one per internal fault index (r7): the Honda code number stored for that fault (03 MAP, 06 ECT, 07 TPS, 0Eh = 14 idle valve, 14h = 20 ELD ...), 00 = no code. Identified from the code. Named from the P30 type's table at 0x6C99; traced again in this ROM's code and read in the emulator (build/emu/cover-p28). Values shown as stored."
 address = 0x6F55
-length = 49
-width = 7
+rows = ["0: code 11", "1: code 3 MAP sensor", "2: code 6 Coolant temp", "3: code 7 Throttle pos", "4: code 5 MAP hose", "5: code 1 O2 sensor", "6: code 8 TDC", "7: code 10 Intake temp", "8: code 11", "9: code 12 EGR", "10: code 12 EGR", "11: code 13 Baro pressure", "12: code 14 Idle valve", "13: code 17 Road speed", "14: unused", "15: code 19 Lock-up sol", "16: code 20 Load detector", "17: code 21 VTEC sol", "18: code 22 VTEC press", "19: code 23 Knock sensor", "20: code 24 Knock board", "21: code 30 A/T signal A", "22: code 31 A/T signal B", "23: unused", "24: unused", "25: code 25", "26: code 26", "27: code 27", "28: unused", "29: unused", "30: unused", "31: unused", "32: unused", "33: code 4 Crank angle", "34: code 8 TDC", "35: code 9 Cylinder pos", "36: code 15 Ignition out", "37: code 30 A/T signal A", "38: code 31 A/T signal B", "39: code 16 Injector", "40: code 19 Lock-up sol", "41: code 4 Crank angle", "42: code 8 TDC", "43: code 9 Cylinder pos", "44: unused", "45: unused", "46: unused", "47: unused", "48: code 29"]
+cols = ["Code"]
+value = "raw8"
 
 [[block]]
 category = "Firmware and Options"
@@ -1998,13 +2000,14 @@ count = 6
 x = "rpm-code"
 value = "raw8"
 
-[[block]]
+[[grid]]
 category = "Firmware and Options"
 name = "Fault Recovery Counter Limits (Fault Bits 39-43)"
 doc = "Values: 5 count limits, one byte each, for debounce counters 1AFh..1B3h (same values as the debounce table 6C68h entries 27h..2Bh). Identified from the code. Carried from the table at 0x6CCD of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
 address = 0x6F95
-length = 5
-width = 5
+rows = ["39: code 16 Injector", "40: code 19 Lock-up sol", "41: code 4 Crank angle", "42: code 8 TDC", "43: code 9 Cylinder pos"]
+cols = ["Limit"]
+value = "raw8"
 
 [[grid]]
 category = "Firmware and Options"

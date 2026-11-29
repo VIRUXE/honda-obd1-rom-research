@@ -3449,6 +3449,232 @@
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
+  <XDFTABLE uniqueid="0x6B30" flags="0x0">
+    <title>Fault Confirmation Delay per Fault Index</title>
+    <description>Rows are the internal fault indexes, each named by the code number this ROM stores for it at 0x6F55 (the factory values; changing that table renames nothing here). Code names are the usual Honda OBD1 ones; code 24 is the knock board's heartbeat, as read from this firmware. Values: 49 bytes, one per fault index (index 0 unused); countdown ticks a fault bit must persist before it is stored, FFh on unused indexes; the fault code table 6C99h follows. Identified from the code. Carried from the table at 0x6C68 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 98%); the RAM addresses named are that ROM's. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
+    <CATEGORYMEM index="0" category="12" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>1</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="Ticks" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>49</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0: code 11" />
+      <LABEL index="1" value="1: code 3 MAP sensor" />
+      <LABEL index="2" value="2: code 6 Coolant temp" />
+      <LABEL index="3" value="3: code 7 Throttle pos" />
+      <LABEL index="4" value="4: code 5 MAP hose" />
+      <LABEL index="5" value="5: code 1 O2 sensor" />
+      <LABEL index="6" value="6: code 8 TDC" />
+      <LABEL index="7" value="7: code 10 Intake temp" />
+      <LABEL index="8" value="8: code 11" />
+      <LABEL index="9" value="9: code 12 EGR" />
+      <LABEL index="10" value="10: code 12 EGR" />
+      <LABEL index="11" value="11: code 13 Baro pressure" />
+      <LABEL index="12" value="12: code 14 Idle valve" />
+      <LABEL index="13" value="13: code 17 Road speed" />
+      <LABEL index="14" value="14: unused" />
+      <LABEL index="15" value="15: code 19 Lock-up sol" />
+      <LABEL index="16" value="16: code 20 Load detector" />
+      <LABEL index="17" value="17: code 21 VTEC sol" />
+      <LABEL index="18" value="18: code 22 VTEC press" />
+      <LABEL index="19" value="19: code 23 Knock sensor" />
+      <LABEL index="20" value="20: code 24 Knock board" />
+      <LABEL index="21" value="21: code 30 A/T signal A" />
+      <LABEL index="22" value="22: code 31 A/T signal B" />
+      <LABEL index="23" value="23: unused" />
+      <LABEL index="24" value="24: unused" />
+      <LABEL index="25" value="25: code 25" />
+      <LABEL index="26" value="26: code 26" />
+      <LABEL index="27" value="27: code 27" />
+      <LABEL index="28" value="28: unused" />
+      <LABEL index="29" value="29: unused" />
+      <LABEL index="30" value="30: unused" />
+      <LABEL index="31" value="31: unused" />
+      <LABEL index="32" value="32: unused" />
+      <LABEL index="33" value="33: code 4 Crank angle" />
+      <LABEL index="34" value="34: code 8 TDC" />
+      <LABEL index="35" value="35: code 9 Cylinder pos" />
+      <LABEL index="36" value="36: code 15 Ignition out" />
+      <LABEL index="37" value="37: code 30 A/T signal A" />
+      <LABEL index="38" value="38: code 31 A/T signal B" />
+      <LABEL index="39" value="39: code 16 Injector" />
+      <LABEL index="40" value="40: code 19 Lock-up sol" />
+      <LABEL index="41" value="41: code 4 Crank angle" />
+      <LABEL index="42" value="42: code 8 TDC" />
+      <LABEL index="43" value="43: code 9 Cylinder pos" />
+      <LABEL index="44" value="44: unused" />
+      <LABEL index="45" value="45: unused" />
+      <LABEL index="46" value="46: unused" />
+      <LABEL index="47" value="47: unused" />
+      <LABEL index="48" value="48: code 29" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x6F24" mmedelementsizebits="8" mmedrowcount="49" mmedcolcount="1" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <decimalpl>0</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x639A" flags="0x0">
+    <title>Fault Code Numbers by Fault Index</title>
+    <description>Rows are the internal fault indexes, each named by the code number this ROM stores for it at 0x6F55 (the factory values; changing that table renames nothing here). Code names are the usual Honda OBD1 ones; code 24 is the knock board's heartbeat, as read from this firmware. Values: 49 bytes, one per internal fault index (r7): the Honda code number stored for that fault (03 MAP, 06 ECT, 07 TPS, 0Eh = 14 idle valve, 14h = 20 ELD ...), 00 = no code. Identified from the code. Named from the P30 type's table at 0x6C99; traced again in this ROM's code and read in the emulator (build/emu/cover-p28). Values shown as stored. In the emulator, with every byte raised by 2: injector time +12 % at key off pause (coolant fault drive) and -11 % at idle 2 (coolant fault drive) (and in 4 more legs); spark +3.8° at key off pause (coolant fault drive) and +3.8° at cranking 2 (coolant fault drive) (and in 3 more legs); idle valve duty -0.8 points at key off pause (coolant fault drive) and -0.8 points at idle 2 (coolant fault drive) (and in 4 more legs); 1 more kinds of output changed. The code read this table only with knock control on, no knock board and the failsafe tables filled, with knock control on, no knock board, the failsafe tables filled and VTEC off, with a coolant sensor fault, with the idle valve unplugged, with the P4.6 check bypassed and a knock retard above 7Fh, with the second retard curve, the P4.6 check bypassed and a knock retard above 7Fh.</description>
+    <CATEGORYMEM index="0" category="12" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>1</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="Code" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>49</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0: code 11" />
+      <LABEL index="1" value="1: code 3 MAP sensor" />
+      <LABEL index="2" value="2: code 6 Coolant temp" />
+      <LABEL index="3" value="3: code 7 Throttle pos" />
+      <LABEL index="4" value="4: code 5 MAP hose" />
+      <LABEL index="5" value="5: code 1 O2 sensor" />
+      <LABEL index="6" value="6: code 8 TDC" />
+      <LABEL index="7" value="7: code 10 Intake temp" />
+      <LABEL index="8" value="8: code 11" />
+      <LABEL index="9" value="9: code 12 EGR" />
+      <LABEL index="10" value="10: code 12 EGR" />
+      <LABEL index="11" value="11: code 13 Baro pressure" />
+      <LABEL index="12" value="12: code 14 Idle valve" />
+      <LABEL index="13" value="13: code 17 Road speed" />
+      <LABEL index="14" value="14: unused" />
+      <LABEL index="15" value="15: code 19 Lock-up sol" />
+      <LABEL index="16" value="16: code 20 Load detector" />
+      <LABEL index="17" value="17: code 21 VTEC sol" />
+      <LABEL index="18" value="18: code 22 VTEC press" />
+      <LABEL index="19" value="19: code 23 Knock sensor" />
+      <LABEL index="20" value="20: code 24 Knock board" />
+      <LABEL index="21" value="21: code 30 A/T signal A" />
+      <LABEL index="22" value="22: code 31 A/T signal B" />
+      <LABEL index="23" value="23: unused" />
+      <LABEL index="24" value="24: unused" />
+      <LABEL index="25" value="25: code 25" />
+      <LABEL index="26" value="26: code 26" />
+      <LABEL index="27" value="27: code 27" />
+      <LABEL index="28" value="28: unused" />
+      <LABEL index="29" value="29: unused" />
+      <LABEL index="30" value="30: unused" />
+      <LABEL index="31" value="31: unused" />
+      <LABEL index="32" value="32: unused" />
+      <LABEL index="33" value="33: code 4 Crank angle" />
+      <LABEL index="34" value="34: code 8 TDC" />
+      <LABEL index="35" value="35: code 9 Cylinder pos" />
+      <LABEL index="36" value="36: code 15 Ignition out" />
+      <LABEL index="37" value="37: code 30 A/T signal A" />
+      <LABEL index="38" value="38: code 31 A/T signal B" />
+      <LABEL index="39" value="39: code 16 Injector" />
+      <LABEL index="40" value="40: code 19 Lock-up sol" />
+      <LABEL index="41" value="41: code 4 Crank angle" />
+      <LABEL index="42" value="42: code 8 TDC" />
+      <LABEL index="43" value="43: code 9 Cylinder pos" />
+      <LABEL index="44" value="44: unused" />
+      <LABEL index="45" value="45: unused" />
+      <LABEL index="46" value="46: unused" />
+      <LABEL index="47" value="47: unused" />
+      <LABEL index="48" value="48: code 29" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x6F55" mmedelementsizebits="8" mmedrowcount="49" mmedcolcount="1" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <decimalpl>0</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x63B2" flags="0x0">
+    <title>Fault Recovery Counter Limits (Fault Bits 39-43)</title>
+    <description>Values: 5 count limits, one byte each, for debounce counters 1AFh..1B3h (same values as the debounce table 6C68h entries 27h..2Bh). Identified from the code. Carried from the table at 0x6CCD of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
+    <CATEGORYMEM index="0" category="12" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>1</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="Limit" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <indexcount>5</indexcount>
+      <outputtype>4</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="39: code 16 Injector" />
+      <LABEL index="1" value="40: code 19 Lock-up sol" />
+      <LABEL index="2" value="41: code 4 Crank angle" />
+      <LABEL index="3" value="42: code 8 TDC" />
+      <LABEL index="4" value="43: code 9 Cylinder pos" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x6F95" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="1" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units></units>
+      <decimalpl>0</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
   <XDFTABLE uniqueid="0x274B" flags="0x0">
     <title>Injection Done Flag Reset Mask by Crank Position</title>
     <description>Values: 24 AND-mask bytes, one per crank position count 0..23 (12Ah): FEh at counts 5 and 17 clears 120h.0, FDh at counts 11 and 23 clears 120h.1, FFh elsewhere. Probable: part of this reading is inferred. Carried from the table at 0x6CD2 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. In the emulator, with every byte raised by 2: injector time +2488 % at cold lift off (cold drive) and +2386 % at tepid idle (cold drive) (and in 42 more legs); spark +0.6° at stall test (automatic drive); fuel cut - became stop 2600 rpm at tip in and - became stop 1000 rpm at tepid idle (cold drive) (and in 42 more legs); 1 more kinds of output changed.</description>
@@ -11749,114 +11975,6 @@
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x6B30" flags="0x0">
-    <title>Fault Confirmation Delay per Fault Index</title>
-    <description>Values: 49 bytes, one per fault index (index 0 unused); countdown ticks a fault bit must persist before it is stored, FFh on unused indexes; the fault code table 6C99h follows. Identified from the code. Carried from the table at 0x6C68 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 98%); the RAM addresses named are that ROM's. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
-    <CATEGORYMEM index="0" category="12" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>7</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="+0" />
-      <LABEL index="1" value="+1" />
-      <LABEL index="2" value="+2" />
-      <LABEL index="3" value="+3" />
-      <LABEL index="4" value="+4" />
-      <LABEL index="5" value="+5" />
-      <LABEL index="6" value="+6" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>7</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="0-6" />
-      <LABEL index="1" value="7-13" />
-      <LABEL index="2" value="14-20" />
-      <LABEL index="3" value="21-27" />
-      <LABEL index="4" value="28-34" />
-      <LABEL index="5" value="35-41" />
-      <LABEL index="6" value="42-48" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedaddress="0x6F24" mmedelementsizebits="8" mmedrowcount="7" mmedcolcount="7" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x639A" flags="0x0">
-    <title>Fault Code Numbers by Fault Index</title>
-    <description>Values: 49 bytes, one per internal fault index (r7): the Honda code number stored for that fault (03 MAP, 06 ECT, 07 TPS, 0Eh = 14 idle valve, 14h = 20 ELD ...), 00 = no code. Identified from the code. Named from the P30 type's table at 0x6C99; traced again in this ROM's code and read in the emulator (build/emu/cover-p28). Values shown as stored. In the emulator, with every byte raised by 2: injector time +12 % at key off pause (coolant fault drive) and -11 % at idle 2 (coolant fault drive) (and in 4 more legs); spark +3.8° at key off pause (coolant fault drive) and +3.8° at cranking 2 (coolant fault drive) (and in 3 more legs); idle valve duty -0.8 points at key off pause (coolant fault drive) and -0.8 points at idle 2 (coolant fault drive) (and in 4 more legs); 1 more kinds of output changed. The code read this table only with knock control on, no knock board and the failsafe tables filled, with knock control on, no knock board, the failsafe tables filled and VTEC off, with a coolant sensor fault, with the idle valve unplugged, with the P4.6 check bypassed and a knock retard above 7Fh, with the second retard curve, the P4.6 check bypassed and a knock retard above 7Fh.</description>
-    <CATEGORYMEM index="0" category="12" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>7</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="+0" />
-      <LABEL index="1" value="+1" />
-      <LABEL index="2" value="+2" />
-      <LABEL index="3" value="+3" />
-      <LABEL index="4" value="+4" />
-      <LABEL index="5" value="+5" />
-      <LABEL index="6" value="+6" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>7</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="0-6" />
-      <LABEL index="1" value="7-13" />
-      <LABEL index="2" value="14-20" />
-      <LABEL index="3" value="21-27" />
-      <LABEL index="4" value="28-34" />
-      <LABEL index="5" value="35-41" />
-      <LABEL index="6" value="42-48" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedaddress="0x6F55" mmedelementsizebits="8" mmedrowcount="7" mmedcolcount="7" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
   <XDFTABLE uniqueid="0x179F" flags="0x0">
     <title>Data Link Identification Bytes</title>
     <description>Values: 3 fixed bytes (40 94 05) copied to the status block 3A4h..3A6h; 6 is added to the first byte when the option byte at 7BA5h is non-zero and bit 6 of [3CFh] is set. Uncertain: the evidence is weak. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
@@ -11891,52 +12009,6 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x6F86" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x63B2" flags="0x0">
-    <title>Fault Recovery Counter Limits (Fault Bits 39-43)</title>
-    <description>Values: 5 count limits, one byte each, for debounce counters 1AFh..1B3h (same values as the debounce table 6C68h entries 27h..2Bh). Identified from the code. Carried from the table at 0x6CCD of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives.</description>
-    <CATEGORYMEM index="0" category="12" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>5</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="+0" />
-      <LABEL index="1" value="+1" />
-      <LABEL index="2" value="+2" />
-      <LABEL index="3" value="+3" />
-      <LABEL index="4" value="+4" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
-      <indexcount>1</indexcount>
-      <outputtype>4</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="0-4" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedaddress="0x6F95" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="5" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
