@@ -1545,20 +1545,21 @@ name = "MAP Rise Fuel Gain vs Coolant (Above 2000 rpm)"
 value = "map-gain-us"
 note = "Shown as microseconds of injector time per kPa of MAP change over three firings: gain x change / 2 injector counts of 3.2 us, the change capped at 8.7 kPa rising and 5.8 kPa falling."
 
-# The crank-position tables, laid out by what indexes them (crank position count 12Ah, 0 to 23 over two revolutions).
+# The crank-position tables, laid out by what indexes them (crank position count 12Ah, 0 to 23 over two revolutions;
+# the mask table has one row per revolution, the row gives the first count and the column what to add).
 
 [[shape]]
 address = 0x6CD2
 layout = "bytes"
 count = 24
-rows = ["First revolution (counts 0 to 11)", "Second revolution (counts 12 to 23)"]
-cols = ["Count +0", "Count +1", "Count +2", "Count +3", "Count +4", "Count +5", "Count +6", "Count +7", "Count +8", "Count +9", "Count +10", "Count +11"]
+rows = ["0-11", "12-23"]
+cols = ["+0", "+1", "+2", "+3", "+4", "+5", "+6", "+7", "+8", "+9", "+10", "+11"]
 
 [[shape]]
 address = 0x6CEA
 layout = "bytes"
 count = 30
 value = "crank-30"
-rows = ["Index 0 to 5", "Index 6 to 11", "Index 12 to 17", "Index 18 to 23", "Index 24 to 29"]
+rows = ["0-5", "6-11", "12-17", "18-23", "24-29"]
 cols = ["+0", "+1", "+2", "+3", "+4", "+5"]
-doc = "Indexed by the crank position count (0 to 23), plus 6 when the cylinder index is odd, so 30 entries. Shown in crank degrees: the stored phase 0 to 11 is a twelfth of a revolution, 30 degrees, each."
+doc = "Indexed by the crank position count (0 to 23), plus 6 when the cylinder index is odd, so 30 entries: the row gives the first index, the column what to add. Shown in crank degrees: the stored phase 0 to 11 is a twelfth of a revolution, 30 degrees, each."

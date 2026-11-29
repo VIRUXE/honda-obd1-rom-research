@@ -3871,18 +3871,18 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Count +0" />
-      <LABEL index="1" value="Count +1" />
-      <LABEL index="2" value="Count +2" />
-      <LABEL index="3" value="Count +3" />
-      <LABEL index="4" value="Count +4" />
-      <LABEL index="5" value="Count +5" />
-      <LABEL index="6" value="Count +6" />
-      <LABEL index="7" value="Count +7" />
-      <LABEL index="8" value="Count +8" />
-      <LABEL index="9" value="Count +9" />
-      <LABEL index="10" value="Count +10" />
-      <LABEL index="11" value="Count +11" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
+      <LABEL index="3" value="+3" />
+      <LABEL index="4" value="+4" />
+      <LABEL index="5" value="+5" />
+      <LABEL index="6" value="+6" />
+      <LABEL index="7" value="+7" />
+      <LABEL index="8" value="+8" />
+      <LABEL index="9" value="+9" />
+      <LABEL index="10" value="+10" />
+      <LABEL index="11" value="+11" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3895,8 +3895,8 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="First revolution (counts 0 to 11)" />
-      <LABEL index="1" value="Second revolution (counts 12 to 23)" />
+      <LABEL index="0" value="0-11" />
+      <LABEL index="1" value="12-23" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3915,7 +3915,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x43F1" flags="0x0">
     <title>Injection Phase by Crank Position Counter</title>
-    <description>Indexed by the crank position count (0 to 23), plus 6 when the cylinder index is odd, so 30 entries. Shown in crank degrees: the stored phase 0 to 11 is a twelfth of a revolution, 30 degrees, each. Values: 30 bytes: phase 0..11 within one crank revolution for crank position count 0..23 (index = 12Ah, plus 6 when cylinder index 134h is odd); value = (index + 7) mod 12. Identified from the code. Carried from the table at 0x6CEA of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's. In the emulator, with every byte raised by 2: injector time +248 % at cold lift off (cold drive) and +2 % at idle again (second warm drive) (and in 1 more leg); fuel cut stop 4872 resume 905 became stop 4872 rpm at coast 2 (second warm drive) and stop 3802 resume 2519 became stop 3893 resume 2523 rpm at cold lift off (cold drive).</description>
+    <description>Indexed by the crank position count (0 to 23), plus 6 when the cylinder index is odd, so 30 entries: the row gives the first index, the column what to add. Shown in crank degrees: the stored phase 0 to 11 is a twelfth of a revolution, 30 degrees, each. Values: 30 bytes: phase 0..11 within one crank revolution for crank position count 0..23 (index = 12Ah, plus 6 when cylinder index 134h is odd); value = (index + 7) mod 12. Identified from the code. Carried from the table at 0x6CEA of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's. In the emulator, with every byte raised by 2: injector time +248 % at cold lift off (cold drive) and +2 % at idle again (second warm drive) (and in 1 more leg); fuel cut stop 4872 resume 905 became stop 4872 rpm at coast 2 (second warm drive) and stop 3802 resume 2519 became stop 3893 resume 2523 rpm at cold lift off (cold drive).</description>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3943,11 +3943,11 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Index 0 to 5" />
-      <LABEL index="1" value="Index 6 to 11" />
-      <LABEL index="2" value="Index 12 to 17" />
-      <LABEL index="3" value="Index 18 to 23" />
-      <LABEL index="4" value="Index 24 to 29" />
+      <LABEL index="0" value="0-5" />
+      <LABEL index="1" value="6-11" />
+      <LABEL index="2" value="12-17" />
+      <LABEL index="3" value="18-23" />
+      <LABEL index="4" value="24-29" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
