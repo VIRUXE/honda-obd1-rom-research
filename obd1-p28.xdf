@@ -8132,7 +8132,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x6ACC" flags="0x0">
     <title>A/T Torque Reduction Ignition Factor vs Road Speed</title>
-    <description>Values: 4 pairs (speed, factor byte): the ignition map value is multiplied by factor / 256 while the request is active; stock all FFh (no reduction). Breakpoints: road speed km/h (0CCh). Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 26 configurations tried.</description>
+    <description>Values: 4 pairs (speed, factor byte): the ignition map value is multiplied by factor / 256 while the request is active; stock all FFh (no reduction). Breakpoints: road speed km/h (0CCh). Probable: part of this reading is inferred. Note: not reached in the emulator. Besides an automatic, the block needs bit 7 of the option byte at 0x7BA6 (00 in this ROM) and a pattern on latch 4700h bits 7 and 6 that 0x5D0E..0x5D1C shift into 258h, where 0x2BCA accepts only 00h, FFh, AAh or 55h: AAh and 55h are a line that changes on every sample, a pulsed signal such as an automatic gearbox controller would send, not a selector held in one position. With the option on and the selector held in D3 or D4, the code did not read the table. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 26 configurations tried.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x66BE" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -8175,7 +8175,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x7FBD" flags="0x0">
     <title>A/T Torque Reduction Ignition Recovery Step vs Speed</title>
-    <description>Values: 4 pairs (speed, step byte): amount added to the ignition factor 247h on each pass after the request ends, until it overflows and the reduction stops; stock all FFh (ends at once). Breakpoints: road speed km/h (0CCh). Probable: part of this reading is inferred. Values shown as stored. Added to the torque reduction ignition factor by the 10.24 ms task. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 26 configurations tried.</description>
+    <description>Values: 4 pairs (speed, step byte): amount added to the ignition factor 247h on each pass after the request ends, until it overflows and the reduction stops; stock all FFh (ends at once). Breakpoints: road speed km/h (0CCh). Probable: part of this reading is inferred. Values shown as stored. Note: not reached in the emulator. Besides an automatic, the block needs bit 7 of the option byte at 0x7BA6 (00 in this ROM) and a pattern on latch 4700h bits 7 and 6 that 0x5D0E..0x5D1C shift into 258h, where 0x2BCA accepts only 00h, FFh, AAh or 55h: AAh and 55h are a line that changes on every sample, a pulsed signal such as an automatic gearbox controller would send, not a selector held in one position. With the option on and the selector held in D3 or D4, the code did not read the table. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 26 configurations tried.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x66C6" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -8199,19 +8199,19 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="per 10.24 ms" />
+      <LABEL index="0" value="Value" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x66C7" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units>per 10.24 ms</units>
-      <decimalpl>3</decimalpl>
+      <units></units>
+      <decimalpl>0</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X/256">
+      <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>

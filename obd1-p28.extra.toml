@@ -1258,3 +1258,11 @@ note = "Note: used in place of the first curve while the knock retard 246h is ab
 [[units]]
 name = "Torque Reduction Ignition Retard vs RPM (Stage 2) (Knock Retard Above 7Fh)"
 note = "Note: used in place of the second curve while the knock retard 246h is above 7Fh (0x0D5B adds 2Ch). the P28 board holds port pin P4.6 high (pull-up R93), so the check at 0x4E29 keeps a stock board out of torque reduction; in the emulator, with that check bypassed in the code and the knock failsafe tables at 90h, the code read it, but filling it with 40h moved no spark in that drive."
+
+[[units]]
+name = "A/T Torque Reduction Ignition Factor vs Road Speed"
+note = "Note: not reached in the emulator. Besides an automatic, the block needs bit 7 of the option byte at 0x7BA6 (00 in this ROM) and a pattern on latch 4700h bits 7 and 6 that 0x5D0E..0x5D1C shift into 258h, where 0x2BCA accepts only 00h, FFh, AAh or 55h: AAh and 55h are a line that changes on every sample, a pulsed signal such as an automatic gearbox controller would send, not a selector held in one position. With the option on and the selector held in D3 or D4, the code did not read the table."
+
+[[units]]
+name = "A/T Torque Reduction Ignition Recovery Step vs Speed"
+note = "Note: not reached in the emulator. Besides an automatic, the block needs bit 7 of the option byte at 0x7BA6 (00 in this ROM) and a pattern on latch 4700h bits 7 and 6 that 0x5D0E..0x5D1C shift into 258h, where 0x2BCA accepts only 00h, FFh, AAh or 55h: AAh and 55h are a line that changes on every sample, a pulsed signal such as an automatic gearbox controller would send, not a selector held in one position. With the option on and the selector held in D3 or D4, the code did not read the table."
