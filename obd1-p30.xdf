@@ -9536,7 +9536,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x4E85" flags="0x0">
     <title>Ignition Dwell vs RPM</title>
-    <description>Values: dwell angle factor, unknown units: 10h up to 387 rpm rising to B8h at 8976 rpm; multiplied by the battery voltage factor 24Bh (from 69F6h, 3EE2) to give the dwell angle 24Ch/24Dh. Breakpoints: engine speed, linear rpm code 0AAh (35.21 rpm per step), 8 points. Identified from the code. Values shown as stored. In the emulator, with its values raised by a quarter: spark +0.5° at stall test (automatic drive); dwell +27 % at stop in gear (automatic drive) and +27 % at idle in gear (automatic drive) (and in 39 more legs).</description>
+    <description>Values: dwell angle factor, unknown units: 10h up to 387 rpm rising to B8h at 8976 rpm; multiplied by the battery voltage factor 24Bh (from 69F6h, 3EE2) to give the dwell angle 24Ch/24Dh. Breakpoints: engine speed, linear rpm code 0AAh (35.21 rpm per step), 8 points. Identified from the code. Values shown as stored. Shown as crank degrees of coil charge with the battery factor at 1.00: the dwell angle is this value x the battery factor. Measured in the emulator from 800 to 3500 rpm, the coil charged for table x battery factor x 45/4096 degrees to within 0.4% (the battery factor is 40h, 1.00, at 14 V); at 5400 rpm it came out 7% shorter. In the emulator, with its values raised by a quarter: spark +0.5° at stall test (automatic drive); dwell +27 % at stop in gear (automatic drive) and +27 % at idle in gear (automatic drive) (and in 39 more legs).</description>
     <CATEGORYMEM index="0" category="6" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x69E6" mmedelementsizebits="8" mmedcolcount="8" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -9560,26 +9560,26 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="° crank" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x69E7" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
-      <decimalpl>0</decimalpl>
+      <units>° crank</units>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*45/64">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x68EE" flags="0x0">
     <title>Ignition Dwell Battery Voltage Factor</title>
-    <description>Values: dwell multiplier byte; 8 real pairs (FF..3F), the remaining 10 pairs are padding repeating 00,D9. Breakpoints: battery voltage (0C3h). Identified from the code. In the emulator, with its values raised by a quarter: spark +0.5° at stall test (automatic drive); dwell +25 % at cold cruise (cold drive) and +25 % at steady load (second warm drive) (and in 39 more legs).</description>
+    <description>Values: dwell multiplier byte; 8 real pairs (FF..3F), the remaining 10 pairs are padding repeating 00,D9. Breakpoints: battery voltage (0C3h). Identified from the code. Shown as a factor, 40h = 1.00 (about 14 V). In the emulator, with its values raised by a quarter: spark +0.5° at stall test (automatic drive); dwell +25 % at cold cruise (cold drive) and +25 % at steady load (second warm drive) (and in 39 more legs).</description>
     <CATEGORYMEM index="0" category="6" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x69F6" mmedelementsizebits="8" mmedcolcount="9" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -9603,14 +9603,14 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Value" />
+      <LABEL index="0" value="x" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x69F7" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="9" mmedmajorstridebits="16" mmedminorstridebits="0" />
-      <units></units>
+      <units>x</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>

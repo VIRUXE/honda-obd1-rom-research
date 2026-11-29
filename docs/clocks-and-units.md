@@ -56,6 +56,8 @@ A `[[units]]` entry of an extra file gives an item a conversion and a unit by it
 | Tip-in fuel decay rate | factor, 1.00 when hot | the names file's evidence |
 | Cylinder cut recovery fuel | ms of injector time (3.2 us per count) | the dead time table's scale |
 | Torque reduction request thresholds | volts of the request input | an A/D channel, top eight bits of 5 V |
+| Ignition dwell by rpm | crank degrees of coil charge at battery factor 1.00 (byte x 45/64) | measured: in every leg from 800 to 3500 rpm, on both types, the coil charged for table x battery factor x 45/4096 degrees to within 0.4%; 7% less at 5400 rpm |
+| Ignition dwell battery factor | factor, 40h = 1.00 (about 14 V) | the same measurement: the low-battery leg (factor 92.6) lengthened the dwell in proportion |
 
 Labels without a conversion were added where the scale is a count of something named (period counts, throttle counts, current counts, firings).
 
@@ -81,7 +83,7 @@ python unit_hints.py obd1-p30.xdf build/230.asm drive-warm.txt build/emu/warm-pc
 
 ## What is left
 
-Still without a unit, and worth a unit: the dwell table, the MAP rise and fall fuel gains, the throttle-closing fuel reductions, the acceleration enrichment decay, the fuel cut recovery step, the EGR valve command, and the long-term trim learning rates. The grids of switch thresholds (fan and alternator, lock-up, idle control, shift-up indicator) hold a different input in each row; TunerPro can convert by column but not by row, so their row names say what each row is.
+Still without a unit, and worth a unit: the MAP rise and fall fuel gains, the throttle-closing fuel reductions, the acceleration enrichment decay, the fuel cut recovery step, the EGR valve command, and the long-term trim learning rates. The grids of switch thresholds (fan and alternator, lock-up, idle control, shift-up indicator) hold a different input in each row; TunerPro can convert by column but not by row, so their row names say what each row is.
 
 ## What is left to try
 

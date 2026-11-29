@@ -108,6 +108,9 @@ VALUES = {
     "ratio256w": (16, "X/256", lambda x: x / 256, 3),
     # A countdown byte of the 10.24 ms timer task (19Fh to 1A8h, 2DFh to 2E9h, 37Fh).
     "ticks10": (8, "X*10.24", lambda x: x * 10.24, 0),
+    # The rpm dwell table: crank degrees of coil charge with the battery factor at 1.00 (40h). Measured
+    # in the emulator on both types: dwell angle = table x battery factor x 45/4096 degrees.
+    "dwell-deg": (8, "X*45/64", lambda x: x * 45 / 64, 1),
     "temp": (8, temp_equation(), temp_value, 0),
     "raw8": (8, "X", lambda x: x, 0),
     "raw16": (16, "X", lambda x: x, 0),
