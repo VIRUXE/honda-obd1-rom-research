@@ -3244,11 +3244,11 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6887" />
-      <LABEL index="1" value="688B" />
-      <LABEL index="2" value="688F" />
-      <LABEL index="3" value="6893" />
-      <LABEL index="4" value="6897" />
+      <LABEL index="0" value="Point 1" />
+      <LABEL index="1" value="Point 2" />
+      <LABEL index="2" value="Point 3" />
+      <LABEL index="3" value="Point 4" />
+      <LABEL index="4" value="Point 5" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3294,14 +3294,14 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6968" />
-      <LABEL index="1" value="696C" />
-      <LABEL index="2" value="6970" />
-      <LABEL index="3" value="6974" />
-      <LABEL index="4" value="6978" />
-      <LABEL index="5" value="697C" />
-      <LABEL index="6" value="6980" />
-      <LABEL index="7" value="6984" />
+      <LABEL index="0" value="Point 1" />
+      <LABEL index="1" value="Point 2" />
+      <LABEL index="2" value="Point 3" />
+      <LABEL index="3" value="Point 4" />
+      <LABEL index="4" value="Point 5" />
+      <LABEL index="5" value="Point 6" />
+      <LABEL index="6" value="Point 7" />
+      <LABEL index="7" value="Point 8" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3347,14 +3347,14 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6988" />
-      <LABEL index="1" value="698C" />
-      <LABEL index="2" value="6990" />
-      <LABEL index="3" value="6994" />
-      <LABEL index="4" value="6998" />
-      <LABEL index="5" value="699C" />
-      <LABEL index="6" value="69A0" />
-      <LABEL index="7" value="69A4" />
+      <LABEL index="0" value="Point 1" />
+      <LABEL index="1" value="Point 2" />
+      <LABEL index="2" value="Point 3" />
+      <LABEL index="3" value="Point 4" />
+      <LABEL index="4" value="Point 5" />
+      <LABEL index="5" value="Point 6" />
+      <LABEL index="6" value="Point 7" />
+      <LABEL index="7" value="Point 8" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3607,10 +3607,10 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="+0" />
-      <LABEL index="1" value="+1" />
-      <LABEL index="2" value="+2" />
-      <LABEL index="3" value="+3" />
+      <LABEL index="0" value="Gear 1" />
+      <LABEL index="1" value="Gear 2" />
+      <LABEL index="2" value="Gear 3" />
+      <LABEL index="3" value="Gear 4" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3623,16 +3623,16 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="69BE" />
-      <LABEL index="1" value="69C2" />
-      <LABEL index="2" value="69C6" />
-      <LABEL index="3" value="69CA" />
-      <LABEL index="4" value="69CE" />
-      <LABEL index="5" value="69D2" />
-      <LABEL index="6" value="69D6" />
-      <LABEL index="7" value="69DA" />
-      <LABEL index="8" value="69DE" />
-      <LABEL index="9" value="69E2" />
+      <LABEL index="0" value="Condition 1" />
+      <LABEL index="1" value="Condition 2" />
+      <LABEL index="2" value="Condition 3" />
+      <LABEL index="3" value="Condition 4" />
+      <LABEL index="4" value="Condition 5" />
+      <LABEL index="5" value="Condition 6" />
+      <LABEL index="6" value="Condition 7" />
+      <LABEL index="7" value="Condition 8" />
+      <LABEL index="8" value="Condition 9" />
+      <LABEL index="9" value="Condition 10" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3675,10 +3675,10 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6A79" />
-      <LABEL index="1" value="6A7D" />
-      <LABEL index="2" value="6A81" />
-      <LABEL index="3" value="6A85" />
+      <LABEL index="0" value="Point 1" />
+      <LABEL index="1" value="Point 2" />
+      <LABEL index="2" value="Point 3" />
+      <LABEL index="3" value="Point 4" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3724,10 +3724,10 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6A89" />
-      <LABEL index="1" value="6A8D" />
-      <LABEL index="2" value="6A91" />
-      <LABEL index="3" value="6A95" />
+      <LABEL index="0" value="Point 1" />
+      <LABEL index="1" value="Point 2" />
+      <LABEL index="2" value="Point 3" />
+      <LABEL index="3" value="Point 4" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -3871,22 +3871,22 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6B5C" />
-      <LABEL index="1" value="6B6C" />
-      <LABEL index="2" value="6B7C" />
-      <LABEL index="3" value="6B8C" />
-      <LABEL index="4" value="6B9C" />
-      <LABEL index="5" value="6BAC" />
-      <LABEL index="6" value="6BBC" />
-      <LABEL index="7" value="6BCC" />
-      <LABEL index="8" value="6BDC" />
-      <LABEL index="9" value="6BEC" />
-      <LABEL index="10" value="6BFC" />
-      <LABEL index="11" value="6C0C" />
-      <LABEL index="12" value="6C1C" />
-      <LABEL index="13" value="6C2C" />
-      <LABEL index="14" value="6C3C" />
-      <LABEL index="15" value="6C4C" />
+      <LABEL index="0" value="0-7" />
+      <LABEL index="1" value="8-15" />
+      <LABEL index="2" value="16-23" />
+      <LABEL index="3" value="24-31" />
+      <LABEL index="4" value="32-39" />
+      <LABEL index="5" value="40-47" />
+      <LABEL index="6" value="48-55" />
+      <LABEL index="7" value="56-63" />
+      <LABEL index="8" value="64-71" />
+      <LABEL index="9" value="72-79" />
+      <LABEL index="10" value="80-87" />
+      <LABEL index="11" value="88-95" />
+      <LABEL index="12" value="96-103" />
+      <LABEL index="13" value="104-111" />
+      <LABEL index="14" value="112-119" />
+      <LABEL index="15" value="120-127" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -10672,7 +10672,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
+      <LABEL index="0" value="+0" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -10685,7 +10685,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6000" />
+      <LABEL index="0" value="0" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -10714,22 +10714,22 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
-      <LABEL index="1" value="2" />
-      <LABEL index="2" value="3" />
-      <LABEL index="3" value="4" />
-      <LABEL index="4" value="5" />
-      <LABEL index="5" value="6" />
-      <LABEL index="6" value="7" />
-      <LABEL index="7" value="8" />
-      <LABEL index="8" value="9" />
-      <LABEL index="9" value="10" />
-      <LABEL index="10" value="11" />
-      <LABEL index="11" value="12" />
-      <LABEL index="12" value="13" />
-      <LABEL index="13" value="14" />
-      <LABEL index="14" value="15" />
-      <LABEL index="15" value="16" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
+      <LABEL index="3" value="+3" />
+      <LABEL index="4" value="+4" />
+      <LABEL index="5" value="+5" />
+      <LABEL index="6" value="+6" />
+      <LABEL index="7" value="+7" />
+      <LABEL index="8" value="+8" />
+      <LABEL index="9" value="+9" />
+      <LABEL index="10" value="+10" />
+      <LABEL index="11" value="+11" />
+      <LABEL index="12" value="+12" />
+      <LABEL index="13" value="+13" />
+      <LABEL index="14" value="+14" />
+      <LABEL index="15" value="+15" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -10742,8 +10742,8 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6102" />
-      <LABEL index="1" value="6112" />
+      <LABEL index="0" value="0-15" />
+      <LABEL index="1" value="16-31" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -10772,9 +10772,9 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
-      <LABEL index="1" value="2" />
-      <LABEL index="2" value="3" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -10787,8 +10787,8 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6373" />
-      <LABEL index="1" value="6376" />
+      <LABEL index="0" value="0-2" />
+      <LABEL index="1" value="3-5" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -10817,9 +10817,9 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
-      <LABEL index="1" value="2" />
-      <LABEL index="2" value="3" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -10832,8 +10832,8 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6379" />
-      <LABEL index="1" value="637C" />
+      <LABEL index="0" value="0-2" />
+      <LABEL index="1" value="3-5" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -10862,9 +10862,9 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
-      <LABEL index="1" value="2" />
-      <LABEL index="2" value="3" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -10877,8 +10877,8 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="637F" />
-      <LABEL index="1" value="6382" />
+      <LABEL index="0" value="0-2" />
+      <LABEL index="1" value="3-5" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -10907,9 +10907,9 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
-      <LABEL index="1" value="2" />
-      <LABEL index="2" value="3" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -10922,8 +10922,8 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6385" />
-      <LABEL index="1" value="6388" />
+      <LABEL index="0" value="0-2" />
+      <LABEL index="1" value="3-5" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -10952,14 +10952,14 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
-      <LABEL index="1" value="2" />
-      <LABEL index="2" value="3" />
-      <LABEL index="3" value="4" />
-      <LABEL index="4" value="5" />
-      <LABEL index="5" value="6" />
-      <LABEL index="6" value="7" />
-      <LABEL index="7" value="8" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
+      <LABEL index="3" value="+3" />
+      <LABEL index="4" value="+4" />
+      <LABEL index="5" value="+5" />
+      <LABEL index="6" value="+6" />
+      <LABEL index="7" value="+7" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -10972,9 +10972,9 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6556" />
-      <LABEL index="1" value="655E" />
-      <LABEL index="2" value="6566" />
+      <LABEL index="0" value="0-7" />
+      <LABEL index="1" value="8-15" />
+      <LABEL index="2" value="16-23" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11003,12 +11003,12 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
-      <LABEL index="1" value="2" />
-      <LABEL index="2" value="3" />
-      <LABEL index="3" value="4" />
-      <LABEL index="4" value="5" />
-      <LABEL index="5" value="6" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
+      <LABEL index="3" value="+3" />
+      <LABEL index="4" value="+4" />
+      <LABEL index="5" value="+5" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11021,9 +11021,9 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6A08" />
-      <LABEL index="1" value="6A0E" />
-      <LABEL index="2" value="6A14" />
+      <LABEL index="0" value="0-5" />
+      <LABEL index="1" value="6-11" />
+      <LABEL index="2" value="12-17" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11052,9 +11052,9 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
-      <LABEL index="1" value="2" />
-      <LABEL index="2" value="3" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11067,7 +11067,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6B18" />
+      <LABEL index="0" value="0-2" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11096,13 +11096,13 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
-      <LABEL index="1" value="2" />
-      <LABEL index="2" value="3" />
-      <LABEL index="3" value="4" />
-      <LABEL index="4" value="5" />
-      <LABEL index="5" value="6" />
-      <LABEL index="6" value="7" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
+      <LABEL index="3" value="+3" />
+      <LABEL index="4" value="+4" />
+      <LABEL index="5" value="+5" />
+      <LABEL index="6" value="+6" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11115,13 +11115,13 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6C68" />
-      <LABEL index="1" value="6C6F" />
-      <LABEL index="2" value="6C76" />
-      <LABEL index="3" value="6C7D" />
-      <LABEL index="4" value="6C84" />
-      <LABEL index="5" value="6C8B" />
-      <LABEL index="6" value="6C92" />
+      <LABEL index="0" value="0-6" />
+      <LABEL index="1" value="7-13" />
+      <LABEL index="2" value="14-20" />
+      <LABEL index="3" value="21-27" />
+      <LABEL index="4" value="28-34" />
+      <LABEL index="5" value="35-41" />
+      <LABEL index="6" value="42-48" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11150,13 +11150,13 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
-      <LABEL index="1" value="2" />
-      <LABEL index="2" value="3" />
-      <LABEL index="3" value="4" />
-      <LABEL index="4" value="5" />
-      <LABEL index="5" value="6" />
-      <LABEL index="6" value="7" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
+      <LABEL index="3" value="+3" />
+      <LABEL index="4" value="+4" />
+      <LABEL index="5" value="+5" />
+      <LABEL index="6" value="+6" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11169,13 +11169,13 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6C99" />
-      <LABEL index="1" value="6CA0" />
-      <LABEL index="2" value="6CA7" />
-      <LABEL index="3" value="6CAE" />
-      <LABEL index="4" value="6CB5" />
-      <LABEL index="5" value="6CBC" />
-      <LABEL index="6" value="6CC3" />
+      <LABEL index="0" value="0-6" />
+      <LABEL index="1" value="7-13" />
+      <LABEL index="2" value="14-20" />
+      <LABEL index="3" value="21-27" />
+      <LABEL index="4" value="28-34" />
+      <LABEL index="5" value="35-41" />
+      <LABEL index="6" value="42-48" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11204,9 +11204,9 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
-      <LABEL index="1" value="2" />
-      <LABEL index="2" value="3" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11219,7 +11219,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6CCA" />
+      <LABEL index="0" value="0-2" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11248,11 +11248,11 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
-      <LABEL index="1" value="2" />
-      <LABEL index="2" value="3" />
-      <LABEL index="3" value="4" />
-      <LABEL index="4" value="5" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
+      <LABEL index="3" value="+3" />
+      <LABEL index="4" value="+4" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11265,7 +11265,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6CCD" />
+      <LABEL index="0" value="0-4" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11294,22 +11294,22 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
-      <LABEL index="1" value="2" />
-      <LABEL index="2" value="3" />
-      <LABEL index="3" value="4" />
-      <LABEL index="4" value="5" />
-      <LABEL index="5" value="6" />
-      <LABEL index="6" value="7" />
-      <LABEL index="7" value="8" />
-      <LABEL index="8" value="9" />
-      <LABEL index="9" value="10" />
-      <LABEL index="10" value="11" />
-      <LABEL index="11" value="12" />
-      <LABEL index="12" value="13" />
-      <LABEL index="13" value="14" />
-      <LABEL index="14" value="15" />
-      <LABEL index="15" value="16" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
+      <LABEL index="3" value="+3" />
+      <LABEL index="4" value="+4" />
+      <LABEL index="5" value="+5" />
+      <LABEL index="6" value="+6" />
+      <LABEL index="7" value="+7" />
+      <LABEL index="8" value="+8" />
+      <LABEL index="9" value="+9" />
+      <LABEL index="10" value="+10" />
+      <LABEL index="11" value="+11" />
+      <LABEL index="12" value="+12" />
+      <LABEL index="13" value="+13" />
+      <LABEL index="14" value="+14" />
+      <LABEL index="15" value="+15" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11322,50 +11322,50 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6D32" />
-      <LABEL index="1" value="6D42" />
-      <LABEL index="2" value="6D52" />
-      <LABEL index="3" value="6D62" />
-      <LABEL index="4" value="6D72" />
-      <LABEL index="5" value="6D82" />
-      <LABEL index="6" value="6D92" />
-      <LABEL index="7" value="6DA2" />
-      <LABEL index="8" value="6DB2" />
-      <LABEL index="9" value="6DC2" />
-      <LABEL index="10" value="6DD2" />
-      <LABEL index="11" value="6DE2" />
-      <LABEL index="12" value="6DF2" />
-      <LABEL index="13" value="6E02" />
-      <LABEL index="14" value="6E12" />
-      <LABEL index="15" value="6E22" />
-      <LABEL index="16" value="6E32" />
-      <LABEL index="17" value="6E42" />
-      <LABEL index="18" value="6E52" />
-      <LABEL index="19" value="6E62" />
-      <LABEL index="20" value="6E72" />
-      <LABEL index="21" value="6E82" />
-      <LABEL index="22" value="6E92" />
-      <LABEL index="23" value="6EA2" />
-      <LABEL index="24" value="6EB2" />
-      <LABEL index="25" value="6EC2" />
-      <LABEL index="26" value="6ED2" />
-      <LABEL index="27" value="6EE2" />
-      <LABEL index="28" value="6EF2" />
-      <LABEL index="29" value="6F02" />
-      <LABEL index="30" value="6F12" />
-      <LABEL index="31" value="6F22" />
-      <LABEL index="32" value="6F32" />
-      <LABEL index="33" value="6F42" />
-      <LABEL index="34" value="6F52" />
-      <LABEL index="35" value="6F62" />
-      <LABEL index="36" value="6F72" />
-      <LABEL index="37" value="6F82" />
-      <LABEL index="38" value="6F92" />
-      <LABEL index="39" value="6FA2" />
-      <LABEL index="40" value="6FB2" />
-      <LABEL index="41" value="6FC2" />
-      <LABEL index="42" value="6FD2" />
-      <LABEL index="43" value="6FE2" />
+      <LABEL index="0" value="0-15" />
+      <LABEL index="1" value="16-31" />
+      <LABEL index="2" value="32-47" />
+      <LABEL index="3" value="48-63" />
+      <LABEL index="4" value="64-79" />
+      <LABEL index="5" value="80-95" />
+      <LABEL index="6" value="96-111" />
+      <LABEL index="7" value="112-127" />
+      <LABEL index="8" value="128-143" />
+      <LABEL index="9" value="144-159" />
+      <LABEL index="10" value="160-175" />
+      <LABEL index="11" value="176-191" />
+      <LABEL index="12" value="192-207" />
+      <LABEL index="13" value="208-223" />
+      <LABEL index="14" value="224-239" />
+      <LABEL index="15" value="240-255" />
+      <LABEL index="16" value="256-271" />
+      <LABEL index="17" value="272-287" />
+      <LABEL index="18" value="288-303" />
+      <LABEL index="19" value="304-319" />
+      <LABEL index="20" value="320-335" />
+      <LABEL index="21" value="336-351" />
+      <LABEL index="22" value="352-367" />
+      <LABEL index="23" value="368-383" />
+      <LABEL index="24" value="384-399" />
+      <LABEL index="25" value="400-415" />
+      <LABEL index="26" value="416-431" />
+      <LABEL index="27" value="432-447" />
+      <LABEL index="28" value="448-463" />
+      <LABEL index="29" value="464-479" />
+      <LABEL index="30" value="480-495" />
+      <LABEL index="31" value="496-511" />
+      <LABEL index="32" value="512-527" />
+      <LABEL index="33" value="528-543" />
+      <LABEL index="34" value="544-559" />
+      <LABEL index="35" value="560-575" />
+      <LABEL index="36" value="576-591" />
+      <LABEL index="37" value="592-607" />
+      <LABEL index="38" value="608-623" />
+      <LABEL index="39" value="624-639" />
+      <LABEL index="40" value="640-655" />
+      <LABEL index="41" value="656-671" />
+      <LABEL index="42" value="672-687" />
+      <LABEL index="43" value="688-703" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11394,13 +11394,13 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="1" />
-      <LABEL index="1" value="2" />
-      <LABEL index="2" value="3" />
-      <LABEL index="3" value="4" />
-      <LABEL index="4" value="5" />
-      <LABEL index="5" value="6" />
-      <LABEL index="6" value="7" />
+      <LABEL index="0" value="+0" />
+      <LABEL index="1" value="+1" />
+      <LABEL index="2" value="+2" />
+      <LABEL index="3" value="+3" />
+      <LABEL index="4" value="+4" />
+      <LABEL index="5" value="+5" />
+      <LABEL index="6" value="+6" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>
@@ -11413,8 +11413,8 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="6FF2" />
-      <LABEL index="1" value="6FF9" />
+      <LABEL index="0" value="0-6" />
+      <LABEL index="1" value="7-13" />
       <MATH equation="X">
         <VAR id="X" />
       </MATH>

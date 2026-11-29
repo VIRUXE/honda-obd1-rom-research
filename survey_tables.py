@@ -226,7 +226,12 @@ def shaped(shape, table_start, used, partly):
         if count % len(col_names):
             sys.exit(f"shape at {address:04X}: {count} values do not fill rows of {len(col_names)}")
         rows = count // len(col_names)
-        row_names = shape.get("rows") or ([f"{address + r * len(col_names) * bits // 8:04X}" for r in range(rows)] if rows > 1 else ["Value"])
+        # Without names, rows are records ("Point n") when the columns name fields, or index ranges
+        # ("0-7") when the columns are positions ("+0", "+1", ...).
+        width = len(col_names)
+        positional = all(c.startswith("+") or c.isdigit() for c in col_names)
+        row_names = shape.get("rows") or (([f"{r * width}-{r * width + width - 1}" for r in range(rows)] if positional
+                                           else [f"Point {r + 1}" for r in range(rows)]) if rows > 1 else ["Value"])
         if len(row_names) != rows:
             sys.exit(f"shape at {address:04X}: {len(row_names)} row names for {rows} rows")
         item = ["[[grid]]", *head, "rows = [" + ", ".join(text(r) for r in row_names) + "]", "cols = [" + ", ".join(text(c) for c in col_names) + "]",

@@ -1008,7 +1008,8 @@ cols = ["Release", "Set"]
 address = 0x69BE
 layout = "bytes"
 count = 40
-cols = ["+0", "+1", "+2", "+3"]
+rows = ["Condition 1", "Condition 2", "Condition 3", "Condition 4", "Condition 5", "Condition 6", "Condition 7", "Condition 8", "Condition 9", "Condition 10"]
+cols = ["Gear 1", "Gear 2", "Gear 3", "Gear 4"]
 
 [[shape]]
 address = 0x69F6

@@ -476,7 +476,9 @@ def extra_xml(kind, item, category, notes):
         # Bytes as stored, `width` to a row, each row named by the address of its first byte.
         width = item["width"]
         rows = item["length"] // width
-        return table(title, description, category, plain_axis("x", width), plain_axis("y", rows, names=[f"{address + r * width:04X}" for r in range(rows)]),
+        # Rows are index ranges and columns what to add, so a cell's index is row start + column.
+        return table(title, description, category, plain_axis("x", width, names=[f"+{c}" for c in range(width)]),
+                     plain_axis("y", rows, names=[f"{r * width}-{r * width + width - 1}" if width > 1 else str(r) for r in range(rows)]),
                      address, rows, width, "", 0, 0, 255, ["X"])
     bits, equation, _, decimals = VALUES[item["value"]]
     unit = unit or UNITS.get(item["value"], "")

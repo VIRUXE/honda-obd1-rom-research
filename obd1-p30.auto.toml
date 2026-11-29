@@ -1389,7 +1389,7 @@ category = "Automatic Gearbox"
 name = "Idle Valve In-Gear Addition vs Idle Target (Automatic)"
 doc = "Values: 5 pairs of little-endian words (target period descending, value): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: idle target crank period, word 258h (rpm = 1875000 / value). Identified from the code. Values shown as stored."
 address = 0x6887
-rows = ["6887", "688B", "688F", "6893", "6897"]
+rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5"]
 cols = ["Idle target period", "Opening word"]
 value = "raw16"
 
@@ -1506,7 +1506,7 @@ category = "Idle"
 name = "Idle Valve Target Current vs Valve Command"
 doc = "Values: target coil current word 25Ah; 8 entries of (command word, current word), low byte first. Breakpoints: idle valve command word 25Ch (0..3FFFh). Identified from the code. Values shown as stored."
 address = 0x6968
-rows = ["6968", "696C", "6970", "6974", "6978", "697C", "6980", "6984"]
+rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7", "Point 8"]
 cols = ["Valve command", "Target current"]
 value = "raw16"
 
@@ -1515,7 +1515,7 @@ category = "Idle"
 name = "Idle Valve Current Sense Scale vs PWM On-Time"
 doc = "Values: 8 pairs of little-endian words (on-time descending, factor); factor / 32768 multiplies the coil-current sample 0CCh (ADCR4). Breakpoints: idle valve PWM on-time, word 0C8h (timer counts, period A00h). Identified from the code. Values shown as stored."
 address = 0x6988
-rows = ["6988", "698C", "6990", "6994", "6998", "699C", "69A0", "69A4"]
+rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7", "Point 8"]
 cols = ["On-time", "Factor (32768 = 1.0)"]
 value = "raw16"
 
@@ -1573,8 +1573,8 @@ category = "Automatic Gearbox"
 name = "Shift-Up Indicator Road Speed by Gear and Condition"
 doc = "Values: 40 road-speed bytes (km/h): index = condition offset (0, 4, 8, 0Ch, 10h, 14h, 18h, 1Ch or 22h, chosen from coolant/intake temperature, vacuum flags and 216h.0) + gear - 1 (+2 in two cases); all FFh in stock. Probable: part of this reading is inferred."
 address = 0x69BE
-rows = ["69BE", "69C2", "69C6", "69CA", "69CE", "69D2", "69D6", "69DA", "69DE", "69E2"]
-cols = ["+0", "+1", "+2", "+3"]
+rows = ["Condition 1", "Condition 2", "Condition 3", "Condition 4", "Condition 5", "Condition 6", "Condition 7", "Condition 8", "Condition 9", "Condition 10"]
+cols = ["Gear 1", "Gear 2", "Gear 3", "Gear 4"]
 value = "kmh"
 
 [[curve]]
@@ -1617,7 +1617,7 @@ category = "Idle"
 name = "Idle Ignition Correction vs Speed Error (Below Target)"
 doc = "Values: ignition advance, byte / 4 deg, limited to 8 (2 deg) by the code: 0 at error 0, 0Ch at 0136h, 0 from 0200h up. Breakpoints: idle speed error 0B2h: crank period word, actual 0ACh minus target period 258h, limited to 0300h; 4 points of (word x, word y). Identified from the code. Values shown as stored."
 address = 0x6A79
-rows = ["6A79", "6A7D", "6A81", "6A85"]
+rows = ["Point 1", "Point 2", "Point 3", "Point 4"]
 cols = ["Speed error (period counts)", "Correction (quarter degrees)"]
 value = "raw16"
 
@@ -1626,7 +1626,7 @@ category = "Idle"
 name = "Idle Ignition Correction vs Speed Error (Above Target)"
 doc = "Values: ignition retard, byte / 4 deg, limited to 8 (2 deg) by the code: 0 at error 0, 0Ch at 0100h, 0 from 0200h up. Breakpoints: idle speed error 0B2h: crank period word, target period 258h minus actual 0ACh, limited to 0300h; 4 points of (word x, word y). Identified from the code. Values shown as stored."
 address = 0x6A89
-rows = ["6A89", "6A8D", "6A91", "6A95"]
+rows = ["Point 1", "Point 2", "Point 3", "Point 4"]
 cols = ["Speed error (period counts)", "Correction (quarter degrees)"]
 value = "raw16"
 
@@ -1752,7 +1752,7 @@ name = "Serial Link RAM Address List"
 doc = "128 words, each the RAM address of one byte the diagnostic serial link can send (0400h: not available); entry n is at 0x6B5C + 2n (read at 0x021E as tbl_6b56 plus an offset). A tester asks with the frame [20h, 05h, first entry, count, checksum] (all bytes summing to 0, at 9470 bps 8N1) and the ECU replies [00h, count + 3, the RAM bytes, checksum]; in the emulator a request for entries 16 to 27 got back exactly the RAM values at those addresses (hondaecu-cli docs/SERIAL.md). Values: Three parts. 6B56..6B5B: last 6 bytes (08 0A 0B 0C 0D 00) of the 20-byte low-cam knock failsafe table that starts at 6B48. 6B5C..6C5B: 128 little-endian words, each the RAM address of one byte the diagnostic serial link can send (0400h = not available); entry n is at 6B5C + 2n. 6C5C..6C67: 12 of the 13 timer reload bytes copied to RAM 1A9h..1B5h at start-up and on fault clear (read as tbl_6ab3[DP] at 2511 and 262B, the 13th is 6C68).. Identified from the code. Values shown as stored."
 address = 0x6B5C
 emulator = 0x6B56
-rows = ["6B5C", "6B6C", "6B7C", "6B8C", "6B9C", "6BAC", "6BBC", "6BCC", "6BDC", "6BEC", "6BFC", "6C0C", "6C1C", "6C2C", "6C3C", "6C4C"]
+rows = ["0-7", "8-15", "16-23", "24-31", "32-39", "40-47", "48-55", "56-63", "64-71", "72-79", "80-87", "88-95", "96-103", "104-111", "112-119", "120-127"]
 cols = ["+0", "+1", "+2", "+3", "+4", "+5", "+6", "+7"]
 value = "raw16"
 

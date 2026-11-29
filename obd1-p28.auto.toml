@@ -1543,7 +1543,7 @@ category = "Automatic Gearbox"
 name = "Idle Valve In-Gear Addition vs Idle Target (Automatic)"
 doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 5 pairs of little-endian words (target period descending, value): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: idle target crank period, word 258h (rpm = 1875000 / value). Identified from the code. Carried from the table at 0x6887 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
 address = 0x6AFD
-rows = ["6AFD", "6B01", "6B05", "6B09", "6B0D"]
+rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5"]
 cols = ["Idle target period", "Opening word"]
 value = "raw16"
 
@@ -1678,7 +1678,7 @@ category = "Idle"
 name = "Idle Valve Target Current vs Valve Command"
 doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: target coil current word 25Ah; 8 entries of (command word, current word), low byte first. Breakpoints: idle valve command word 25Ch (0..3FFFh). Identified from the code. Carried from the table at 0x6968 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
 address = 0x6BFC
-rows = ["6BFC", "6C00", "6C04", "6C08", "6C0C", "6C10", "6C14", "6C18"]
+rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7", "Point 8"]
 cols = ["Valve command", "Target current"]
 value = "raw16"
 
@@ -1687,7 +1687,7 @@ category = "Idle"
 name = "Idle Valve Current Sense Scale vs PWM On-Time"
 doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 8 pairs of little-endian words (on-time descending, factor); factor / 32768 multiplies the coil-current sample 0CCh (ADCR4). Breakpoints: idle valve PWM on-time, word 0C8h (timer counts, period A00h). Identified from the code. Carried from the table at 0x6988 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
 address = 0x6C1C
-rows = ["6C1C", "6C20", "6C24", "6C28", "6C2C", "6C30", "6C34", "6C38"]
+rows = ["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7", "Point 8"]
 cols = ["On-time", "Factor (32768 = 1.0)"]
 value = "raw16"
 
@@ -1745,8 +1745,8 @@ category = "Automatic Gearbox"
 name = "Shift-Up Indicator Road Speed by Gear and Condition"
 doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 40 road-speed bytes (km/h): index = condition offset (0, 4, 8, 0Ch, 10h, 14h, 18h, 1Ch or 22h, chosen from coolant/intake temperature, vacuum flags and 216h.0) + gear - 1 (+2 in two cases); all FFh in stock. Probable: part of this reading is inferred. Named from the P30 type's table at 0x69BE; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6C52
-rows = ["6C52", "6C56", "6C5A", "6C5E", "6C62", "6C66", "6C6A", "6C6E", "6C72", "6C76"]
-cols = ["+0", "+1", "+2", "+3"]
+rows = ["Condition 1", "Condition 2", "Condition 3", "Condition 4", "Condition 5", "Condition 6", "Condition 7", "Condition 8", "Condition 9", "Condition 10"]
+cols = ["Gear 1", "Gear 2", "Gear 3", "Gear 4"]
 value = "kmh"
 
 [[curve]]
@@ -1789,7 +1789,7 @@ category = "Idle"
 name = "Idle Ignition Correction vs Speed Error (Below Target)"
 doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: ignition advance, byte / 4 deg, limited to 8 (2 deg) by the code: 0 at error 0, 0Ch at 0136h, 0 from 0200h up. Breakpoints: idle speed error 0B2h: crank period word, actual 0ACh minus target period 258h, limited to 0300h; 4 points of (word x, word y). Identified from the code. Carried from the table at 0x6A79 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
 address = 0x6CFC
-rows = ["6CFC", "6D00", "6D04", "6D08"]
+rows = ["Point 1", "Point 2", "Point 3", "Point 4"]
 cols = ["Speed error (period counts)", "Correction (quarter degrees)"]
 value = "raw16"
 
@@ -1798,7 +1798,7 @@ category = "Idle"
 name = "Idle Ignition Correction vs Speed Error (Above Target)"
 doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: ignition retard, byte / 4 deg, limited to 8 (2 deg) by the code: 0 at error 0, 0Ch at 0100h, 0 from 0200h up. Breakpoints: idle speed error 0B2h: crank period word, target period 258h minus actual 0ACh, limited to 0300h; 4 points of (word x, word y). Identified from the code. Carried from the table at 0x6A89 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
 address = 0x6D0C
-rows = ["6D0C", "6D10", "6D14", "6D18"]
+rows = ["Point 1", "Point 2", "Point 3", "Point 4"]
 cols = ["Speed error (period counts)", "Correction (quarter degrees)"]
 value = "raw16"
 
@@ -1943,7 +1943,7 @@ name = "Serial Link RAM Address List"
 doc = "128 words, each the RAM address of one byte the diagnostic serial link can send (0400h: not available); entry n is at 0x6E18 + 2n (read at 0x0234 as tbl_6e12 plus an offset). Values: Three parts. 6B56..6B5B: last 6 bytes (08 0A 0B 0C 0D 00) of the 20-byte low-cam knock failsafe table that starts at 6B48. 6B5C..6C5B: 128 little-endian words, each the RAM address of one byte the diagnostic serial link can send (0400h = not available); entry n is at 6B5C + 2n. 6C5C..6C67: 12 of the 13 timer reload bytes copied to RAM 1A9h..1B5h at start-up and on fault clear (read as tbl_6ab3[DP] at 2511 and 262B, the 13th is 6C68).. Identified from the code. Carried from the table at 0x6B56 of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's. Values shown as stored."
 address = 0x6E18
 emulator = 0x6E12
-rows = ["6E18", "6E28", "6E38", "6E48", "6E58", "6E68", "6E78", "6E88", "6E98", "6EA8", "6EB8", "6EC8", "6ED8", "6EE8", "6EF8", "6F08"]
+rows = ["0-7", "8-15", "16-23", "24-31", "32-39", "40-47", "48-55", "56-63", "64-71", "72-79", "80-87", "88-95", "96-103", "104-111", "112-119", "120-127"]
 cols = ["+0", "+1", "+2", "+3", "+4", "+5", "+6", "+7"]
 value = "raw16"
 

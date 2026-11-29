@@ -1285,3 +1285,12 @@ value = "crank-30"
 rows = ["0-5", "6-11", "12-17", "18-23", "24-29"]
 cols = ["+0", "+1", "+2", "+3", "+4", "+5"]
 doc = "Indexed by the crank position count (0 to 23), plus 6 when the cylinder index is odd, so 30 entries: the row gives the first index, the column what to add. Shown in crank degrees: the stored phase 0 to 11 is a twelfth of a revolution, 30 degrees, each."
+
+# The shift-up indicator's road speeds: a row per condition, a column per gear (as in the P30 type).
+[[shape]]
+address = 0x6C52
+layout = "bytes"
+count = 40
+rows = ["Condition 1", "Condition 2", "Condition 3", "Condition 4", "Condition 5", "Condition 6", "Condition 7", "Condition 8", "Condition 9", "Condition 10"]
+cols = ["Gear 1", "Gear 2", "Gear 3", "Gear 4"]
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code."
