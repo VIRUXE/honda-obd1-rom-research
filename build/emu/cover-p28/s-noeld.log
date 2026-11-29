@@ -1,0 +1,6 @@
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/cover-p28/s-noeld\base.csv
+6104	flag	O2 Feedback Inhibit (Debug Mode) or Strap Enable	1	full throttle: fuel stops,resumes at stop 7559>stop 7565 rpm	0A8: idle again 251.0>2.0; 28C: hot air 0.0>242.0; 28D: hot air 0.0>242.0; 292: full throttle 92.0>172.1; 1C
+6A3E	curve	Alternator Load Speed Factor (No ELD, Idle Target Low)	6	full throttle: fuel stops,resumes at stop 7559>stop 7565 rpm | idle again: iacv 22.0>22.9% | low battery: iacv 24.5>25.5% | hot air: iacv 19.0>19.7%	268: cruise l
+6A4A	curve	Alternator Load Speed Factor (No ELD, Idle Target High)	6	after start: iacv 24.1>24.7% | idle: iacv 22.2>22.9% | idle ac: iacv 28.1>28.6% | cruise: iacv 25.3>25.8% | cruise lean: iacv 25.4>25.9% | cruise rich: iacv 25.4
+6A8C	curve	Idle Valve Alternator Load Addition (No ELD, Target Low)	8	idle again: iacv 22.0>22.5% | low battery: iacv 24.5>25.0%	25E: hot air 198.0>25.8; 288: hot air 40.0>180.5; 262: hot air 40.0>180.3; 28A: hot air 40.0>179.1; 2
+6A9E	curve	Idle Valve Alternator Load Addition (No ELD, Target High)	9	idle: iacv 22.2>22.6%	0A8: idle again 251.0>9.0; 28C: hot air 0.0>228.0; 28D: hot air 0.0>228.0; 28A: load 57.0>204.0; 262: cruise rich 28.0>175.0; 288: load 5

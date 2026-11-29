@@ -116,7 +116,7 @@ address = 0x60FD
 [[flag]]
 category = "Firmware and Options"
 name = "Debug Mode: Calibration Set Select (O2/Idle Tables)"
-doc = "Values: option byte used only when 6011 is non-zero; FF (stock) sets flag 216h.0, 00 clears it; with 6011 = 0 the flag is the inverted bit 6 of strap input 3C7h. Probable: part of this reading is inferred. Carried from the table at 0x6014 of the P30 type, whose code this was read from (the tables were paired by code 6, order); the RAM addresses named are that ROM's."
+doc = "Values: option byte used only when test mode 60FBh is non-zero; FF (stock) sets flag 216h.0, 00 clears it; with 60FBh = 0 the flag is set when 7BA5h is non-zero (00 here), else it is the inverted bit 6 of strap input 3CFh. Probable: part of this reading is inferred. Named from the P30 type's table at 0x6014; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x60FE
 
 [[flag]]
@@ -128,25 +128,25 @@ address = 0x60FF
 [[flag]]
 category = "Firmware and Options"
 name = "Debug Mode: Torque Reduction Input Fitted (A/D Channel 5)"
-doc = "Values: option byte used only when 6011 is non-zero; 00 (stock) clears flag 216h.5; with 6011 = 0 the flag is bit 7 of strap input 3BFh if 600B = 0, else 0. Uncertain: the evidence is weak. Carried from the table at 0x6016 of the P30 type, whose code this was read from (the tables were paired by code 8, order); the RAM addresses named are that ROM's."
+doc = "Values: option byte used only when test mode 60FBh is non-zero; 00 (stock) clears flag 216h.5; with 60FBh = 0 the flag is 0 while 60F2h is non-zero (FF here), else bit 7 of strap input 3C7h. Uncertain: the evidence is weak. Named from the P30 type's table at 0x6016; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6100
 
 [[flag]]
 category = "Firmware and Options"
 name = "Debug Mode: Unused Strap Substitute (No Effect)"
-doc = "Values: option byte used only when 6011 is non-zero; copied to the scratch flag PSWL.4 and never used. Probable: part of this reading is inferred. Carried from the table at 0x6017 of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's."
+doc = "Values: option byte used only when test mode 60FBh is non-zero; copied to the scratch flag PSWL.4, which test mode never reads afterwards. Probable: part of this reading is inferred. Named from the P30 type's table at 0x6017; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6101
 
 [[flag]]
 category = "Firmware and Options"
 name = "Debug Mode: Shift-Up Indicator Enable"
-doc = "Values: option byte used only when 6011 is non-zero; 00 (stock) clears flag 227h.3; with 6011 = 0 the flag is 216h.0 if 600C is non-zero, else 0. Probable: part of this reading is inferred. Carried from the table at 0x6018 of the P30 type, whose code this was read from (the tables were paired by code 10, order); the RAM addresses named are that ROM's."
+doc = "Values: option byte used only when test mode 60FBh is non-zero; 00 (stock) clears flag 227h.3 (shift-up indicator); with 60FBh = 0 the flag is set only when 60F3h is non-zero (00 here). Probable: part of this reading is inferred. Named from the P30 type's table at 0x6018; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6102
 
 [[flag]]
 category = "Firmware and Options"
 name = "Debug Mode: No A/T Lock-Up Control"
-doc = "Values: option byte used only when 6011 is non-zero; 00 (stock) clears flag 227h.2; with 6011 = 0 the flag is bit 6 of strap input 3BFh. Probable: part of this reading is inferred. Carried from the table at 0x6019 of the P30 type, whose code this was read from (the tables were paired by code 6, order); the RAM addresses named are that ROM's."
+doc = "Values: option byte used only when test mode 60FBh is non-zero; 00 (stock) clears flag 227h.2; with 60FBh = 0 the flag is bit 6 of strap input 3C7h; either way it is forced on when 227h.0 (option 7BA6h on an automatic) is set. Probable: part of this reading is inferred. Named from the P30 type's table at 0x6019; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6103
 
 [[flag]]
@@ -158,7 +158,7 @@ address = 0x6104
 [[flag]]
 category = "Firmware and Options"
 name = "Debug Mode: Serial Data Link Enable"
-doc = "Values: option byte used only when 6011 is non-zero; FF (stock) sets flag 354h.1; with 6011 = 0 the flag is set when strap input 3C3h is 80h or more. Probable: part of this reading is inferred. Carried from the table at 0x601B of the P30 type, whose code this was read from (the tables were paired by code 10, order); the RAM addresses named are that ROM's."
+doc = "Values: option byte used only when test mode 60FBh is non-zero; FF sets flag 356h.1, 00 (stock) clears it; with 60FBh = 0 the flag is set when strap input 3CBh is 80h or more. Probable: part of this reading is inferred. Named from the P30 type's table at 0x601B; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6105
 
 [[grid]]
@@ -217,7 +217,7 @@ value = "raw16"
 [[grid]]
 category = "Automatic Gearbox"
 name = "After-Start Enrichment Decay Rates (Auto, In Gear)"
-doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 4 little-endian 8.8 fixed-point words, same layout as the manual table. Probable: part of this reading is inferred. Carried from the table at 0x609F of the P30 type, whose code this was read from (the tables were paired by code 4, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 4 little-endian 8.8 fixed-point words, same layout as the manual table. Probable: part of this reading is inferred. Named from the P30 type's table at 0x609F; traced again in this ROM's code and read in the emulator (build/emu/cover-p28). Values shown as stored."
 address = 0x6197
 rows = ["Value"]
 cols = ["Above the first level", "Above the second level", "Below, cool intake air", "Below, hot intake air"]
@@ -837,7 +837,7 @@ value = "ratio128"
 [[curve]]
 category = "Outputs"
 name = "EGR Map Switch-On Delay vs MAP"
-doc = "Values: delay in passes of the engine calculation (counted down once per pass at 0A8A), loaded into 386h; stock FFh at both points (VCAL 2 layout: x high, y, x low, y). Breakpoints: MAP code 235h, two points (FFh and 00h). Probable: part of this reading is inferred. Carried from the table at 0x641C of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's. Values shown as stored."
+doc = "Values: delay in passes of the engine calculation, loaded into 3EEh and counted down at 0AB8 while 219h.6 keeps its old state; stock FFh at both points (VCAL 1 layout: x high, y, x low, y). Breakpoints: MAP code 235h, two points (FFh and 00h). Probable: part of this reading is inferred. Named from the P30 type's table at 0x641C; traced again in this ROM's code and read in the emulator (build/emu/cover-p28). Values shown as stored."
 address = 0x653A
 count = 2
 x = "map-code"
@@ -846,7 +846,7 @@ value = "raw8"
 [[curve]]
 category = "Outputs"
 name = "EGR Map Switch-Off Delay vs MAP"
-doc = "Values: delay in passes of the engine calculation, loaded into 387h; stock FFh at both points (VCAL 2 layout). Breakpoints: MAP code 235h, two points (FFh and 00h). Probable: part of this reading is inferred. Carried from the table at 0x6420 of the P30 type, whose code this was read from (the tables were paired by code 8, order); the RAM addresses named are that ROM's. Values shown as stored."
+doc = "Values: delay in passes of the engine calculation, loaded into 3EFh; stock FFh at both points (VCAL 1 layout). Breakpoints: MAP code 235h, two points (FFh and 00h). Probable: part of this reading is inferred. Named from the P30 type's table at 0x6420; traced again in this ROM's code and read in the emulator (build/emu/cover-p28). Values shown as stored."
 address = 0x653E
 count = 2
 x = "map-code"
@@ -1080,9 +1080,9 @@ value = "ratio256"
 [[grid]]
 category = "Limits"
 name = "Torque Reduction Request Level Thresholds"
-doc = "Values: 7 rows of 4 bytes: thresholds for the analog request 0D7h (ADCR5H); the request level is 1 plus the number of rows whose threshold it exceeds. Column = 0, +2 when 131h.6 is set (rpm code 133h above an inline limit), +1 when 131h.7 is set (MAP 132h above an inline limit). Stock all FFh. Probable: part of this reading is inferred. Values shown as stored."
+doc = "Row 0 only switches the level-1 retard to its second curve (flag 0B8h.6, 0x1175); the level rises by one for each later row the request exceeds, to 7 at most (0x1184 to 0x11A2). Values: 7 rows of 4 bytes: thresholds for the analog request 0D7h (ADCR5H). Row 0 only sets flag 0B8h.6 (the second retard curves 675Eh/678Ah) and leaves the level at 1; each later row exceeded adds one: rows 0 and 1 give level 2, up to row 6 for level 7. Column = 0, +2 when 131h.6 is set (rpm code 133h above an inline limit), +1 when 131h.7 is set (MAP 132h above an inline limit). Stock all FFh. Probable: part of this reading is inferred. Values shown as stored."
 address = 0x66EA
-rows = ["Level 2 from", "Level 3 from", "Level 4 from", "Level 5 from", "Level 6 from", "Level 7 from", "Level 8 from"]
+rows = ["Second retard curve from", "Level 2 from", "Level 3 from", "Level 4 from", "Level 5 from", "Level 6 from", "Level 7 from"]
 cols = ["Base", "MAP high (131h.7)", "RPM high (131h.6)", "Both"]
 value = "raw8"
 
@@ -1127,7 +1127,7 @@ value = "degrees"
 [[grid]]
 category = "Limits"
 name = "Torque Reduction Fuel Cut Cylinder Pattern"
-doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 6 bytes, one per request level 2..7 (index = level - 2). Each byte is a mask over 8 consecutive injection events, bit set = that injection is skipped: 00h, 00h, 11h (1 in 4), 55h (1 in 2), 77h (3 in 4), FFh (all). Probable: part of this reading is inferred. Carried from the table at 0x65C6 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored."
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 6 bytes, one per request level 2..7 (index = level - 2). Each byte is a mask over 8 consecutive injection events, bit set = that injection is skipped: 00h, 00h, 11h (1 in 4), 55h (1 in 2), 77h (3 in 4), FFh (all). Probable: part of this reading is inferred. Named from the P30 type's table at 0x65C6; the reads were traced again in this ROM's code. Values shown as stored."
 address = 0x67B6
 rows = ["Value"]
 cols = ["Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Level 7"]
@@ -1145,7 +1145,7 @@ value = "raw16"
 [[curve]]
 category = "Ignition Corrections"
 name = "Torque Reduction Base Ignition vs RPM (High Cam)"
-doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: base ignition byte that replaces the map value in 244h (map scale, byte x 0.25 - 6 deg); stock all FFh (unused). Breakpoints: engine speed, linear rpm code 0AAh (35.21 rpm per step), 22 points. Probable: part of this reading is inferred. Carried from the table at 0x65E1 of the P30 type, whose code this was read from (the tables were paired by code 4, order); the RAM addresses named are that ROM's."
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: base ignition byte stored in 248h in place of the 2-D map lookup (map scale, byte x 0.25 - 6 deg); stock all FFh (unused). Breakpoints: engine speed, linear rpm code 0AAh (35.21 rpm per step), 22 points. Probable: part of this reading is inferred. Named from the P30 type's table at 0x65E1; the reads were traced again in this ROM's code."
 address = 0x67D1
 count = 22
 x = "rpm-linear"
@@ -1154,7 +1154,7 @@ value = "ign-map"
 [[curve]]
 category = "Ignition Corrections"
 name = "Torque Reduction Base Ignition vs RPM (Low Cam)"
-doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: base ignition byte that replaces the map value in 244h (map scale, byte x 0.25 - 6 deg); stock all FFh (unused). Breakpoints: engine speed, low-cam rpm code 236h, 22 points. Probable: part of this reading is inferred. Carried from the table at 0x660D of the P30 type, whose code this was read from (the tables were paired by code 5, order); the RAM addresses named are that ROM's."
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: base ignition byte stored in 248h in place of the 2-D map lookup (map scale, byte x 0.25 - 6 deg); stock all FFh (unused). Breakpoints: engine speed, low-cam rpm code 236h, 22 points. Probable: part of this reading is inferred. Named from the P30 type's table at 0x660D; the reads were traced again in this ROM's code."
 address = 0x67FD
 count = 22
 x = "rpm-code"
@@ -1433,7 +1433,7 @@ value = "ratio128"
 [[curve]]
 category = "Idle"
 name = "Alternator Load Speed Factor (No ELD, Idle Target Low)"
-doc = "Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR signal 0C5h. Breakpoints: engine speed (low-cam rpm code). Identified from the code. Carried from the table at 0x67D2 of the P30 type, whose code this was read from (the tables were paired by code 8, order); the RAM addresses named are that ROM's."
+doc = "Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR signal 0E1h. Breakpoints: engine speed (low-cam rpm code). Identified from the code. Named from the P30 type's table at 0x67D2; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6A3E
 count = 6
 x = "rpm-code"
@@ -1442,7 +1442,7 @@ value = "ratio128"
 [[curve]]
 category = "Idle"
 name = "Alternator Load Speed Factor (No ELD, Idle Target High)"
-doc = "Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR signal 0C5h. Breakpoints: engine speed (low-cam rpm code). Identified from the code. Carried from the table at 0x67DE of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's."
+doc = "Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR signal 0E1h. Breakpoints: engine speed (low-cam rpm code). Identified from the code. Named from the P30 type's table at 0x67DE; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6A4A
 count = 6
 x = "rpm-code"
@@ -1478,7 +1478,7 @@ value = "valve"
 [[curve]]
 category = "Idle"
 name = "Idle Valve Alternator Load Addition (No ELD, Target Low)"
-doc = "Values: triplets (load byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: alternator load = FR signal x speed factor / 128. Identified from the code. Carried from the table at 0x6820 of the P30 type, whose code this was read from (the tables were paired by code 8, order); the RAM addresses named are that ROM's."
+doc = "Values: triplets (load byte, little-endian word): idle valve opening word (same units as the valve command 25Ch). Breakpoints: alternator load = FR signal x speed factor / 128. Identified from the code. Named from the P30 type's table at 0x6820; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6A8C
 count = 6
 x = "raw"
@@ -1487,7 +1487,7 @@ value = "valve"
 [[curve]]
 category = "Idle"
 name = "Idle Valve Alternator Load Addition (No ELD, Target High)"
-doc = "Values: triplets (load byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: alternator load = FR signal x speed factor / 128. Identified from the code. Carried from the table at 0x6832 of the P30 type, whose code this was read from (the tables were paired by code 10, order); the RAM addresses named are that ROM's."
+doc = "Values: triplets (load byte, little-endian word): idle valve opening word (same units as the valve command 25Ch). Breakpoints: alternator load = FR signal x speed factor / 128. Identified from the code. Named from the P30 type's table at 0x6832; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6A9E
 count = 6
 x = "raw"
@@ -1694,7 +1694,7 @@ value = "raw16"
 [[grid]]
 category = "Automatic Gearbox"
 name = "Shift-Up Indicator Condition Thresholds (Vacuum)"
-doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's."
+doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0BEh (barometric 0BCh minus MAP 237h, compared the other way round) -> 22Dh.0-.3; 1 x MAP code 237h -> 22Dh.4; 1 x throttle 0D1h -> 22Dh.5; 2 x engine speed low-cam rpm code 238h -> 22Dh.6-.7; 3 x road speed km/h 0CCh -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Named from the P30 type's table at 0x69A8; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6C3C
 rows = ["Vacuum 1", "Vacuum 2", "Vacuum 3", "Vacuum 4"]
 cols = ["Release", "Set (below)"]
@@ -1703,7 +1703,7 @@ value = "kpa-delta"
 [[grid]]
 category = "Automatic Gearbox"
 name = "Shift-Up Indicator Condition Thresholds (Manifold Pressure)"
-doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's."
+doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0BEh (barometric 0BCh minus MAP 237h, compared the other way round) -> 22Dh.0-.3; 1 x MAP code 237h -> 22Dh.4; 1 x throttle 0D1h -> 22Dh.5; 2 x engine speed low-cam rpm code 238h -> 22Dh.6-.7; 3 x road speed km/h 0CCh -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Named from the P30 type's table at 0x69A8; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6C44
 emulator = 0x6C3C
 rows = ["Manifold pressure"]
@@ -1713,7 +1713,7 @@ value = "map-code"
 [[grid]]
 category = "Automatic Gearbox"
 name = "Shift-Up Indicator Condition Thresholds (Throttle)"
-doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's."
+doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0BEh (barometric 0BCh minus MAP 237h, compared the other way round) -> 22Dh.0-.3; 1 x MAP code 237h -> 22Dh.4; 1 x throttle 0D1h -> 22Dh.5; 2 x engine speed low-cam rpm code 238h -> 22Dh.6-.7; 3 x road speed km/h 0CCh -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Named from the P30 type's table at 0x69A8; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6C46
 emulator = 0x6C3C
 rows = ["Throttle"]
@@ -1723,7 +1723,7 @@ value = "tps-volts"
 [[grid]]
 category = "Automatic Gearbox"
 name = "Shift-Up Indicator Condition Thresholds (Engine Speed)"
-doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's."
+doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0BEh (barometric 0BCh minus MAP 237h, compared the other way round) -> 22Dh.0-.3; 1 x MAP code 237h -> 22Dh.4; 1 x throttle 0D1h -> 22Dh.5; 2 x engine speed low-cam rpm code 238h -> 22Dh.6-.7; 3 x road speed km/h 0CCh -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Named from the P30 type's table at 0x69A8; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6C48
 emulator = 0x6C3C
 rows = ["Engine speed 1", "Engine speed 2"]
@@ -1733,7 +1733,7 @@ value = "rpm-code"
 [[grid]]
 category = "Automatic Gearbox"
 name = "Shift-Up Indicator Condition Thresholds (Road Speed)"
-doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -> 22Dh.0-.3; 1 x MAP code 235h -> 22Dh.4; 1 x throttle 0B9h -> 22Dh.5; 2 x engine speed low-cam rpm code 236h -> 22Dh.6-.7; 3 x road speed km/h 0B4h -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's."
+doc = "Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0BEh (barometric 0BCh minus MAP 237h, compared the other way round) -> 22Dh.0-.3; 1 x MAP code 237h -> 22Dh.4; 1 x throttle 0D1h -> 22Dh.5; 2 x engine speed low-cam rpm code 238h -> 22Dh.6-.7; 3 x road speed km/h 0CCh -> 22Eh.0-.2; all FFh in stock (function unused). Probable: part of this reading is inferred. Named from the P30 type's table at 0x69A8; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6C4C
 emulator = 0x6C3C
 rows = ["Road speed 1", "Road speed 2", "Road speed 3"]
@@ -1743,7 +1743,7 @@ value = "kmh"
 [[grid]]
 category = "Automatic Gearbox"
 name = "Shift-Up Indicator Road Speed by Gear and Condition"
-doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 40 road-speed bytes (km/h): index = condition offset (0, 4, 8, 0Ch, 10h, 14h, 18h, 1Ch or 22h, chosen from coolant/intake temperature, vacuum flags and 216h.0) + gear - 1 (+2 in two cases); all FFh in stock. Probable: part of this reading is inferred. Carried from the table at 0x69BE of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's."
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 40 road-speed bytes (km/h): index = condition offset (0, 4, 8, 0Ch, 10h, 14h, 18h, 1Ch or 22h, chosen from coolant/intake temperature, vacuum flags and 216h.0) + gear - 1 (+2 in two cases); all FFh in stock. Probable: part of this reading is inferred. Named from the P30 type's table at 0x69BE; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6C52
 rows = ["6C52", "6C56", "6C5A", "6C5E", "6C62", "6C66", "6C6A", "6C6E", "6C72", "6C76"]
 cols = ["+0", "+1", "+2", "+3"]
@@ -1869,7 +1869,7 @@ value = "degrees"
 [[curve]]
 category = "Automatic Gearbox"
 name = "A/T Brake Stall Ignition Retard vs Throttle"
-doc = "Values: ignition retard, byte / 4 deg: 0 at 00h, 15h at 26h, 2Ah at 33h, 40h (16 deg) at 4Dh, 0Ch at 9Ah, 0 at FFh. Breakpoints: throttle position (0B9h, high byte of the throttle sample), 6 points. Identified from the code. Carried from the table at 0x6B07 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's."
+doc = "Values: ignition retard, byte / 4 deg: 0 at 00h, 15h at 26h, 2Ah at 33h, 40h (16 deg) at 4Dh, 0Ch at 9Ah, 0 at FFh. Breakpoints: throttle position (0B9h, high byte of the throttle sample), 6 points. Identified from the code. Named from the P30 type's table at 0x6B07; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6DC3
 count = 6
 x = "tps-volts"
@@ -1904,7 +1904,7 @@ value = "map-code"
 [[grid]]
 category = "Fuel Corrections"
 name = "Substitute Coolant Temperature While Cranking"
-doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 5 coolant temperature sensor bytes, indexed by countdown timer 2BAh / 20 (index 4 first, 28h hot, down to index 0, DFh cold). Identified from the code. Carried from the table at 0x6B1F of the P30 type, whose code this was read from (the tables were paired by code 4, order, bytes 100%); the RAM addresses named are that ROM's."
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 5 coolant temperature sensor bytes, indexed by countdown timer 1E7h / 20 (loaded with 63h at 4161; index 4 first, 28h hot, down to index 0, DFh cold). Identified from the code. Named from the P30 type's table at 0x6B1F; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6DDB
 rows = ["Value"]
 cols = ["Index 0", "Index 1", "Index 2", "Index 3", "Index 4"]
@@ -1931,7 +1931,7 @@ value = "raw16"
 [[curve]]
 category = "Firmware and Options"
 name = "Idle Valve Fault Fuel Cut RPM vs Throttle"
-doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: low-cam rpm code above which fuel is cut; two-point curve (VCAL 2: throttle high 6Bh, code A9h, throttle low 2Bh, code 62h = 1531 rpm). Breakpoints: throttle position 0B9h. Probable: part of this reading is inferred. Carried from the table at 0x6B30 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's."
+doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: low-cam rpm code above which fuel is cut; two-point curve (VCAL 1: throttle high 6Bh, code A9h, throttle low 2Bh, code 62h = 1531 rpm). Breakpoints: throttle position 0B9h. Probable: part of this reading is inferred. Named from the P30 type's table at 0x6B30; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6DEC
 count = 2
 x = "tps-volts"
@@ -1968,7 +1968,7 @@ width = 7
 [[block]]
 category = "Firmware and Options"
 name = "Fault Code Numbers by Fault Index"
-doc = "Values: 49 bytes, one per internal fault index (r7): the Honda code number stored for that fault (03 MAP, 06 ECT, 07 TPS, 0Eh = 14 idle valve, 14h = 20 ELD ...), 00 = no code. Identified from the code. Carried from the table at 0x6C99 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 92%); the RAM addresses named are that ROM's. Values shown as stored."
+doc = "Values: 49 bytes, one per internal fault index (r7): the Honda code number stored for that fault (03 MAP, 06 ECT, 07 TPS, 0Eh = 14 idle valve, 14h = 20 ELD ...), 00 = no code. Identified from the code. Named from the P30 type's table at 0x6C99; traced again in this ROM's code and read in the emulator (build/emu/cover-p28). Values shown as stored."
 address = 0x6F55
 length = 49
 width = 7

@@ -396,9 +396,11 @@ col_axis = { label = "MAP kPa", address = 0x7000, encoding = "bytes", scale = 0.
 [[param]]
 category = "Outputs"
 name = "EGR Valve Lift Target Map"
-doc = "How far the EGR valve is asked to open at each engine speed and load, with axes of its own. All zero in the factory ROM, which has EGR switched off. Shown as stored."
+doc = "How far the EGR valve is asked to open at each engine speed and load, with axes of its own: stored as the command 29Fh (0x24C4), which the code compares with the lift sensor's reading above its closed position (top eight bits of 5 V, 0x2E60 to 0x2E6E), after a factor [392h] / 128 (1.0 in the emulator). All zero in the factory ROM, which has EGR switched off."
 address = 0x76E0
 kind = "table"
+scale = 0.01953125
+unit = "V above closed"
 rows = 20
 cols = 10
 row_axis = { label = "RPM", address = 0x703C, encoding = "log-bytes", scale = 500 }
@@ -467,7 +469,7 @@ col_axis = { label = "RPM", address = 0x7014, encoding = "log-bytes", scale = 50
 [[param]]
 category = "Ignition Corrections"
 name = "Knock Control Failsafe Retard (High Cam)"
-doc = "Degrees of ignition taken out for each row of the high-cam maps when knock control falls back on a fixed retard (0x0D22 to 0x0D38, kept in 246h): only with knock control switched on (flag 227h.6) and the knock input faulty (0EAh low nibble 0Fh, or 214h.7 set)."
+doc = "Degrees of ignition taken out for each row of the high-cam maps when knock control falls back on a fixed retard (0x0D22 to 0x0D38, kept in 246h): only with knock control switched on (flag 227h.6), the knock input faulty (0EAh low nibble 0Fh, or 214h.7 set) and the crank period high byte 0C5h zero (0x0D08), which in the emulator held only above about 7300 rpm. All zero in the factory ROM, which has knock control off."
 address = 0x6DF0
 kind = "table"
 rows = 1
@@ -481,7 +483,7 @@ col_axis = { label = "RPM", address = 0x7028, encoding = "bytes", scale = 35.212
 [[param]]
 category = "Ignition Corrections"
 name = "Knock Control Failsafe Retard (Low Cam)"
-doc = "Degrees of ignition taken out for each row of the low-cam maps when knock control falls back on a fixed retard (0x0D32). Its last 6 bytes lie past the label the listing puts at 0x6E12."
+doc = "Degrees of ignition taken out for each row of the low-cam maps when knock control falls back on a fixed retard (0x0D32), under the same conditions as the high-cam table: in the emulator only above about 7300 rpm, so only with VTEC off. All zero in the factory ROM. Its last 6 bytes lie past the label the listing puts at 0x6E12."
 address = 0x6E04
 kind = "table"
 rows = 1
@@ -641,8 +643,9 @@ count = 7
 address = 0x66EA
 layout = "bytes"
 count = 28
-rows = ["Level 2 from", "Level 3 from", "Level 4 from", "Level 5 from", "Level 6 from", "Level 7 from", "Level 8 from"]
+rows = ["Second retard curve from", "Level 2 from", "Level 3 from", "Level 4 from", "Level 5 from", "Level 6 from", "Level 7 from"]
 cols = ["Base", "MAP high (131h.7)", "RPM high (131h.6)", "Both"]
+doc = "Row 0 only switches the level-1 retard to its second curve (flag 0B8h.6, 0x1175); the level rises by one for each later row the request exceeds, to 7 at most (0x1184 to 0x11A2)."
 
 [[shape]]
 address = 0x6706

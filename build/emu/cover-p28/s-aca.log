@@ -1,0 +1,2 @@
+unchanged ROM: Recorded 5950 lines, 59.5 s of ECU time over 11 legs, to build/emu/cover-p28/s-aca\base.csv
+6ABA	curve	Idle Valve A/C Addition vs Intake Air Temp (Automatic)	9	idle ac in gear: iacv 25.8>26.4% | cruise ac: iacv 29.4>30.5%	292: cruise ac 240.0>14.7; 098: cruise ac 240.1>14.8; 09A: cruise ac 68.1>115.0; 282: cruise ac 154.

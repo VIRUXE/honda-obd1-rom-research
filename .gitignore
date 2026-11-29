@@ -25,3 +25,7 @@ build/emu/cover/s-*/base*.csv
 !build/emu/cover/ectf-pc.csv
 !build/emu/cover/serial-pc.csv
 !build/emu/cover/serial-out.csv
+# The same for the P28 type's set-ups (build/emu/cover-p28/run.py); all their profiles are used.
+build/emu/cover-p28/*.csv
+build/emu/cover-p28/s-*/base*.csv
+!build/emu/cover-p28/*-pc.csv

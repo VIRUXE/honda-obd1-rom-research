@@ -1,0 +1,15 @@
+# Warm automatic car in D4 with the throttle swept slowly up and down through the lock-up
+# clutch's slip window (the slip-control part of the lock-up code): at 60 km/h and 2000 rpm,
+# which the ROM takes for fourth gear, then at 50 km/h and 2600 rpm, which it takes for third.
+key on;        3;    rpm=0 map=140
+cranking;      1.5;  rpm=300 map=130 starter
+after start;   5;    rpm=1000 map=45
+idle;          4;    rpm=800 map=38
+pull away;     5;    rpm=1500..2200 map=100 tps=30 speed=0..60 in_gear
+cruise 60;     8;    rpm=2000 map=55 tps=8 speed=60 in_gear
+sweep up;      12;   rpm=2000 map=55..90 tps=8..30 speed=60 in_gear
+sweep down;    12;   rpm=2000 map=90..55 tps=30..8 speed=60 in_gear
+cruise 50;     8;    rpm=2600 map=55 tps=8 speed=50 in_gear
+sweep up 2;    12;   rpm=2600 map=55..90 tps=8..30 speed=50 in_gear
+sweep down 2;  12;   rpm=2600 map=90..55 tps=30..8 speed=50 in_gear
+idle again;    4;    rpm=800 map=38

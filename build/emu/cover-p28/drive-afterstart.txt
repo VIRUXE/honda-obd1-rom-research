@@ -1,0 +1,10 @@
+# Warm automatic car put in D4 straight after the start, so the after-start enrichment decays
+# with the gearbox in gear (211h.5 clear), then the same in park/neutral for comparison.
+key on;            3;    rpm=0 map=140
+cranking;          1.5;  rpm=300 map=130 starter
+after start gear;  8;    rpm=900 map=45 in_gear brake
+idle in gear;      4;    rpm=750 map=42 in_gear brake
+key off pause;     1;    rpm=0 map=140
+cranking 2;        1.5;  rpm=300 map=130 starter
+after start;       8;    rpm=1000 map=45
+idle;              4;    rpm=800 map=38

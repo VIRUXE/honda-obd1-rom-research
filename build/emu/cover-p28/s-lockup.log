@@ -1,0 +1,3 @@
+unchanged ROM: Recorded 8650 lines, 86.5 s of ECU time over 12 legs, to build/emu/cover-p28/s-lockup\base.csv
+6668	curve	Lock-Up Slip Duty Addition vs Throttle (3rd Gear)	5		2A8: sweep up 2 95.8>65.7; 2A6: sweep up 2 87.6>57.5; 20C: sweep down 2 83.2>74.9; 09C: idle again 105.6>98.9; 084: sweep down 2 110.0>116.3; 20F: idle again 73.7>67.
+6677	curve	Lock-Up Slip Duty Addition vs Throttle (4th Gear)	5		20C: sweep down 2 83.2>68.6; 380: idle again 135.4>124.6; 09C: idle again 105.6>96.8; 20F: sweep down 2 72.3>63.9; 208: cruise 50 45.7>38.3; 2A6: sweep up 36.0>43.1; 

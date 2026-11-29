@@ -1,0 +1,14 @@
+# Warm car with the A/C on through idle, cruise, a lift-off and the return to idle; the A/C
+# legs are run at 800 and 1000 rpm, since the ROM engages the clutch only above an engine
+# speed (226h.5, 0x4BE8). in_gear puts an automatic in D4 and does nothing on a manual.
+key on;          3;    rpm=0 map=140
+cranking;        1.5;  rpm=300 map=130 starter
+after start;     5;    rpm=1000 map=45
+idle;            6;    rpm=800 map=38
+idle ac;         6;    rpm=800 map=42 ac
+idle ac 1000;    6;    rpm=1000 map=42 ac
+idle ac in gear; 6;    rpm=1000 map=45 ac in_gear brake
+cruise ac;       6;    rpm=2500 map=63 tps=15 speed=60 in_gear ac
+lift off ac;     8;    rpm=3000..1000 map=30 tps=0 speed=60..20 in_gear ac
+idle again ac;   6;    rpm=800 map=42 ac
+idle again 1000; 6;    rpm=1000 map=42 ac

@@ -1,0 +1,9 @@
+# Coolant sensor open (reads FFh) from the key on: the coolant fault is stored before and
+# during cranking, so the ROM substitutes its cranking coolant values.
+key on;        8;    rpm=0 map=140 ect=-30
+cranking;      4;    rpm=300 map=130 starter ect=-30
+after start;   4;    rpm=1000 map=45 ect=-30
+idle;          4;    rpm=800 map=38 ect=-30
+key off pause; 1;    rpm=0 map=140 ect=-30
+cranking 2;    4;    rpm=300 map=130 starter ect=-30
+idle 2;        4;    rpm=800 map=38 ect=-30

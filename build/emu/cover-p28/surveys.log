@@ -1,0 +1,17 @@
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/cover-p28/s-kn1\base.csv
+6DF0	param	Knock Control Failsafe Retard (High Cam)	20	full throttle: ign 158.8>159.6deg	35D: full throttle 162.9>114.4; 357: full throttle 162.9>114.4; 09F: full throttle 162.9>114.6; 35F: full throttle 166.5>134.5; 28C: low batt
+6283	curve	Open Loop Enrichment Knock Multiplier vs RPM (High Cam)	6	full throttle: inj1 11056>11397us | lift off: inj1 11409>13001us | idle again: inj1 2532>2551us	3B4: full throttle 83.4>114.4; 28C: low battery 50.0>76.0; 28D: l
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/cover-p28/s-kn2\base.csv
+6E04	param	Knock Control Failsafe Retard (Low Cam)	20	full throttle: ign 158.7>159.6deg	082: hot air 111.9>171.7; 28C: low battery 105.0>49.0; 28D: low battery 105.0>49.0; 080: hot air 107.2>156.3; 35D: full throttle 162.4>114.3; 
+6277	curve	Open Loop Enrichment Knock Multiplier vs RPM (Low Cam)	6	full throttle: inj1 10891>11222us, fuel stops,resumes at stop 7565>stop 7553 rpm | lift off: inj1 11179>12739us | idle again: inj1 2529>2548us	20C: hot air 58.4>1
+unchanged ROM: Recorded 3550 lines, 35.5 s of ECU time over 9 legs, to build/emu/cover-p28/s-stall\base.csv
+6DC3	curve	A/T Brake Stall Ignition Retard vs Throttle	6	stall 30: ign 172.8>175.4deg | stall 50: ign 173.5>174.2deg | stall ramp: ign 101.3>88.7deg	35F: stall 30 231.3>9.7; 201: stall 30 208.7>12.2; 0A4: stall 30 243.1>73.2; 10A:
+unchanged ROM: Recorded 2900 lines, 29.0 s of ECU time over 7 legs, to build/emu/cover-p28/s-ectf\base.csv
+6DDB	grid	Substitute Coolant Temperature While Cranking	5	cranking: inj1 8608>10196us, iacv 26.4>27.2% | after start: inj1 3730>3873us | idle: inj1 2606>2646us | key off pause: inj1 2525>2584us | cranking 2: inj1 8623>10229us, iac
+6F55	block	Fault Code Numbers by Fault Index	49	cranking: inj1 8608>7804us, iacv 26.4>25.6% | after start: inj1 3730>3381us, ign 167.7>166.8deg, iacv 26.3>25.5%, purge off 99%>0% (first high at 1000>- rpm) | idle: inj1 2606>2767us
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/cover-p28/s-iacvf\base.csv
+6DEC	curve	Idle Valve Fault Fuel Cut RPM vs Throttle	2	lift off: inj1 10560>9850us, injections 55>117, fuel stops,resumes at stop 5912 resume 1534>stop 5912 resume 1912 rpm	3A2: lift off 18.4>35.8; 28C: low battery 29.0>41.0; 28D:
+unchanged ROM: Recorded 3100 lines, 31.0 s of ECU time over 8 legs, to build/emu/cover-p28/s-afterstart\base.csv
+6197	grid	After-Start Enrichment Decay Rates (Auto, In Gear)	5	after start gear: inj1 2980>2949us | idle in gear: inj1 2554>2528us	15C: idle in gear 126.5>19.8; 172: idle in gear 126.5>19.8; 380: cranking 2 83.3>159.8; 171: after 
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/cover-p28/s-cyltrim\base.csv
+62C7	grid	Individual Cylinder Fuel Trim	4	after start: inj1 3106>3606us | idle: inj1 2363>2804us | idle ac: inj1 2653>3164us | cruise: inj1 4700>5709us | cruise lean: inj1 5233>6391us | cruise rich: inj1 4565>5557us | tip in: inj1

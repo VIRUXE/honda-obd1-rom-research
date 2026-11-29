@@ -1,0 +1,2 @@
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/cover-p28/s-sl\base.csv
+64A9	grid	Speed Limiter RPM Thresholds by Gear	12	cruise: inj1 5100>4700us, ign 152.1>14.6deg, injections 6>415, fuel stops,resumes at stop 2500>- rpm | cruise lean: inj1 5105>5233us, ign 152.6>12.2deg, injections 0>249, fuel stop

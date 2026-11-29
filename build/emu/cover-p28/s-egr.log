@@ -1,0 +1,4 @@
+unchanged ROM: Recorded 4050 lines, 40.5 s of ECU time over 11 legs, to build/emu/cover-p28/s-egr\base.csv
+76E0	param	EGR Valve Lift Target Map	200		2A4: cruise low v 0.0>255.0; 2ED: cruise 2 0.0>254.7; 0E6: cruise low v 255.0>5.0; 3EC: cruise low v 255.0>5.0; 2A5: cruise low v 0.0>159.0; 0E5: cruise low v 49.0>0.0; 3EB: cruise low v 4
+653A	curve	EGR Map Switch-On Delay vs MAP	2	cruise 3: inj1 6607>6625us, ign 155.2>156.2deg	3EE: cruise 2 154.7>90.9; 3B6: cruise 3 228.0>175.9; 3B8: cruise 3 228.0>175.9; 3BA: cruise 3 228.0>175.9; 3BC: cruise 3 228.0>175.9; 196: 
+653E	curve	EGR Map Switch-Off Delay vs MAP	2		3EF: cruise low v2 154.7>90.9; 09A: cruise low v2 111.6>124.4; 10F: load 14.9>25.8; 09C: cruise 2 103.5>93.2; 10E: load 15.6>25.6; 20C: cruise 3 88.9>79.7; 380: cruise 3 126.2>117.5; 0

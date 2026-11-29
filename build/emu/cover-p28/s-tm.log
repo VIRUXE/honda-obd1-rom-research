@@ -1,0 +1,11 @@
+unchanged ROM: Recorded 6450 lines, 64.5 s of ECU time over 13 legs, to build/emu/cover-p28/s-tm\base.csv
+60FC	flag	Automatic Gearbox	1	cranking: iacv 26.0>24.7% | after start: iacv 25.0>23.6% | idle neutral: iacv 22.9>21.6% | idle in gear: ign 175.7>172.3deg, iacv 23.6>22.4%, interlock 0%>100% (first high at 750>750 rpm) | pull away:
+60FD	flag	Speed Limiter in Test Mode	1	idle neutral 2: inj1 2510>2494us	1DD: cruise 100 0.0>40.0; 260: after start 143.1>110.0; 123: stop in gear 11.9>42.1; 21B: stop in gear 11.9>42.1; 09A: idle neutral 123.2>94.0; 380: kick down
+60FE	flag	Debug Mode: Calibration Set Select (O2/Idle Tables)	1	idle neutral 2: inj1 2510>2495us	17A: cranking 0.0>224.0; 0A8: stop in gear 44.0>248.0; 380: cranking 75.0>152.1; 0A6: stall test 231.7>175.7; 0AC: stop in gear 53.0>
+60FF	flag	Debug Mode: Electrical Load Detector Fitted	1	idle neutral: iacv 22.9>23.3% | idle in gear: ign 175.7>172.3deg, iacv 23.6>27.3% | pull away: ign 162.7>163.5deg, iacv 24.9>26.3% | cruise 60: iacv 24.6>26.0% | cruise 100: 
+6100	flag	Debug Mode: Torque Reduction Input Fitted (A/D Channel 5)	1		0D7: cranking 0.0>128.0; 260: after start 143.1>110.0; 216: cranking 91.0>123.0; 11E: cranking 91.0>123.0; 0A8: stop in gear 44.0>14.0; 0AC: stop in gear 53.0>
+6101	flag	Debug Mode: Unused Strap Substitute (No Effect)	1		398: cruise 60 119.7>121.0	
+6102	flag	Debug Mode: Shift-Up Indicator Enable	1	idle in gear: interlock 0%>100% (first high at 750>750 rpm) | stop in gear: interlock 1%>100% (first high at 750>750 rpm) | stall test: ign 170.7>170.1deg	390: kick down 0.0>232.7;
+6103	flag	Debug Mode: No A/T Lock-Up Control	1	lift off: lock-up 71%>0% (first high at 3478>- rpm)	22E: kick down 250.8>0.0; 386: stop in gear 234.0>0.0; 22C: kick down 224.0>0.0; 22D: kick down 207.0>0.0; 0A6: stall test 231.7>32
+6104	flag	O2 Feedback Inhibit (Debug Mode) or Strap Enable	1	idle neutral: inj1 2366>2308us | idle in gear: inj1 2557>2437us | pull away: inj1 6580>5783us | cruise 60: inj1 4751>3471us | cruise 100: inj1 5784>4192us | kick down: i
+6105	flag	Debug Mode: Serial Data Link Enable	1		25A: key on 148.2>105.0; 20C: cranking 92.9>59.2; 260: after start 143.1>110.1; 380: stall test 115.2>141.3; 123: idle in gear 27.8>2.7; 21B: idle in gear 27.8>2.7; 09A: idle neutra

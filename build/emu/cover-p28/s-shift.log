@@ -1,0 +1,7 @@
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/cover-p28/s-shift\base.csv
+6C3C	grid	Shift-Up Indicator Condition Thresholds (Vacuum)	8			
+6C44	grid	Shift-Up Indicator Condition Thresholds (Manifold Pressure)	2		22D: full throttle 15.0>31.0; 398: cruise rich 119.1>124.3; 208: load 38.1>39.0	
+6C46	grid	Shift-Up Indicator Condition Thresholds (Throttle)	2		22D: full throttle 15.0>47.0; 398: cruise rich 119.1>124.3; 208: load 38.1>39.0	
+6C48	grid	Shift-Up Indicator Condition Thresholds (Engine Speed)	4		22D: full throttle 15.0>150.2	
+6C4C	grid	Shift-Up Indicator Condition Thresholds (Road Speed)	6		398: cruise rich 119.1>124.3; 208: load 38.1>39.0	
+6C52	grid	Shift-Up Indicator Road Speed by Gear and Condition	40		38F: cranking 255.0>191.0	
