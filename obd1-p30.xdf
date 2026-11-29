@@ -50,7 +50,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -64,7 +64,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR((X+256*(X==0)*(INDEX()&gt;0))/64))*(1+((X+256*(X==0)*(INDEX()&gt;0))%64)/64)+0.5)">
+      <MATH equation="500*(1+((X+256*(X==0)*(INDEX()&gt;0))-0)/64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;64)+1000*(1+((X+256*(X==0)*(INDEX()&gt;0))-64)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;128)+2000*(1+((X+256*(X==0)*(INDEX()&gt;0))-128)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=128)*((X+256*(X==0)*(INDEX()&gt;0))&lt;192)+4000*(1+((X+256*(X==0)*(INDEX()&gt;0))-192)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -134,7 +134,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -177,7 +177,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -191,7 +191,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*35.2126+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*35.2126+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -261,7 +261,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -304,7 +304,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -318,7 +318,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR((X+256*(X==0)*(INDEX()&gt;0))/64))*(1+((X+256*(X==0)*(INDEX()&gt;0))%64)/64)+0.5)">
+      <MATH equation="500*(1+((X+256*(X==0)*(INDEX()&gt;0))-0)/64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;64)+1000*(1+((X+256*(X==0)*(INDEX()&gt;0))-64)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;128)+2000*(1+((X+256*(X==0)*(INDEX()&gt;0))-128)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=128)*((X+256*(X==0)*(INDEX()&gt;0))&lt;192)+4000*(1+((X+256*(X==0)*(INDEX()&gt;0))-192)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -348,7 +348,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -362,7 +362,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*35.2126+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*35.2126+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -392,7 +392,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -406,7 +406,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR((X+256*(X==0)*(INDEX()&gt;0))/64))*(1+((X+256*(X==0)*(INDEX()&gt;0))%64)/64)+0.5)">
+      <MATH equation="500*(1+((X+256*(X==0)*(INDEX()&gt;0))-0)/64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;64)+1000*(1+((X+256*(X==0)*(INDEX()&gt;0))-64)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;128)+2000*(1+((X+256*(X==0)*(INDEX()&gt;0))-128)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=128)*((X+256*(X==0)*(INDEX()&gt;0))&lt;192)+4000*(1+((X+256*(X==0)*(INDEX()&gt;0))-192)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -476,7 +476,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -519,7 +519,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -533,7 +533,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR((X+256*(X==0)*(INDEX()&gt;0))/64))*(1+((X+256*(X==0)*(INDEX()&gt;0))%64)/64)+0.5)">
+      <MATH equation="500*(1+((X+256*(X==0)*(INDEX()&gt;0))-0)/64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;64)+1000*(1+((X+256*(X==0)*(INDEX()&gt;0))-64)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;128)+2000*(1+((X+256*(X==0)*(INDEX()&gt;0))-128)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=128)*((X+256*(X==0)*(INDEX()&gt;0))&lt;192)+4000*(1+((X+256*(X==0)*(INDEX()&gt;0))-192)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -563,7 +563,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -577,7 +577,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR((X+256*(X==0)*(INDEX()&gt;0))/64))*(1+((X+256*(X==0)*(INDEX()&gt;0))%64)/64)+0.5)">
+      <MATH equation="500*(1+((X+256*(X==0)*(INDEX()&gt;0))-0)/64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;64)+1000*(1+((X+256*(X==0)*(INDEX()&gt;0))-64)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;128)+2000*(1+((X+256*(X==0)*(INDEX()&gt;0))-128)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=128)*((X+256*(X==0)*(INDEX()&gt;0))&lt;192)+4000*(1+((X+256*(X==0)*(INDEX()&gt;0))-192)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -607,7 +607,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -621,7 +621,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*35.2126+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*35.2126+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -651,7 +651,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -665,7 +665,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR((X+256*(X==0)*(INDEX()&gt;0))/64))*(1+((X+256*(X==0)*(INDEX()&gt;0))%64)/64)+0.5)">
+      <MATH equation="500*(1+((X+256*(X==0)*(INDEX()&gt;0))-0)/64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;64)+1000*(1+((X+256*(X==0)*(INDEX()&gt;0))-64)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;128)+2000*(1+((X+256*(X==0)*(INDEX()&gt;0))-128)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=128)*((X+256*(X==0)*(INDEX()&gt;0))&lt;192)+4000*(1+((X+256*(X==0)*(INDEX()&gt;0))-192)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -695,7 +695,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*35.2126+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*35.2126+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -738,7 +738,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*35.2126+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*35.2126+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -781,7 +781,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR((X+256*(X==0)*(INDEX()&gt;0))/64))*(1+((X+256*(X==0)*(INDEX()&gt;0))%64)/64)+0.5)">
+      <MATH equation="500*(1+((X+256*(X==0)*(INDEX()&gt;0))-0)/64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;64)+1000*(1+((X+256*(X==0)*(INDEX()&gt;0))-64)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;128)+2000*(1+((X+256*(X==0)*(INDEX()&gt;0))-128)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=128)*((X+256*(X==0)*(INDEX()&gt;0))&lt;192)+4000*(1+((X+256*(X==0)*(INDEX()&gt;0))-192)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -824,7 +824,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR((X+256*(X==0)*(INDEX()&gt;0))/64))*(1+((X+256*(X==0)*(INDEX()&gt;0))%64)/64)+0.5)">
+      <MATH equation="500*(1+((X+256*(X==0)*(INDEX()&gt;0))-0)/64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;64)+1000*(1+((X+256*(X==0)*(INDEX()&gt;0))-64)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;128)+2000*(1+((X+256*(X==0)*(INDEX()&gt;0))-128)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=128)*((X+256*(X==0)*(INDEX()&gt;0))&lt;192)+4000*(1+((X+256*(X==0)*(INDEX()&gt;0))-192)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -867,7 +867,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR((X+256*(X==0)*(INDEX()&gt;0))*35.2126+0.5)">
+      <MATH equation="(X+256*(X==0)*(INDEX()&gt;0))*35.2126+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -910,7 +910,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR((X+256*(X==0)*(INDEX()&gt;0))/64))*(1+((X+256*(X==0)*(INDEX()&gt;0))%64)/64)+0.5)">
+      <MATH equation="500*(1+((X+256*(X==0)*(INDEX()&gt;0))-0)/64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;64)+1000*(1+((X+256*(X==0)*(INDEX()&gt;0))-64)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=64)*((X+256*(X==0)*(INDEX()&gt;0))&lt;128)+2000*(1+((X+256*(X==0)*(INDEX()&gt;0))-128)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=128)*((X+256*(X==0)*(INDEX()&gt;0))&lt;192)+4000*(1+((X+256*(X==0)*(INDEX()&gt;0))-192)/64)*((X+256*(X==0)*(INDEX()&gt;0))&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -1273,7 +1273,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -2494,7 +2494,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -2728,7 +2728,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -2905,7 +2905,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -3545,7 +3545,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -4076,7 +4076,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -4119,7 +4119,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -4850,7 +4850,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -4893,7 +4893,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5280,7 +5280,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5323,7 +5323,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*0.36105+11.43+0.5)">
+      <MATH equation="X*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5366,7 +5366,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5452,7 +5452,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5495,7 +5495,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5538,7 +5538,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5581,7 +5581,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*35.2126+0.5)">
+      <MATH equation="X*35.2126+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5648,7 +5648,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5691,7 +5691,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5734,7 +5734,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5777,7 +5777,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5796,7 +5796,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*0.36105+11.43+0.5)">
+      <MATH equation="X*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5839,7 +5839,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*0.36105+11.43+0.5)">
+      <MATH equation="X*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5925,7 +5925,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -5968,7 +5968,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6011,7 +6011,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6054,7 +6054,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6097,7 +6097,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6140,7 +6140,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6183,7 +6183,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6226,7 +6226,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6269,7 +6269,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6570,7 +6570,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*0.36105+11.43+0.5)">
+      <MATH equation="X*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6656,7 +6656,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6914,7 +6914,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6957,7 +6957,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*0.36105+11.43+0.5)">
+      <MATH equation="X*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7024,7 +7024,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7067,7 +7067,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7110,7 +7110,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7153,7 +7153,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7172,7 +7172,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7215,7 +7215,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7258,7 +7258,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*0.36105+11.43+0.5)">
+      <MATH equation="X*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7301,7 +7301,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7344,7 +7344,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*0.36105+11.43+0.5)">
+      <MATH equation="X*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7387,7 +7387,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*0.36105+11.43+0.5)">
+      <MATH equation="X*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7430,7 +7430,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*0.36105+11.43+0.5)">
+      <MATH equation="X*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7473,7 +7473,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7516,7 +7516,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7559,7 +7559,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7602,7 +7602,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7645,7 +7645,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7688,7 +7688,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7731,7 +7731,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7774,7 +7774,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7817,7 +7817,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7860,7 +7860,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7903,7 +7903,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -7989,7 +7989,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*0.36105+11.43+0.5)">
+      <MATH equation="X*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8032,7 +8032,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8075,7 +8075,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8161,7 +8161,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*35.2126+0.5)">
+      <MATH equation="X*35.2126+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8204,7 +8204,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8529,7 +8529,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8572,7 +8572,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8615,7 +8615,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8658,7 +8658,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8677,7 +8677,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*0.36105+11.43+0.5)">
+      <MATH equation="X*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8744,7 +8744,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8892,7 +8892,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8935,7 +8935,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8978,7 +8978,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9021,7 +9021,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9064,7 +9064,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9107,7 +9107,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9150,7 +9150,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9193,7 +9193,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9236,7 +9236,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9279,7 +9279,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9408,7 +9408,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9494,7 +9494,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9537,7 +9537,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X+0.5)">
+      <MATH equation="X+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9580,7 +9580,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9623,7 +9623,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*35.2126+0.5)">
+      <MATH equation="X*35.2126+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9666,7 +9666,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9881,7 +9881,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*0.36105+11.43+0.5)">
+      <MATH equation="X*0.36105+11.43+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -10010,7 +10010,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*35.2126+0.5)">
+      <MATH equation="X*35.2126+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -10096,7 +10096,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(X*35.2126+0.5)">
+      <MATH equation="X*35.2126+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -10139,7 +10139,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -10182,7 +10182,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -10225,7 +10225,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -10268,7 +10268,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -10311,7 +10311,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="FLOOR(500*POW(2;FLOOR(X/64))*(1+(X%64)/64)+0.5)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)+0.5">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -10550,7 +10550,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="500*POW(2;FLOOR(X/64))*(1+(X%64)/64)">
+      <MATH equation="500*(1+(X-0)/64)*(X&lt;64)+1000*(1+(X-64)/64)*(X&gt;=64)*(X&lt;128)+2000*(1+(X-128)/64)*(X&gt;=128)*(X&lt;192)+4000*(1+(X-192)/64)*(X&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -11483,7 +11483,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x4527" flags="0x0">
     <title>RPM Breakpoints (Low Cam)</title>
-    <description>The 20 steps of the RPM axis, in rising order. Shown as stored, 0 to 255: 0 is 500 rpm, 64 is 1000, 128 is 2000, 192 is 4000, and the steps in between are evenly spaced. The maps show the same steps in rpm. (TunerPro cannot store a typed rpm through this scale: it saves a wrong byte for any speed between two steps.)</description>
+    <description>The 20 steps of the RPM axis, in rising order. The stored code doubles the engine speed every 64 steps (0 is 500 rpm, 64 is 1000, 128 is 2000, 192 is 4000) and is evenly spaced in between, so a typed speed is stored as the nearest step.</description>
     <CATEGORYMEM index="0" category="16" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -11532,12 +11532,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x700A" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="20" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>stored code</units>
+      <units>RPM</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
-      <max>255.000000</max>
+      <max>7937.500000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="500*(1+((X+256*(X==0)*(COL()&gt;0))-0)/64)*((X+256*(X==0)*(COL()&gt;0))&lt;64)+1000*(1+((X+256*(X==0)*(COL()&gt;0))-64)/64)*((X+256*(X==0)*(COL()&gt;0))&gt;=64)*((X+256*(X==0)*(COL()&gt;0))&lt;128)+2000*(1+((X+256*(X==0)*(COL()&gt;0))-128)/64)*((X+256*(X==0)*(COL()&gt;0))&gt;=128)*((X+256*(X==0)*(COL()&gt;0))&lt;192)+4000*(1+((X+256*(X==0)*(COL()&gt;0))-192)/64)*((X+256*(X==0)*(COL()&gt;0))&gt;=192)">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>

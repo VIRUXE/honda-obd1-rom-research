@@ -26,7 +26,23 @@ CHECKSUM_NEGATED_SUM = 1
 LOW_BYTE_FIRST = "0x02"
 
 # The low-cam rpm code: doubles every 64 steps from 500 rpm, linear in between.
-RPM_CODE = "500*POW(2;FLOOR(X/64))*(1+(X%64)/64)"
+def rpm_code_equation(b="X", scale=500):
+    """The low-cam rpm code as TunerPro must have it: the engine speed doubles every 64 steps and is
+    evenly spaced in between. Written as one straight piece per octave, chosen by comparisons, and
+    not with FLOOR and %: TunerPro 6.0 cannot turn the FLOOR form round to store a typed speed (it
+    saved FFh for 1100 rpm), while with this form it stores the nearest step (1100 rpm -> 46h,
+    777 rpm -> 23h, 2500 rpm -> 90h; checked in the hidden TunerPro, 2026-11-29). A code of 256 (a
+    stored zero after the first breakpoint) falls in the last piece and gives 8 x scale."""
+    pieces = []
+    for k in range(4):
+        low = f"({b}>={64 * k})" if k else ""
+        high = f"({b}<{64 * (k + 1)})" if k < 3 else ""
+        cond = "*".join(c for c in (low, high) if c)
+        pieces.append(f"{scale * 2 ** k}*(1+({b}-{64 * k})/64)*{cond}")
+    return "+".join(pieces)
+
+
+RPM_CODE = rpm_code_equation()
 # Degrees Celsius for a temperature sensor byte: the curve tuning programs for these ECUs use,
 # which is this polynomial of the byte / 100 (it fits their 256-entry list to 0.04 degree).
 TEMP_COEFFICIENTS = [2.5474417, -23.508627, 91.6174199, -200.752967, 262.461268, -229.269735, 140.961092]
@@ -192,16 +208,26 @@ def axis_equation(axis, index, rounded):
         equation = f"{b}*{number(scale)}"
     elif encoding == "log-bytes":
         # Doubles every 64 steps, linear in between.
-        equation = f"{number(scale)}*POW(2;FLOOR({b}/64))*(1+({b}%64)/64)"
+        equation = rpm_code_equation(b, scale)
     else:
         fail(f"axis encoding `{encoding}` is not covered")
     if bias:
         equation += f"+{number(bias)}"
-    return rounded_equation(equation) if rounded else equation
+    return label_equation(equation) if rounded else equation
+
+
+def label_equation(equation):
+    """An axis label to the nearest whole number, for scales that do not go below zero (rpm, kPa,
+    km/h). TunerPro 6.0 cuts an axis label's decimals off (601.56 rpm shows as 601) while table
+    cells round; adding a half rounds the label. Not FLOOR(x+0.5): an equation with FLOOR is one
+    TunerPro cannot turn round when a value is typed, and a plain offset is."""
+    return f"{equation}+0.5"
 
 
 def rounded_equation(equation):
-    """To the nearest whole number. Not ROUND(x;0): TunerPro 6.0 rounds that towards zero below zero (-12.6 gives -12)."""
+    """To the nearest whole number, for temperatures only (they go below zero, where the display and
+    ROUND(x;0) of TunerPro 6.0 round towards zero: -12.6 gives -12). Not used on other scales: FLOOR
+    keeps TunerPro from turning an equation round when a value is typed."""
     return f"FLOOR({equation}+0.5)"
 
 
@@ -469,7 +495,7 @@ def extra_xml(kind, item, category, notes):
     x_unit, x_equation, _, x_decimals = BREAKPOINTS[item["x"]]
     step = 8 + bits
     return table(title, description, category,
-                 embedded_axis("x", address, item["count"], step, x_equation if x_decimals else rounded_equation(x_equation), x_unit, x_decimals),
+                 embedded_axis("x", address, item["count"], step, (rounded_equation(x_equation) if item["x"] == "temp" else label_equation(x_equation)) if not x_decimals else x_equation, x_unit, x_decimals),
                  plain_axis("y", 1, names=[unit or "Value"]),
                  address + 1, 1, item["count"], unit, decimals, 0, top, [equation], bits, step)
 
@@ -564,14 +590,11 @@ def xdf(pack, extra):
         log = axis.get("encoding") == "log-bytes"
         description = f'The {count} steps of the {axis["label"]} axis, in rising order.'
         if log:
-            # Shown as stored: TunerPro cannot turn this equation round. In TunerPro 6.0 (2026-11-29)
-            # typing 3000 rpm stored A0h, an exact step, but typing 1100 rpm stored FFh (7938 rpm)
-            # while the cell went on showing 1100.
-            description += " Shown as stored, 0 to 255: 0 is 500 rpm, 64 is 1000, 128 is 2000, 192 is 4000, and the steps in between are evenly spaced. The maps show the same steps in rpm. (TunerPro cannot store a typed rpm through this scale: it saves a wrong byte for any speed between two steps.)"
+            description += " The stored code doubles the engine speed every 64 steps (0 is 500 rpm, 64 is 1000, 128 is 2000, 192 is 4000) and is evenly spaced in between, so a typed speed is stored as the nearest step."
         out += table(title, description, len(categories) - 1,
                      plain_axis("x", count), plain_axis("y", 1),
-                     axis["address"], 1, count, "stored code" if log else axis["label"], 0 if log else 1, 0, 255 if log else axis_value(axis, 255, 1),
-                     ["X" if log else axis_equation(axis, "COL()", rounded=False)])
+                     axis["address"], 1, count, axis["label"], 0 if log else 1, 0, axis_value(axis, 255, 1),
+                     [axis_equation(axis, "COL()", rounded=False)])
 
     return out + '</XDFFORMAT>\n'
 
