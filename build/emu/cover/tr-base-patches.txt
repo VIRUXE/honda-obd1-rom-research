@@ -1,0 +1,1 @@
+--patch 600B=00 --patch 600F=FF --patch 1057=00 --patch 105C=00 --patch 10D7=00 --patch 1114=00 --patch 22E8=B7

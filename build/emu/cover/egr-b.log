@@ -1,0 +1,16 @@
+['Recorded 6450 lines, 64.5 s of ECU time over 13 legs, to C:\\dev\\honda\\tunerpro\\build\\emu\\cover\\egr-b.csv']
+0A43 cranking=15 after start=166 idle neutral=134 idle in gear=125 pull away=266 cruise 60=587 cruise 100=800 kick down=350 lift off=717 stop in gear=125 stall test=220 idle neutral 2=107
+0A57 cranking=15 after start=166 idle neutral=134 idle in gear=125 pull away=266 cruise 60=587 cruise 100=800 kick down=350 lift off=717 stop in gear=125 stall test=220 idle neutral 2=107
+0A60 cranking=15 after start=166 idle neutral=134 idle in gear=125 pull away=266 cruise 60=587 cruise 100=800 kick down=350 lift off=717 stop in gear=125 stall test=220 idle neutral 2=107
+0A65 cranking=15 after start=166 idle neutral=134 idle in gear=125 pull away=266 cruise 60=587 cruise 100=800 kick down=350 lift off=717 stop in gear=125 stall test=220 idle neutral 2=107
+0A69 cranking=15 after start=166 idle neutral=134 idle in gear=125 pull away=266 cruise 60=587 cruise 100=800 kick down=350 lift off=717 stop in gear=125 stall test=220 idle neutral 2=107
+0A6E NOT RUN
+0A72 NOT RUN
+0A80 NOT RUN
+0A8A NOT RUN
+126B NOT RUN
+0B73 NOT RUN
+210E NOT RUN
+215E NOT RUN
+21A3 NOT RUN
+21B7 cranking=15 after start=166 idle neutral=134 idle in gear=125 pull away=266 cruise 60=587 cruise 100=800 kick down=349 lift off=718 stop in gear=125 stall test=220 idle neutral 2=107

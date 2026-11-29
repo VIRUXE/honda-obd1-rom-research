@@ -1,0 +1,5 @@
+['Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to C:\\dev\\honda\\tunerpro\\build\\emu\\cover\\tr3.csv']
+0C8F cruise=416 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1089 lift off=2
+581B cruise=416 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1089 lift off=2
+581E full throttle=172 lift off=2
+5822 cruise=416 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1089 lift off=2

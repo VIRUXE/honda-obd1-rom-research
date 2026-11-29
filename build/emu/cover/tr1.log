@@ -1,0 +1,21 @@
+['Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to C:\\dev\\honda\\tunerpro\\build\\emu\\cover\\tr1.csv']
+1064 cranking=15 after start=166 idle=214 idle ac=106 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1092 lift off=1216 idle again=160 low battery=133 hot air=133
+1067 after start=165 idle=214 idle ac=106 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1092 lift off=1216 idle again=160 low battery=133 hot air=133
+106A after start=79 idle=214 idle ac=106 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1092 lift off=1216 idle again=160 low battery=133 hot air=133
+106D after start=79 idle=214 idle ac=106 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1092 lift off=1216 idle again=160 low battery=133 hot air=133
+1070 after start=79 idle=214 idle ac=106 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1092 lift off=1216 idle again=160 low battery=133 hot air=133
+107C cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1092
+10A6 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1092
+10D4 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1092
+10DA cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1092
+1111 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1092
+1122 NOT RUN
+1134 NOT RUN
+114D NOT RUN
+0C8F cruise=416 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1092 lift off=1
+0B80 NOT RUN
+0B88 NOT RUN
+18DD NOT RUN
+0B7E NOT RUN
+451E after start=1
+4550 NOT RUN

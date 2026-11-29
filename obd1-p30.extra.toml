@@ -341,7 +341,7 @@ unit = "°C"
 [[param]]
 category = "Fuel"
 name = "Fuel Map (Low Cam, EGR On)"
-doc = "Eleven rows the ROM uses in place of the first rows of the low-cam fuel map while exhaust gas recirculation is flowing (flag 219h.6, read from the code; the wiki calls it limp mode). All zero in the factory ROM, which has EGR switched off."
+doc = "Eleven rows the ROM uses in place of the first rows of the low-cam fuel map while exhaust gas recirculation is flowing (flag 219h.6, read from the code at 0x126B). It has a column multiplier row of its own (Fuel Map (Low Cam, EGR On) Column Multipliers), all 00 in the factory ROM, so it gives no fuel until that row is set: in the emulator, raising the cells alone changed nothing, and with the rows and multipliers of the low-cam map copied in the fuel matched the low-cam map. All zero in the factory ROM, which has EGR switched off."
 address = 0x71D6
 kind = "table"
 rows = 11
@@ -354,7 +354,7 @@ multiplier = { kind = "linear" }
 [[param]]
 category = "Ignition"
 name = "Ignition Map (Low Cam, EGR On)"
-doc = "Eleven rows the ROM uses in place of the first rows of the low-cam ignition map while exhaust gas recirculation is flowing (flag 219h.6, read from the code; the wiki calls it limp mode). All zero in the factory ROM, which has EGR switched off."
+doc = "Eleven rows the ROM uses in place of the first rows of the low-cam ignition map while exhaust gas recirculation is flowing (flag 219h.6) and also while fault 213h.3 is stored (0x0B5E); read at 0x0B73. All zero in the factory ROM, which has EGR switched off."
 address = 0x73DE
 kind = "table"
 rows = 11
@@ -394,9 +394,11 @@ col_axis = { label = "MAP kPa", address = 0x7000, encoding = "bytes", scale = 0.
 [[param]]
 category = "Outputs"
 name = "EGR Valve Lift Target Map"
-doc = "Eleven rows read at 0x215E, next to the EGR test-mode curve; all zero in the factory ROM. Named from the P28 type, where the map in the same place is stored as the EGR valve command. The rows and columns shown are those of the main maps, which was not checked for this map. Shown as stored."
+doc = "The EGR valve lift wanted, read at 0x215E and stored as the command 2F3h, which the code compares with the lift sensor's reading above its closed position (top eight bits of 5 V): in the emulator, 40h in the map gave 2F3h = 40h. All zero in the factory ROM. The rows and columns shown are those of the main maps, which was not checked for this map."
 address = 0x75DC
 kind = "table"
+scale = 0.01953125
+unit = "V above closed"
 rows = 11
 cols = 10
 row_axis = { label = "RPM", address = 0x700A, encoding = "log-bytes", scale = 500 }

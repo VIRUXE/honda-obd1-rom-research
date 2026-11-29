@@ -1,0 +1,21 @@
+['Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to C:\\dev\\honda\\tunerpro\\build\\emu\\cover\\tr2.csv']
+1064 cranking=15 after start=166 idle=214 idle ac=106 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1096 lift off=1217 idle again=160 low battery=133 hot air=133
+1067 after start=165 idle=214 idle ac=106 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1096 lift off=1217 idle again=160 low battery=133 hot air=133
+106A after start=79 idle=214 idle ac=106 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1096 lift off=1217 idle again=160 low battery=133 hot air=133
+106D after start=79 idle=214 idle ac=106 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1096 lift off=1217 idle again=160 low battery=133 hot air=133
+1070 after start=79 idle=214 idle ac=106 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1096 lift off=1217 idle again=160 low battery=133 hot air=133
+107C cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1096 lift off=1
+10A6 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1096 lift off=1
+10D4 cruise=2 cruise lean=1 cruise rich=1 tip in=1 load=2 full throttle=8
+10DA cruise=2 cruise lean=1 cruise rich=1 tip in=1 load=2 full throttle=8
+1111 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1096 lift off=1
+1122 NOT RUN
+1134 cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1096 lift off=1
+114D cruise=413 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1096 lift off=1
+0C8F NOT RUN
+0B80 cruise=416 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1097 lift off=1
+0B88 cruise=416 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=520
+18DD cruise=417 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1096 lift off=1
+0B7E cruise=416 cruise lean=250 cruise rich=250 tip in=173 load=467 full throttle=1097 lift off=1
+451E after start=1
+4550 NOT RUN

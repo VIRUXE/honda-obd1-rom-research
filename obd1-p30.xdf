@@ -380,7 +380,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x5C2E" flags="0x0">
     <title>Fuel Map (Low Cam, EGR On)</title>
-    <description>Eleven rows the ROM uses in place of the first rows of the low-cam fuel map while exhaust gas recirculation is flowing (flag 219h.6, read from the code; the wiki calls it limp mode). All zero in the factory ROM, which has EGR switched off. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried. Each number is the cell times the multiplier of its column, times 0.25; the multipliers are in "Fuel Map (Low Cam, EGR On) Column Multipliers".</description>
+    <description>Eleven rows the ROM uses in place of the first rows of the low-cam fuel map while exhaust gas recirculation is flowing (flag 219h.6, read from the code at 0x126B). It has a column multiplier row of its own (Fuel Map (Low Cam, EGR On) Column Multipliers), all 00 in the factory ROM, so it gives no fuel until that row is set: in the emulator, raising the cells alone changed nothing, and with the rows and multipliers of the low-cam map copied in the fuel matched the low-cam map. All zero in the factory ROM, which has EGR switched off. In the emulator, changing it changed no output in the warm, cold, automatic, second warm and EGR set-up drives. The code read this table only with EGR switched on and its thresholds in the code opened. Each number is the cell times the multiplier of its column, times 0.25; the multipliers are in "Fuel Map (Low Cam, EGR On) Column Multipliers".</description>
     <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x7000" mmedelementsizebits="8" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -507,7 +507,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x3326" flags="0x0">
     <title>Ignition Map (Low Cam, EGR On)</title>
-    <description>Eleven rows the ROM uses in place of the first rows of the low-cam ignition map while exhaust gas recirculation is flowing (flag 219h.6, read from the code; the wiki calls it limp mode). All zero in the factory ROM, which has EGR switched off. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Eleven rows the ROM uses in place of the first rows of the low-cam ignition map while exhaust gas recirculation is flowing (flag 219h.6) and also while fault 213h.3 is stored (0x0B5E); read at 0x0B73. All zero in the factory ROM, which has EGR switched off. In the emulator, with its values raised by a quarter: spark +0.5° at cruise low v2 (EGR set-up drive) and +0.5° at cruise low v (EGR set-up drive) (and in 1 more leg). The code read this table only with EGR switched on and its thresholds in the code opened.</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x7000" mmedelementsizebits="8" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -639,7 +639,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x2813" flags="0x0">
     <title>EGR Valve Lift Target Map</title>
-    <description>Eleven rows read at 0x215E, next to the EGR test-mode curve; all zero in the factory ROM. Named from the P28 type, where the map in the same place is stored as the EGR valve command. The rows and columns shown are those of the main maps, which was not checked for this map. Shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>The EGR valve lift wanted, read at 0x215E and stored as the command 2F3h, which the code compares with the lift sensor's reading above its closed position (top eight bits of 5 V): in the emulator, 40h in the map gave 2F3h = 40h. All zero in the factory ROM. The rows and columns shown are those of the main maps, which was not checked for this map. In the emulator, changing it changed no output in the warm, cold, automatic, second warm and EGR set-up drives. The code read this table only with EGR switched on and its thresholds in the code opened.</description>
     <CATEGORYMEM index="0" category="9" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x7000" mmedelementsizebits="8" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -671,12 +671,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedaddress="0x75DC" mmedelementsizebits="8" mmedrowcount="11" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>V above closed</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
-      <max>255.000000</max>
+      <max>4.980469</max>
       <outputtype>1</outputtype>
-      <MATH equation="X*1">
+      <MATH equation="X*0.01953125">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -855,7 +855,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x48B6" flags="0x0">
     <title>Knock Control Failsafe Retard (High Cam)</title>
-    <description>Degrees of ignition taken out for each row of the high-cam maps when knock control falls back on a fixed retard (read at 0x0CF5, kept in 243h and subtracted from the ignition at 0x0F0A). In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Degrees of ignition taken out for each row of the high-cam maps when knock control falls back on a fixed retard (read at 0x0CF5, kept in 243h and subtracted from the ignition at 0x0F0A). In the emulator, changing it changed no output in the warm, cold, automatic, second warm and knock failsafe set-up drives. The code read this table only with torque reduction and the knock failsafe, with the knock sensor on and no knock board, with the knock sensor on, no knock board and VTEC off, with the knock sensor on, no knock board and the low-cam failsafe table raised.</description>
     <CATEGORYMEM index="0" category="6" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x701E" mmedelementsizebits="8" mmedcolcount="20" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -898,7 +898,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x52B0" flags="0x0">
     <title>Knock Control Failsafe Retard (Low Cam)</title>
-    <description>Degrees of ignition taken out for each row of the low-cam maps when knock control falls back on a fixed retard (read at 0x0D00). In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Degrees of ignition taken out for each row of the low-cam maps when knock control falls back on a fixed retard (read at 0x0D00). In the emulator, changing it changed no output in the warm, cold, automatic, second warm and knock failsafe set-up without VTEC drives. The code read this table only with the knock sensor on, no knock board and VTEC off, with the knock sensor on, no knock board and the low-cam failsafe table raised.</description>
     <CATEGORYMEM index="0" category="6" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x700A" mmedelementsizebits="8" mmedcolcount="20" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -1893,7 +1893,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x219D" flags="0x0">
     <title>After-Start Enrichment Decay Rates (Auto, Park/Neutral)</title>
-    <description>Values: 4 little-endian 8.8 fixed-point words, same layout as the manual table. Probable: part of this reading is inferred. Values shown as stored. Shown as the step taken off the after-start factor on each firing, as in the manual table. In the emulator, with its values raised by a quarter: injector time -1 % at after start (automatic drive) and -1 % at idle neutral (automatic drive). The code read this table only with the automatic gearbox.</description>
+    <description>Values: 4 little-endian 8.8 fixed-point words, same layout as the manual table. Probable: part of this reading is inferred. Values shown as stored. Shown as the step taken off the after-start factor on each firing, as in the manual table. In the emulator, with its values raised by a quarter: injector time -1 % at after start (automatic drive) and -1 % at idle neutral (automatic drive). The code read this table only with the automatic gearbox, with EGR switched on and its thresholds in the code opened, with the EGR test command forced, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -1938,7 +1938,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x24F1" flags="0x0">
     <title>After-Start Enrichment Decay Rates (Auto, In Gear)</title>
-    <description>Values: 4 little-endian 8.8 fixed-point words, same layout as the manual table. Probable: part of this reading is inferred. Values shown as stored. Shown as the step taken off the after-start factor on each firing, as in the manual table. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: 4 little-endian 8.8 fixed-point words, same layout as the manual table. Probable: part of this reading is inferred. Values shown as stored. Shown as the step taken off the after-start factor on each firing, as in the manual table. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -2317,7 +2317,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x76C" flags="0x0">
     <title>Closed Loop Step by Adjustment Input (Automatic)</title>
-    <description>Values: same layout as the manual table: two 12-word sets by 216h.0, each 6 words by input / 48 and 6 by folded remainder; step / 32768. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: same layout as the manual table: two 12-word sets by 216h.0, each 6 words by input / 48 and 6 by folded remainder; step / 32768. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, with EGR switched on and its thresholds in the code opened, with the EGR test command forced, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="8" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -2412,7 +2412,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x7F45" flags="0x0">
     <title>EGR Command Scaling by Analog Input</title>
-    <description>Values: 5 bytes, factor = byte / 128, indexed by (analog sample 3C4h + 1Fh) / 64, with index 4 when that sum overflows. Stock FFh x4, 80h. Uncertain: the evidence is weak. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: 5 bytes, factor = byte / 128, indexed by (analog sample 3C4h + 1Fh) / 64, with index 4 when that sum overflows. Stock FFh x4, 80h. Uncertain: the evidence is weak. In the emulator, changing it changed no output in the warm, cold, automatic, second warm and EGR set-up drives. The code read this table only with EGR switched on and its thresholds in the code opened.</description>
     <CATEGORYMEM index="0" category="9" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -2633,7 +2633,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x2FBA" flags="0x0">
     <title>Lock-Up Speed, RPM and Throttle Switch Points (Road Speed)</title>
-    <description>Values: 19 pairs (clear threshold, set threshold): pairs 0-7 road speed km/h for flags 22Ch.0-7, pairs 8-15 road speed for 22Dh.0-7, pair 16 road speed for 22Eh.0, pair 17 low-cam rpm code 236h for 22Eh.1, pair 18 throttle byte 0B9h for 22Eh.2. Probable: part of this reading is inferred. In the emulator, with its values raised by a quarter: output lock-up high 48 to 61 % of the time at lift off (automatic drive). The code read this table only with the automatic gearbox.</description>
+    <description>Values: 19 pairs (clear threshold, set threshold): pairs 0-7 road speed km/h for flags 22Ch.0-7, pairs 8-15 road speed for 22Dh.0-7, pair 16 road speed for 22Eh.0, pair 17 low-cam rpm code 236h for 22Eh.1, pair 18 throttle byte 0B9h for 22Eh.2. Probable: part of this reading is inferred. In the emulator, with its values raised by a quarter: output lock-up high 48 to 61 % of the time at lift off (automatic drive). The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -2692,7 +2692,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x525C" flags="0x0">
     <title>Lock-Up Speed, RPM and Throttle Switch Points (Engine Speed)</title>
-    <description>Values: 19 pairs (clear threshold, set threshold): pairs 0-7 road speed km/h for flags 22Ch.0-7, pairs 8-15 road speed for 22Dh.0-7, pair 16 road speed for 22Eh.0, pair 17 low-cam rpm code 236h for 22Eh.1, pair 18 throttle byte 0B9h for 22Eh.2. Probable: part of this reading is inferred. In the emulator, with its values raised by a quarter: output lock-up high 48 to 61 % of the time at lift off (automatic drive). The code read this table only with the automatic gearbox.</description>
+    <description>Values: 19 pairs (clear threshold, set threshold): pairs 0-7 road speed km/h for flags 22Ch.0-7, pairs 8-15 road speed for 22Dh.0-7, pair 16 road speed for 22Eh.0, pair 17 low-cam rpm code 236h for 22Eh.1, pair 18 throttle byte 0B9h for 22Eh.2. Probable: part of this reading is inferred. In the emulator, with its values raised by a quarter: output lock-up high 48 to 61 % of the time at lift off (automatic drive). The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -2735,7 +2735,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x40B4" flags="0x0">
     <title>Lock-Up Speed, RPM and Throttle Switch Points (Throttle)</title>
-    <description>Values: 19 pairs (clear threshold, set threshold): pairs 0-7 road speed km/h for flags 22Ch.0-7, pairs 8-15 road speed for 22Dh.0-7, pair 16 road speed for 22Eh.0, pair 17 low-cam rpm code 236h for 22Eh.1, pair 18 throttle byte 0B9h for 22Eh.2. Probable: part of this reading is inferred. In the emulator, with its values raised by a quarter: output lock-up high 48 to 61 % of the time at lift off (automatic drive). The code read this table only with the automatic gearbox.</description>
+    <description>Values: 19 pairs (clear threshold, set threshold): pairs 0-7 road speed km/h for flags 22Ch.0-7, pairs 8-15 road speed for 22Dh.0-7, pair 16 road speed for 22Eh.0, pair 17 low-cam rpm code 236h for 22Eh.1, pair 18 throttle byte 0B9h for 22Eh.2. Probable: part of this reading is inferred. In the emulator, with its values raised by a quarter: output lock-up high 48 to 61 % of the time at lift off (automatic drive). The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -2778,7 +2778,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x4734" flags="0x0">
     <title>Torque Reduction Fuel Cut Cylinder Pattern</title>
-    <description>Values: 6 bytes, one per request level 2..7 (index = level - 2). Each byte is a mask over 8 consecutive injection events, bit set = that injection is skipped: 00h, 00h, 11h (1 in 4), 55h (1 in 2), 77h (3 in 4), FFh (all). Probable: part of this reading is inferred. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: 6 bytes, one per request level 2..7 (index = level - 2). Each byte is a mask over 8 consecutive injection events, bit set = that injection is skipped: 00h, 00h, 11h (1 in 4), 55h (1 in 2), 77h (3 in 4), FFh (all). Probable: part of this reading is inferred. Values shown as stored. In the emulator, with its values raised by a quarter: injector time +91 % at cruise rich (torque reduction level-2 set-up drive) and +91 % at cruise lean (torque reduction level-2 set-up drive) (and in 4 more legs); dwell -10 % at full throttle (torque reduction level-2 set-up drive) and -9 % at cruise lean (torque reduction level-2 set-up drive) (and in 4 more legs). The code read this table only with torque reduction requested at level 2.</description>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3176,7 +3176,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x2B66" flags="0x0">
     <title>Idle Feedback Gains (After Brake Release)</title>
-    <description>Values: 3 words, low byte first: derivative gain (x crank-period change 0B0h), proportional gain (x crank-period error 0B2h), integral gain (x 0B2h, summed into 284h:288h); each word / 65536 valve-command counts per period count. Probable: part of this reading is inferred. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: 3 words, low byte first: derivative gain (x crank-period change 0B0h), proportional gain (x crank-period error 0B2h), integral gain (x 0B2h, summed into 284h:288h); each word / 65536 valve-command counts per period count. Probable: part of this reading is inferred. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="7" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3220,7 +3220,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x65DF" flags="0x0">
     <title>Idle Valve In-Gear Addition vs Idle Target (Automatic)</title>
-    <description>Values: 5 pairs of little-endian words (target period descending, value): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: idle target crank period, word 258h (rpm = 1875000 / value). Identified from the code. Values shown as stored. In the emulator, with its values raised by a quarter: idle valve duty +1.9 points at kick down (automatic drive) and +1.8 points at cruise 100 (automatic drive) (and in 6 more legs). The code read this table only with the automatic gearbox.</description>
+    <description>Values: 5 pairs of little-endian words (target period descending, value): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: idle target crank period, word 258h (rpm = 1875000 / value). Identified from the code. Values shown as stored. In the emulator, with its values raised by a quarter: idle valve duty +1.9 points at kick down (automatic drive) and +1.8 points at cruise 100 (automatic drive) (and in 6 more legs). The code read this table only with the automatic gearbox, with EGR switched on and its thresholds in the code opened, with the EGR test command forced, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3795,7 +3795,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x9FE" flags="0x0">
     <title>Substitute Coolant Temperature While Cranking</title>
-    <description>Values: 5 coolant temperature sensor bytes, indexed by countdown timer 2BAh / 20 (index 4 first, 28h hot, down to index 0, DFh cold). Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: 5 coolant temperature sensor bytes, indexed by countdown timer 2BAh / 20 (index 4 first, 28h hot, down to index 0, DFh cold). Identified from the code. In the emulator, with its values raised by a quarter: injector time +12 % at cranking 2 (coolant fault drive) and +12 % at cranking (coolant fault drive) (and in 4 more legs); idle valve duty +0.9 points at cranking 2 (coolant fault drive) and +0.8 points at cranking (coolant fault drive). The code read this table only with a coolant sensor fault.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3841,7 +3841,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x4AF8" flags="0x0">
     <title>Serial Link RAM Address List</title>
-    <description>128 words, each the RAM address of one byte the diagnostic serial link can send (0400h: not available); entry n is at 0x6B5C + 2n (read at 0x021E as tbl_6b56 plus an offset). Values: Three parts. 6B56..6B5B: last 6 bytes (08 0A 0B 0C 0D 00) of the 20-byte low-cam knock failsafe table that starts at 6B48. 6B5C..6C5B: 128 little-endian words, each the RAM address of one byte the diagnostic serial link can send (0400h = not available); entry n is at 6B5C + 2n. 6C5C..6C67: 12 of the 13 timer reload bytes copied to RAM 1A9h..1B5h at start-up and on fault clear (read as tbl_6ab3[DP] at 2511 and 262B, the 13th is 6C68).. Identified from the code. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>128 words, each the RAM address of one byte the diagnostic serial link can send (0400h: not available); entry n is at 0x6B5C + 2n (read at 0x021E as tbl_6b56 plus an offset). Values: Three parts. 6B56..6B5B: last 6 bytes (08 0A 0B 0C 0D 00) of the 20-byte low-cam knock failsafe table that starts at 6B48. 6B5C..6C5B: 128 little-endian words, each the RAM address of one byte the diagnostic serial link can send (0400h = not available); entry n is at 6B5C + 2n. 6C5C..6C67: 12 of the 13 timer reload bytes copied to RAM 1A9h..1B5h at start-up and on fault clear (read as tbl_6ab3[DP] at 2511 and 262B, the 13th is 6C68).. Identified from the code. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 21 configurations tried.</description>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3905,7 +3905,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x738B" flags="0x0">
     <title>RAM Start-Up Values (1A9h to 1B4h)</title>
-    <description>Timer reload bytes copied to RAM 1A9h to 1B4h at start-up and when faults are cleared (0x2511, 0x262B, read as tbl_6ab3 plus the RAM address). The thirteenth byte copied, for 1B5h, is the first byte of the fault confirmation delays that follow. Values: Three parts. 6B56..6B5B: last 6 bytes (08 0A 0B 0C 0D 00) of the 20-byte low-cam knock failsafe table that starts at 6B48. 6B5C..6C5B: 128 little-endian words, each the RAM address of one byte the diagnostic serial link can send (0400h = not available); entry n is at 6B5C + 2n. 6C5C..6C67: 12 of the 13 timer reload bytes copied to RAM 1A9h..1B5h at start-up and on fault clear (read as tbl_6ab3[DP] at 2511 and 262B, the 13th is 6C68).. Identified from the code. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Timer reload bytes copied to RAM 1A9h to 1B4h at start-up and when faults are cleared (0x2511, 0x262B, read as tbl_6ab3 plus the RAM address). The thirteenth byte copied, for 1B5h, is the first byte of the fault confirmation delays that follow. Values: Three parts. 6B56..6B5B: last 6 bytes (08 0A 0B 0C 0D 00) of the 20-byte low-cam knock failsafe table that starts at 6B48. 6B5C..6C5B: 128 little-endian words, each the RAM address of one byte the diagnostic serial link can send (0400h = not available); entry n is at 6B5C + 2n. 6C5C..6C67: 12 of the 13 timer reload bytes copied to RAM 1A9h..1B5h at start-up and on fault clear (read as tbl_6ab3[DP] at 2511 and 262B, the 13th is 6C68).. Identified from the code. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic, second warm and start-up drives.</description>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -5526,7 +5526,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA84" flags="0x0">
     <title>Open Loop Enrichment Knock Multiplier vs RPM (Low Cam)</title>
-    <description>Values: fuel factor, byte / 128 (stock all 80h = 1.0), multiplied into the open-loop enrichment only while the knock retard 243h is 0Ch (3 degrees) or more (0x1712 to 0x173A). Breakpoints: engine speed (low-cam rpm code 12Dh). Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: fuel factor, byte / 128 (stock all 80h = 1.0), multiplied into the open-loop enrichment once the knock retard 243h reaches 15h (5.25 degrees), until it falls below 0Ch (3 degrees) (0x1712 to 0x173A; thresholds at 0x1714 to 0x1722, confirmed in the emulator). Breakpoints: engine speed (low-cam rpm code 12Dh). Identified from the code. In the emulator, with its values raised by a quarter: injector time +14 % at lift off (knock failsafe set-up, low-cam table raised drive) and +3 % at full throttle (knock failsafe set-up, low-cam table raised drive). The code read this table only with torque reduction and the knock failsafe, with the knock sensor on and no knock board, with the knock sensor on, no knock board and the low-cam failsafe table raised.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x616A" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -5569,7 +5569,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0xCDB" flags="0x0">
     <title>Open Loop Enrichment Knock Multiplier vs RPM (High Cam)</title>
-    <description>Values: fuel factor, byte / 128 (stock all 80h = 1.0), multiplied into the open-loop enrichment only while the knock retard 243h is 0Ch (3 degrees) or more (0x1712 to 0x173A). Breakpoints: engine speed (linear rpm code 0AAh, 35.21 rpm per step). Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: fuel factor, byte / 128 (stock all 80h = 1.0), multiplied into the open-loop enrichment once the knock retard 243h reaches 15h (5.25 degrees), until it falls below 0Ch (3 degrees) (0x1712 to 0x173A; thresholds at 0x1714 to 0x1722, confirmed in the emulator). Breakpoints: engine speed (linear rpm code 0AAh, 35.21 rpm per step). Identified from the code. In the emulator, with its values raised by a quarter: injector time +14 % at lift off (knock failsafe set-up drive) and +3 % at full throttle (knock failsafe set-up drive). The code read this table only with torque reduction and the knock failsafe, with the knock sensor on and no knock board.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6176" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -5698,7 +5698,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x81A" flags="0x0">
     <title>Decel Lean-Out Entry RPM vs Coolant Temp (Automatic)</title>
-    <description>Values: low-cam rpm code. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: low-cam rpm code. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, with EGR switched on and its thresholds in the code opened, with the EGR test command forced, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x619E" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -5741,7 +5741,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x2452" flags="0x0">
     <title>Decel Lean-Out Exit RPM vs Coolant Temp (Automatic)</title>
-    <description>Values: low-cam rpm code. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. In the emulator, with its values raised by a quarter: injector time +1 % at stop in gear (automatic drive). The code read this table only with the automatic gearbox.</description>
+    <description>Values: low-cam rpm code. Breakpoints: coolant temperature (0C1h). Probable: part of this reading is inferred. In the emulator, with its values raised by a quarter: injector time +1 % at stop in gear (automatic drive). The code read this table only with the automatic gearbox, with EGR switched on and its thresholds in the code opened, with the EGR test command forced, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x61AC" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7074,7 +7074,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x3B3E" flags="0x0">
     <title>Decel Fuel Cut Entry RPM vs Coolant Temp (Automatic)</title>
-    <description>Values: low-cam rpm code. Breakpoints: coolant temperature (0C1h). Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: low-cam rpm code. Breakpoints: coolant temperature (0C1h). Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, with EGR switched on and its thresholds in the code opened, with the EGR test command forced, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x633B" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7117,7 +7117,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x4197" flags="0x0">
     <title>Decel Fuel Cut Resume RPM vs Coolant Temp (Automatic)</title>
-    <description>Values: low-cam rpm code. Breakpoints: coolant temperature (0C1h). Identified from the code. In the emulator, with its values raised by a quarter: fuel cut stop 3370 resume 911 became stop 3370 resume 1075 rpm at lift off (automatic drive); number of injections 38 to 58 at lift off (automatic drive). The code read this table only with the automatic gearbox.</description>
+    <description>Values: low-cam rpm code. Breakpoints: coolant temperature (0C1h). Identified from the code. In the emulator, with its values raised by a quarter: fuel cut stop 3370 resume 911 became stop 3370 resume 1075 rpm at lift off (automatic drive); number of injections 38 to 58 at lift off (automatic drive). The code read this table only with the automatic gearbox, with EGR switched on and its thresholds in the code opened, with the EGR test command forced, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6349" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7289,7 +7289,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x7F4B" flags="0x0">
     <title>EGR Valve Command vs RPM (Test Mode)</title>
-    <description>Values: EGR lift command byte (stock all FFh); 6 pairs for VCAL 0. Breakpoints: engine speed (low-cam rpm code 12Dh). Probable: part of this reading is inferred. Values shown as stored. Compared with the EGR lift sensor's reading above its closed position (top eight bits of 5 V). In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: EGR lift command byte (stock all FFh); 6 pairs for VCAL 0. Breakpoints: engine speed (low-cam rpm code 12Dh). Probable: part of this reading is inferred. Values shown as stored. Compared with the EGR lift sensor's reading above its closed position (top eight bits of 5 V). In the emulator, changing it changed no output in the warm, cold, automatic, second warm and EGR test-command set-up drives. The code read this table only with the EGR test command forced.</description>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x640B" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7332,7 +7332,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x6860" flags="0x0">
     <title>EGR Map Switch-On Delay vs MAP</title>
-    <description>Values: delay in passes of the engine calculation (counted down once per pass at 0A8A), loaded into 386h; stock FFh at both points (VCAL 2 layout: x high, y, x low, y). Breakpoints: MAP code 235h, two points (FFh and 00h). Probable: part of this reading is inferred. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: delay in passes of the engine calculation (counted down once per pass at 0A8A), loaded into 386h; stock FFh at both points (VCAL 2 layout: x high, y, x low, y). Breakpoints: MAP code 235h, two points (FFh and 00h). Probable: part of this reading is inferred. Values shown as stored. In the emulator, with its values raised by a quarter: spark +30.9° at cruise 3 (EGR set-up drive) and +4.4° at cruise 2 (EGR set-up drive) (and in 1 more leg); fuel cut - became stop 2500 rpm at cruise 3 (EGR set-up drive); number of injections 252 to 196 at cruise 3 (EGR set-up drive). The code read this table only with EGR switched on and its thresholds in the code opened.</description>
     <CATEGORYMEM index="0" category="9" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x641C" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7375,7 +7375,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1968" flags="0x0">
     <title>EGR Map Switch-Off Delay vs MAP</title>
-    <description>Values: delay in passes of the engine calculation, loaded into 387h; stock FFh at both points (VCAL 2 layout). Breakpoints: MAP code 235h, two points (FFh and 00h). Probable: part of this reading is inferred. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: delay in passes of the engine calculation, loaded into 387h; stock FFh at both points (VCAL 2 layout). Breakpoints: MAP code 235h, two points (FFh and 00h). Probable: part of this reading is inferred. Values shown as stored. In the emulator, with its values raised by a quarter: injector time +13 % at cruise low v2 (EGR set-up drive) and +8 % at cruise low v (EGR set-up drive) (and in 1 more leg); spark -4.8° at cruise low v2 (EGR set-up drive) and -3.9° at cruise low v (EGR set-up drive) (and in 2 more legs). The code read this table only with EGR switched on and its thresholds in the code opened.</description>
     <CATEGORYMEM index="0" category="9" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6420" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7461,7 +7461,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x7EFB" flags="0x0">
     <title>Lock-Up Throttle Line Margin vs Road Speed</title>
-    <description>Values: throttle sensor counts (0B9h) subtracted from the lock-up throttle lines. Breakpoints: road speed km/h. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: throttle sensor counts (0B9h) subtracted from the lock-up throttle lines. Breakpoints: road speed km/h. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6480" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7504,7 +7504,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1A45" flags="0x0">
     <title>Lock-Up Release Throttle vs Road Speed (D3)</title>
-    <description>Values: throttle sensor byte 0B9h above which lock-up is released (FAh = never). Breakpoints: road speed km/h. Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: throttle sensor byte 0B9h above which lock-up is released (FAh = never). Breakpoints: road speed km/h. Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x648E" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7547,7 +7547,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x6FEE" flags="0x0">
     <title>Lock-Up Re-Engage Throttle vs Road Speed (D3)</title>
-    <description>Values: throttle sensor byte 0B9h below which lock-up is allowed again. Breakpoints: road speed km/h. Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: throttle sensor byte 0B9h below which lock-up is allowed again. Breakpoints: road speed km/h. Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x64A6" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7590,7 +7590,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0xC82" flags="0x0">
     <title>Lock-Up Release Throttle vs Road Speed (D4)</title>
-    <description>Values: throttle sensor byte 0B9h above which lock-up is released (FAh = never). Breakpoints: road speed km/h. Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: throttle sensor byte 0B9h above which lock-up is released (FAh = never). Breakpoints: road speed km/h. Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x64BE" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7633,7 +7633,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x7929" flags="0x0">
     <title>Lock-Up Re-Engage Throttle vs Road Speed (D4)</title>
-    <description>Values: throttle sensor byte 0B9h below which lock-up is allowed again. Breakpoints: road speed km/h. Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: throttle sensor byte 0B9h below which lock-up is allowed again. Breakpoints: road speed km/h. Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x64D6" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7676,7 +7676,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x2285" flags="0x0">
     <title>Lock-Up Throttle Open Threshold vs Road Speed (Clear)</title>
-    <description>Values: scaled throttle counts (0BCh) above the learned closed position [311h]. Breakpoints: road speed km/h. Identified from the code. Values shown as stored. Throttle sensor volts above the learned closed position (10-bit counts of 5 / 1024 V). In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: scaled throttle counts (0BCh) above the learned closed position [311h]. Breakpoints: road speed km/h. Identified from the code. Values shown as stored. Throttle sensor volts above the learned closed position (10-bit counts of 5 / 1024 V). In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x64EE" mmedelementsizebits="8" mmedcolcount="5" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7719,7 +7719,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x7E01" flags="0x0">
     <title>Lock-Up Throttle Open Threshold vs Road Speed (Set)</title>
-    <description>Values: scaled throttle counts (0BCh) above the learned closed position [311h]. Breakpoints: road speed km/h. Identified from the code. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: scaled throttle counts (0BCh) above the learned closed position [311h]. Breakpoints: road speed km/h. Identified from the code. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x64F8" mmedelementsizebits="8" mmedcolcount="5" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7762,7 +7762,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x70" flags="0x0">
     <title>Lock-Up Slip Control Throttle Low Limit (3rd Gear)</title>
-    <description>Values: throttle sensor byte 0B9h, lower edge of the slip-control window. Breakpoints: road speed km/h. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: throttle sensor byte 0B9h, lower edge of the slip-control window. Breakpoints: road speed km/h. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6502" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7805,7 +7805,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x6F1" flags="0x0">
     <title>Lock-Up Slip Control Throttle High Limit (3rd Gear)</title>
-    <description>Values: throttle sensor byte 0B9h, upper edge of the slip-control window. Breakpoints: road speed km/h. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: throttle sensor byte 0B9h, upper edge of the slip-control window. Breakpoints: road speed km/h. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6510" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7848,7 +7848,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0xE4A" flags="0x0">
     <title>Lock-Up Slip Control Throttle Low Limit (4th Gear)</title>
-    <description>Values: throttle sensor byte 0B9h, lower edge of the slip-control window. Breakpoints: road speed km/h. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: throttle sensor byte 0B9h, lower edge of the slip-control window. Breakpoints: road speed km/h. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x651E" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7891,7 +7891,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x8CB" flags="0x0">
     <title>Lock-Up Slip Control Throttle High Limit (4th Gear)</title>
-    <description>Values: throttle sensor byte 0B9h, upper edge of the slip-control window. Breakpoints: road speed km/h. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: throttle sensor byte 0B9h, upper edge of the slip-control window. Breakpoints: road speed km/h. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x652C" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -7977,7 +7977,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x5D96" flags="0x0">
     <title>Torque Reduction Fuel Factor vs MAP</title>
-    <description>Values: fuel factor, byte / 256 (FFh = no reduction); 7 pairs for VCAL 0 in the first 14 bytes, the remaining 24 bytes are zero and not read. Breakpoints: MAP code 12Ch. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: fuel factor, byte / 256 (FFh = no reduction); 7 pairs for VCAL 0 in the first 14 bytes, the remaining 24 bytes are zero and not read. Breakpoints: MAP code 12Ch. Probable: part of this reading is inferred. In the emulator, with its values raised by a quarter: injector time -25 % at load (torque reduction level-2 set-up drive) and -24 % at tip in (torque reduction level-2 set-up drive) (and in 4 more legs). The code read this table only with torque reduction requested at level 2.</description>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6548" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -8020,7 +8020,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x59BC" flags="0x0">
     <title>Torque Reduction Ignition Retard vs RPM (Flag 223h.4 Clear)</title>
-    <description>Values: ignition retard, byte / 4 deg, stored in 23Bh; stock all FFh (unused). The second curve (659Ah) is taken when 223h.4 is set. Breakpoints: engine speed, low-cam rpm code 236h; two 22-point curves of 44 bytes each. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: ignition retard, byte / 4 deg, stored in 23Bh; stock all FFh (unused). The second curve (659Ah) is taken when 223h.4 is set. Breakpoints: engine speed, low-cam rpm code 236h; two 22-point curves of 44 bytes each. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic, second warm and torque reduction set-up drives. The code read this table only with the torque reduction input switched on, with torque reduction and the knock failsafe.</description>
     <CATEGORYMEM index="0" category="6" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x656E" mmedelementsizebits="8" mmedcolcount="22" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -8063,7 +8063,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1852" flags="0x0">
     <title>Torque Reduction Ignition Retard vs RPM (Flag 223h.4 Set)</title>
-    <description>Values: ignition retard, byte / 4 deg, stored in 23Bh; stock all FFh (unused). The second curve (659Ah) is taken when 223h.4 is set. Breakpoints: engine speed, low-cam rpm code 236h; two 22-point curves of 44 bytes each. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: ignition retard, byte / 4 deg, stored in 23Bh; stock all FFh (unused). The second curve (659Ah) is taken when 223h.4 is set. Breakpoints: engine speed, low-cam rpm code 236h; two 22-point curves of 44 bytes each. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic, second warm and torque reduction and knock failsafe set-up drives. The code read this table only with the torque reduction input switched on, with torque reduction and the knock failsafe.</description>
     <CATEGORYMEM index="0" category="6" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x659A" mmedelementsizebits="8" mmedcolcount="22" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -8149,7 +8149,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x5598" flags="0x0">
     <title>Torque Reduction Base Ignition vs RPM (High Cam)</title>
-    <description>Values: base ignition byte that replaces the map value in 244h (map scale, byte x 0.25 - 6 deg); stock all FFh (unused). Breakpoints: engine speed, linear rpm code 0AAh (35.21 rpm per step), 22 points. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: base ignition byte that replaces the map value in 244h (map scale, byte x 0.25 - 6 deg); stock all FFh (unused). Breakpoints: engine speed, linear rpm code 0AAh (35.21 rpm per step), 22 points. Probable: part of this reading is inferred. In the emulator, with its values raised by a quarter: spark -1.0° at full throttle (torque reduction level-2 set-up drive); dwell -1 % at full throttle (torque reduction level-2 set-up drive). The code read this table only with torque reduction requested at level 2.</description>
     <CATEGORYMEM index="0" category="6" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x65E1" mmedelementsizebits="8" mmedcolcount="22" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -8192,7 +8192,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x7B8C" flags="0x0">
     <title>Torque Reduction Base Ignition vs RPM (Low Cam)</title>
-    <description>Values: base ignition byte that replaces the map value in 244h (map scale, byte x 0.25 - 6 deg); stock all FFh (unused). Breakpoints: engine speed, low-cam rpm code 236h, 22 points. Probable: part of this reading is inferred. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: base ignition byte that replaces the map value in 244h (map scale, byte x 0.25 - 6 deg); stock all FFh (unused). Breakpoints: engine speed, low-cam rpm code 236h, 22 points. Probable: part of this reading is inferred. In the emulator, with its values raised by a quarter: spark -10.9° at cruise rich (torque reduction level-2 set-up drive) and -10.9° at cruise lean (torque reduction level-2 set-up drive) (and in 4 more legs); dwell -3 % at load (torque reduction level-2 set-up drive) and -2 % at tip in (torque reduction level-2 set-up drive) (and in 3 more legs). The code read this table only with torque reduction requested at level 2.</description>
     <CATEGORYMEM index="0" category="6" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x660D" mmedelementsizebits="8" mmedcolcount="22" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -9009,7 +9009,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0xD62" flags="0x0">
     <title>Alternator Load Speed Factor (No ELD, Idle Target Low)</title>
-    <description>Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR signal 0C5h. Breakpoints: engine speed (low-cam rpm code). Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR signal 0C5h. Breakpoints: engine speed (low-cam rpm code). Identified from the code. In the emulator, with its values raised by a quarter: idle valve duty +1.0 points at low battery (no-ELD strap set-up drive) and +0.9 points at idle again (no-ELD strap set-up drive) (and in 3 more legs). The code read this table only with the no-ELD strap set, with the torque reduction input switched on, with torque reduction requested at level 2, with torque reduction and the knock failsafe.</description>
     <CATEGORYMEM index="0" category="7" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x67D2" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -9052,7 +9052,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1130" flags="0x0">
     <title>Alternator Load Speed Factor (No ELD, Idle Target High)</title>
-    <description>Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR signal 0C5h. Breakpoints: engine speed (low-cam rpm code). Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR signal 0C5h. Breakpoints: engine speed (low-cam rpm code). Identified from the code. In the emulator, with its values raised by a quarter: idle valve duty +0.8 points at load (no-ELD strap set-up drive) and +0.8 points at cruise rich (no-ELD strap set-up drive) (and in 7 more legs). The code read this table only with the no-ELD strap set, with the torque reduction input switched on, with torque reduction requested at level 2, with torque reduction and the knock failsafe.</description>
     <CATEGORYMEM index="0" category="7" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x67DE" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -9224,7 +9224,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x6C8A" flags="0x0">
     <title>Idle Valve Alternator Load Addition (No ELD, Target Low)</title>
-    <description>Values: triplets (load byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: alternator load = FR signal x speed factor / 128. Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: triplets (load byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: alternator load = FR signal x speed factor / 128. Identified from the code. In the emulator, with its values raised by a quarter: idle valve duty +0.5 points at low battery (no-ELD strap set-up drive) and +0.5 points at idle again (no-ELD strap set-up drive). The code read this table only with the no-ELD strap set, with the torque reduction input switched on, with torque reduction requested at level 2, with torque reduction and the knock failsafe.</description>
     <CATEGORYMEM index="0" category="7" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6820" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="24" mmedminorstridebits="0" />
@@ -9267,7 +9267,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x29B" flags="0x0">
     <title>Idle Valve Alternator Load Addition (No ELD, Target High)</title>
-    <description>Values: triplets (load byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: alternator load = FR signal x speed factor / 128. Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: triplets (load byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: alternator load = FR signal x speed factor / 128. Identified from the code. In the emulator, with its values raised by a quarter: idle valve duty +0.4 points at idle (no-ELD strap set-up drive). The code read this table only with the no-ELD strap set, with the torque reduction input switched on, with torque reduction requested at level 2, with torque reduction and the knock failsafe.</description>
     <CATEGORYMEM index="0" category="7" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6832" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="24" mmedminorstridebits="0" />
@@ -9439,7 +9439,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x6480" flags="0x0">
     <title>Idle Valve In-Gear Addition vs Coolant Temp (Automatic)</title>
-    <description>Values: 9 triplets (temperature byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: coolant temperature. Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.</description>
+    <description>Values: 9 triplets (temperature byte, little-endian word): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: coolant temperature. Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, with EGR switched on and its thresholds in the code opened, with the EGR test command forced, in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x686C" mmedelementsizebits="8" mmedcolcount="9" mmedmajorstridebits="24" mmedminorstridebits="0" />
@@ -10342,7 +10342,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x3556" flags="0x0">
     <title>A/T Brake Stall Ignition Retard vs Throttle</title>
-    <description>Values: ignition retard, byte / 4 deg: 0 at 00h, 15h at 26h, 2Ah at 33h, 40h (16 deg) at 4Dh, 0Ch at 9Ah, 0 at FFh. Breakpoints: throttle position (0B9h, high byte of the throttle sample), 6 points. Identified from the code. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Values: ignition retard, byte / 4 deg: 0 at 00h, 15h at 26h, 2Ah at 33h, 40h (16 deg) at 4Dh, 0Ch at 9Ah, 0 at FFh. Breakpoints: throttle position (0B9h, high byte of the throttle sample), 6 points. Identified from the code. In the emulator, with its values raised by a quarter: spark +14.0° at stall ramp (stall drive) and -2.6° at stall 30 (stall drive) (and in 1 more leg). The code read this table only in a stall test at part throttle.</description>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x6B07" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -10837,7 +10837,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1267" flags="0x0">
     <title>Unused Bytes 6556 to 656D</title>
-    <description>Filler, all 00h: the layout found for the table at 0x6548 does not read these bytes. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.</description>
+    <description>Filler, all 00h: the layout found for the table at 0x6548 does not read these bytes. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with torque reduction requested at level 2.</description>
     <CATEGORYMEM index="0" category="16" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -11035,7 +11035,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x639A" flags="0x0">
     <title>Fault Code Numbers by Fault Index</title>
-    <description>Values: 49 bytes, one per internal fault index (r7): the Honda code number stored for that fault (03 MAP, 06 ECT, 07 TPS, 0Eh = 14 idle valve, 14h = 20 ELD ...), 00 = no code. Identified from the code. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only without an electrical load detector.</description>
+    <description>Values: 49 bytes, one per internal fault index (r7): the Honda code number stored for that fault (03 MAP, 06 ECT, 07 TPS, 0Eh = 14 idle valve, 14h = 20 ELD ...), 00 = no code. Identified from the code. Values shown as stored. In the emulator, changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with torque reduction and the knock failsafe, with the knock sensor on and no knock board, with the knock sensor on, no knock board and VTEC off, with the knock sensor on, no knock board and the low-cam failsafe table raised, with a coolant sensor fault.</description>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />

@@ -10,3 +10,18 @@ build/emu/*/v*
 build/emu/p28-*
 # Names extracted from another program's source
 build/ectune-names.tsv
+# Coverage set-ups: the recordings and RAM summaries are remade by build/emu/cover/run.py;
+# the profiles the emulator notes are built from are kept.
+build/emu/cover/*.csv
+build/emu/cover/s-*/base*.csv
+!build/emu/cover/egr1-pc.csv
+!build/emu/cover/egrtest-pc.csv
+!build/emu/cover/tr1-pc.csv
+!build/emu/cover/tr2-pc.csv
+!build/emu/cover/tr3-pc.csv
+!build/emu/cover/noeld-pc.csv
+!build/emu/cover/kn2-pc.csv
+!build/emu/cover/kn3-pc.csv
+!build/emu/cover/kn4-pc.csv
+!build/emu/cover/stall-pc.csv
+!build/emu/cover/ectf-pc.csv

@@ -1,0 +1,13 @@
+# Warm automatic car cruising at part load; the battery voltage is stepped because with
+# egr=no the EGR lift input (AI3) reads the battery divider, so the lift value 2F2h follows it.
+key on;        3;    rpm=0 map=140
+cranking;      1.5;  rpm=300 map=130 starter
+after start;   5;    rpm=1000 map=45
+idle;          5;    rpm=800 map=38
+cruise;        5;    rpm=2000 map=63 tps=15 speed=60 in_gear
+cruise low v;  3;    rpm=2000 map=63 tps=15 speed=60 in_gear vbatt=11
+cruise 2;      3;    rpm=2000 map=63 tps=15 speed=60 in_gear
+cruise low v2; 3;    rpm=2000 map=63 tps=15 speed=60 in_gear vbatt=11
+cruise 3;      3;    rpm=2500 map=80 tps=20 speed=70 in_gear
+load;          4;    rpm=3500 map=120 tps=60 speed=75 in_gear
+idle again;    5;    rpm=800 map=38

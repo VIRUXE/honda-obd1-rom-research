@@ -1,0 +1,2 @@
+address	kind	name	bytes changed	outputs that changed	RAM that moved (address: leg mean before>after)	note
+6C5C	grid	RAM Start-Up Values (1A9h to 1B4h)	10		1B0: cranking 120.0>150.0; 1A9: key on 44.5>55.4; 1AA: key on 44.5>55.4; 2EA: cruise rich 131.9>139.7; 1AF: cranking 25.0>31.0; 1B1: cranking 25.0>31.0; 1B2: cranking 25.0>31.0; 1B3: cranking 25.0>31.0; 1AB: key on 6.9>8.9; 1AC: key on 5.9>7.9; 208: idle ac 42.2>41.6	

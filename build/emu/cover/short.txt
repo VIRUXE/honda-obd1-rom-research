@@ -1,0 +1,4 @@
+key on;        3;    rpm=0 map=140
+cranking;      1.5;  rpm=300 map=130 starter
+after start;   3;    rpm=1000 map=45
+idle;          3;    rpm=800 map=38

@@ -1,0 +1,4 @@
+['Recorded 2900 lines, 29.0 s of ECU time over 7 legs, to C:\\dev\\honda\\tunerpro\\build\\emu\\cover\\ectf.csv']
+3BA3 key on=874 cranking=558 after start=433 idle=462 key off pause=148 cranking 2=558 idle 2=464
+3BAD key on=874 cranking=558 after start=3 key off pause=118 cranking 2=558 idle 2=4
+3BB8 key on=324 after start=430 idle=462 key off pause=30 idle 2=460

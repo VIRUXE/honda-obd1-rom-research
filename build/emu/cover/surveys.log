@@ -1,0 +1,36 @@
+unchanged ROM: Recorded 4050 lines, 40.5 s of ECU time over 11 legs, to build/emu/cover/s-egr\base.csv
+71D6	param	Fuel Map (Low Cam, EGR On)	110		2EA: cruise 3 117.3>125.2; 208: cruise low v 31.2>31.8	
+73DE	param	Ignition Map (Low Cam, EGR On)	110	cruise: ign 13.8>13.3deg | cruise low v: ign 12.9>12.4deg | cruise low v2: ign 14.8>14.3deg	0D4: cruise low v 214.3>201.3; 0D6: cruise 3 163.0>152.0; 0CC: load 98.2>89.1; 3CE: idle aga
+75DC	param	EGR Valve Lift Target Map	110		2F8: cruise low v 0.0>255.0; 2DA: cruise low v2 0.0>254.8; 0E4: cruise low v 255.0>5.0; 384: cruise low v 255.0>5.0; 0D6: cruise 2 10.0>189.0; 2F9: cruise low v 0.0>159.0; 0E6: cruise low 
+6417	grid	EGR Command Scaling by Analog Input	1		2EA: cruise low v2 123.1>127.8; 208: cruise 3 36.0>36.7	
+641C	curve	EGR Map Switch-On Delay vs MAP	2	cruise 2: ign 155.6>151.2deg, injections 200>193 | cruise low v2: ign 14.8>12.9deg | cruise 3: ign 152.7>121.8deg, injections 252>196, fuel stops,resumes at ->stop 2500 rpm	386: cruise 2
+6420	curve	EGR Map Switch-Off Delay vs MAP	2	cruise low v: inj1 1098>1187us, ign 12.9>16.8deg | cruise 2: inj1 4979>5068us, ign 155.6>157.5deg | cruise low v2: inj1 1190>1339us, ign 14.8>19.6deg | cruise 3: inj1 6547>6612us, ign 1
+unchanged ROM: Recorded 4050 lines, 40.5 s of ECU time over 11 legs, to build/emu/cover/s-egrtest\base.csv
+640B	curve	EGR Valve Command vs RPM (Test Mode)	6		106: after start 255.0>191.0; 107: after start 255.0>191.0; 2F3: after start 255.0>191.0; 2EA: cruise 3 131.0>120.0; 208: cruise low v2 34.9>36.6	
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/cover/s-tr1\base.csv
+656E	curve	Torque Reduction Ignition Retard vs RPM (Flag 223h.4 Clear)	22		288: hot air 84.0>0.0; 289: hot air 84.0>0.0; 23B: cruise lean 255.0>191.0; 206: cruise rich 6.8>67.1; 082: idle again 105.7>118.6; 0CC: idle again 100.7>9
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/cover/s-tr2\base.csv
+65C6	grid	Torque Reduction Fuel Cut Cylinder Pattern	5	cruise: inj1 13057>24577us, ign 3993>3636us, injections 416>365 | cruise lean: inj1 13140>25139us, ign 4000>3629us, injections 249>218 | cruise rich: inj1 13140>25141us, ign 4
+6548	curve	Torque Reduction Fuel Factor vs MAP	7	cruise: inj1 13057>9930us | cruise lean: inj1 13140>9988us | cruise rich: inj1 13140>9988us | tip in: inj1 24435>18484us | load: inj1 25246>19050us | full throttle: inj1 23479>21098
+65E1	curve	Torque Reduction Base Ignition vs RPM (High Cam)	22	full throttle: ign 138.2>139.2deg, ign 3183>3137us	288: hot air 84.0>0.0; 289: hot air 84.0>0.0; 244: full throttle 255.0>218.7; 35C: full throttle 255.0>218.7; 205: f
+660D	curve	Torque Reduction Base Ignition vs RPM (Low Cam)	22	cruise: ign 136.1>147.0deg, ign 3993>3933us | cruise lean: ign 136.5>147.4deg, ign 4000>3940us | cruise rich: ign 136.5>147.4deg, ign 4001>3938us | tip in: ign 136.6>14
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/cover/s-tr3\base.csv
+659A	curve	Torque Reduction Ignition Retard vs RPM (Flag 223h.4 Set)	22		288: hot air 56.0>228.0; 289: hot air 56.0>228.0; 23B: full throttle 255.0>241.3; 20E: idle again 123.8>136.7; 206: full throttle 24.9>35.8; 20C: low battery
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/cover/s-noeld\base.csv
+67D2	curve	Alternator Load Speed Factor (No ELD, Idle Target Low)	6	load: iacv 21.4>21.9% | full throttle: iacv 16.2>16.7%, fuel stops,resumes at stop 7565>stop 7570 rpm | idle again: iacv 22.0>22.9% | low battery: iacv 24.5>25.5%
+67DE	curve	Alternator Load Speed Factor (No ELD, Idle Target High)	6	after start: iacv 24.1>24.7% | idle: iacv 22.2>22.9% | idle ac: iacv 28.2>28.7% | cruise: iacv 23.3>24.1% | cruise lean: iacv 22.6>23.3% | cruise rich: iacv 21.9
+6820	curve	Idle Valve Alternator Load Addition (No ELD, Target Low)	8	idle again: iacv 22.0>22.5% | low battery: iacv 24.5>25.0%	25A: hot air 198.0>26.2; 25E: load 158.3>4.1; 284: hot air 40.0>188.0; 286: hot air 40.0>186.5; 268: 
+6832	curve	Idle Valve Alternator Load Addition (No ELD, Target High)	9	idle: iacv 22.2>22.6%	288: hot air 56.0>228.0; 289: hot air 56.0>228.0; 268: idle ac 48.0>188.0; 28C: idle ac 92.0>232.0; 25E: idle ac 60.1>199.0; 284: idle ac
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/cover/s-kn2\base.csv
+6B34	param	Knock Control Failsafe Retard (High Cam)	20		0CA: low battery 91.9>72.8; 288: low battery 90.0>104.0; 289: low battery 90.0>104.0; 207: full throttle 26.8>40.1; 206: full throttle 20.5>33.7; 20C: hot air 81.9>91.0; 20E:
+6176	curve	Open Loop Enrichment Knock Multiplier vs RPM (High Cam)	6	full throttle: inj1 11016>11355us | lift off: inj1 11409>13002us | idle again: inj1 2613>2632us	288: low battery 90.0>160.0; 289: low battery 90.0>160.0; 20C: ho
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/cover/s-kn3\base.csv
+6B48	param	Knock Control Failsafe Retard (Low Cam)	20		288: low battery 90.0>118.0; 289: low battery 90.0>118.0; 0CA: low battery 88.5>104.0; 206: low battery 254.0>238.9; 201: low battery 244.5>230.9; 088: low battery 183.8>171.8
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/cover/s-kn4\base.csv
+616A	curve	Open Loop Enrichment Knock Multiplier vs RPM (Low Cam)	6	full throttle: inj1 10850>11184us, fuel stops,resumes at stop 7570>stop 7559 rpm | lift off: inj1 11177>12741us | idle again: inj1 2610>2629us	288: low battery 10
+unchanged ROM: Recorded 3550 lines, 35.5 s of ECU time over 9 legs, to build/emu/cover/s-stall\base.csv
+6B07	curve	A/T Brake Stall Ignition Retard vs Throttle	6	stall 30: ign 172.8>175.4deg | stall 50: ign 172.1>172.8deg | stall ramp: ign 109.2>95.2deg | idle again: ign 4687>4643us	35F: stall 30 231.3>9.7; 201: stall 30 215.3>11.1; 
+unchanged ROM: Recorded 2900 lines, 29.0 s of ECU time over 7 legs, to build/emu/cover/s-ectf\base.csv
+6B1F	grid	Substitute Coolant Temperature While Cranking	5	cranking: inj1 8223>9210us, iacv 26.2>27.0% | after start: inj1 3521>3860us | idle: inj1 2670>2818us | key off pause: inj1 2618>2760us | cranking 2: inj1 8244>9253us, iacv 
+unchanged ROM: Recorded 8050 lines, 80.5 s of ECU time over 15 legs, to build/emu/cover/s-startup\base.csv
+6C5C	grid	RAM Start-Up Values (1A9h to 1B4h)	10		1B0: cranking 120.0>150.0; 1A9: key on 44.5>55.4; 1AA: key on 44.5>55.4; 2EA: cruise rich 131.9>139.7; 1AF: cranking 25.0>31.0; 1B1: cranking 25.0>31.0; 1B2: cranking 25.0>31.0; 1B3

@@ -1,0 +1,10 @@
+# Warm automatic car held on the brake in D4 at part throttle (stall-speed test).
+key on;        3;    rpm=0 map=140
+cranking;      1.5;  rpm=300 map=130 starter
+after start;   5;    rpm=1000 map=45
+idle neutral;  4;    rpm=800 map=38
+idle in gear;  4;    rpm=750 map=42 in_gear brake
+stall 30;      4;    rpm=2200 map=110 tps=30 speed=0 in_gear brake
+stall 50;      4;    rpm=2400 map=130 tps=50 speed=0 in_gear brake
+stall ramp;    6;    rpm=1500..2600 map=120 tps=20..60 speed=0 in_gear brake
+idle again;    4;    rpm=800 map=38

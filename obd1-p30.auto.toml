@@ -293,7 +293,7 @@ value = "tps-volts"
 [[curve]]
 category = "Fuel Corrections"
 name = "Open Loop Enrichment Knock Multiplier vs RPM (Low Cam)"
-doc = "Values: fuel factor, byte / 128 (stock all 80h = 1.0), multiplied into the open-loop enrichment only while the knock retard 243h is 0Ch (3 degrees) or more (0x1712 to 0x173A). Breakpoints: engine speed (low-cam rpm code 12Dh). Identified from the code."
+doc = "Values: fuel factor, byte / 128 (stock all 80h = 1.0), multiplied into the open-loop enrichment once the knock retard 243h reaches 15h (5.25 degrees), until it falls below 0Ch (3 degrees) (0x1712 to 0x173A; thresholds at 0x1714 to 0x1722, confirmed in the emulator). Breakpoints: engine speed (low-cam rpm code 12Dh). Identified from the code."
 address = 0x616A
 count = 6
 x = "rpm-code"
@@ -302,7 +302,7 @@ value = "ratio128"
 [[curve]]
 category = "Fuel Corrections"
 name = "Open Loop Enrichment Knock Multiplier vs RPM (High Cam)"
-doc = "Values: fuel factor, byte / 128 (stock all 80h = 1.0), multiplied into the open-loop enrichment only while the knock retard 243h is 0Ch (3 degrees) or more (0x1712 to 0x173A). Breakpoints: engine speed (linear rpm code 0AAh, 35.21 rpm per step). Identified from the code."
+doc = "Values: fuel factor, byte / 128 (stock all 80h = 1.0), multiplied into the open-loop enrichment once the knock retard 243h reaches 15h (5.25 degrees), until it falls below 0Ch (3 degrees) (0x1712 to 0x173A; thresholds at 0x1714 to 0x1722, confirmed in the emulator). Breakpoints: engine speed (linear rpm code 0AAh, 35.21 rpm per step). Identified from the code."
 address = 0x6176
 count = 6
 x = "rpm-linear"

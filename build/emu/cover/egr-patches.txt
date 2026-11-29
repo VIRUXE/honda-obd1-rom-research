@@ -1,0 +1,1 @@
+--patch 6009=FF --patch 20D5=50 --patch 20DA=50 --patch 20E2=10 --patch 20E7=10 --patch 20EE=00 --patch 20F3=00 --patch 20FB=FF --patch 2100=FF --patch 29D4=00 --patch 29D9=00 --patch 0A49=80

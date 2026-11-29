@@ -1,0 +1,2 @@
+address	kind	name	bytes changed	outputs that changed	RAM that moved (address: leg mean before>after)	note
+640B	curve	EGR Valve Command vs RPM (Test Mode)	6		106: after start 255.0>191.0; 107: after start 255.0>191.0; 2F3: after start 255.0>191.0; 2EA: cruise 3 131.0>120.0; 208: cruise low v2 34.9>36.6	

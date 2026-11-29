@@ -1,0 +1,4 @@
+['Recorded 4050 lines, 40.5 s of ECU time over 11 legs, to C:\\dev\\honda\\tunerpro\\build\\emu\\cover\\egrtest.csv']
+210E cranking=15 after start=166 idle=134 cruise=333 cruise low v=200 cruise 2=200 cruise low v2=200 cruise 3=250 load=466 idle again=134
+2113 cranking=15 after start=166 idle=134 cruise=333 cruise low v=200 cruise 2=200 cruise low v2=200 cruise 3=250 load=466 idle again=134
+21B7 cranking=15 after start=166 idle=134 cruise=333 cruise low v=200 cruise 2=200 cruise low v2=200 cruise 3=250 load=466 idle again=134

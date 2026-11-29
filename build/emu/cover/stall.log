@@ -1,0 +1,11 @@
+['Recorded 3550 lines, 35.5 s of ECU time over 9 legs, to C:\\dev\\honda\\tunerpro\\build\\emu\\cover\\stall.csv']
+0D55 cranking=15 after start=166 idle neutral=107 idle in gear=100 stall 30=293 stall 50=320 stall ramp=410 idle again=107
+0D58 cranking=15 after start=166 idle neutral=107 idle in gear=100 stall 30=293 stall 50=320 stall ramp=410 idle again=107
+0D5B idle in gear=100 stall 30=293 stall 50=320 stall ramp=410 idle again=1
+0D5E idle in gear=100 stall 30=293 stall 50=320 stall ramp=410 idle again=1
+0D61 idle in gear=100 stall 30=293 stall 50=320 stall ramp=410 idle again=1
+0D64 idle in gear=100 stall 30=293 stall 50=320 stall ramp=410 idle again=1
+0D6A idle in gear=100 stall 30=293 stall 50=320 stall ramp=410 idle again=1
+0D6D idle in gear=100 stall 30=293 stall 50=320 stall ramp=410 idle again=1
+0D70 stall 30=292 stall 50=320 stall ramp=410 idle again=1
+0D75 stall 30=292 stall 50=320 stall ramp=410
