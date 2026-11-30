@@ -1012,9 +1012,22 @@ cols = ["Release", "Set"]
 [[shape]]
 address = 0x69BE
 layout = "bytes"
-count = 40
-rows = ["Condition 1", "Condition 2", "Condition 3", "Condition 4", "Condition 5", "Condition 6", "Condition 7", "Condition 8", "Condition 9", "Condition 10"]
+count = 28
+category = "Automatic Gearbox"
+name = "Shift-Up Indicator Road Speed by Gear and Condition"
+rows = ["Clt+IAT FFh", "Normal", "Clt FFh", "Clt+Strap", "Peak+Cruise", "Strap+Load", "Strap+Light"]
 cols = ["Gear 1", "Gear 2", "Gear 3", "Gear 4"]
+doc = "Row names: Clt is coolant, IAT intake air, Strap the calibration-set strap. The road speed above which the shift-up lamp (P0.5) comes on, read at 0x476D: a row per selection, a column per gear (gear 24Fh; neutral uses Gear 1, 5th reads nothing). The code picks the row: 'Clt+IAT FFh' when coolant 0C1h and intake 0C0h both read FFh; 'Clt FFh' when coolant reads FFh and vacuum flag 22Dh.0 (manifold vacuum 0A6h below set point 1 of the hysteresis table) has been clear for the countdown 2CCh, 'Clt+Strap' the same with calibration-set strap 216h.0 on and peak flag 225h.6 off (while the countdown runs, 'Normal'); with coolant below FFh: 'Strap+Load' when the strap is on and vacuum flag 22Dh.2 was set within the countdown 2CCh, 'Strap+Light' when it was not, 'Normal' with the strap off. 'Peak+Cruise' needs 225h.6 (the trip's peak road speed above FFh) and the steady-cruise flag 22Eh.7, both compared against FFh fixed in the code, so stock code never selects it; the coolant rows only at a coolant reading of FFh. The two cruise rows follow in their own item. All FFh in stock (lamp never lit). In the emulator, with the lamp switched on and a warm drive, every lookup was in the 'Strap+Load' row (0x69D2-0x69D5): the strap reads on, and the stock hysteresis table (all FFh) keeps 22Dh.2 set. Traced at 0x4649-0x4772."
+
+[[shape]]
+address = 0x69DA
+layout = "bytes"
+count = 12
+category = "Automatic Gearbox"
+name = "Shift-Up Indicator Road Speed (Cruise)"
+rows = ["Strap On", "Strap Off"]
+cols = ["Gear 1", "Gear 2", "Gear 3", "Gear 4", "Gear 3 (Alt)", "Gear 4 (Alt)"]
+doc = "The rest of the shift-up lamp speeds (see the main table): rows of six, picked when the steady-cruise flag 22Eh.7 is set and 22Dh.2 has been clear for the countdown 2CCh: 'Strap On' and 'Strap Off' by calibration-set strap 216h.0. 'Gear 3 (Alt)' replaces Gear 3 when 22Fh.1 is latched (2nd gear reached after vacuum flag 22Dh.1 held for the countdown 2C9h), 'Gear 4 (Alt)' replaces Gear 4 when 22Fh.2 is latched (the same in 3rd). 22Eh.7 needs manifold vacuum 0A6h above FFh, fixed in the code, so stock code never reads these. All FFh in stock. Traced at 0x4649-0x4772."
 
 [[shape]]
 address = 0x69F6

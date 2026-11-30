@@ -309,7 +309,11 @@ def embedded_axis(axis_id, address, count, stride_bits, equation, unit, decimals
 
 def plain_axis(axis_id, count, unit="", names=None):
     """An axis whose labels are not in the ROM: the given names, or numbers."""
-    labels = "".join(f'      <LABEL index="{i}" value={quoteattr(names[i] if names else str(i + 1))} />\n' for i in range(count))
+    if names and axis_id == "y":
+        # TunerPro sizes the row-name column a little narrower than its longest name, which it
+        # then shows clipped on the left; a leading space gives the name its room back.
+        names = [" " + n for n in names]
+    labels ="".join(f'      <LABEL index="{i}" value={quoteattr(names[i] if names else str(i + 1))} />\n' for i in range(count))
     return (
         f'    <XDFAXIS id="{axis_id}" uniqueid="0x0">\n'
         f'      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />\n'

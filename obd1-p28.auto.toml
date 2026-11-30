@@ -1710,10 +1710,20 @@ value = "kmh"
 [[grid]]
 category = "Automatic Gearbox"
 name = "Shift-Up Indicator Road Speed by Gear and Condition"
-doc = "The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 40 road-speed bytes (km/h): index = condition offset (0, 4, 8, 0Ch, 10h, 14h, 18h, 1Ch or 22h, chosen from coolant/intake temperature, vacuum flags and 216h.0) + gear - 1 (+2 in two cases); all FFh in stock. Probable: part of this reading is inferred. Named from the P30 type's table at 0x69BE; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
+doc = "Row names: Clt is coolant, IAT intake air, Strap the calibration-set strap. The road speed above which the shift-up lamp (P0.5) comes on, read at 0x5083: a row per selection, a column per gear (gear 251h; neutral uses Gear 1, 5th reads nothing). The code picks the row: 'Clt+IAT FFh' when coolant 0D9h and intake 0D8h both read FFh; 'Clt FFh' when coolant reads FFh and vacuum flag 22Dh.0 (manifold vacuum 0BEh below set point 1 of the hysteresis table) has been clear for the countdown 2DBh, 'Clt+Strap' the same with calibration-set strap 216h.0 on and peak flag 226h.6 off (while the countdown runs, 'Normal'); with coolant below FFh: 'Strap+Load' when the strap is on and vacuum flag 22Dh.2 was set within the countdown 2DBh, 'Strap+Light' when it was not, 'Normal' with the strap off. 'Peak+Cruise' needs 226h.6 (the trip's peak road speed above FFh) and the steady-cruise flag 22Eh.7, both compared against FFh fixed in the code, so stock code never selects it; the coolant rows only at a coolant reading of FFh. The two cruise rows follow in their own item. All FFh in stock (lamp never lit). In the emulator, with the lamp switched on and a warm drive, every lookup was in the 'Strap+Load' row (0x6C66-0x6C69): the strap reads on, and the stock hysteresis table (all FFh) keeps 22Dh.2 set. Traced at 0x4F65-0x5088. Values: road-speed bytes (km/h) at which the lamp lights; all FFh in stock. Identified from the code. Named from the P30 type's table at 0x69BE; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
 address = 0x6C52
-rows = ["Condition 1", "Condition 2", "Condition 3", "Condition 4", "Condition 5", "Condition 6", "Condition 7", "Condition 8", "Condition 9", "Condition 10"]
+rows = ["Clt+IAT FFh", "Normal", "Clt FFh", "Clt+Strap", "Peak+Cruise", "Strap+Load", "Strap+Light"]
 cols = ["Gear 1", "Gear 2", "Gear 3", "Gear 4"]
+value = "kmh"
+
+[[grid]]
+category = "Automatic Gearbox"
+name = "Shift-Up Indicator Road Speed (Cruise)"
+doc = "The rest of the shift-up lamp speeds (see the main table): rows of six, picked when the steady-cruise flag 22Eh.7 is set and 22Dh.2 has been clear for the countdown 2DBh: 'Strap On' and 'Strap Off' by calibration-set strap 216h.0. 'Gear 3 (Alt)' replaces Gear 3 when 22Fh.1 is latched (2nd gear reached after vacuum flag 22Dh.1 held for the countdown 2D8h), 'Gear 4 (Alt)' replaces Gear 4 when 22Fh.2 is latched (the same in 3rd). 22Eh.7 needs manifold vacuum 0BEh above FFh, fixed in the code, so stock code never reads these. All FFh in stock. Traced at 0x4F65-0x5088. Values: road-speed bytes (km/h) at which the lamp lights; all FFh in stock. Identified from the code. Named from the P30 type's table at 0x69BE; traced again in this ROM's code and read in the emulator (build/emu/cover-p28)."
+address = 0x6C6E
+emulator = 0x6C52
+rows = ["Strap On", "Strap Off"]
+cols = ["Gear 1", "Gear 2", "Gear 3", "Gear 4", "Gear 3 (Alt)", "Gear 4 (Alt)"]
 value = "kmh"
 
 [[curve]]
