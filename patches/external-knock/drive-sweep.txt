@@ -1,0 +1,17 @@
+# A warm car held at 3500 rpm and part load while a knock controller's output on D17 steps
+# from 0 to 5 V, then no controller (D17 open) and a ramp. MAP is in the emulator's scale.
+key on;        3;    rpm=0 map=140
+cranking;      1.5;  rpm=300 map=130 starter
+after start;   5;    rpm=1000 map=45
+idle;          5;    rpm=800 map=38
+hold open;     3;    rpm=3500 map=90 tps=30 speed=80
+hold 0.0 V;    3;    rpm=3500 map=90 tps=30 speed=80 d17=0
+hold 1.0 V;    3;    rpm=3500 map=90 tps=30 speed=80 d17=1
+hold 2.0 V;    3;    rpm=3500 map=90 tps=30 speed=80 d17=2
+hold 2.5 V;    3;    rpm=3500 map=90 tps=30 speed=80 d17=2.5
+hold 3.13 V;   3;    rpm=3500 map=90 tps=30 speed=80 d17=3.13
+hold 3.75 V;   3;    rpm=3500 map=90 tps=30 speed=80 d17=3.75
+hold 4.38 V;   3;    rpm=3500 map=90 tps=30 speed=80 d17=4.38
+hold 5.0 V;    3;    rpm=3500 map=90 tps=30 speed=80 d17=5
+ramp down;     6;    rpm=3500 map=90 tps=30 speed=80 d17=5..0
+open again;    3;    rpm=3500 map=90 tps=30 speed=80

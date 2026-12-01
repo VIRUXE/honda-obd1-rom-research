@@ -679,7 +679,9 @@ def load(pack_path, extra_paths):
     for path in extra_paths:
         with open(path, "rb") as f:
             for kind, items in tomllib.load(f).items():
-                if kind == "emulator":   # address (hex, as text) = what the emulator showed (emu_notes.py)
+                if kind == "title":      # a patch's file names the definition of the patched image
+                    pack["name"] = items
+                elif kind == "emulator":   # address (hex, as text) = what the emulator showed (emu_notes.py)
                     extra.setdefault(kind, {}).update({int(address, 16): note for address, note in items.items()})
                 elif kind not in ("inputs", "shape"):  # those are for survey_tables.py
                     extra.setdefault(kind, []).extend(items)
