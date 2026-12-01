@@ -10,7 +10,6 @@ Research on two Honda OBD1 engine computer ROMs: the P30-type program (ROM numbe
 |---|---|
 | ROMs of the P30-type program, such as `P28-230.bin` | `obd1-p30.xdf` |
 | ROMs of the P28-type program, such as `304stock.bin` | `obd1-p28.xdf` |
-| `patches/external-knock/P28-230-external-knock.bin`: ROM 230 with a 0-5 V external knock controller input on D17 (wiki: External knock input) | `patches/external-knock/obd1-p30-external-knock.xdf` |
 
 The type is the program inside the ROM, not the part number on the box; with the wrong definition TunerPro shows tables from the wrong addresses without a warning. The wiki's Home page says how to tell the two apart.
 
